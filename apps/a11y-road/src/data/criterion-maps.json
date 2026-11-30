@@ -6,7 +6,7 @@
     "criteria": [
       {
         "id": "1.1.1",
-        "target": "Home hero photo and provider portraits with meaningful alternatives; decorative backgrounds and images ignored by assistive technology; icon-only edit control with an accessible purpose. The results chart has a text summary and an equivalent data table.",
+        "target": "Inspect provider portrait text alternatives in the Home Team section and compare them with the hero image in both demo modes. The results chart has a text summary and an equivalent data table.",
         "examples": [
           {
             "label": "Home hero",
@@ -81,7 +81,7 @@
     "criteria": [
       {
         "id": "1.3.1",
-        "target": "Heading structure, service groups, booking labels, fieldsets, required state, and form relationships. The results table associates dates and values with labeled headers.",
+        "target": "Inspect the team heading and provider headings, then compare the programmatic label of the Sample contact control in both modes. Select a date and Continue to reach the contact step. The results table associates dates and values with labeled headers.",
         "examples": [
           {
             "label": "Hemoglobin results table",
@@ -90,12 +90,26 @@
           {
             "label": "Booking date field",
             "href": "/book"
+          },
+          {
+            "label": "Home Team section",
+            "href": "/maple-valley-health#team"
           }
         ]
       },
       {
         "id": "1.3.2",
-        "target": "Reading order of provider details, service cards, and the multi-step booking review."
+        "target": "Compare the visual and reading order of names, specialties, and details in the provider cards. In Booking, complete the contact step and check the reading order of each label, value, and Edit link in the review.",
+        "examples": [
+          {
+            "label": "Home Team section",
+            "href": "/maple-valley-health#team"
+          },
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "1.3.3",
@@ -103,7 +117,13 @@
       },
       {
         "id": "1.3.4",
-        "target": "Booking and portal screens in portrait and landscape without restricting orientation."
+        "target": "Rotate the booking flow between portrait and landscape and check that controls and instructions remain available.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "1.3.5",
@@ -146,7 +166,17 @@
       },
       {
         "id": "1.4.4",
-        "target": "Booking form and provider details at 200% text resize without loss of content or functionality."
+        "target": "At 200% text size, check that provider details and booking labels remain readable and that all form actions remain available.",
+        "examples": [
+          {
+            "label": "Home Team section",
+            "href": "/maple-valley-health#team"
+          },
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "1.4.5",
@@ -184,7 +214,17 @@
     "criteria": [
       {
         "id": "1.4.10",
-        "target": "Booking page at narrow viewport/high zoom, with no two-dimensional scrolling except for content that requires it."
+        "target": "At a viewport width of 320 CSS pixels, look for clipped or horizontally scrolling provider details and booking controls.",
+        "examples": [
+          {
+            "label": "Home Team section",
+            "href": "/maple-valley-health#team"
+          },
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "1.4.11",
@@ -198,7 +238,13 @@
       },
       {
         "id": "1.4.12",
-        "target": "Appointment instructions after increased line, paragraph, letter, and word spacing."
+        "target": "Select a date and Continue to the appointment instructions. Override line, paragraph, letter, and word spacing and check for clipping or overlap.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "1.4.13",
@@ -213,7 +259,13 @@
     "criteria": [
       {
         "id": "2.1.1",
-        "target": "Complete booking, navigation, calendar, and modal tasks using keyboard alone."
+        "target": "Complete the sample booking with the keyboard. Select a date and sample contact, open an Edit link on the review, and return to the review with Cancel.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "2.1.2",
@@ -290,15 +342,37 @@
       },
       {
         "id": "2.4.2",
-        "target": "Unique, descriptive document title for Home, Team, Booking, Contact, Portal, and Accessibility pages."
+        "target": "Compare the browser titles for Home and the booking steps. Check whether each title identifies the page or task.",
+        "examples": [
+          {
+            "label": "Maple Valley Health home",
+            "href": "/maple-valley-health"
+          },
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "2.4.3",
-        "target": "Logical focus order through booking steps, validation, and confirmation."
+        "target": "Complete the date and sample contact steps. Open a review Edit link, then choose Cancel. Compare where keyboard focus returns in the two demo modes.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "2.4.4",
-        "target": "Repeated provider/profile links and links whose purpose depends on surrounding programmatic context."
+        "target": "Complete the date and sample contact steps to reach Review. Inspect each Edit link with its associated booking details and check whether its purpose is clear from its name and programmatically determined context.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       }
     ]
   },
@@ -313,7 +387,7 @@
       },
       {
         "id": "2.4.6",
-        "target": "Descriptive page headings and form labels in Team and Booking pages.",
+        "target": "Read the Home Team and provider headings, then inspect Booking’s visible labels. Select a date and Continue to compare the Sample contact label in both modes.",
         "examples": [
           {
             "label": "Home Team section",
@@ -327,15 +401,33 @@
       },
       {
         "id": "2.4.7",
-        "target": "Visible keyboard focus on navigation, calendar cells, buttons, links, and map markers."
+        "target": "Select a date and Continue to the sample contact step. Tab to the Sample contact control and compare the focus indicator in both demo modes.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "2.4.8",
-        "target": "Breadcrumbs or current-step indicator in the multi-step booking flow."
+        "target": "Follow the booking steps and check whether their titles and visible step indicators tell you where you are in the flow.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "2.4.9",
-        "target": "Links whose purpose is clear from link text alone, including repeated profile/action links."
+        "target": "Complete the date and sample contact steps to reach Review. Use a screen reader links list to compare the three Edit link names in both demo modes.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       }
     ]
   },
@@ -346,7 +438,13 @@
     "criteria": [
       {
         "id": "2.4.10",
-        "target": "Headings that divide long provider, services, and accessibility content into sections."
+        "target": "Inspect how the Home page headings divide provider and clinic information into sections.",
+        "examples": [
+          {
+            "label": "Home Team section",
+            "href": "/maple-valley-health#team"
+          }
+        ]
       },
       {
         "id": "2.4.11",
@@ -377,7 +475,17 @@
       },
       {
         "id": "2.5.3",
-        "target": "“Book appointment” control whose accessible name includes its visible label."
+        "target": "Compare the visible text of the Home booking link and the review Edit links with their accessible names. Complete the date and sample contact steps to reach Review.",
+        "examples": [
+          {
+            "label": "Maple Valley Health home",
+            "href": "/maple-valley-health"
+          },
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "2.5.4",
@@ -452,15 +560,37 @@
     "criteria": [
       {
         "id": "3.2.1",
-        "target": "Focus entering a date field does not unexpectedly open, submit, or navigate."
+        "target": "Tab into the appointment date field and check whether focus alone changes the page or submits the form.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "3.2.2",
-        "target": "Selecting a provider or appointment time does not unexpectedly change context."
+        "target": "Choose a different provider or appointment time and check that you stay on the current step until you activate Continue.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "3.2.3",
-        "target": "Same navigation order and placement across Home, Team, Booking, and Contact."
+        "target": "Compare the order of the menu links on Home and in Booking, using the same viewport for both checks.",
+        "examples": [
+          {
+            "label": "Maple Valley Health home",
+            "href": "/maple-valley-health"
+          },
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "3.2.4",
@@ -483,7 +613,7 @@
     "criteria": [
       {
         "id": "3.3.1",
-        "target": "Invalid or missing appointment/contact field identified in text and associated with its input.",
+        "target": "Choose Continue with the date blank. Compare the written error, invalid field state, and error association in both modes. Repeat with the sample contact left blank after choosing a date.",
         "examples": [
           {
             "label": "Booking date field",
@@ -497,7 +627,7 @@
       },
       {
         "id": "3.3.2",
-        "target": "Visible labels and password/date/contact instructions presented before input is required.",
+        "target": "Inspect the date label, then select a date and Continue. Compare visible labels and required instructions for the sample contact in both modes.",
         "examples": [
           {
             "label": "Booking date field",
@@ -511,7 +641,13 @@
       },
       {
         "id": "3.3.3",
-        "target": "Correctable date or contact format error includes a useful suggestion."
+        "target": "Leave the date or sample contact blank and submit. Check whether the written error tells you what to supply to continue.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "3.3.4",
@@ -530,7 +666,13 @@
       },
       {
         "id": "3.3.6",
-        "target": "Review, confirmation, or reversal for all submitted data in the example flow."
+        "target": "Select a date and sample contact. On the review step, check that the information is available for correction before confirming the sample appointment.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "3.3.7",
@@ -553,15 +695,25 @@
     "criteria": [
       {
         "id": "4.1.2",
-        "target": "Custom calendar/appointment selector exposes a programmatic name, role, state, and value."
+        "target": "Choose a date and Continue. Inspect the Sample contact control’s accessible name, role, value, and required or invalid state. Compare the name in both modes.",
+        "examples": [
+          {
+            "label": "Start sample booking",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "4.1.3",
-        "target": "Booking success, validation summary, or saved-state message is announced without moving focus unnecessarily.",
+        "target": "Complete the booking and confirm with a screen reader running. In each demo mode, check whether the confirmation status is announced as it appears without moving focus to the status text.",
         "examples": [
           {
             "label": "Booking confirmation status",
             "href": "/book/confirmation"
+          },
+          {
+            "label": "Start sample booking",
+            "href": "/book"
           }
         ]
       }
