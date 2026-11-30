@@ -5,12 +5,13 @@ import { useEffect, useRef } from 'react';
 import { registry } from '../../data/issues-registry';
 import { getPageByRoute } from '../../data/page-metadata';
 import { useSidePanel } from '../providers/side-panel-provider';
+import { useA11yNames } from '../providers/a11y-names-provider';
 import { IssueCard } from './issue-card';
 
 export const SidePanel = () => {
   const { isOpen, close } = useSidePanel();
   const pathname = usePathname();
-  const panelRef = useRef<HTMLDivElement>(null);
+  const { select } = useA11yNames();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const page = getPageByRoute(pathname);
@@ -20,50 +21,30 @@ export const SidePanel = () => {
     if (!isOpen) return;
 
     closeButtonRef.current?.focus();
+  }, [isOpen]);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        close();
-        return;
-      }
+  useEffect(() => {
+    select(null);
+  }, [pathname, isOpen, select]);
 
-      if (event.key === 'Tab' && panelRef.current) {
-        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-        );
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last?.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first?.focus();
-        }
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, close]);
+  if (!isOpen) return null;
 
   return (
     <aside
-      ref={panelRef}
-      aria-label="Accessibility issues panel"
-      className={`shrink-0 w-96 max-w-[90vw] border-l border-gray-200 bg-white transition-all duration-300 ${
-        isOpen ? 'ml-0' : '-mr-96'
-      }`}
+      aria-label="WCAG examples"
+      className="w-full shrink-0 border-gray-200 bg-white lg:w-96 lg:border-l"
     >
-      <div className="sticky top-0 h-screen flex flex-col">
+      <div className="flex flex-col">
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
           <h2 className="text-lg font-semibold text-gray-900">
-            {page ? `${page.name} Issues` : 'Accessibility Issues'}
+            {page ? `${page.name} WCAG Examples` : 'Accessibility Issues'}
           </h2>
           <button
             ref={closeButtonRef}
-            onClick={close}
+            onClick={() => {
+              close();
+              document.getElementById('examples-toggle')?.focus();
+            }}
             type="button"
             className="p-1 rounded hover:bg-gray-100 transition-colors"
             aria-label="Close panel"
@@ -90,7 +71,9 @@ export const SidePanel = () => {
               No tracked accessibility issues for this page.
             </p>
           ) : (
-            resolved.map((item) => <IssueCard key={item.instance.id} resolved={item} />)
+            resolved.map((item, index) => (
+              <IssueCard key={item.instance.id} resolved={item} number={index + 1} />
+            ))
           )}
         </div>
       </div>

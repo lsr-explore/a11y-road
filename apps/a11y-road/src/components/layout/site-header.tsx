@@ -14,13 +14,10 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { registry } from '../../data/issues-registry';
 import { getPageByRoute } from '../../data/page-metadata';
-import { useIssueLoggerPanel } from '../issue-logger/issue-logger-panel-provider';
 import { useA11yNames } from '../providers/a11y-names-provider';
 import { useSidePanel } from '../providers/side-panel-provider';
-import { useUserRole } from '../providers/user-role-provider';
 
 const showDemoTools = process.env.NEXT_PUBLIC_SHOW_A11Y_TOOLS !== 'false';
-const useIssueLogPage = process.env.NEXT_PUBLIC_ISSUE_LOG_PAGE === 'true';
 
 const isNavLinkActive = (pathname: string, href: string): boolean => {
   if (href === '/maple-valley-health') return pathname === href;
@@ -35,15 +32,16 @@ const SidePanelToggle = () => {
 
   return (
     <button
+      id="examples-toggle"
       onClick={toggle}
       type="button"
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
         isOpen ? 'bg-teal-700 text-white' : 'bg-teal-50 text-teal-700 hover:bg-teal-100'
       }`}
-      aria-label={isOpen ? 'Close accessibility issues panel' : 'Open accessibility issues panel'}
+      aria-label={isOpen ? 'Close WCAG examples' : 'Open WCAG examples'}
       aria-expanded={isOpen}
     >
-      <span>Issues</span>
+      <span>Examples</span>
       {resolved.length > 0 && (
         <span
           className={`inline-flex items-center justify-center h-5 min-w-5 px-1 rounded-full text-xs font-semibold ${
@@ -70,40 +68,6 @@ const A11yNamesToggle = () => {
       aria-pressed={isOn}
     >
       <span>{isOn ? 'Hide a11y names' : 'Show a11y names'}</span>
-    </button>
-  );
-};
-
-const IssueLoggerToggle = () => {
-  const { isOpen, toggle } = useIssueLoggerPanel();
-  const pathname = usePathname();
-
-  if (useIssueLogPage) {
-    const isActive = pathname === '/maple-valley-health/log-issue';
-    return (
-      <Link
-        href="/maple-valley-health/log-issue"
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-          isActive ? 'bg-indigo-700 text-white' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
-        }`}
-        aria-current={isActive ? 'page' : undefined}
-      >
-        <span>Log an Issue</span>
-      </Link>
-    );
-  }
-
-  return (
-    <button
-      onClick={toggle}
-      type="button"
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-        isOpen ? 'bg-indigo-700 text-white' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
-      }`}
-      aria-label={isOpen ? 'Close issue logger' : 'Open issue logger'}
-      aria-expanded={isOpen}
-    >
-      <span>Log an Issue</span>
     </button>
   );
 };
@@ -168,9 +132,6 @@ const MobileNavLink = ({
 export const SiteHeader = () => {
   const pathname = usePathname();
   const isMobile = useIsMobile();
-  const { role, displayName, isRole } = useUserRole();
-  const isTester = isRole('tester');
-  const isContentEditor = isRole('content-editor');
   const isGuidePage = pathname.startsWith('/maple-valley-health/getting-started');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeMobileMenu = () => setMobileMenuOpen(false);
@@ -179,24 +140,20 @@ export const SiteHeader = () => {
   const siteLinks: NavLinkItem[] = [
     { href: '/maple-valley-health', label: 'Home' },
     { href: '/maple-valley-health/team', label: 'Team' },
+    { href: '/book', label: 'Book an Appointment' },
     { href: '/maple-valley-health/contact', label: 'Contact' },
+    { href: '/accessibility', label: 'Accessibility' },
   ];
 
-  // A11y Road platform links (role-based)
   const platformLinks: NavLinkItem[] = [
-    ...(showDemoTools && !isTester
-      ? [{ href: '/maple-valley-health/a11y-summary', label: 'A11y Summary' }]
-      : []),
-    ...(!isContentEditor && role
-      ? [{ href: '/maple-valley-health/getting-started', label: 'Guide' }]
-      : []),
-    ...(isTester ? [{ href: '/maple-valley-health/evaluation', label: 'Evaluation' }] : []),
-    ...(isContentEditor ? [{ href: '/maple-valley-health/editor', label: 'Editor' }] : []),
+    { href: '/criteria-map', label: 'Criteria Map' },
+    { href: '/maple-valley-health/getting-started', label: 'Guide' },
     { href: '/tutorial', label: 'Tutorial' },
   ];
 
-  const showIssuesToggle = showDemoTools && !isTester && !isGuidePage;
-  const showLoggerToggle = isTester && !isGuidePage;
+  const page = getPageByRoute(pathname);
+  const showIssuesToggle =
+    showDemoTools && !!page && registry.getResolvedByPage(page.id).length > 0;
   const showA11yNamesToggle = showDemoTools && !isGuidePage;
 
   if (isMobile) {
@@ -209,7 +166,6 @@ export const SiteHeader = () => {
           <div className="flex items-center gap-2">
             {showA11yNamesToggle && <A11yNamesToggle />}
             {showIssuesToggle && <SidePanelToggle />}
-            {showLoggerToggle && <IssueLoggerToggle />}
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <button
@@ -255,28 +211,6 @@ export const SiteHeader = () => {
                       ))}
                     </div>
                   </div>
-                  {role && (
-                    <div className="border-t border-gray-200 pt-4">
-                      <p className="px-3 text-sm text-gray-600 mb-2">{displayName}</p>
-                      <form action="/api/auth/logout" method="POST">
-                        <button
-                          type="submit"
-                          className="px-3 py-2 text-sm text-gray-500 hover:text-gray-700 underline"
-                        >
-                          Sign out
-                        </button>
-                      </form>
-                    </div>
-                  )}
-                  {!role && (
-                    <div className="border-t border-gray-200 pt-4">
-                      <MobileNavLink
-                        link={{ href: '/login', label: 'Log in' }}
-                        pathname={pathname}
-                        onClick={closeMobileMenu}
-                      />
-                    </div>
-                  )}
                 </nav>
               </SheetContent>
             </Sheet>
@@ -317,27 +251,6 @@ export const SiteHeader = () => {
             </nav>
             {showA11yNamesToggle && <A11yNamesToggle />}
             {showIssuesToggle && <SidePanelToggle />}
-            {showLoggerToggle && <IssueLoggerToggle />}
-            {role ? (
-              <div className="flex items-center gap-3 text-sm border-l border-gray-300 pl-4">
-                <span className="text-gray-600">{displayName}</span>
-                <form action="/api/auth/logout" method="POST">
-                  <button
-                    type="submit"
-                    className="text-gray-500 hover:text-gray-700 underline text-xs"
-                  >
-                    Sign out
-                  </button>
-                </form>
-              </div>
-            ) : (
-              <Link
-                href="/login"
-                className="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors border-l border-gray-300 pl-4"
-              >
-                Log in
-              </Link>
-            )}
           </div>
         </div>
       </div>
@@ -347,7 +260,7 @@ export const SiteHeader = () => {
           Maple Valley Health
         </Link>
         <nav aria-label="Site navigation">
-          <ul className="flex items-center gap-6">
+          <ul className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
             {siteLinks.map((link) => (
               <li key={link.href}>
                 <NavLink link={link} pathname={pathname} />
