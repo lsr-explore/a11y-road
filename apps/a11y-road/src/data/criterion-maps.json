@@ -31,23 +31,61 @@
     "criteria": [
       {
         "id": "1.2.1",
-        "target": "Accessibility media section: podcast with equivalent text; silent instructional clip with an equivalent text alternative or audio track."
+        "target": "Compare the prerecorded clinic audio with its transcript and the silent clinic video with its visual text alternative.",
+        "examples": [
+          {
+            "label": "Prerecorded audio and transcript",
+            "href": "/accessibility#prerecorded-audio"
+          },
+          {
+            "label": "Silent video and text alternative",
+            "href": "/accessibility#prerecorded-video"
+          }
+        ]
       },
       {
         "id": "1.2.2",
-        "target": "Prerecorded synchronized video with accurate, synchronized captions including relevant non-speech audio."
+        "target": "Turn on English captions for the clinic directions. Compare their wording and timing with the spoken directions.",
+        "examples": [
+          {
+            "label": "Captioned clinic check-in video",
+            "href": "/accessibility#prerecorded-captions"
+          }
+        ]
       },
       {
         "id": "1.2.3",
-        "target": "Video with meaningful visual details plus audio description or a complete text media alternative."
+        "target": "Compare the standard clinic video with its full media alternative or its audio-described version. Check whether each alternative communicates the sign directions.",
+        "examples": [
+          {
+            "label": "Full media alternative",
+            "href": "/accessibility#complete-media-alternative"
+          },
+          {
+            "label": "Audio-described video",
+            "href": "/accessibility#audio-description"
+          }
+        ]
       },
       {
         "id": "1.2.4",
-        "target": "Clearly labeled simulated live health Q&A with live-caption text appearing during the event."
+        "target": "Advance through a scripted audiovisual broadcast and check that the simulated live captions match each spoken update.",
+        "examples": [
+          {
+            "label": "Simulated live captions",
+            "href": "/accessibility#simulated-live-captions"
+          }
+        ]
       },
       {
         "id": "1.2.5",
-        "target": "Prerecorded clinic/service demonstration with an optional audio-description track for visual information not spoken."
+        "target": "Play the audio-described version of the clinic video and listen for descriptions of the signs during breaks in speech.",
+        "examples": [
+          {
+            "label": "Audio-described video",
+            "href": "/accessibility#audio-description"
+          }
+        ]
       }
     ]
   },
@@ -58,19 +96,47 @@
     "criteria": [
       {
         "id": "1.2.6",
-        "target": "Prerecorded synchronized video with sign-language interpretation; include the user-provided interpreter example after verification."
+        "target": "Review the supplied interpretation example. Check the sign language used and whether interpretation covers the prerecorded audio before evaluating it.",
+        "examples": [
+          {
+            "label": "Sign-language interpretation review",
+            "href": "/accessibility#MRy2-eheMGw"
+          }
+        ]
       },
       {
         "id": "1.2.7",
-        "target": "Storyboard where a video pauses to make room for audio description when normal pauses are insufficient."
+        "target": "Use the storyboard to identify where inserted pauses can make room for descriptions when the existing breaks are too short.",
+        "examples": [
+          {
+            "label": "Extended description storyboard",
+            "href": "/accessibility#extended-description"
+          }
+        ]
       },
       {
         "id": "1.2.8",
-        "target": "Complete text alternative for synchronized video, including dialogue and meaningful visual information."
+        "target": "Check that the synchronized clip has a complete text alternative with narration and meaningful visuals. Compare with the text alternative for the silent clip.",
+        "examples": [
+          {
+            "label": "Complete synchronized media alternative",
+            "href": "/accessibility#complete-media-alternative"
+          },
+          {
+            "label": "Silent video and text alternative",
+            "href": "/accessibility#prerecorded-video"
+          }
+        ]
       },
       {
         "id": "1.2.9",
-        "target": "Simulated live audio-only briefing with an equivalent live text alternative or transcript method."
+        "target": "Advance through the simulated audio-only updates and compare each spoken update with its accompanying text.",
+        "examples": [
+          {
+            "label": "Simulated live audio and transcript",
+            "href": "/accessibility#simulated-live-audio"
+          }
+        ]
       }
     ]
   },
@@ -195,7 +261,13 @@
       },
       {
         "id": "1.4.7",
-        "target": "Media example with foreground speech and background music, with a low/no background audio option or appropriate mix."
+        "target": "Listen to the prerecorded speech-only check-in clip as an example with no background audio.",
+        "examples": [
+          {
+            "label": "Speech-only check-in audio",
+            "href": "/accessibility#prerecorded-audio"
+          }
+        ]
       },
       {
         "id": "1.4.8",

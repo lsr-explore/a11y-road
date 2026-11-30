@@ -1,6 +1,7 @@
 import type { A11yIssueDefinition, A11yIssueInstance } from '@a11y-road/a11y-kit';
 import { A11yRegistry } from '@a11y-road/a11y-kit';
 import { contactExamples, reviewExamples } from './booking-examples';
+import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-examples';
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
@@ -250,4 +251,7 @@ const issueInstances: A11yIssueInstance[] = [
   },
 ];
 
-export const registry = new A11yRegistry(issueDefinitions, issueInstances);
+export const registry = new A11yRegistry(
+  [...issueDefinitions, ...mediaIssueDefinitions],
+  [...issueInstances, ...mediaIssueInstances],
+);
