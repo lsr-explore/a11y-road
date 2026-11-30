@@ -84,14 +84,14 @@ export const DeleteDialog = ({ memberName, isOpen, onConfirm, onCancel }: Delete
             undone.
           </div>
           <div className="mt-6 flex justify-end gap-3">
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- intentionally inaccessible for a11y demo */}
+            {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- intentionally inaccessible for a11y demo */}
             <div
               onClick={onCancel}
               className="cursor-pointer px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
             >
               Cancel
             </div>
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- intentionally inaccessible for a11y demo */}
+            {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- intentionally inaccessible for a11y demo */}
             <div
               onClick={onConfirm}
               className="cursor-pointer px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700"

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CriteriaIndex } from './criteria-index';
 
 export const metadata: Metadata = { title: 'WCAG 2.2 Criteria Map | A11y Road' };
@@ -6,9 +7,9 @@ export const metadata: Metadata = { title: 'WCAG 2.2 Criteria Map | A11y Road' }
 export default function CriteriaMapPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-5 py-10">
-      <a href="/" className="text-teal-800 underline">
+      <Link href="/" className="text-teal-800 underline">
         A11y Road
-      </a>
+      </Link>
       <h1 className="mt-4 text-4xl font-bold">WCAG 2.2 Criteria Map</h1>
       <p className="mb-6 mt-2 text-gray-700">
         Explore 86 success criteria through the pages and workflows of Maple Valley Health.

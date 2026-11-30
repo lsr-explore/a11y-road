@@ -17,9 +17,13 @@ export const LearnerGuide = () => (
         </div>
         <div className="rounded border border-gray-300 bg-white p-4">Services and booking link</div>
       </figure>
-      <p>What requirements would you give the team for the photo, headings, and appointment link?</p>
+      <p>
+        What requirements would you give the team for the photo, headings, and appointment link?
+      </p>
       <details>
-        <summary className="w-fit cursor-pointer font-semibold text-teal-800">Reveal example requirements</summary>
+        <summary className="w-fit cursor-pointer font-semibold text-teal-800">
+          Reveal example requirements
+        </summary>
         <ul className="ml-5 mt-2 list-disc space-y-1">
           <li>Provide an equivalent text alternative for the meaningful photo (1.1.1).</li>
           <li>Make the visual heading structure available programmatically (1.3.1).</li>
@@ -30,20 +34,36 @@ export const LearnerGuide = () => (
 
     <section className="space-y-3 rounded-xl border border-gray-300 p-5">
       <h2 className="text-xl font-semibold">Find barriers</h2>
-      <p>In Broken mode, try to book an appointment using only your keyboard. Check whether you can locate the appointment link and what happens when you leave the date blank.</p>
-      <Link href="/maple-valley-health" className={linkStyle}>Open Maple Valley Health Home</Link>
+      <p>
+        In Broken mode, try to book an appointment using only your keyboard. Check whether you can
+        locate the appointment link and what happens when you leave the date blank.
+      </p>
+      <Link href="/maple-valley-health" className={linkStyle}>
+        Open Maple Valley Health Home
+      </Link>
     </section>
 
     <section className="space-y-3 rounded-xl border border-gray-300 p-5">
       <h2 className="text-xl font-semibold">Experience the accessible version</h2>
-      <p>Switch to Accessible in the demo banner and repeat the same task. Compare the appointment link and how the booking form identifies the missing date.</p>
-      <Link href="/book" className={linkStyle}>Open the sample booking flow</Link>
+      <p>
+        Switch to Accessible in the demo banner and repeat the same task. Compare the appointment
+        link and how the booking form identifies the missing date.
+      </p>
+      <Link href="/book" className={linkStyle}>
+        Open the sample booking flow
+      </Link>
     </section>
 
     <section className="space-y-3 rounded-xl border border-gray-300 p-5">
       <h2 className="text-xl font-semibold">Explore the criteria map</h2>
-      <p>Open Examples on the demo Home page to find numbered targets. Select a marker or use Highlight on a card. Browse the full index to find criteria by title, number, level, or guideline.</p>
-      <Link href="/criteria-map" className={linkStyle}>Browse the WCAG 2.2 Criteria Map</Link>
+      <p>
+        Open Examples on the demo Home page to find numbered targets. Select a marker or use
+        Highlight on a card. Browse the full index to find criteria by title, number, level, or
+        guideline.
+      </p>
+      <Link href="/criteria-map" className={linkStyle}>
+        Browse the WCAG 2.2 Criteria Map
+      </Link>
     </section>
   </div>
 );
