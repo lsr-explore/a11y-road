@@ -1,22 +1,63 @@
+export type TutorialPhaseId =
+  | 'foundation'
+  | 'ideation'
+  | 'design'
+  | 'implementation'
+  | 'automated-testing'
+  | 'manual-testing'
+  | 'feedback';
+
+export type FoundationGroup = 'Basics' | 'Standards' | 'Business & Law';
+
 export interface TutorialSubPage {
   slug: string;
   title: string;
 }
 
 export interface TutorialPage {
+  /**
+   * Path under /tutorial. Usually a single segment; may contain a slash when a
+   * page is shown in a different phase than its URL suggests (until the URL refactor).
+   */
   slug: string;
   title: string;
-  section: 'foundations' | 'standards' | 'business' | 'workflow';
+  phase: TutorialPhaseId;
+  /** Sub-group heading within the Foundation phase. */
+  group?: FoundationGroup;
   children?: TutorialSubPage[];
 }
 
+export interface TutorialPhase {
+  id: TutorialPhaseId;
+  number: number;
+  title: string;
+}
+
+export const tutorialPhases: TutorialPhase[] = [
+  { id: 'foundation', number: 1, title: 'Foundation' },
+  { id: 'ideation', number: 2, title: 'Ideation & Requirements' },
+  { id: 'design', number: 3, title: 'Design' },
+  { id: 'implementation', number: 4, title: 'Implementation' },
+  { id: 'automated-testing', number: 5, title: 'Automated Testing' },
+  { id: 'manual-testing', number: 6, title: 'Manual Testing' },
+  { id: 'feedback', number: 7, title: 'Feedback & Monitoring' },
+];
+
+export const foundationGroups: FoundationGroup[] = ['Basics', 'Standards', 'Business & Law'];
+
 export const tutorialPages: TutorialPage[] = [
-  // Foundations
-  { slug: 'what-is-accessibility', title: 'What Is Web Accessibility?', section: 'foundations' },
+  // 1. Foundation
+  {
+    slug: 'what-is-accessibility',
+    title: 'What Is Web Accessibility?',
+    phase: 'foundation',
+    group: 'Basics',
+  },
   {
     slug: 'people-and-devices',
     title: 'People & Assistive Devices',
-    section: 'foundations',
+    phase: 'foundation',
+    group: 'Basics',
     children: [
       { slug: 'screen-readers', title: 'Screen Reader Users' },
       { slug: 'keyboard-only', title: 'Keyboard-Only Users' },
@@ -26,68 +67,78 @@ export const tutorialPages: TutorialPage[] = [
       { slug: 'deaf-and-hard-of-hearing', title: 'Deaf & Hard of Hearing' },
     ],
   },
-  { slug: 'try-it-yourself', title: 'Try It Yourself', section: 'foundations' },
-  // Standards & Law
-  { slug: 'wcag-overview', title: 'Understanding WCAG', section: 'standards' },
-  { slug: 'wcag-by-example', title: 'WCAG by Example', section: 'standards' },
-  { slug: 'wcag-in-practice', title: 'WCAG in Practice', section: 'standards' },
-  // The Business Case
-  { slug: 'business-case', title: 'The Business Case', section: 'business' },
-  { slug: 'legal-landscape', title: 'The Legal Landscape', section: 'business' },
+  { slug: 'try-it-yourself', title: 'Try It Yourself', phase: 'foundation', group: 'Basics' },
+  { slug: 'wcag-overview', title: 'Understanding WCAG', phase: 'foundation', group: 'Standards' },
+  { slug: 'wcag-by-example', title: 'WCAG by Example', phase: 'foundation', group: 'Standards' },
+  { slug: 'wcag-in-practice', title: 'WCAG in Practice', phase: 'foundation', group: 'Standards' },
+  {
+    slug: 'business-case',
+    title: 'The Business Case',
+    phase: 'foundation',
+    group: 'Business & Law',
+  },
+  {
+    slug: 'legal-landscape',
+    title: 'The Legal Landscape',
+    phase: 'foundation',
+    group: 'Business & Law',
+  },
 
-  // Workflow
+  // 2. Ideation & Requirements
   {
     slug: 'user-research',
     title: 'User Research',
-    section: 'workflow',
-    children: [{ slug: 'meet-the-team', title: 'Meet the Team' }],
+    phase: 'ideation',
+    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
   },
+
+  // 3. Design
   {
     slug: 'product-and-design',
     title: 'Product & Design',
-    section: 'workflow',
-    children: [{ slug: 'meet-the-team', title: 'Meet the Team' }],
+    phase: 'design',
+    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
   },
+
+  // 4. Implementation
   {
     slug: 'development',
     title: 'Development',
-    section: 'workflow',
-    children: [{ slug: 'meet-the-team', title: 'Meet the Team' }],
+    phase: 'implementation',
+    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
   },
+
+  // 5. Automated Testing
   {
     slug: 'dev-tools',
     title: 'Developer Tooling',
-    section: 'workflow',
+    phase: 'automated-testing',
     children: [
-      { slug: 'eslint-jsx-a11y', title: 'eslint-plugin-jsx-a11y' },
+      { slug: 'eslint-jsx-a11y', title: 'Static Checks: eslint-plugin-jsx-a11y' },
       { slug: 'vitest-axe', title: 'vitest-axe' },
-      { slug: 'browser-devtools', title: 'Browser DevTools' },
       { slug: 'playwright-axe', title: 'Playwright + axe' },
       { slug: 'storybook-a11y', title: 'Storybook a11y Addon' },
-      { slug: 'meet-the-team', title: 'Meet the Team' },
+      { slug: 'meet-the-team', title: 'Example: Meet the Team' },
     ],
   },
+
+  // 6. Manual Testing
   {
     slug: 'testing',
     title: 'Testing',
-    section: 'workflow',
+    phase: 'manual-testing',
     children: [
       { slug: 'screen-reader-testing', title: 'Screen Reader Testing' },
-      { slug: 'meet-the-team', title: 'Meet the Team' },
+      { slug: 'meet-the-team', title: 'Example: Meet the Team' },
     ],
   },
+  { slug: 'dev-tools/browser-devtools', title: 'Browser DevTools', phase: 'manual-testing' },
+
+  // 7. Feedback & Monitoring
   {
     slug: 'monitoring-and-feedback',
     title: 'Monitoring & Feedback',
-    section: 'workflow',
-    children: [{ slug: 'meet-the-team', title: 'Meet the Team' }],
+    phase: 'feedback',
+    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
   },
-  { slug: 'accessibility-playbook', title: 'Accessibility Playbook', section: 'workflow' },
-];
-
-export const tutorialSections = [
-  { id: 'foundations' as const, title: 'Foundations' },
-  { id: 'standards' as const, title: 'Standards' },
-  { id: 'business' as const, title: 'The Business Case' },
-  { id: 'workflow' as const, title: 'Workflow' },
 ];

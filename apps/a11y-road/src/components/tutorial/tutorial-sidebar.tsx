@@ -16,7 +16,17 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { tutorialPages, tutorialSections } from '@/data/tutorial-navigation';
+import {
+  foundationGroups,
+  type TutorialPage,
+  tutorialPages,
+  tutorialPhases,
+} from '@/data/tutorial-navigation';
+
+const PLAYBOOK_HREF = '/tutorial';
+
+const toGroupId = (group: string) =>
+  `tutorial-nav-${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 export const TutorialSidebar = () => {
   const pathname = usePathname();
@@ -52,91 +62,184 @@ export const TutorialSidebar = () => {
     });
   };
 
+  const renderPages = (pages: TutorialPage[]) =>
+    pages.map((page) => (
+      <TutorialNavItem
+        key={page.slug}
+        page={page}
+        pathname={pathname}
+        isExpanded={expandedSlugs.has(page.slug)}
+        onToggle={() => toggleExpanded(page.slug)}
+      />
+    ));
+
+  const isPlaybookCurrent = pathname === PLAYBOOK_HREF;
+
   return (
     <Sidebar aria-label="Tutorial navigation">
       <SidebarContent>
-        {tutorialSections.map((section) => (
-          <SidebarGroup key={section.id}>
-            <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
-            <SidebarGroupContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={isPlaybookCurrent}>
+                  <Link
+                    href={PLAYBOOK_HREF}
+                    aria-current={isPlaybookCurrent ? 'page' : undefined}
+                    className="font-semibold"
+                  >
+                    Accessibility Playbook
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {tutorialPhases.map((phase) => {
+          const phasePages = tutorialPages.filter((page) => page.phase === phase.id);
+          const hasSubGroups = phasePages.some((page) => page.group);
+          // A phase with a single page lists that page and its sub-pages directly,
+          // without an extra expand/collapse level.
+          const singlePage = phasePages.length === 1 ? phasePages[0] : undefined;
+
+          let phaseContent: React.ReactNode;
+          if (hasSubGroups) {
+            phaseContent = foundationGroups.map((group) => (
+              <div key={group} className="mt-1">
+                <SidebarGroupLabel asChild className="h-6 pl-4">
+                  <h3 id={toGroupId(group)}>{group}</h3>
+                </SidebarGroupLabel>
+                <SidebarMenu aria-labelledby={toGroupId(group)}>
+                  {renderPages(phasePages.filter((page) => page.group === group))}
+                </SidebarMenu>
+              </div>
+            ));
+          } else if (singlePage) {
+            phaseContent = (
               <SidebarMenu>
-                {tutorialPages
-                  .filter((page) => page.section === section.id)
-                  .map((page) => {
-                    const href = `/tutorial/${page.slug}`;
-                    const isCurrent = pathname === href;
-                    const isChildActive =
-                      page.children?.some((child) => pathname === `${href}/${child.slug}`) ?? false;
-                    const isExpanded = expandedSlugs.has(page.slug);
-
-                    return (
-                      <SidebarMenuItem key={page.slug}>
-                        <SidebarMenuButton
-                          asChild
-                          isActive={isCurrent || isChildActive}
-                          onClick={
-                            page.children
-                              ? (event) => {
-                                  event.preventDefault();
-                                  toggleExpanded(page.slug);
-                                }
-                              : undefined
-                          }
-                        >
-                          {page.children ? (
-                            <button
-                              type="button"
-                              aria-expanded={isExpanded}
-                              aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${page.title} sub-pages`}
-                            >
-                              <ChevronIcon isExpanded={isExpanded} />
-                              <span>{page.title}</span>
-                            </button>
-                          ) : (
-                            <Link href={href} aria-current={isCurrent ? 'page' : undefined}>
-                              {page.title}
-                            </Link>
-                          )}
-                        </SidebarMenuButton>
-
-                        {page.children && isExpanded && (
-                          <SidebarMenuSub>
-                            <SidebarMenuSubItem key={`${page.slug}-parent`}>
-                              <SidebarMenuSubButton asChild isActive={isCurrent}>
-                                <Link href={href} aria-current={isCurrent ? 'page' : undefined}>
-                                  Overview
-                                </Link>
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                            {page.children.map((child) => {
-                              const childHref = `${href}/${child.slug}`;
-                              const isChildCurrent = pathname === childHref;
-
-                              return (
-                                <SidebarMenuSubItem key={child.slug}>
-                                  <SidebarMenuSubButton asChild isActive={isChildCurrent}>
-                                    <Link
-                                      href={childHref}
-                                      aria-current={isChildCurrent ? 'page' : undefined}
-                                    >
-                                      {child.title}
-                                    </Link>
-                                  </SidebarMenuSubButton>
-                                </SidebarMenuSubItem>
-                              );
-                            })}
-                          </SidebarMenuSub>
-                        )}
-                      </SidebarMenuItem>
-                    );
-                  })}
+                <FlatPageItems page={singlePage} pathname={pathname} />
               </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
+            );
+          } else {
+            phaseContent = <SidebarMenu>{renderPages(phasePages)}</SidebarMenu>;
+          }
+
+          return (
+            <SidebarGroup key={phase.id}>
+              <SidebarGroupLabel asChild className="text-sm font-semibold text-sidebar-foreground">
+                <h2>
+                  {phase.number}. {phase.title}
+                </h2>
+              </SidebarGroupLabel>
+              <SidebarGroupContent>{phaseContent}</SidebarGroupContent>
+            </SidebarGroup>
+          );
+        })}
       </SidebarContent>
     </Sidebar>
   );
+};
+
+interface TutorialNavItemProps {
+  page: TutorialPage;
+  pathname: string;
+  isExpanded: boolean;
+  onToggle: () => void;
+}
+
+const TutorialNavItem = ({ page, pathname, isExpanded, onToggle }: TutorialNavItemProps) => {
+  const href = `/tutorial/${page.slug}`;
+  const isCurrent = pathname === href;
+  const isChildActive =
+    page.children?.some((child) => pathname === `${href}/${child.slug}`) ?? false;
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        isActive={isCurrent || isChildActive}
+        onClick={
+          page.children
+            ? (event) => {
+                event.preventDefault();
+                onToggle();
+              }
+            : undefined
+        }
+      >
+        {page.children ? (
+          <button
+            type="button"
+            aria-expanded={isExpanded}
+            aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${page.title} sub-pages`}
+          >
+            <ChevronIcon isExpanded={isExpanded} />
+            <span>{page.title}</span>
+          </button>
+        ) : (
+          <Link href={href} aria-current={isCurrent ? 'page' : undefined}>
+            {page.title}
+          </Link>
+        )}
+      </SidebarMenuButton>
+
+      {page.children && isExpanded && (
+        <SidebarMenuSub>
+          <SidebarMenuSubItem key={`${page.slug}-parent`}>
+            <SidebarMenuSubButton asChild isActive={isCurrent}>
+              <Link href={href} aria-current={isCurrent ? 'page' : undefined}>
+                Overview
+              </Link>
+            </SidebarMenuSubButton>
+          </SidebarMenuSubItem>
+          {page.children.map((child) => {
+            const childHref = `${href}/${child.slug}`;
+            const isChildCurrent = pathname === childHref;
+
+            return (
+              <SidebarMenuSubItem key={child.slug}>
+                <SidebarMenuSubButton asChild isActive={isChildCurrent}>
+                  <Link href={childHref} aria-current={isChildCurrent ? 'page' : undefined}>
+                    {child.title}
+                  </Link>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            );
+          })}
+        </SidebarMenuSub>
+      )}
+    </SidebarMenuItem>
+  );
+};
+
+interface FlatPageItemsProps {
+  page: TutorialPage;
+  pathname: string;
+}
+
+const FlatPageItems = ({ page, pathname }: FlatPageItemsProps) => {
+  const href = `/tutorial/${page.slug}`;
+  const links = [
+    { href, title: page.title },
+    ...(page.children ?? []).map((child) => ({
+      href: `${href}/${child.slug}`,
+      title: child.title,
+    })),
+  ];
+
+  return links.map((link) => {
+    const isCurrent = pathname === link.href;
+    return (
+      <SidebarMenuItem key={link.href}>
+        <SidebarMenuButton asChild isActive={isCurrent}>
+          <Link href={link.href} aria-current={isCurrent ? 'page' : undefined}>
+            {link.title}
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    );
+  });
 };
 
 const ChevronIcon = ({ isExpanded }: { isExpanded: boolean }) => (

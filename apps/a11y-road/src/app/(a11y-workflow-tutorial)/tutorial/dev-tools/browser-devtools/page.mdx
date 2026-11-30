@@ -42,4 +42,35 @@ Every browser maintains an accessibility tree — a parallel representation of t
 
 This is a diagnostic tool, not an automated check. It's the closest you can get to "seeing" what a screen reader sees without using one.
 
-[&larr; Back to Developer Tooling](/tutorial/dev-tools)
+## Quick Visual Checks
+
+Chrome and Edge DevTools can also change how the page renders, with nothing to install. These settings apply only to the current tab and turn off when you close DevTools.
+
+### View the Page in Grayscale
+
+Grayscale shows whether any information depends on color alone, such as an error shown only in red or a required field marked only by color (WCAG 1.4.1 Use of Color). It does not measure contrast ratios; use a contrast checker for that.
+
+1. Open DevTools (F12 or Cmd+Option+I)
+2. Open the Command Menu (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows and Linux)
+3. Type **Rendering** and select **Show Rendering**
+4. In the Rendering panel, find **Emulate vision deficiencies**
+5. Select **Achromatopsia (no color)**
+
+You can also type **emulate** in the Command Menu and choose Achromatopsia directly. Set the option back to **No emulation** when you are done. Addy Osmani's [Emulate vision deficiencies in DevTools](https://addyosmani.com/blog/emulate-vision-deficiencies-devtools) walks through the other simulations.
+
+### Emulate Forced Colors
+
+Forced colors mode (Windows Contrast themes) replaces the page's colors with the user's chosen palette. Check that controls, icons, and focus indicators stay visible.
+
+1. Open the Rendering panel as above
+2. Find **Emulate CSS media feature forced-colors**
+3. Select **forced-colors: active**
+
+### View the Page Without Styles
+
+DevTools has no simple switch to turn off CSS. Use one of these instead:
+
+- **WAVE** — turn off **Styles** in the WAVE sidebar to see the underlying reading order that keyboard and screen reader users follow
+- **Firefox** — choose **View → Page Style → No Style** from the menu bar
+
+[&larr; Back to Testing](/tutorial/testing)
