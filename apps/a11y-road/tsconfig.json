@@ -23,6 +23,7 @@
     },
     "types": ["node"],
     "outDir": "dist",
+    "rootDir": "../..",
     "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
   },
   "include": [
@@ -59,13 +60,5 @@
     "eslint.config.js",
     "eslint.config.cjs",
     "eslint.config.mjs"
-  ],
-  "references": [
-    {
-      "path": "../../libs/a11y-kit"
-    },
-    {
-      "path": "../../libs/a11y-ui"
-    }
   ]
 }
