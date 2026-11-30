@@ -1,7 +1,9 @@
 # A11y Road: WCAG 2.2 Visual Map Site Specification
 
-**Status:** Implementation brief  
-**Suggested repository path:** docs/wcag-visual-map-site-spec.md  
+**Status:** Active specification, updated November 30, 2026
+
+**Previous version:** [Archived implementation brief](archive/A11y-Road-WCAG-Visual-Map-Site-Spec.md)
+
 **Scope:** WCAG 2.2, all 86 currently applicable success criteria, Levels A, AA, and AAA
 
 ## 1. Product goal
@@ -30,20 +32,37 @@ Offer optional role prompts without changing WCAG requirements:
 
 Do not describe a community icon as a definitive WCAG mapping. Use “people who may benefit” and allow multiple user-need tags for one criterion.
 
-## 3. Page inventory
+## 3. Page inventory and current milestone
+
+The Home and Booking consolidation is implemented. The visual-map, print, activity, and example requirements below describe the broader roadmap. Authentication, scoring, the mock portal, and browser-local learning notes remain deferred.
 
 | Route / page | Purpose |
 |---|---|
 | / | A11y Road landing page. Introduce the learning lab and link to the demo and criteria map. |
-| /maple-valley-health | Healthcare home page based on the supplied screenshot. Include navigation, hero, service cards, appointment call to action, and footer. |
-| /team | Provider directory with profiles, repeated profile links/actions, and optional filters. |
-| /book | Multi-step appointment booking flow with provider, date, time, contact, instructions, validation, and review. |
+| /maple-valley-health | Healthcare home with the hero, services, read-only provider directory, contact and appointment information, and footer. Preserve provider annotations with the directory. |
+| /book | Start a fictional booking by selecting a provider, date, and time. Keep the date validation comparison. |
+| /book/contact-details | Select a fictional sample contact and read the appointment instructions. Compare labels, keyboard focus, and error identification and announcement. |
+| /book/review | Review provider, date and time, and sample contact details. Compare repeated Edit names and focus after Cancel. |
+| /book/edit/[section] | Edit one section on its own page. Supported sections are `provider`, `date-and-time`, and `contact-details`. |
 | /book/confirmation | Booking confirmation with asynchronously announced status and a clear summary. |
-| /contact | Contact form, location information, and optional map with a text alternative. |
-| /portal | Mock sign-in and session flow for authentication, timeout, and re-authentication. No real patient data or backend authentication. |
+| /portal (deferred) | Planned mock sign-in and session examples for authentication, timeout, and re-authentication. Use synthetic data. |
 | /accessibility | Accessibility statement and media examples. Put the video examples in a clearly headed “Time-based media examples” section. |
 | /criteria-map | Searchable overview of all 86 criteria, grouped by Principle and Guideline. Include filters for level, role lens, and user need. |
-| /criteria-map/[map-id] | Data-driven visual map views. Use the same page-map template for the 20 map groups listed below; do not hand-build 20 different layouts. |
+| /criteria-map/[map-id] | Data-driven visual map views. Use the same page-map template for the 20 map groups listed below. |
+| /maple-valley-health/getting-started | Guide to the Maple Valley Health examples and learning controls. |
+| /tutorial | Accessibility workflow tutorial. |
+
+### Home and Booking behavior
+
+- The Team menu link jumps to `/maple-valley-health#team`. The directory shows provider profiles without add, edit, or delete controls. Legacy `/team` and `/maple-valley-health/team` URLs, including old add and edit URLs, redirect to this section.
+- Booking is the demo’s only form. Both old Contact URLs redirect to `/maple-valley-health#contact`, which links to sample booking. Use fictional provider and contact choices throughout the flow.
+- Review shows visible **Edit** links beside Provider, Date and time, and Contact details. Accessible mode exposes the names **Edit provider**, **Edit date and time**, and **Edit contact details**. Broken mode exposes **Edit** for each link. The edit pages are reachable from review.
+- Cancel discards the edits for that section and keeps the rest of the booking. Accessible mode restores focus to the initiating link. Broken mode sends focus to the review heading. The review cards ask learners to compare names in a screen reader’s links list and test Cancel with the keyboard.
+- Keep Guide, Tutorial, Criteria Map, and Accessibility available from navigation. Keep the Broken and Accessible switch available in the demo.
+
+### Examples panel
+
+Preserve `data-a11y-name` annotations and match the on-page labels to the example card titles. Each highlight checkbox controls its own card. The bulk checkbox shows a mixed state when some examples are highlighted. Enabling an individual highlight scrolls to its target when present. Keep the WCAG text collapsible, with links to the W3C standard and Understanding pages opening in new tabs.
 
 Keep the fictional site and learning tools visually related, while making their purposes clear. The intentionally broken mode must be labeled as a learning example so its barriers are not mistaken for recommended patterns.
 
@@ -127,7 +146,7 @@ For each SC, include:
 
 ### Findings and learning modes
 
-Provide an activity selector with these four options:
+The demo currently provides the Broken and Accessible comparison. The planned activity selector below describes a later expansion.
 
 1. **Plan from a mockup:** Show a design before implementation. Let learners note requirements or select likely criteria. Keep answer mappings hidden until requested or until the learner submits a pass. Then reveal the related criteria and rationale.
 2. **Find barriers:** Show the intentionally broken implementation. Give a user task, such as finding a provider or booking an appointment. Encourage use of real keyboard navigation, browser zoom, screen reader, contrast tools, and other testing tools. Let the learner record the observed barrier, target, steps, and candidate SC.
@@ -138,7 +157,8 @@ Do not claim that the site simulates a disability or replaces a real assistive t
 
 ### Progress and privacy
 
-- Do not require accounts or collect personal data.
+The current demo uses synthetic data and requires no account. Browser-local notes, scoring, and progress features are deferred. Future progress requirements follow.
+
 - Store optional learning progress locally in the browser.
 - Let users download their progress as a JSON or human-readable file.
 - Include a clear reset control and explain that reset clears local progress.
@@ -152,6 +172,8 @@ User-provided examples:
 
 - Video with captions/transcript reported by the user: [YouTube video FWvRs9nqGt0](https://www.youtube.com/watch?v=FWvRs9nqGt0)
 - Video with a sign-language interpreter reported by the user: [YouTube video MRy2-eheMGw](https://www.youtube.com/watch?v=MRy2-eheMGw)
+
+The site CSP allows `https://www.youtube-nocookie.com` as its frame source. Both embeds played in Chrome during milestone verification. The direct YouTube links provide an alternative when an embed is unavailable.
 
 Before assigning SC pass/fail status, inspect the actual video and verify caption accuracy, transcript completeness, meaningful visual information, audio-description availability, and sign-language language/coverage. A player showing a captions control does not prove captions are accurate. A transcript limited to spoken words may not be a complete media alternative. Sign Language 1.2.6 is Level AAA; its absence alone does not mean the video fails an A/AA target.
 
@@ -189,7 +211,7 @@ The table maps every success criterion to a representative example target. Examp
 
 | SC | Level | Success criterion | Representative mapped element or behavior |
 |---|---|---|---|
-| 1.1.1 | A | Non-text Content | Home hero photo and provider portraits with meaningful alternatives; decorative backgrounds and images ignored by assistive technology; icon-only edit control with an accessible purpose. |
+| 1.1.1 | A | Non-text Content | Home hero photo and provider portraits with meaningful alternatives. Decorative backgrounds and images are ignored by assistive technology. |
 
 #### Guideline 1.2 — Time-based Media
 
@@ -269,14 +291,14 @@ The table maps every success criterion to a representative example target. Examp
 | SC | Level | Success criterion | Representative mapped element or behavior |
 |---|---|---|---|
 | 2.4.1 | A | Bypass Blocks | Skip link bypassing repeated navigation and moving focus to main content. |
-| 2.4.2 | A | Page Titled | Unique, descriptive document title for Home, Team, Booking, Contact, Portal, and Accessibility pages. |
-| 2.4.3 | A | Focus Order | Logical focus order through booking steps, validation, and confirmation. |
-| 2.4.4 | A | Link Purpose (In Context) | Repeated provider/profile links and links whose purpose depends on surrounding programmatic context. |
+| 2.4.2 | A | Page Titled | Unique, descriptive document titles for Home, the booking steps, and Accessibility. |
+| 2.4.3 | A | Focus Order | Logical focus order through booking steps, validation, and confirmation. Compare focus after Cancel from each review edit page. |
+| 2.4.4 | A | Link Purpose (In Context) | Booking review Edit links and the programmatic context that identifies each section. |
 | 2.4.5 | AA | Multiple Ways | Navigation, search, and site map or directory as multiple ways to find provider and service pages. |
-| 2.4.6 | AA | Headings and Labels | Descriptive page headings and form labels in Team and Booking pages. |
+| 2.4.6 | AA | Headings and Labels | Descriptive headings for the Home directory and form labels in Booking. |
 | 2.4.7 | AA | Focus Visible | Visible keyboard focus on navigation, calendar cells, buttons, links, and map markers. |
 | 2.4.8 | AAA | Location | Breadcrumbs or current-step indicator in the multi-step booking flow. |
-| 2.4.9 | AAA | Link Purpose (Link Only) | Links whose purpose is clear from link text alone, including repeated profile/action links. |
+| 2.4.9 | AAA | Link Purpose (Link Only) | Compare the accessible names of the three review Edit links in a screen reader’s links list. |
 | 2.4.10 | AAA | Section Headings | Headings that divide long provider, services, and accessibility content into sections. |
 | 2.4.11 | AA | Focus Not Obscured (Minimum) | Sticky header or criteria drawer checked to ensure focused elements are not entirely hidden. |
 | 2.4.12 | AAA | Focus Not Obscured (Enhanced) | Same sticky header/drawer scenario checked against the enhanced focus visibility requirement. |
@@ -314,17 +336,17 @@ The table maps every success criterion to a representative example target. Examp
 |---|---|---|---|
 | 3.2.1 | A | On Focus | Focus entering a date field does not unexpectedly open, submit, or navigate. |
 | 3.2.2 | A | On Input | Selecting a provider or appointment time does not unexpectedly change context. |
-| 3.2.3 | AA | Consistent Navigation | Same navigation order and placement across Home, Team, Booking, and Contact. |
-| 3.2.4 | AA | Consistent Identification | Same icon and label identify the same provider/contact actions throughout the site. |
+| 3.2.3 | AA | Consistent Navigation | Same navigation order and placement across Home, Booking, and Accessibility. |
+| 3.2.4 | AA | Consistent Identification | Consistent identification of booking actions across the flow. |
 | 3.2.5 | AAA | Change on Request | Major context changes occur only after a user request or clear confirmation. |
-| 3.2.6 | A | Consistent Help | Help/contact route appears in a consistent relative location across pages. |
+| 3.2.6 | A | Consistent Help | A help or contact mechanism, where offered, appears in a consistent relative location across pages. |
 
 #### Guideline 3.3 — Input Assistance
 
 | SC | Level | Success criterion | Representative mapped element or behavior |
 |---|---|---|---|
-| 3.3.1 | A | Error Identification | Invalid or missing appointment/contact field identified in text and associated with its input. |
-| 3.3.2 | A | Labels or Instructions | Visible labels and password/date/contact instructions presented before input is required. |
+| 3.3.1 | A | Error Identification | Missing date or sample contact identified in text and associated with its booking control. |
+| 3.3.2 | A | Labels or Instructions | Visible labels and instructions for date and sample contact before input is required. |
 | 3.3.3 | AA | Error Suggestion | Correctable date or contact format error includes a useful suggestion. |
 | 3.3.4 | AA | Error Prevention (Legal, Financial, Data) | Mock portal update to stored profile data, with a way to reverse, check, or confirm the change before it is finalized. |
 | 3.3.5 | AAA | Help | Contextual help for complex booking or portal fields. |
@@ -365,7 +387,16 @@ Each authored criterion record should include:
 
 Use the criterion number as the stable key. Do not treat a technique ID as a substitute for an SC or infer that a particular technique is the only conforming solution.
 
-## 9. Acceptance criteria for the generated site
+## 9. Acceptance criteria
+
+### Consolidation milestone
+
+- Legacy Team and Contact URLs land on the corresponding Home sections. The Team link jumps to the provider directory from navigation.
+- Both modes support keyboard operation through the sample booking. Accessible mode exposes contact validation and confirmation announcements. Verify the review link names and Cancel focus for each edit page in both modes.
+- Highlight checkboxes act independently. The bulk checkbox reflects mixed selections. Enabling a highlight scrolls to its target, and the on-page label matches the card title.
+- Both embedded players load under the site CSP and retain direct YouTube links. Playback verification and review of captions, transcripts, and interpretation are separate checks.
+
+### Broader roadmap
 
 - All 86 WCAG 2.2 success criteria appear exactly once in the overview, under the correct Principle and Guideline, with the correct title and level.
 - Every SC has at least one representative page element or behavior in the mapping table/data.

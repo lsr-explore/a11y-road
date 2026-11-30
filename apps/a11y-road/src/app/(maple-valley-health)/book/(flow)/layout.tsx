@@ -1,13 +1,11 @@
-import { BookingForm } from './booking-form';
+import { BookingStateProvider } from './booking-state';
 
-export const metadata = { title: 'Book an Appointment | Maple Valley Health' };
-
-export default function BookingPage() {
+export default function BookingLayout({ children }: { children: React.ReactNode }) {
   return (
     <section className="mx-auto max-w-2xl space-y-4 px-5 py-12">
       <h1 className="text-3xl font-bold">Book an appointment</h1>
       <p>Try a fictional booking using the sample contact details below.</p>
-      <BookingForm />
+      <BookingStateProvider>{children}</BookingStateProvider>
     </section>
   );
 }

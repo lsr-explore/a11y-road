@@ -47,14 +47,24 @@ const AboutPage = () => {
             Laurie.
           </p>
         </div>
+
+        <div>
+          <h3 className="font-semibold text-gray-900">Codex by OpenAI — Coding collaborator</h3>
+          <p className="mt-1">
+            Codex helped Laurie bring the provider directory onto Home, consolidate the sample
+            booking flow, and test the keyboard and focus examples learners can try in Maple Valley
+            Health.
+          </p>
+        </div>
       </div>
 
       <h2 className="mt-10 text-xl font-semibold text-gray-900">How AI was used</h2>
 
       <p className="mt-4 text-gray-700 leading-relaxed">
         This project was built through a human–AI collaboration. Laurie provides the direction,
-        expertise, and quality review. Claude contributes code, content drafts, and technical
-        implementation. Every commit reflects work that Laurie has reviewed, refined, and approved.
+        expertise, and quality review. Claude and Codex have contributed code, content drafts, and
+        technical implementation. Every commit reflects work that Laurie has reviewed, refined, and
+        approved.
       </p>
 
       <p className="mt-4 text-gray-700 leading-relaxed">

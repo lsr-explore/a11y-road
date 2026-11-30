@@ -1,0 +1,175 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { useA11yMode } from '@/components/providers/a11y-mode-provider';
+import { contactExamples, type EditSection, editSections } from '@/data/booking-examples';
+import { useBooking } from './booking-state';
+
+const inputStyle = 'block w-full rounded border border-gray-500 bg-white p-2';
+const focusStyle =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800';
+
+export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection }) => {
+  const router = useRouter();
+  const { isAccessible } = useA11yMode();
+  const { booking, setBooking, returnFocusRef } = useBooking();
+  const [draft, setDraft] = useState(booking);
+  const [error, setError] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  const editing = step !== 'visit' && step !== 'contact';
+  const showDate = step === 'visit' || step === 'date-and-time';
+  const showContact = step === 'contact' || step === 'contact-details';
+
+  useEffect(() => {
+    if (step !== 'visit') heading.current?.focus();
+  }, [step]);
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if ((showDate && !draft.day) || (showContact && !draft.contact)) {
+      setError(true);
+      return;
+    }
+    setBooking(draft);
+    const next = step === 'visit' ? '/book/contact-details' : '/book/review';
+    if (editing) router.replace(next, { scroll: false });
+    else router.push(next, { scroll: false });
+  };
+
+  return (
+    <>
+      {!editing && <p>Step {step === 'visit' ? 1 : 2} of 3</p>}
+      <h2 ref={heading} tabIndex={-1} className="scroll-mt-40 text-xl font-semibold">
+        {editing
+          ? `Edit ${editSections[step].toLowerCase()}`
+          : showContact
+            ? 'Contact and instructions'
+            : 'Choose a visit'}
+      </h2>
+      {step !== 'visit' && !booking.day ? (
+        <Link href="/book" className="underline">
+          Start a sample booking
+        </Link>
+      ) : (
+        <form noValidate onSubmit={submit} className="space-y-4">
+          {(step === 'visit' || step === 'provider') && (
+            <label className="block space-y-1">
+              <span>Provider</span>
+              <select
+                className={inputStyle}
+                value={draft.provider}
+                onChange={(event) => setDraft({ ...draft, provider: event.target.value })}
+              >
+                <option>Dr. Morgan</option>
+                <option>Dr. Rivera</option>
+              </select>
+            </label>
+          )}
+          {showDate && (
+            <>
+              <label className="block space-y-1">
+                <span>Appointment date (required)</span>
+                <input
+                  type="date"
+                  className={inputStyle}
+                  value={draft.day}
+                  required
+                  data-a11y-name="Appointment date"
+                  aria-invalid={isAccessible && error ? true : undefined}
+                  aria-describedby={isAccessible && error ? 'date-error' : undefined}
+                  onChange={(event) => {
+                    setDraft({ ...draft, day: event.target.value });
+                    setError(false);
+                  }}
+                />
+              </label>
+              {error && (
+                <p
+                  id="date-error"
+                  role={isAccessible ? 'alert' : undefined}
+                  className="font-semibold text-red-800"
+                >
+                  Choose an appointment date before continuing.
+                </p>
+              )}
+              <label className="block space-y-1">
+                <span>Appointment time</span>
+                <select
+                  className={inputStyle}
+                  value={draft.time}
+                  onChange={(event) => setDraft({ ...draft, time: event.target.value })}
+                >
+                  <option>9:00 a.m.</option>
+                  <option>2:00 p.m.</option>
+                </select>
+              </label>
+            </>
+          )}
+          {showContact && (
+            <>
+              <div className="space-y-1" data-a11y-name={contactExamples.label}>
+                {isAccessible && <label htmlFor="sample-contact">Sample contact (required)</label>}
+                <select
+                  id="sample-contact"
+                  required
+                  className={`${inputStyle} ${isAccessible ? focusStyle : 'focus:[outline:none]'}`}
+                  data-a11y-name={contactExamples.focus}
+                  value={draft.contact}
+                  aria-invalid={isAccessible && error ? true : undefined}
+                  aria-describedby={isAccessible && error ? 'sample-contact-error' : undefined}
+                  onChange={(event) => {
+                    setDraft({ ...draft, contact: event.target.value });
+                    setError(false);
+                  }}
+                >
+                  <option value="">Choose a sample contact</option>
+                  <option>Jamie Sample · jamie@example.test</option>
+                  <option>Taylor Sample · taylor@example.test</option>
+                </select>
+              </div>
+              <p
+                id="sample-contact-error"
+                role={isAccessible ? 'alert' : undefined}
+                className="font-semibold text-red-800"
+                data-a11y-name={error ? contactExamples.error : undefined}
+              >
+                {error ? 'Choose a sample contact before continuing.' : ''}
+              </p>
+              {!editing && (
+                <p>For this example, plan to arrive 15 minutes before the appointment.</p>
+              )}
+            </>
+          )}
+          <div className="flex flex-wrap items-center gap-4">
+            {step === 'contact' && (
+              <Link href="/book" className="underline">
+                Back
+              </Link>
+            )}
+            <button
+              type="submit"
+              className="rounded bg-teal-800 px-4 py-2 font-semibold text-white"
+            >
+              {editing ? 'Save changes' : 'Continue'}
+            </button>
+            {editing && (
+              <button
+                type="button"
+                className="underline"
+                onClick={() => {
+                  returnFocusRef.current = isAccessible ? step : null;
+                  router.replace('/book/review', { scroll: false });
+                }}
+              >
+                Cancel
+              </button>
+            )}
+          </div>
+        </form>
+      )}
+    </>
+  );
+};

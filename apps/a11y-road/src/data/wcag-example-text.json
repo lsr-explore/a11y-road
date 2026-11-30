@@ -73,6 +73,10 @@
     "anchor": "focus-visible",
     "text": "Any keyboard operable user interface has a mode of operation where the keyboard focus indicator is visible."
   },
+  "2.4.9": {
+    "anchor": "link-purpose-link-only",
+    "text": "A mechanism is available to allow the purpose of each link to be identified from link text alone, except where the purpose of the link would be ambiguous to users in general."
+  },
   "3.1.1": {
     "anchor": "language-of-page",
     "text": "The default human language of each web page can be programmatically determined."

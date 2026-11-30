@@ -41,8 +41,6 @@ const staticRoutes = [
   '/tutorial/try-it-yourself',
   '/maple-valley-health',
   '/maple-valley-health/getting-started',
-  '/maple-valley-health/team',
-  '/maple-valley-health/contact',
   '/maple-valley-health/a11y-summary',
   '/criteria-map',
   '/book',

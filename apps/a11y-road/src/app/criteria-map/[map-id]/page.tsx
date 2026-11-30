@@ -7,8 +7,8 @@ const liveExamples: Record<string, string> = {
   '1.1.1': '/maple-valley-health',
   '1.4.3': '/maple-valley-health',
   '3.1.1': '/maple-valley-health',
-  '3.3.1': '/maple-valley-health/contact',
-  '3.3.2': '/maple-valley-health/contact',
+  '3.3.1': '/book',
+  '3.3.2': '/book',
 };
 
 export const generateStaticParams = () => maps.map(({ id }) => ({ 'map-id': id }));

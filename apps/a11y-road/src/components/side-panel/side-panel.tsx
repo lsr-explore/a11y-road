@@ -8,9 +8,15 @@ import { A11yNamesOverlay } from '../a11y-names/a11y-names-overlay';
 import { useSidePanel } from '../providers/side-panel-provider';
 import { IssueCard, pageLanguageExampleId } from './issue-card';
 
-const OpenExamplesPanel = ({ pathname, close }: { pathname: string; close: () => void }) => {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
+const OpenExamplesPanel = ({
+  pathname,
+  close,
+  closeButtonRef,
+}: {
+  pathname: string;
+  close: () => void;
+  closeButtonRef: React.RefObject<HTMLButtonElement | null>;
+}) => {
   const page = getPageByRoute(pathname);
   const resolved = useMemo(() => (page ? registry.getResolvedByPage(page.id) : []), [page]);
   const highlightableIds = resolved
@@ -35,10 +41,6 @@ const OpenExamplesPanel = ({ pathname, close }: { pathname: string; close: () =>
       return next;
     });
   };
-
-  useEffect(() => {
-    closeButtonRef.current?.focus();
-  }, []);
 
   return (
     <>
@@ -121,8 +123,18 @@ export const SidePanel = () => {
   const { isOpen, close } = useSidePanel();
   const pathname = usePathname();
 
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (isOpen) closeButtonRef.current?.focus();
+  }, [isOpen]);
+
   return isOpen ? (
-    <OpenExamplesPanel key={pathname} pathname={pathname} close={close} />
+    <OpenExamplesPanel
+      key={pathname}
+      pathname={pathname}
+      close={close}
+      closeButtonRef={closeButtonRef}
+    />
   ) : (
     <A11yNamesOverlay />
   );

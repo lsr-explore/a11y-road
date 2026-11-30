@@ -37,12 +37,13 @@ const SidePanelToggle = () => {
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
         isOpen ? 'bg-teal-700 text-white' : 'bg-teal-50 text-teal-700 hover:bg-teal-100'
       }`}
-      aria-label={isOpen ? 'Close WCAG examples' : 'Open WCAG examples'}
       aria-expanded={isOpen}
     >
+      <span className="sr-only">{isOpen ? 'Close WCAG ' : 'Open WCAG '}</span>
       <span>Examples</span>
       {resolved.length > 0 && (
         <span
+          aria-hidden="true"
           className={`inline-flex items-center justify-center h-5 min-w-5 px-1 rounded-full text-xs font-semibold ${
             isOpen ? 'bg-teal-600 text-white' : 'bg-teal-200 text-teal-800'
           }`}
@@ -120,9 +121,8 @@ export const SiteHeader = () => {
   // Maple Valley Health site nav links
   const siteLinks: NavLinkItem[] = [
     { href: '/maple-valley-health', label: 'Home' },
-    { href: '/maple-valley-health/team', label: 'Team' },
+    { href: '/maple-valley-health#team', label: 'Team' },
     { href: '/book', label: 'Book an Appointment' },
-    { href: '/maple-valley-health/contact', label: 'Contact' },
     { href: '/accessibility', label: 'Accessibility' },
   ];
 
@@ -145,6 +145,7 @@ export const SiteHeader = () => {
           </Link>
           <div className="flex items-center gap-2">
             {showIssuesToggle && <SidePanelToggle />}
+            <NavLink link={{ href: '/about', label: 'About' }} pathname={pathname} />
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <button
@@ -229,6 +230,7 @@ export const SiteHeader = () => {
               </ul>
             </nav>
             {showIssuesToggle && <SidePanelToggle />}
+            <NavLink link={{ href: '/about', label: 'About' }} pathname={pathname} />
           </div>
         </div>
       </div>

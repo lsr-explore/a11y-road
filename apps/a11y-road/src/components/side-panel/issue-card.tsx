@@ -12,10 +12,11 @@ const elementTags: Record<string, string> = {
   'landing-hero-img-alt': 'img',
   'landing-cta-contrast': 'a',
   'landing-page-language': 'html',
-  'contact-form-labels': 'label',
-  'contact-focus-indicator': 'input',
+  'contact-form-labels': 'div',
+  'contact-focus-indicator': 'select',
   'contact-error-announcement': 'p',
-  'team-notification': 'div',
+  'booking-edit-names': 'dl',
+  'booking-cancel-focus': 'h2',
   'booking-date-error': 'input',
   'booking-confirmation-status': 'p',
   'accessibility-video-title': 'iframe',
@@ -46,18 +47,7 @@ export const IssueCard = ({
   const { instance, definition } = resolved;
   const { isAccessible } = useA11yMode();
   const { getElement } = useElementRegistry();
-  const tag =
-    instance.id === 'team-delete-dialog'
-      ? isAccessible
-        ? 'dialog'
-        : 'div'
-      : instance.id === 'team-delete-button'
-        ? isAccessible
-          ? 'button'
-          : 'div'
-        : instance.id === 'contact-form-labels' && !isAccessible
-          ? undefined
-          : elementTags[instance.id];
+  const tag = elementTags[instance.id];
 
   const handleHighlight = (checked: boolean) => {
     onHighlightChange(checked);
