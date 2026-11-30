@@ -18,6 +18,10 @@ summarizes any failures and exits with status 1 if a check failed.
 coverage. Reports are written to `coverage/apps/a11y-road/` and
 `coverage/libs/a11y-kit/`.
 
+The pre-commit hook runs formatting, lint, and full workspace typechecking.
+Run `pnpm check:all` before opening a PR to include unit tests and the other
+local checks.
+
 GitHub Actions runs the formatting, lint, type and Knip checks, builds the
 application, checks dependency rules and the bundle budget, and uploads coverage from both unit-test suites. CI installs
 dependencies with `pnpm install --frozen-lockfile`.
