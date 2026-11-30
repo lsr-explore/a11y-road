@@ -279,7 +279,7 @@ Other CI notes:
 - **Hard-coded password.** `scripts/export-manifest.ts:123` has a default password (`learnA11y123`). It's a demo credential, but secret scanners will flag it, and the script is stale anyway (see 3.2).
 - **Completed** — **Public issues API.** Removed `/maple-valley-health/api/a11y-issues` and its crawler rule. The teaching examples and summary still use the public demo registry.
 - **Unsafe HTML in search results.** `dangerouslySetInnerHTML` in `search-results.tsx:119` renders Pagefind excerpts built from first-party content, so the risk is low. Add a comment that records why it's safe.
-- **Partial** — **Audit findings.** Commit `973a85f` fixes both production Immutable findings. The production audit returned no known vulnerabilities. An audit CI gate is open.
+- **Completed** — **Audit findings.** Commit `973a85f` fixes both production Immutable findings. CI now audits production dependencies for high and critical advisories.
   - `pnpm audit --prod` reports two high advisories in `immutable@5.1.5`, pulled in through `next → sass` (a peer dependency), and one low in `@babel/core` through `styled-jsx`.
   - These packages likely run only at build time (unverified), so exploitability is low.
   - Add a `pnpm.overrides` entry or wait for upstream, and add `pnpm audit --audit-level high` to CI so new advisories show up.
@@ -496,7 +496,7 @@ The findings above retain the original review observations.
 1. **Open** — Single data source for issue instances, with an integrity test.
 2. **Open** — Replace the JS header swap with CSS breakpoints. Memoise context values. Respect `prefers-reduced-motion`.
 3. **Open** — Storybook uses the app's Tailwind config. Add a11y-ui stories and tests (Sidebar and Sheet keyboard and ARIA behaviour).
-4. **Open** — Pin Actions to SHAs, add `pnpm audit` to CI, and enforce a coverage floor.
+4. **Partial** — CI audits production dependencies for high and critical advisories. Pinning Actions to SHAs and enforcing a coverage floor remain open.
 
 ## 6. Decisions needed from the owner
 

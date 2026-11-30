@@ -23,8 +23,10 @@ Run `pnpm check:all` before opening a PR to include unit tests and the other
 local checks.
 
 GitHub Actions runs the formatting, lint, type and Knip checks, builds the
-application, checks dependency rules and the bundle budget, and uploads coverage from both unit-test suites. CI installs
-dependencies with `pnpm install --frozen-lockfile`.
+application, checks dependency rules and the bundle budget, and uploads coverage
+from both unit-test suites. CI installs dependencies with
+`pnpm install --frozen-lockfile` and uses `pnpm audit --prod --audit-level high`
+to flag high and critical advisories in production dependencies.
 
 Playwright end-to-end tests are deferred in CI while the product flows are
 being finalized. Use `pnpm size` to build and check the production bundle budget locally.
