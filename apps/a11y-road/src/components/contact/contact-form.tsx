@@ -37,8 +37,8 @@ export const ContactForm = () => {
 
   if (submitted) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
-        <p className="text-green-800 font-medium">
+      <div className="bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 rounded-lg p-6 text-center">
+        <p className="text-green-800 dark:text-green-200 font-medium">
           Thank you! Your message has been sent. We&apos;ll get back to you soon.
         </p>
       </div>
@@ -51,7 +51,7 @@ export const ContactForm = () => {
         <A11yDemo instanceId="contact-form-labels" label="Name field group">
           <label
             htmlFor="name"
-            className="block text-sm font-medium text-gray-700 mb-1"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
             data-a11y-name="Name field group"
           >
             Full Name
@@ -62,7 +62,7 @@ export const ContactForm = () => {
               id="name"
               name="name"
               data-a11y-name="Name input"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-2 focus:outline-teal-600 focus:border-teal-600"
+              className="w-full px-4 py-2 border border-input rounded-lg focus:outline-2 focus:outline-teal-600 dark:focus:outline-teal-400 focus:border-teal-600"
               aria-describedby={errors.name ? 'name-error' : undefined}
               aria-invalid={errors.name ? true : undefined}
             />
@@ -72,7 +72,7 @@ export const ContactForm = () => {
               <p
                 id="name-error"
                 role="alert"
-                className="mt-1 text-sm text-red-600"
+                className="mt-1 text-sm text-red-600 dark:text-red-400"
                 data-a11y-name="Name error message"
               >
                 {errors.name}
@@ -82,7 +82,10 @@ export const ContactForm = () => {
         </A11yDemo>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
+          >
             Email Address
           </label>
           <input
@@ -90,19 +93,26 @@ export const ContactForm = () => {
             id="email"
             name="email"
             data-a11y-name="Email input"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-2 focus:outline-teal-600 focus:border-teal-600"
+            className="w-full px-4 py-2 border border-input rounded-lg focus:outline-2 focus:outline-teal-600 dark:focus:outline-teal-400 focus:border-teal-600"
             aria-describedby={errors.email ? 'email-error' : undefined}
             aria-invalid={errors.email ? true : undefined}
           />
           {errors.email && (
-            <p id="email-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p
+              id="email-error"
+              role="alert"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+            >
               {errors.email}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="message"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
+          >
             Message
           </label>
           <textarea
@@ -110,12 +120,16 @@ export const ContactForm = () => {
             name="message"
             rows={5}
             data-a11y-name="Message input"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-2 focus:outline-teal-600 focus:border-teal-600"
+            className="w-full px-4 py-2 border border-input rounded-lg focus:outline-2 focus:outline-teal-600 dark:focus:outline-teal-400 focus:border-teal-600"
             aria-describedby={errors.message ? 'message-error' : undefined}
             aria-invalid={errors.message ? true : undefined}
           />
           {errors.message && (
-            <p id="message-error" role="alert" className="mt-1 text-sm text-red-600">
+            <p
+              id="message-error"
+              role="alert"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+            >
               {errors.message}
             </p>
           )}
@@ -124,7 +138,7 @@ export const ContactForm = () => {
         <button
           type="submit"
           data-a11y-name="Send message button"
-          className="px-6 py-3 bg-teal-700 text-white font-semibold rounded-lg hover:bg-teal-800 transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-teal-600"
+          className="px-6 py-3 bg-teal-700 text-white font-semibold rounded-lg hover:bg-teal-800 transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-teal-600 dark:focus:outline-teal-400"
         >
           Send Message
         </button>
@@ -141,13 +155,16 @@ export const ContactForm = () => {
             name="name"
             placeholder="Full Name"
             data-a11y-name="Name input"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none"
+            className="w-full px-4 py-2 border border-input rounded-lg outline-none"
             style={{ outline: 'none' }}
           />
         </A11yDemo>
         {errors.name && (
           <A11yDemo instanceId="contact-error-announcement" label="Name error message">
-            <p className="mt-1 text-sm text-red-600" data-a11y-name="Name error message">
+            <p
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+              data-a11y-name="Name error message"
+            >
               {errors.name}
             </p>
           </A11yDemo>
@@ -160,10 +177,12 @@ export const ContactForm = () => {
           name="email"
           placeholder="Email Address"
           data-a11y-name="Email input"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none"
+          className="w-full px-4 py-2 border border-input rounded-lg outline-none"
           style={{ outline: 'none' }}
         />
-        {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+        {errors.email && (
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.email}</p>
+        )}
       </div>
 
       <div>
@@ -172,10 +191,12 @@ export const ContactForm = () => {
           placeholder="Message"
           rows={5}
           data-a11y-name="Message input"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none"
+          className="w-full px-4 py-2 border border-input rounded-lg outline-none"
           style={{ outline: 'none' }}
         />
-        {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message}</p>}
+        {errors.message && (
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.message}</p>
+        )}
       </div>
 
       <button

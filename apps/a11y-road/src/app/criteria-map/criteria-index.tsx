@@ -26,14 +26,14 @@ export const CriteriaIndex = () => {
 
   return (
     <>
-      <div className="grid gap-3 rounded-xl bg-gray-100 p-4 sm:grid-cols-3 print:hidden">
+      <div className="grid gap-3 rounded-xl bg-gray-100 dark:bg-gray-800 p-4 sm:grid-cols-3 print:hidden">
         <label className="grid gap-1">
           Search criteria
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="min-w-0 rounded border border-gray-500 bg-white px-2 py-2"
+            className="min-w-0 rounded border border-gray-500 dark:border-gray-400 bg-white dark:bg-gray-900 px-2 py-2"
           />
         </label>
         <label className="grid gap-1">
@@ -41,7 +41,7 @@ export const CriteriaIndex = () => {
           <select
             value={level}
             onChange={(event) => setLevel(event.target.value)}
-            className="min-w-0 rounded border border-gray-500 bg-white px-2 py-2"
+            className="min-w-0 rounded border border-gray-500 dark:border-gray-400 bg-white dark:bg-gray-900 px-2 py-2"
           >
             <option value="">All levels</option>
             <option>A</option>
@@ -54,7 +54,7 @@ export const CriteriaIndex = () => {
           <select
             value={workflow}
             onChange={(event) => setWorkflow(event.target.value)}
-            className="min-w-0 rounded border border-gray-500 bg-white px-2 py-2"
+            className="min-w-0 rounded border border-gray-500 dark:border-gray-400 bg-white dark:bg-gray-900 px-2 py-2"
           >
             <option value="">All groups</option>
             {maps.map((map) => (
@@ -66,7 +66,7 @@ export const CriteriaIndex = () => {
         </label>
         <button
           type="button"
-          className="w-fit text-teal-800 underline"
+          className="w-fit text-teal-800 dark:text-teal-200 underline"
           onClick={() => {
             setQuery('');
             setLevel('');
@@ -76,7 +76,7 @@ export const CriteriaIndex = () => {
           Show all criteria
         </button>
       </div>
-      <p role="status" className="my-4 text-sm text-gray-700">
+      <p role="status" className="my-4 text-sm text-gray-700 dark:text-gray-200">
         {filtered.length} of {criteria.length} criteria
       </p>
       {principles.map((principle) => {
@@ -94,7 +94,7 @@ export const CriteriaIndex = () => {
                     .map((criterion) => (
                       <li key={criterion.id}>
                         <Link
-                          className="text-teal-800 underline"
+                          className="text-teal-800 dark:text-teal-200 underline"
                           href={`/criteria-map/${mapByCriterion.get(criterion.id)?.id}#sc-${criterion.id}`}
                         >
                           {criterion.id} {criterion.title}

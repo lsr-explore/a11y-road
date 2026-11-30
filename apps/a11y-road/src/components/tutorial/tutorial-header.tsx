@@ -12,6 +12,7 @@ import { Menu, Search } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense, useState } from 'react';
+import { ThemeToggle } from '../layout/theme-toggle';
 import { TutorialSearch } from './tutorial-search';
 
 const isLinkActive = (pathname: string, href: string): boolean => {
@@ -33,27 +34,31 @@ export const TutorialHeader = () => {
 
   if (isMobile) {
     return (
-      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
-        <div className="px-4 py-3 flex items-center justify-between">
+      <header className="sticky top-0 z-30 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-2">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors"
+              className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
             >
               A11y Road
             </Link>
-            <span className="text-gray-300" aria-hidden="true">
+            <span className="text-gray-300 dark:text-gray-600" aria-hidden="true">
               /
             </span>
-            <Link href="/tutorial" className="text-lg font-bold text-indigo-700">
+            <Link
+              href="/tutorial"
+              className="text-lg font-bold text-indigo-700 dark:text-indigo-300"
+            >
               Tutorial
             </Link>
           </div>
           <div className="flex items-center gap-1">
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => setShowMobileSearch((prev) => !prev)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               aria-label={showMobileSearch ? 'Close search' : 'Open search'}
               aria-expanded={showMobileSearch}
             >
@@ -63,7 +68,7 @@ export const TutorialHeader = () => {
               <SheetTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+                  className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                   aria-label="Open navigation menu"
                 >
                   <Menu className="h-5 w-5" />
@@ -83,8 +88,8 @@ export const TutorialHeader = () => {
                         onClick={closeMobileMenu}
                         className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                           isActive
-                            ? 'bg-indigo-50 text-indigo-700 font-semibold'
-                            : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
+                            ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold'
+                            : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100'
                         }`}
                         aria-current={isActive ? 'page' : undefined}
                       >
@@ -98,7 +103,7 @@ export const TutorialHeader = () => {
           </div>
         </div>
         {showMobileSearch && (
-          <div className="px-4 pb-3 border-t border-gray-100 pt-2">
+          <div className="px-4 pb-3 border-t border-gray-100 dark:border-gray-800 pt-2">
             <Suspense>
               <TutorialSearch />
             </Suspense>
@@ -109,19 +114,19 @@ export const TutorialHeader = () => {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors"
+            className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
           >
             A11y Road
           </Link>
-          <span className="text-gray-300" aria-hidden="true">
+          <span className="text-gray-300 dark:text-gray-600" aria-hidden="true">
             /
           </span>
-          <Link href="/tutorial" className="text-xl font-bold text-indigo-700">
+          <Link href="/tutorial" className="text-xl font-bold text-indigo-700 dark:text-indigo-300">
             Tutorial
           </Link>
         </div>
@@ -129,14 +134,17 @@ export const TutorialHeader = () => {
           <TutorialSearch />
         </Suspense>
         <nav aria-label="Section navigation">
-          <ul className="flex gap-6">
+          <ul className="flex items-center gap-3">
             <li>
               <Link
                 href="/maple-valley-health"
-                className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+                className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
               >
                 Demo
               </Link>
+            </li>
+            <li>
+              <ThemeToggle />
             </li>
           </ul>
         </nav>

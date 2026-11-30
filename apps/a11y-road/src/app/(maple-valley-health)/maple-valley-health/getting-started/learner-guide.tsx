@@ -1,27 +1,29 @@
 import Link from 'next/link';
 
-const linkStyle = 'font-semibold text-teal-800 underline';
+const linkStyle = 'font-semibold text-teal-800 dark:text-teal-200 underline';
 
 export const LearnerGuide = () => (
   <div className="space-y-6">
     <h1 className="text-3xl font-bold">A11y Road Guide</h1>
     <p>Choose a way to explore accessibility on the Maple Valley Health demo site.</p>
 
-    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+    <section className="space-y-3 rounded-xl border border-gray-300 dark:border-gray-500 p-5">
       <h2 className="text-xl font-semibold">Plan from a mockup</h2>
-      <figure className="space-y-2 rounded-lg border border-gray-300 bg-gray-50 p-4">
+      <figure className="space-y-2 rounded-lg border border-gray-300 dark:border-gray-500 bg-gray-50 dark:bg-background p-4">
         <figcaption className="font-medium">Home page design outline</figcaption>
         <div className="rounded bg-teal-800 p-4 text-white">
           <p className="font-bold">Your Health, Our Priority</p>
           <p>Hero photo of a clinician talking with a patient</p>
         </div>
-        <div className="rounded border border-gray-300 bg-white p-4">Services and booking link</div>
+        <div className="rounded border border-gray-300 dark:border-gray-500 bg-white dark:bg-gray-900 p-4">
+          Services and booking link
+        </div>
       </figure>
       <p>
         What requirements would you give the team for the photo, headings, and appointment link?
       </p>
       <details>
-        <summary className="w-fit cursor-pointer font-semibold text-teal-800">
+        <summary className="w-fit cursor-pointer font-semibold text-teal-800 dark:text-teal-200">
           Reveal example requirements
         </summary>
         <ul className="ml-5 mt-2 list-disc space-y-1">
@@ -32,7 +34,7 @@ export const LearnerGuide = () => (
       </details>
     </section>
 
-    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+    <section className="space-y-3 rounded-xl border border-gray-300 dark:border-gray-500 p-5">
       <h2 className="text-xl font-semibold">Find barriers</h2>
       <p>
         In Broken mode, try to book an appointment using only your keyboard. Check whether you can
@@ -43,7 +45,7 @@ export const LearnerGuide = () => (
       </Link>
     </section>
 
-    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+    <section className="space-y-3 rounded-xl border border-gray-300 dark:border-gray-500 p-5">
       <h2 className="text-xl font-semibold">Experience the accessible version</h2>
       <p>
         Switch to Accessible in the demo banner and repeat the same task. Compare the appointment
@@ -54,7 +56,7 @@ export const LearnerGuide = () => (
       </Link>
     </section>
 
-    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+    <section className="space-y-3 rounded-xl border border-gray-300 dark:border-gray-500 p-5">
       <h2 className="text-xl font-semibold">Explore the criteria map</h2>
       <p>
         Open Examples on the demo Home page to see outlines and element names. Use Highlight all

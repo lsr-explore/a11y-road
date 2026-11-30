@@ -20,11 +20,13 @@ const SortButton = ({ field, activeField, sortDir, onSort, children }: SortButto
   <button
     type="button"
     onClick={() => onSort(field)}
-    className="flex items-center gap-1 font-semibold text-left hover:text-teal-700 transition-colors"
+    className="flex items-center gap-1 font-semibold text-left hover:text-teal-700 dark:hover:text-teal-300 transition-colors"
   >
     {children}
     {activeField === field && (
-      <span className="text-teal-600">{sortDir === 'asc' ? '\u2191' : '\u2193'}</span>
+      <span className="text-teal-600 dark:text-teal-300">
+        {sortDir === 'asc' ? '\u2191' : '\u2193'}
+      </span>
     )}
   </button>
 );
@@ -102,14 +104,17 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
     <div>
       <div className="flex flex-wrap gap-4 mb-6">
         <div>
-          <label htmlFor="filter-page" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="filter-page"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
+          >
             Filter by Page
           </label>
           <select
             id="filter-page"
             value={filterPage}
             onChange={(event) => setFilterPage(event.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
+            className="border border-input rounded-lg px-3 py-2 text-sm"
           >
             <option value="all">All Pages</option>
             {pages.map((page) => (
@@ -123,7 +128,7 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
         <div>
           <label
             htmlFor="filter-criterion"
-            className="block text-sm font-medium text-gray-700 mb-1"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
           >
             Filter by WCAG Criterion
           </label>
@@ -131,7 +136,7 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
             id="filter-criterion"
             value={filterCriterion}
             onChange={(event) => setFilterCriterion(event.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
+            className="border border-input rounded-lg px-3 py-2 text-sm"
           >
             <option value="all">All Criteria</option>
             {allCriteria.map(([id, label]) => (
@@ -145,7 +150,7 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-gray-50 border-b border-gray-200">
+          <thead className="bg-gray-50 dark:bg-background border-b border-gray-200 dark:border-gray-700">
             <tr>
               <th className="px-4 py-3">
                 <SortButton field="page" {...sortProps}>
@@ -172,19 +177,23 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
             {sorted.map((item) => (
-              <tr key={item.instance.id} className="hover:bg-gray-50">
-                <td className="px-4 py-3 font-medium text-gray-900">
+              <tr key={item.instance.id} className="hover:bg-gray-50 dark:hover:bg-gray-950">
+                <td className="px-4 py-3 font-medium text-gray-900 dark:text-gray-100">
                   {pageNameMap[item.instance.pageId] || item.instance.pageId}
                 </td>
-                <td className="px-4 py-3 text-gray-700">{item.definition.title}</td>
-                <td className="px-4 py-3 text-gray-600 text-xs">{item.instance.description}</td>
+                <td className="px-4 py-3 text-gray-700 dark:text-gray-200">
+                  {item.definition.title}
+                </td>
+                <td className="px-4 py-3 text-gray-600 dark:text-gray-300 text-xs">
+                  {item.instance.description}
+                </td>
                 <td className="px-4 py-3">
                   {item.definition.wcagCriteria.map((criterion) => (
                     <span
                       key={criterion.id}
-                      className="inline-block mr-1 mb-1 px-2 py-0.5 rounded text-xs bg-blue-50 text-blue-800"
+                      className="inline-block mr-1 mb-1 px-2 py-0.5 rounded text-xs bg-blue-50 dark:bg-blue-950 text-blue-800 dark:text-blue-200"
                     >
                       {criterion.id} {criterion.title}
                     </span>
@@ -193,7 +202,7 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
                 <td className="px-4 py-3">
                   {item.definition.wcagCriteria.map((criterion) => criterion.level).join(', ')}
                 </td>
-                <td className="px-4 py-3 text-gray-600">
+                <td className="px-4 py-3 text-gray-600 dark:text-gray-300">
                   {item.definition.impactedUsers.join(', ')}
                 </td>
                 <td className="px-4 py-3">
@@ -201,7 +210,7 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
                     {item.definition.testingMethods.map((method) => (
                       <span
                         key={method}
-                        className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-teal-50 text-teal-800"
+                        className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-200"
                       >
                         {testingMethodLabels[method].label}
                       </span>
@@ -212,7 +221,7 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
             ))}
             {sorted.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
                   No issues match the current filters.
                 </td>
               </tr>

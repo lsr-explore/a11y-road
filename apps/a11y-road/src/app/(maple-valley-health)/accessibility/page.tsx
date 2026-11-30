@@ -15,7 +15,7 @@ export default function AccessibilityPage() {
         Maple Valley Health is a fictional learning site. Use the demo controls to compare examples
         of barriers with their corrected versions.
       </p>
-      <Link href="/criteria-map" className="text-teal-800 underline">
+      <Link href="/criteria-map" className="text-teal-800 dark:text-teal-200 underline">
         Explore the WCAG criteria map
       </Link>
       <section className="space-y-6" aria-labelledby="media">
@@ -37,7 +37,10 @@ export default function AccessibilityPage() {
               loading="lazy"
               allowFullScreen
             />
-            <a href={`https://www.youtube.com/watch?v=${id}`} className="text-teal-800 underline">
+            <a
+              href={`https://www.youtube.com/watch?v=${id}`}
+              className="text-teal-800 dark:text-teal-200 underline"
+            >
               Watch on YouTube: {label}
             </a>
           </div>

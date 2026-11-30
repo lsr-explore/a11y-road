@@ -32,11 +32,11 @@ export const TutorialSearch = () => {
           placeholder="Search tutorial..."
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="w-full px-3 py-1.5 text-sm border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+          className="w-full px-3 py-1.5 text-sm border border-input rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500"
         />
         <button
           type="submit"
-          className="px-3 py-1.5 bg-indigo-600 text-white text-sm font-medium rounded-r-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
+          className="px-3 py-1.5 bg-indigo-600 text-white text-sm font-medium rounded-r-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 transition-colors"
         >
           Search
         </button>

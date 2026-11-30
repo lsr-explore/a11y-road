@@ -1,4 +1,5 @@
 import { AppFooter } from '@/components/layout/app-footer';
+import { themeScript } from '@/components/layout/theme-preference';
 import './global.css';
 
 export const metadata = {
@@ -8,8 +9,11 @@ export const metadata = {
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen flex flex-col bg-background text-foreground">
         {children}
         <AppFooter />
       </body>
