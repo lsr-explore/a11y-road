@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm build",
+  "buildCommand": "NEXT_ADAPTER_PATH= pnpm build --skip-nx-cache",
   "outputDirectory": "apps/a11y-road/.next",
   "framework": "nextjs"
 }
