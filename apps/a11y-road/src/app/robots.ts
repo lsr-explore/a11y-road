@@ -4,7 +4,7 @@ const robots = (): MetadataRoute.Robots => ({
   rules: {
     userAgent: '*',
     allow: '/',
-    disallow: ['/api/', '/login/', '/site-auth/', '/maple-valley-health/editor/'],
+    disallow: ['/api/'],
   },
   sitemap: 'https://a11y-road.vercel.app/sitemap.xml',
 });

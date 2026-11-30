@@ -44,7 +44,9 @@ const staticRoutes = [
   '/maple-valley-health/team',
   '/maple-valley-health/contact',
   '/maple-valley-health/a11y-summary',
-  '/maple-valley-health/evaluation',
+  '/criteria-map',
+  '/book',
+  '/accessibility',
 ];
 
 const sitemap = (): MetadataRoute.Sitemap =>
