@@ -82,6 +82,7 @@ export const tutorialPages: TutorialPage[] = [
     section: 'workflow',
     children: [{ slug: 'meet-the-team', title: 'Meet the Team' }],
   },
+  { slug: 'accessibility-playbook', title: 'Accessibility Playbook', section: 'workflow' },
 ];
 
 export const tutorialSections = [

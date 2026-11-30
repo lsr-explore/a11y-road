@@ -44,6 +44,7 @@ input-files:
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/testing/meet-the-team/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/monitoring-and-feedback/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/monitoring-and-feedback/meet-the-team/page.mdx
+  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/accessibility-playbook/page.mdx
 
 from: markdown
 filters:
