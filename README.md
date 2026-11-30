@@ -47,7 +47,6 @@ Use `nvm install` to install the pinned version and `nvm use` to select it in an
 ```sh
 nvm use
 cp apps/a11y-road/.env.example apps/a11y-road/.env
-# Edit .env — at minimum set COOKIE_SECRET (e.g. output of `openssl rand -hex 32`)
 pnpm install
 pnpm dev
 ```
@@ -60,7 +59,6 @@ A development container is available for local development with hot reload.
 
 ```sh
 cp apps/a11y-road/.env.example apps/a11y-road/.env
-# Edit .env — at minimum set COOKIE_SECRET
 docker compose -f docker-compose.dev.yml up --build
 ```
 
@@ -72,11 +70,8 @@ Copy `apps/a11y-road/.env.example` to `apps/a11y-road/.env` and configure:
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `COOKIE_SECRET` | Yes | Secret key for HMAC cookie signing. Generate with `openssl rand -hex 32` |
 | `NEXT_PUBLIC_SHOW_A11Y_TOOLS` | No | Set to `"false"` to hide the a11y demo tools. Defaults to visible |
-| `SITE_AUTH_ENABLED` | No | Set to `"true"` to enable the site-wide auth gate |
-| `SITE_AUTH_USERNAME` | When gate enabled | Username for the site auth gate |
-| `SITE_AUTH_PASSWORD` | When gate enabled | Password for the site auth gate |
+| `NEXT_PUBLIC_ENABLE_MANIFEST_EXPORT` | No | Set to `"true"` to enable the manifest export bridge. Defaults to disabled |
 
 ## Scripts
 
@@ -90,10 +85,10 @@ Copy `apps/a11y-road/.env.example` to `apps/a11y-road/.env` and configure:
 | `pnpm lint` | Oxlint (includes jsx-a11y) |
 | `pnpm format:check` | Oxfmt formatting check |
 | `pnpm stylelint` | CSS linting |
-| `pnpm markdownlint` | MDX linting |
+| `pnpm markdownlint` | Markdown and MDX linting |
 | `pnpm typecheck` | TypeScript type checking |
 | `pnpm knip` | Unused code detection |
-| `pnpm check:all` | Run all quality checks and tests |
+| `pnpm check:all` | Run every local quality check and report failures at the end |
 | `pnpm e2e` | Playwright end-to-end tests |
 | `pnpm search:index` | Rebuild the Pagefind search index (requires a prior build) |
 | `pnpm pandoc` | Generate the tutorial PDF via Pandoc |
