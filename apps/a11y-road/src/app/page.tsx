@@ -1,9 +1,6 @@
 import Link from 'next/link';
-import { getSessionUser } from '../lib/auth';
 
-const HubPage = async () => {
-  const user = await getSessionUser();
-
+const HubPage = () => {
   return (
     <main className="flex-1 flex items-center justify-center px-4 py-16">
       <div className="max-w-2xl w-full text-center">
@@ -38,25 +35,15 @@ const HubPage = async () => {
               explore.
             </p>
           </Link>
-        </div>
-
-        <div className="mt-8">
-          {user ? (
-            <div className="flex items-center justify-center gap-3 text-sm text-gray-600">
-              <span>
-                Signed in as <span className="font-medium text-gray-900">{user.displayName}</span>
-              </span>
-              <form action="/api/auth/logout" method="POST">
-                <button type="submit" className="text-indigo-600 hover:text-indigo-800 underline">
-                  Sign out
-                </button>
-              </form>
-            </div>
-          ) : (
-            <Link href="/login" className="text-sm text-indigo-600 hover:text-indigo-800 underline">
-              Sign in to access the demo site
-            </Link>
-          )}
+          <Link
+            href="/criteria-map"
+            className="rounded-xl border border-gray-200 bg-white p-8 text-left shadow-sm hover:shadow-md sm:col-span-2"
+          >
+            <h2 className="text-xl font-semibold text-teal-800">WCAG 2.2 Criteria Map</h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Find success criteria and their Maple Valley Health examples.
+            </p>
+          </Link>
         </div>
       </div>
     </main>

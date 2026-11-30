@@ -101,6 +101,15 @@ export const issueDefinitions: A11yIssueDefinition[] = [
     tags: ['buttons', 'keyboard'],
     testingMethods: ['automated', 'keyboard'],
   },
+  {
+    id: 'descriptive-frame-title',
+    title: 'Descriptive video frame title',
+    description: 'A descriptive frame title helps people identify an embedded player.',
+    wcagCriteria: [{ id: '4.1.2', title: 'Name, Role, Value', level: 'A' }],
+    impactedUsers: ['Screen reader users'],
+    tags: ['media', 'frames'],
+    testingMethods: ['screen-reader'],
+  },
 ];
 
 const issueInstances: A11yIssueInstance[] = [
@@ -188,6 +197,34 @@ const issueInstances: A11yIssueInstance[] = [
       'The delete button on team cards is a <div> with onClick — it has no role, no accessible name, no focus indicator, and cannot be activated via keyboard.',
     solutionDescription:
       'Replace the <div> with a <button> element with an accessible name like "Delete [member name]".',
+  },
+  {
+    id: 'booking-date-error',
+    issueId: 'errors-not-announced',
+    pageId: 'booking',
+    label: 'Appointment date',
+    description:
+      'Choose Continue with the date blank. The message appears, but the field does not expose its invalid state or reference the error.',
+    solutionDescription:
+      'Choose Continue with the date blank. The date field exposes its invalid state and references the written error. The error is also announced.',
+  },
+  {
+    id: 'booking-confirmation-status',
+    issueId: 'inaccessible-notification',
+    pageId: 'booking-confirmation',
+    label: 'Booking status',
+    description: 'The confirmation message appears without a status role.',
+    solutionDescription: 'The confirmation message is announced through a live status region.',
+  },
+  {
+    id: 'accessibility-video-title',
+    issueId: 'descriptive-frame-title',
+    pageId: 'accessibility',
+    label: 'Captions example player',
+    description:
+      'The embedded player has a descriptive frame title that identifies the purpose of the video. Use the nearby YouTube link to open the example directly.',
+    solutionDescription:
+      'The embedded player has a descriptive frame title that identifies the purpose of the video.',
   },
 ];
 

@@ -34,6 +34,36 @@ describe('A11yNamesOverlay', () => {
     });
   });
 
+  it('shows a numbered label on the selected target while the names view is off', () => {
+    const SelectTarget = () => {
+      const { select } = useA11yNames();
+      return (
+        <button
+          type="button"
+          onClick={() => select({ id: 'hero', name: 'Hero heading', number: 1 })}
+        >
+          Highlight
+        </button>
+      );
+    };
+
+    const { getByRole } = render(
+      <Harness>
+        <SelectTarget />
+        <h1 data-a11y-name="Hero heading">Your Health</h1>
+        <p data-a11y-name="Hero description">Description</p>
+      </Harness>,
+    );
+
+    act(() => getByRole('button', { name: 'Highlight' }).click());
+
+    expect(getByRole('heading')).toHaveAttribute('data-a11y-selected');
+    const labels = document.querySelectorAll('[data-a11y-name-label]');
+    expect(labels).toHaveLength(1);
+    expect(labels[0]?.textContent).toBe('1. h1: Hero heading');
+    expect(labels[0]).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('renders no labels when toggle is off', () => {
     render(
       <Harness>
@@ -64,7 +94,7 @@ describe('A11yNamesOverlay', () => {
     expect(document.documentElement.classList.contains('show-a11y-names')).toBe(true);
   });
 
-  it('places each label immediately after its element for screen reader flow', async () => {
+  it('places the visual label immediately after its element', async () => {
     const { getByTestId } = render(
       <Harness>
         <h1 data-a11y-name="Hero heading">Your Health</h1>

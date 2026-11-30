@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { A11yDemo } from '../a11y-demo';
+import { AnnotationMarker } from '../side-panel/annotation-marker';
 
 export const CtaSection = () => {
   return (
@@ -13,13 +14,13 @@ export const CtaSection = () => {
         <p data-a11y-name="CTA description" className="mt-2 text-gray-600 max-w-xl mx-auto">
           Our team is here to help. Contact us today to book your visit.
         </p>
-        <div className="mt-8">
+        <div className="relative mt-8">
           <A11yDemo
             instanceId="landing-cta-contrast"
             label="Book appointment button"
             fixed={
               <Link
-                href="/contact"
+                href="/book"
                 data-a11y-name="Book appointment button"
                 className="inline-block px-8 py-3 text-lg font-semibold text-white bg-teal-700 rounded-lg hover:bg-teal-800 transition-colors"
               >
@@ -28,7 +29,7 @@ export const CtaSection = () => {
             }
             broken={
               <Link
-                href="/contact"
+                href="/book"
                 data-a11y-name="Book appointment button"
                 className="inline-block px-8 py-3 text-lg font-semibold text-gray-300 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
               >
@@ -36,6 +37,7 @@ export const CtaSection = () => {
               </Link>
             }
           />
+          <AnnotationMarker instanceId="landing-cta-contrast" />
         </div>
       </div>
     </section>

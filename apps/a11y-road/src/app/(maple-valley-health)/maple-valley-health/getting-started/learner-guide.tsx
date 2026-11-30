@@ -1,76 +1,49 @@
-export const LearnerGuide = () => {
-  return (
-    <>
-      <h1 className="text-2xl font-bold text-gray-900">Welcome to A11y Road</h1>
-      <p className="mt-3 text-gray-600">
-        This guide will help you get started exploring accessibility issues on the Maple Valley
-        Health demo site.
-      </p>
+import Link from 'next/link';
 
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold text-gray-800">What you&apos;ll be doing</h2>
-        <p className="mt-2 text-sm text-gray-600">
-          As a learner, you can browse the demo site and use the <strong>Issues side panel</strong>{' '}
-          to see known accessibility issues on each page. Your goal is to understand common
-          accessibility barriers and how they can be identified.
-        </p>
-        {/* TODO: add screenshot — show the Issues side panel open on the landing page with a few issue cards visible */}
-      </section>
+const linkStyle = 'font-semibold text-teal-800 underline';
 
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold text-gray-800">How to navigate</h2>
-        <ol className="mt-2 space-y-3 text-sm text-gray-600 list-decimal list-inside">
-          <li>
-            Use the <strong>navigation menu</strong> at the top to visit different pages of the demo
-            site — Home, Team, and Contact.
-            {/* TODO: add screenshot — show the navigation bar with the page links highlighted */}
-          </li>
-          <li>
-            Click the <strong>Issues</strong> button in the header to toggle the side panel. It
-            shows the known accessibility issues for the page you&apos;re currently viewing.
-            {/* TODO: add screenshot — show the Issues toggle button in the header */}
-          </li>
-          <li>
-            Each issue card in the panel shows the element name, issue type, and WCAG criteria. Try
-            to locate the element on the page and understand the barrier.
-          </li>
-          <li>
-            Visit the <strong>A11y Summary</strong> page for an overview of all issues across the
-            site.
-          </li>
-        </ol>
-      </section>
+export const LearnerGuide = () => (
+  <div className="space-y-6">
+    <h1 className="text-3xl font-bold">A11y Road Guide</h1>
+    <p>Choose a way to explore accessibility on the Maple Valley Health demo site.</p>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold text-gray-800">Toggling accessible mode</h2>
-        <p className="mt-2 text-sm text-gray-600">
-          The banner at the top of the page lets you switch between the <strong>broken</strong>{' '}
-          version (with intentional issues) and the <strong>accessible</strong> version (with fixes
-          applied). Compare the two to see how small changes can make a big difference.
-        </p>
-        {/* TODO: add screenshot — show the demo banner with the toggle switch between broken and accessible modes */}
-      </section>
-
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold text-gray-800">Tips</h2>
-        <ul className="mt-2 space-y-2 text-sm text-gray-600 list-disc list-inside">
-          <li>
-            Try navigating the demo site with only your keyboard — use <kbd>Tab</kbd>,{' '}
-            <kbd>Enter</kbd>, and arrow keys.
-          </li>
-          <li>Zoom to 200% and see if any content becomes unusable.</li>
-          <li>Check color contrast by toggling between broken and accessible modes.</li>
+    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+      <h2 className="text-xl font-semibold">Plan from a mockup</h2>
+      <figure className="space-y-2 rounded-lg border border-gray-300 bg-gray-50 p-4">
+        <figcaption className="font-medium">Home page design outline</figcaption>
+        <div className="rounded bg-teal-800 p-4 text-white">
+          <p className="font-bold">Your Health, Our Priority</p>
+          <p>Hero photo of a clinician talking with a patient</p>
+        </div>
+        <div className="rounded border border-gray-300 bg-white p-4">Services and booking link</div>
+      </figure>
+      <p>What requirements would you give the team for the photo, headings, and appointment link?</p>
+      <details>
+        <summary className="w-fit cursor-pointer font-semibold text-teal-800">Reveal example requirements</summary>
+        <ul className="ml-5 mt-2 list-disc space-y-1">
+          <li>Provide an equivalent text alternative for the meaningful photo (1.1.1).</li>
+          <li>Make the visual heading structure available programmatically (1.3.1).</li>
+          <li>Check the contrast of the active appointment link against its background (1.4.3).</li>
         </ul>
-      </section>
+      </details>
+    </section>
 
-      <div className="mt-10">
-        <a
-          href="/maple-valley-health"
-          className="inline-block rounded-md bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
-        >
-          Get Started
-        </a>
-      </div>
-    </>
-  );
-};
+    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+      <h2 className="text-xl font-semibold">Find barriers</h2>
+      <p>In Broken mode, try to book an appointment using only your keyboard. Check whether you can locate the appointment link and what happens when you leave the date blank.</p>
+      <Link href="/maple-valley-health" className={linkStyle}>Open Maple Valley Health Home</Link>
+    </section>
+
+    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+      <h2 className="text-xl font-semibold">Experience the accessible version</h2>
+      <p>Switch to Accessible in the demo banner and repeat the same task. Compare the appointment link and how the booking form identifies the missing date.</p>
+      <Link href="/book" className={linkStyle}>Open the sample booking flow</Link>
+    </section>
+
+    <section className="space-y-3 rounded-xl border border-gray-300 p-5">
+      <h2 className="text-xl font-semibold">Explore the criteria map</h2>
+      <p>Open Examples on the demo Home page to find numbered targets. Select a marker or use Highlight on a card. Browse the full index to find criteria by title, number, level, or guideline.</p>
+      <Link href="/criteria-map" className={linkStyle}>Browse the WCAG 2.2 Criteria Map</Link>
+    </section>
+  </div>
+);

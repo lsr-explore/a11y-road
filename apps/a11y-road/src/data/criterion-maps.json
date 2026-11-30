@@ -1,0 +1,486 @@
+[
+  {
+    "id": "p1-g11",
+    "title": "1. Perceivable · 1.1 Text Alternatives",
+    "example": "Home hero, provider portraits, meaningful and decorative icons",
+    "criteria": [
+      {
+        "id": "1.1.1",
+        "target": "Home hero photo and provider portraits with meaningful alternatives; decorative backgrounds and images ignored by assistive technology; icon-only edit control with an accessible purpose."
+      }
+    ]
+  },
+  {
+    "id": "p1-g12-media",
+    "title": "1. Perceivable · 1.2 Time-based Media A/AA",
+    "example": "Accessibility statement media section: prerecorded and live examples",
+    "criteria": [
+      {
+        "id": "1.2.1",
+        "target": "Accessibility media section: podcast with equivalent text; silent instructional clip with an equivalent text alternative or audio track."
+      },
+      {
+        "id": "1.2.2",
+        "target": "Prerecorded synchronized video with accurate, synchronized captions including relevant non-speech audio."
+      },
+      {
+        "id": "1.2.3",
+        "target": "Video with meaningful visual details plus audio description or a complete text media alternative."
+      },
+      {
+        "id": "1.2.4",
+        "target": "Clearly labeled simulated live health Q&A with live-caption text appearing during the event."
+      },
+      {
+        "id": "1.2.5",
+        "target": "Prerecorded clinic/service demonstration with an optional audio-description track for visual information not spoken."
+      }
+    ]
+  },
+  {
+    "id": "p1-g12-media-plus",
+    "title": "1. Perceivable · 1.2 Time-based Media AAA",
+    "example": "Sign-language, extended-description, full-alternative, and live-audio examples",
+    "criteria": [
+      {
+        "id": "1.2.6",
+        "target": "Prerecorded synchronized video with sign-language interpretation; include the user-provided interpreter example after verification."
+      },
+      {
+        "id": "1.2.7",
+        "target": "Storyboard where a video pauses to make room for audio description when normal pauses are insufficient."
+      },
+      {
+        "id": "1.2.8",
+        "target": "Complete text alternative for synchronized video, including dialogue and meaningful visual information."
+      },
+      {
+        "id": "1.2.9",
+        "target": "Simulated live audio-only briefing with an equivalent live text alternative or transcript method."
+      }
+    ]
+  },
+  {
+    "id": "p1-g13",
+    "title": "1. Perceivable · 1.3 Adaptable",
+    "example": "Booking form, content structure, responsive orientation, input purpose",
+    "criteria": [
+      {
+        "id": "1.3.1",
+        "target": "Heading structure, service groups, booking labels, fieldsets, required state, and form relationships."
+      },
+      {
+        "id": "1.3.2",
+        "target": "Reading order of provider details, service cards, and the multi-step booking review."
+      },
+      {
+        "id": "1.3.3",
+        "target": "Appointment instructions that identify a time slot by more than position, shape, color, or sound alone."
+      },
+      {
+        "id": "1.3.4",
+        "target": "Booking and portal screens in portrait and landscape without restricting orientation."
+      },
+      {
+        "id": "1.3.5",
+        "target": "Contact fields with appropriate programmatic autocomplete purpose tokens."
+      },
+      {
+        "id": "1.3.6",
+        "target": "Programmatically identifiable purposes for common interface components, such as navigation, search, and appointment actions."
+      }
+    ]
+  },
+  {
+    "id": "p1-g14-visual",
+    "title": "1. Perceivable · 1.4 Distinguishable",
+    "example": "Home, booking, and content presentation: color, audio control, contrast, resize, text images",
+    "criteria": [
+      {
+        "id": "1.4.1",
+        "target": "Appointment availability and current navigation indicated by text, shape, or other cues in addition to color."
+      },
+      {
+        "id": "1.4.2",
+        "target": "Media example with audio that starts automatically and a visible, keyboard-operable way to stop or control it."
+      },
+      {
+        "id": "1.4.3",
+        "target": "Active appointment call-to-action and form text against their backgrounds; identify inactive-control exceptions accurately."
+      },
+      {
+        "id": "1.4.4",
+        "target": "Booking form and provider details at 200% text resize without loss of content or functionality."
+      },
+      {
+        "id": "1.4.5",
+        "target": "Clinic-hours or service graphic compared with equivalent real text; use text except where the criterion’s exceptions apply."
+      }
+    ]
+  },
+  {
+    "id": "p1-g14-presentation",
+    "title": "1. Perceivable · 1.4 Distinguishable",
+    "example": "High contrast and visual presentation examples, including AAA cases",
+    "criteria": [
+      {
+        "id": "1.4.6",
+        "target": "Text and images of text with contrast exceeding the Level AA minimum."
+      },
+      {
+        "id": "1.4.7",
+        "target": "Media example with foreground speech and background music, with a low/no background audio option or appropriate mix."
+      },
+      {
+        "id": "1.4.8",
+        "target": "Long health-information article checked for the criterion’s limits on line length, justification, line/paragraph spacing, and user-selectable foreground/background colors."
+      },
+      {
+        "id": "1.4.9",
+        "target": "Promotional graphic with text rendered as an image, compared with a text-based version; explain the stricter AAA scope."
+      }
+    ]
+  },
+  {
+    "id": "p1-g14-responsive",
+    "title": "1. Perceivable · 1.4 Distinguishable",
+    "example": "Reflow, component contrast, text spacing, hover/focus content",
+    "criteria": [
+      {
+        "id": "1.4.10",
+        "target": "Booking page at narrow viewport/high zoom, with no two-dimensional scrolling except for content that requires it."
+      },
+      {
+        "id": "1.4.11",
+        "target": "Calendar boundaries, input borders, selected states, and component graphics compared with adjacent colors."
+      },
+      {
+        "id": "1.4.12",
+        "target": "Appointment instructions after increased line, paragraph, letter, and word spacing."
+      },
+      {
+        "id": "1.4.13",
+        "target": "Provider-card tooltip or calendar help popover that is dismissible, hoverable, and persistent as required."
+      }
+    ]
+  },
+  {
+    "id": "p2-g21",
+    "title": "2. Operable · 2.1 Keyboard Accessible",
+    "example": "Booking controls, dialogs, and optional character shortcut example",
+    "criteria": [
+      {
+        "id": "2.1.1",
+        "target": "Complete booking, navigation, calendar, and modal tasks using keyboard alone."
+      },
+      {
+        "id": "2.1.2",
+        "target": "Booking dialog or date picker that returns focus and allows keyboard exit."
+      },
+      {
+        "id": "2.1.3",
+        "target": "Calendar or schedule interaction with every operation available from the keyboard."
+      },
+      {
+        "id": "2.1.4",
+        "target": "Optional shortcut demo showing single-character shortcuts can be turned off, remapped, or limited to focus."
+      }
+    ]
+  },
+  {
+    "id": "p2-g22-time",
+    "title": "2. Operable · 2.2 Enough Time",
+    "example": "Appointment hold, carousel, portal timeout, interruptions",
+    "criteria": [
+      {
+        "id": "2.2.1",
+        "target": "Appointment hold countdown with an accessible way to turn off, adjust, or extend the time limit when applicable."
+      },
+      {
+        "id": "2.2.2",
+        "target": "Auto-advancing provider/testimonial carousel with pause/stop/hide controls."
+      },
+      {
+        "id": "2.2.3",
+        "target": "Booking task in which a time limit is not essential; compare a timed broken state with an untimed or adjustable accessible state."
+      },
+      {
+        "id": "2.2.4",
+        "target": "Portal notification that can be postponed or suppressed except where interruption is essential."
+      },
+      {
+        "id": "2.2.5",
+        "target": "Mock portal session expiry that preserves user-entered booking information after re-authentication."
+      },
+      {
+        "id": "2.2.6",
+        "target": "Portal timeout warning and data-preservation behavior for inactivity that could cause data loss."
+      }
+    ]
+  },
+  {
+    "id": "p2-g23-motion",
+    "title": "2. Operable · 2.3 Seizures and Physical Reactions",
+    "example": "Static storyboard examples and reduced-motion interaction",
+    "criteria": [
+      {
+        "id": "2.3.1",
+        "target": "Static storyboard explaining flash-rate/area evaluation; do not play hazardous flashing content."
+      },
+      {
+        "id": "2.3.2",
+        "target": "Static storyboard showing the stricter AAA criterion and test decision; do not add real flashing playback."
+      },
+      {
+        "id": "2.3.3",
+        "target": "Appointment panel animation with a reduced-motion setting or preference-respecting alternative."
+      }
+    ]
+  },
+  {
+    "id": "p2-g24-navigation",
+    "title": "2. Operable · 2.4 Navigable",
+    "example": "Skip link, page title, focus order, repeated provider links",
+    "criteria": [
+      {
+        "id": "2.4.1",
+        "target": "Skip link bypassing repeated navigation and moving focus to main content."
+      },
+      {
+        "id": "2.4.2",
+        "target": "Unique, descriptive document title for Home, Team, Booking, Contact, Portal, and Accessibility pages."
+      },
+      {
+        "id": "2.4.3",
+        "target": "Logical focus order through booking steps, validation, and confirmation."
+      },
+      {
+        "id": "2.4.4",
+        "target": "Repeated provider/profile links and links whose purpose depends on surrounding programmatic context."
+      }
+    ]
+  },
+  {
+    "id": "p2-g24-headings",
+    "title": "2. Operable · 2.4 Navigable",
+    "example": "Multiple ways, labels, focus visibility, location, link purpose",
+    "criteria": [
+      {
+        "id": "2.4.5",
+        "target": "Navigation, search, and site map or directory as multiple ways to find provider and service pages."
+      },
+      {
+        "id": "2.4.6",
+        "target": "Descriptive page headings and form labels in Team and Booking pages."
+      },
+      {
+        "id": "2.4.7",
+        "target": "Visible keyboard focus on navigation, calendar cells, buttons, links, and map markers."
+      },
+      {
+        "id": "2.4.8",
+        "target": "Breadcrumbs or current-step indicator in the multi-step booking flow."
+      },
+      {
+        "id": "2.4.9",
+        "target": "Links whose purpose is clear from link text alone, including repeated profile/action links."
+      }
+    ]
+  },
+  {
+    "id": "p2-g24-focus",
+    "title": "2. Operable · 2.4 Navigable",
+    "example": "Section headings, focus not obscured, focus appearance",
+    "criteria": [
+      {
+        "id": "2.4.10",
+        "target": "Headings that divide long provider, services, and accessibility content into sections."
+      },
+      {
+        "id": "2.4.11",
+        "target": "Sticky header or criteria drawer checked to ensure focused elements are not entirely hidden."
+      },
+      {
+        "id": "2.4.12",
+        "target": "Same sticky header/drawer scenario checked against the enhanced focus visibility requirement."
+      },
+      {
+        "id": "2.4.13",
+        "target": "Focus indicator example with sufficient visible area and contrast change."
+      }
+    ]
+  },
+  {
+    "id": "p2-g25-pointer",
+    "title": "2. Operable · 2.5 Input Modalities",
+    "example": "Appointment calendar and equivalent pointer/motion/voice controls",
+    "criteria": [
+      {
+        "id": "2.5.1",
+        "target": "Appointment calendar action that has a single-pointer alternative to multipoint/path gestures."
+      },
+      {
+        "id": "2.5.2",
+        "target": "Booking action that completes on pointer-up and supports abort, undo, or correction."
+      },
+      {
+        "id": "2.5.3",
+        "target": "“Book appointment” control whose accessible name includes its visible label."
+      },
+      {
+        "id": "2.5.4",
+        "target": "Optional device-motion shortcut with an equivalent visible control and a way to disable motion actuation."
+      }
+    ]
+  },
+  {
+    "id": "p2-g25-targets",
+    "title": "2. Operable · 2.5 Input Modalities",
+    "example": "Target size, concurrent input, drag alternative",
+    "criteria": [
+      {
+        "id": "2.5.5",
+        "target": "Large appointment slot buttons shown as the enhanced target-size example."
+      },
+      {
+        "id": "2.5.6",
+        "target": "Booking remains usable with available pointer, keyboard, touch, and assistive input methods."
+      },
+      {
+        "id": "2.5.7",
+        "target": "Calendar appointment move/reorder with a non-dragging alternative."
+      },
+      {
+        "id": "2.5.8",
+        "target": "Small help, close, and calendar controls compared with the minimum target-size and spacing requirement."
+      }
+    ]
+  },
+  {
+    "id": "p3-g31",
+    "title": "3. Understandable · 3.1 Readable",
+    "example": "Health content, language changes, terminology and pronunciation",
+    "criteria": [
+      {
+        "id": "3.1.1",
+        "target": "Correct default language on each page."
+      },
+      {
+        "id": "3.1.2",
+        "target": "Spanish phrase or quotation within otherwise English health content with its language identified."
+      },
+      {
+        "id": "3.1.3",
+        "target": "Medical term with a definition or glossary explanation."
+      },
+      {
+        "id": "3.1.4",
+        "target": "“PCP” or another abbreviation with expansion or explanation."
+      },
+      {
+        "id": "3.1.5",
+        "target": "Complex patient instructions with a simpler version or supplemental explanation."
+      },
+      {
+        "id": "3.1.6",
+        "target": "Name or term with a pronunciation aid where pronunciation is needed to understand meaning."
+      }
+    ]
+  },
+  {
+    "id": "p3-g32",
+    "title": "3. Understandable · 3.2 Predictable",
+    "example": "Navigation, form behavior, consistent help, requested changes",
+    "criteria": [
+      {
+        "id": "3.2.1",
+        "target": "Focus entering a date field does not unexpectedly open, submit, or navigate."
+      },
+      {
+        "id": "3.2.2",
+        "target": "Selecting a provider or appointment time does not unexpectedly change context."
+      },
+      {
+        "id": "3.2.3",
+        "target": "Same navigation order and placement across Home, Team, Booking, and Contact."
+      },
+      {
+        "id": "3.2.4",
+        "target": "Same icon and label identify the same provider/contact actions throughout the site."
+      },
+      {
+        "id": "3.2.5",
+        "target": "Major context changes occur only after a user request or clear confirmation."
+      },
+      {
+        "id": "3.2.6",
+        "target": "Help/contact route appears in a consistent relative location across pages."
+      }
+    ]
+  },
+  {
+    "id": "p3-g33-errors",
+    "title": "3. Understandable · 3.3 Input Assistance",
+    "example": "Booking form errors, instructions, suggestions, review/confirmation",
+    "criteria": [
+      {
+        "id": "3.3.1",
+        "target": "Invalid or missing appointment/contact field identified in text and associated with its input."
+      },
+      {
+        "id": "3.3.2",
+        "target": "Visible labels and password/date/contact instructions presented before input is required."
+      },
+      {
+        "id": "3.3.3",
+        "target": "Correctable date or contact format error includes a useful suggestion."
+      },
+      {
+        "id": "3.3.4",
+        "target": "Mock portal update to stored profile data, with a way to reverse, check, or confirm the change before it is finalized."
+      }
+    ]
+  },
+  {
+    "id": "p3-g33-auth",
+    "title": "3. Understandable · 3.3 Input Assistance",
+    "example": "Contextual help, repeat entry, mock authentication",
+    "criteria": [
+      {
+        "id": "3.3.5",
+        "target": "Contextual help for complex booking or portal fields."
+      },
+      {
+        "id": "3.3.6",
+        "target": "Review, confirmation, or reversal for all submitted data in the example flow."
+      },
+      {
+        "id": "3.3.7",
+        "target": "Multi-step booking avoids asking the user to re-enter information already supplied."
+      },
+      {
+        "id": "3.3.8",
+        "target": "Mock sign-in supports password managers and paste; no prohibited cognitive-function test."
+      },
+      {
+        "id": "3.3.9",
+        "target": "Enhanced mock sign-in example with authentication alternatives that avoid cognitive-function tests."
+      }
+    ]
+  },
+  {
+    "id": "p4-g41",
+    "title": "4. Robust · 4.1 Compatible",
+    "example": "Custom appointment controls and dynamic status messages",
+    "criteria": [
+      {
+        "id": "4.1.2",
+        "target": "Custom calendar/appointment selector exposes a programmatic name, role, state, and value."
+      },
+      {
+        "id": "4.1.3",
+        "target": "Booking success, validation summary, or saved-state message is announced without moving focus unnecessarily."
+      }
+    ]
+  }
+]
