@@ -1,0 +1,568 @@
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #fbfcfd;
+    --ink: #16202b;
+    --muted: #586475;
+    --line: #e3e7ec;
+    --line-strong: #cfd6de;
+    --accent: #0e7c7b;
+    --accent-ink: #0a5f5e;
+    --accent-soft: #e2f1f0;
+    --shadow: 0 1px 2px rgba(22, 32, 43, .05), 0 8px 24px -12px rgba(22, 32, 43, .14);
+    --mono: ui-monospace, "SF Mono", "SFMono-Regular", "Menlo", "Consolas", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e141b;
+      --surface: #161f29;
+      --surface-2: #1a242f;
+      --ink: #eaf0f6;
+      --muted: #96a3b2;
+      --line: #26313d;
+      --line-strong: #35424f;
+      --accent: #34c6c0;
+      --accent-ink: #6fe0da;
+      --accent-soft: #12312f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -16px rgba(0, 0, 0, .6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e141b;
+    --surface: #161f29;
+    --surface-2: #1a242f;
+    --ink: #eaf0f6;
+    --muted: #96a3b2;
+    --line: #26313d;
+    --line-strong: #35424f;
+    --accent: #34c6c0;
+    --accent-ink: #6fe0da;
+    --accent-soft: #12312f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -16px rgba(0, 0, 0, .6);
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #fbfcfd;
+    --ink: #16202b;
+    --muted: #586475;
+    --line: #e3e7ec;
+    --line-strong: #cfd6de;
+    --accent: #0e7c7b;
+    --accent-ink: #0a5f5e;
+    --accent-soft: #e2f1f0;
+    --shadow: 0 1px 2px rgba(22, 32, 43, .05), 0 8px 24px -12px rgba(22, 32, 43, .14);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin: 0;
+  }
+
+  /* ---- header ---- */
+  header.masthead {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1.75rem;
+    margin-bottom: 2.25rem;
+  }
+  header.masthead h1 {
+    font-size: clamp(1.9rem, 5vw, 2.9rem);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    text-wrap: balance;
+    margin: .7rem 0 .6rem;
+  }
+  header.masthead p.lede {
+    font-size: 1.06rem;
+    color: var(--muted);
+    max-width: 62ch;
+    margin: 0 0 1.4rem;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: stretch;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 6px;
+    padding: .5rem .8rem;
+    font-family: var(--mono);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .badge strong { color: var(--accent-ink); }
+  .stat-note {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .5rem .85rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 6px;
+    font-size: .84rem;
+    color: var(--muted);
+  }
+  .stat-note b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* ---- phases ---- */
+  .phases { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.15rem, 3vw, 1.75rem);
+    scroll-margin-top: 1rem;
+  }
+  .phase-head {
+    display: flex;
+    align-items: baseline;
+    gap: .85rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1rem;
+  }
+  .phase-num {
+    font-family: var(--mono);
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--surface);
+    background: var(--accent);
+    border-radius: 6px;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+  }
+  .phase-title { flex: 1 1 auto; }
+  .phase-title h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin: 0;
+  }
+  .phase-title .who {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .goal {
+    margin: 0 0 1.15rem;
+    font-size: 1rem;
+  }
+  .goal .lbl {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-right: .1rem;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1.75rem;
+  }
+  @media (max-width: 620px) { .cols { grid-template-columns: 1fr; } }
+
+  .field .lbl {
+    display: block;
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .5rem;
+  }
+  ul.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    font-size: .9rem;
+  }
+  ul.list li { padding-left: 1.5rem; position: relative; }
+  ul.check li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .34em;
+    width: .72rem;
+    height: .4rem;
+    border-left: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(-45deg);
+  }
+  ul.steps { counter-reset: step; }
+  ul.steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: .1em;
+    font-family: var(--mono);
+    font-size: .64rem;
+    font-weight: 700;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    width: 1.05rem;
+    height: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cadence {
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: .82em;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: .05em .35em;
+    color: var(--ink);
+  }
+
+  .refs {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line-strong);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    align-items: center;
+  }
+  .refs .lbl {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: .2rem;
+  }
+  .refs a {
+    font-size: .82rem;
+    color: var(--accent-ink);
+    text-decoration: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: .28rem .7rem;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .refs a:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .refs a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  footer.pageft {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: .82rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  footer.pageft .mono { font-family: var(--mono); }
+
+  a { color: var(--accent-ink); }
+
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --shadow: none; }
+    body { color: #000; }
+    .phase { break-inside: avoid; border-color: #bbb; }
+    .refs a { border-color: #bbb; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Accessibility Playbook · For product teams</p>
+    <h1>Build it in, phase by phase</h1>
+    <p class="lede">Accessibility is a quality attribute &mdash; like performance or security &mdash; and it costs far less built in than retrofitted. Here is what each phase of the product lifecycle owns, and how to know it landed.</p>
+    <div class="meta-row">
+      <span class="badge">Target &nbsp;<strong>WCAG 2.2 Level AA</strong></span>
+      <span class="stat-note">Automated tools catch <b>~30&ndash;50%</b> of issues &mdash; the rest is human judgment.</span>
+    </div>
+  </header>
+
+  <div class="phases">
+
+    <!-- 1 -->
+    <section class="phase" id="foundation">
+      <div class="phase-head">
+        <span class="phase-num">1</span>
+        <div class="phase-title">
+          <span class="who">Whole team</span>
+          <h2>Foundation &mdash; Shared understanding</h2>
+        </div>
+      </div>
+      <p class="goal"><span class="lbl">Goal</span> Everyone shares a baseline: what accessibility is, who it serves, and the standard we&rsquo;re held to.</p>
+      <div class="cols">
+        <div class="field">
+          <span class="lbl">Acceptance criteria</span>
+          <ul class="list check">
+            <li>Team can name the four <strong>POUR</strong> principles and knows we target WCAG 2.2 AA.</li>
+            <li>Accessibility is treated as a quality attribute, not a checkbox.</li>
+            <li>Team knows the legal floor: ADA, EAA, and Section 508 all point to WCAG AA.</li>
+          </ul>
+        </div>
+        <div class="field">
+          <span class="lbl">Workflow</span>
+          <ul class="list steps">
+            <li>Onboard new members with an accessibility + WCAG overview.</li>
+            <li>Keep the business case handy for prioritization (~16% of people; ~$6T spending power).</li>
+            <li>Bookmark the WCAG Quick Reference as the shared source of truth.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="refs">
+        <span class="lbl">References</span>
+        <a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">W3C: Intro to Accessibility</a>
+        <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2 Quick Reference</a>
+        <a href="https://www.w3.org/WAI/business-case/">W3C: Business Case</a>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="phase" id="ideation">
+      <div class="phase-head">
+        <span class="phase-num">2</span>
+        <div class="phase-title">
+          <span class="who">Product management</span>
+          <h2>Ideation &amp; Requirements</h2>
+        </div>
+      </div>
+      <p class="goal"><span class="lbl">Goal</span> Include people with disabilities as users from the first idea, so their needs shape <em>what</em> we build &mdash; not just validate it later.</p>
+      <div class="cols">
+        <div class="field">
+          <span class="lbl">Acceptance criteria</span>
+          <ul class="list check">
+            <li>Personas include assistive-technology users; journey maps cover a11y scenarios (keyboard checkout, 300% zoom).</li>
+            <li>Every story&rsquo;s acceptance criteria name accessibility explicitly (e.g. &ldquo;complete the form using only a keyboard&rdquo;).</li>
+            <li>Sprint time is allocated for accessibility &mdash; part of the feature, not extra.</li>
+          </ul>
+        </div>
+        <div class="field">
+          <span class="lbl">Workflow</span>
+          <ul class="list steps">
+            <li>Research early with real AT users; ask about tasks and goals, not their disability.</li>
+            <li>Fold findings into personas, journey maps, and acceptance criteria.</li>
+            <li>Treat accessibility bugs like functional bugs.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="refs">
+        <span class="lbl">References</span>
+        <a href="https://www.w3.org/WAI/planning/involving-users/">W3C: Involving Users</a>
+        <a href="https://inclusive.microsoft.design/">Microsoft Inclusive Design Toolkit</a>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="phase" id="design">
+      <div class="phase-head">
+        <span class="phase-num">3</span>
+        <div class="phase-title">
+          <span class="who">UX &amp; design</span>
+          <h2>Design &mdash; Experience &amp; handoff</h2>
+        </div>
+      </div>
+      <p class="goal"><span class="lbl">Goal</span> Make the accessible path the default in the design, and hand developers explicit guidance so they aren&rsquo;t guessing.</p>
+      <div class="cols">
+        <div class="field">
+          <span class="lbl">Acceptance criteria</span>
+          <ul class="list check">
+            <li>Contrast meets AA: <strong>4.5:1</strong> text, <strong>3:1</strong> large text &amp; non-text; touch targets &ge; <strong>24&times;24px</strong>.</li>
+            <li>Never color alone (error = icon + color + text); every field has a <em>visible</em> label.</li>
+            <li>Keyboard interaction designed: focus order, focus on modal open/close &amp; delete, visible focus indicator.</li>
+            <li>Handoff annotates heading levels, reading order, link-vs-button, focus management, alt text.</li>
+          </ul>
+        </div>
+        <div class="field">
+          <span class="lbl">Workflow</span>
+          <ul class="list steps">
+            <li>Design keyboard-first; specify behavior for modals, menus, tabs, date pickers, carousels.</li>
+            <li>Design for screen-reader navigation: heading hierarchy, landmarks, descriptive link text.</li>
+            <li>Build a11y into the design system &mdash; document keyboard behavior, test with AT before adding.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="refs">
+        <span class="lbl">References</span>
+        <a href="https://www.w3.org/WAI/ARIA/apg/">ARIA Authoring Practices (APG)</a>
+        <a href="https://webaim.org/resources/contrastchecker/">WebAIM Contrast Checker</a>
+        <a href="https://www.a11yproject.com/checklist/">The A11y Project Checklist</a>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="phase" id="implementation">
+      <div class="phase-head">
+        <span class="phase-num">4</span>
+        <div class="phase-title">
+          <span class="who">Engineering</span>
+          <h2>Implementation &mdash; Build it in code</h2>
+        </div>
+      </div>
+      <p class="goal"><span class="lbl">Goal</span> Fix barriers at the source with semantic HTML, correct ARIA, and sound focus management.</p>
+      <div class="cols">
+        <div class="field">
+          <span class="lbl">Acceptance criteria</span>
+          <ul class="list check">
+            <li>Native elements used (<code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;label&gt;</code>, headings, landmarks); one <code>&lt;h1&gt;</code>, no skipped levels.</li>
+            <li>Every interactive element reachable &amp; operable by keyboard; focus never trapped; Tab order matches layout.</li>
+            <li>ARIA only fills gaps &mdash; &ldquo;no ARIA is better than bad ARIA.&rdquo;</li>
+            <li>Focus managed on modal open/close, list-item delete, and dynamic content.</li>
+          </ul>
+        </div>
+        <div class="field">
+          <span class="lbl">Workflow</span>
+          <ul class="list steps">
+            <li>Reach for a native element first; use ARIA only when native isn&rsquo;t enough.</li>
+            <li>Follow the ARIA APG patterns for custom widgets.</li>
+            <li>Review PRs for <code>&lt;div&gt;</code>/<code>&lt;span&gt;</code> used where buttons or headings belong.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="refs">
+        <span class="lbl">References</span>
+        <a href="https://www.w3.org/WAI/ARIA/apg/">ARIA Authoring Practices (APG)</a>
+        <a href="https://webaim.org/techniques/keyboard/">WebAIM: Keyboard Accessibility</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA">MDN: ARIA</a>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="phase" id="testing">
+      <div class="phase-head">
+        <span class="phase-num">5</span>
+        <div class="phase-title">
+          <span class="who">Engineering &amp; QA</span>
+          <h2>Testing &mdash; Automated &amp; manual</h2>
+        </div>
+      </div>
+      <p class="goal"><span class="lbl">Goal</span> Let tooling catch structural issues at every layer so humans can focus on whether AT users can actually <em>complete tasks</em>.</p>
+      <div class="cols">
+        <div class="field">
+          <span class="lbl">Acceptance criteria</span>
+          <ul class="list check">
+            <li>Layered automation runs: <code>eslint-plugin-jsx-a11y</code> (editor), <code>vitest-axe</code> (component), Playwright&nbsp;+&nbsp;axe (E2E).</li>
+            <li>Keyboard: every control reachable, visible focus, logical order, focus returns after modal/delete.</li>
+            <li>Screen reader: primary flow makes sense unseen; layout reflows to one column at 200% / 400% zoom.</li>
+            <li>Automation &asymp; 30&ndash;50% of issues &mdash; manual testing catches the rest.</li>
+          </ul>
+        </div>
+        <div class="field">
+          <span class="lbl">Workflow &mdash; testing cadence</span>
+          <ul class="list steps">
+            <li><span class="cadence">Every PR:</span> keyboard-test new interactive elements + automated checks.</li>
+            <li><span class="cadence">Every feature:</span> screen-reader the primary flow; zoom to 200%; check new contrast.</li>
+            <li><span class="cadence">Every release:</span> full keyboard walkthrough + screen-reader key pages + extension audit + mobile spot-check.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="refs">
+        <span class="lbl">References</span>
+        <a href="https://github.com/dequelabs/axe-core">Deque axe-core</a>
+        <a href="https://playwright.dev/docs/accessibility-testing">Playwright Accessibility Testing</a>
+        <a href="https://webaim.org/projects/screenreadersurvey10/">WebAIM Screen Reader Survey</a>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="phase" id="monitoring">
+      <div class="phase-head">
+        <span class="phase-num">6</span>
+        <div class="phase-title">
+          <span class="who">Whole team, post-launch</span>
+          <h2>Feedback &amp; Monitoring</h2>
+        </div>
+      </div>
+      <p class="goal"><span class="lbl">Goal</span> Shipping an accessible feature is an achievement; keeping it accessible is a practice. Catch regressions and make barriers easy to report.</p>
+      <div class="cols">
+        <div class="field">
+          <span class="lbl">Acceptance criteria</span>
+          <ul class="list check">
+            <li>CI treats accessibility violations as blocking build failures &mdash; not warnings.</li>
+            <li>Scheduled production scans (axe) + Lighthouse thresholds alert on regressions.</li>
+            <li>An accessible feedback channel exists; reports triaged at functional-bug priority and acknowledged.</li>
+            <li>Published accessibility statement: standards, known limitations, contact, last-reviewed date.</li>
+          </ul>
+        </div>
+        <div class="field">
+          <span class="lbl">Workflow</span>
+          <ul class="list steps">
+            <li>Wire the a11y test layers into CI as quality gates; suppress false positives by specific rule.</li>
+            <li>Monitor production on a schedule and track scores over time.</li>
+            <li>Close the loop on user reports; advocate with metrics to keep investment normal.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="refs">
+        <span class="lbl">References</span>
+        <a href="https://www.w3.org/WAI/planning/statements/">W3C: Accessibility Statement</a>
+        <a href="https://github.com/GoogleChrome/lighthouse-ci">Lighthouse CI</a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="pageft">
+    <span>Based on the a11y-road Accessibility Workflow Tutorial.</span>
+    <span class="mono">Target: WCAG 2.2 Level AA</span>
+  </footer>
+</div>
