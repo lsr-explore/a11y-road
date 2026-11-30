@@ -6,7 +6,21 @@
     "criteria": [
       {
         "id": "1.1.1",
-        "target": "Home hero photo and provider portraits with meaningful alternatives; decorative backgrounds and images ignored by assistive technology; icon-only edit control with an accessible purpose."
+        "target": "Home hero photo and provider portraits with meaningful alternatives; decorative backgrounds and images ignored by assistive technology; icon-only edit control with an accessible purpose. The results chart has a text summary and an equivalent data table.",
+        "examples": [
+          {
+            "label": "Home hero",
+            "href": "/maple-valley-health"
+          },
+          {
+            "label": "Team portraits",
+            "href": "/maple-valley-health#team"
+          },
+          {
+            "label": "Hemoglobin chart",
+            "href": "/maple-valley-health/test-results#hemoglobin"
+          }
+        ]
       }
     ]
   },
@@ -67,7 +81,17 @@
     "criteria": [
       {
         "id": "1.3.1",
-        "target": "Heading structure, service groups, booking labels, fieldsets, required state, and form relationships."
+        "target": "Heading structure, service groups, booking labels, fieldsets, required state, and form relationships. The results table associates dates and values with labeled headers.",
+        "examples": [
+          {
+            "label": "Hemoglobin results table",
+            "href": "/maple-valley-health/test-results#hemoglobin-data"
+          },
+          {
+            "label": "Booking date field",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "1.3.2",
@@ -98,7 +122,13 @@
     "criteria": [
       {
         "id": "1.4.1",
-        "target": "Appointment availability and current navigation indicated by text, shape, or other cues in addition to color."
+        "target": "Appointment availability and current navigation indicated by text, shape, or other cues in addition to color. Chart bars have visible month and value labels.",
+        "examples": [
+          {
+            "label": "Hemoglobin chart",
+            "href": "/maple-valley-health/test-results#hemoglobin"
+          }
+        ]
       },
       {
         "id": "1.4.2",
@@ -106,7 +136,13 @@
       },
       {
         "id": "1.4.3",
-        "target": "Active appointment call-to-action and form text against their backgrounds; identify inactive-control exceptions accurately."
+        "target": "Active appointment call-to-action and form text against their backgrounds; identify inactive-control exceptions accurately.",
+        "examples": [
+          {
+            "label": "Home appointment link",
+            "href": "/maple-valley-health"
+          }
+        ]
       },
       {
         "id": "1.4.4",
@@ -152,7 +188,13 @@
       },
       {
         "id": "1.4.11",
-        "target": "Calendar boundaries, input borders, selected states, and component graphics compared with adjacent colors."
+        "target": "Calendar boundaries, input borders, selected states, and component graphics compared with adjacent colors. Compare the results chart bars and scale with their backgrounds.",
+        "examples": [
+          {
+            "label": "Hemoglobin chart",
+            "href": "/maple-valley-health/test-results#hemoglobin"
+          }
+        ]
       },
       {
         "id": "1.4.12",
@@ -271,7 +313,17 @@
       },
       {
         "id": "2.4.6",
-        "target": "Descriptive page headings and form labels in Team and Booking pages."
+        "target": "Descriptive page headings and form labels in Team and Booking pages.",
+        "examples": [
+          {
+            "label": "Home Team section",
+            "href": "/maple-valley-health#team"
+          },
+          {
+            "label": "Booking date field",
+            "href": "/book"
+          }
+        ]
       },
       {
         "id": "2.4.7",
@@ -363,7 +415,13 @@
     "criteria": [
       {
         "id": "3.1.1",
-        "target": "Correct default language on each page."
+        "target": "Correct default language on each page.",
+        "examples": [
+          {
+            "label": "Maple Valley Health home",
+            "href": "/maple-valley-health"
+          }
+        ]
       },
       {
         "id": "3.1.2",
@@ -425,11 +483,31 @@
     "criteria": [
       {
         "id": "3.3.1",
-        "target": "Invalid or missing appointment/contact field identified in text and associated with its input."
+        "target": "Invalid or missing appointment/contact field identified in text and associated with its input.",
+        "examples": [
+          {
+            "label": "Booking date field",
+            "href": "/book"
+          },
+          {
+            "label": "Booking sample contact error",
+            "href": "/book/contact-details"
+          }
+        ]
       },
       {
         "id": "3.3.2",
-        "target": "Visible labels and password/date/contact instructions presented before input is required."
+        "target": "Visible labels and password/date/contact instructions presented before input is required.",
+        "examples": [
+          {
+            "label": "Booking date field",
+            "href": "/book"
+          },
+          {
+            "label": "Booking sample contact field",
+            "href": "/book/contact-details"
+          }
+        ]
       },
       {
         "id": "3.3.3",
@@ -479,7 +557,13 @@
       },
       {
         "id": "4.1.3",
-        "target": "Booking success, validation summary, or saved-state message is announced without moving focus unnecessarily."
+        "target": "Booking success, validation summary, or saved-state message is announced without moving focus unnecessarily.",
+        "examples": [
+          {
+            "label": "Booking confirmation status",
+            "href": "/book/confirmation"
+          }
+        ]
       }
     ]
   }

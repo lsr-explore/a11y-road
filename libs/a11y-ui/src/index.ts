@@ -1,7 +1,9 @@
 export { ErrorBoundary } from './components/error-boundary';
 export * from './components/ui/badge';
+export * from './components/ui/bar-chart';
 export * from './components/ui/button';
 export * from './components/ui/collapsible';
+export * from './components/ui/data-table';
 export * from './components/ui/dropdown-menu';
 export * from './components/ui/input';
 export * from './components/ui/navigation-menu';

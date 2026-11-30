@@ -36,12 +36,13 @@ Do not describe a community icon as a definitive WCAG mapping. Use “people who
 
 ## 3. Page inventory and current milestone
 
-The Home and Booking consolidation is implemented. The visual-map, print, activity, and example requirements below describe the broader roadmap. Authentication, the mock portal, and browser-local learning notes remain deferred.
+The Home and Booking consolidation is implemented. The visual-map, print, activity, and example requirements below describe the broader roadmap. Authentication, the mock portal, timing exercises, and browser-local learning notes remain deferred.
 
 | Route / page | Purpose |
 |---|---|
 | / | A11y Road landing page. Introduce the learning lab and link to the demo and criteria map. |
 | /maple-valley-health | Healthcare home with the hero, services, read-only provider directory, contact and appointment information, and footer. Preserve provider annotations with the directory. |
+| /maple-valley-health/test-results | Fictional lab results with a labeled chart, trend summary, and equivalent data table. |
 | /book | Start a fictional booking by selecting a provider, date, and time. Keep the date validation comparison. |
 | /book/contact-details | Select a fictional sample contact and read the appointment instructions. Compare labels, keyboard focus, and error identification and announcement. |
 | /book/review | Review provider, date and time, and sample contact details. Compare repeated Edit names and focus after Cancel. |

@@ -33,6 +33,7 @@ test.describe('Demo site desktop navigation', () => {
         await expect(siteNav.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Team' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(siteNav.getByRole('link', { name: 'Test Results' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
         await expect(platformNav.getByRole('link', { name: 'Tutorial' })).toBeVisible();
         await expect(platformNav.getByRole('link', { name: 'Guide' })).toBeVisible();
@@ -90,6 +91,7 @@ test.describe('Demo site mobile navigation', () => {
         await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Team' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Test Results' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
         await expect(page.getByRole('link', { name: 'Tutorial' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Guide' })).toBeVisible();
