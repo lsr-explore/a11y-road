@@ -57,9 +57,9 @@ export const LearnerGuide = () => (
     <section className="space-y-3 rounded-xl border border-gray-300 p-5">
       <h2 className="text-xl font-semibold">Explore the criteria map</h2>
       <p>
-        Open Examples on the demo Home page to find numbered targets. Select a marker or use
-        Highlight on a card. Browse the full index to find criteria by title, number, level, or
-        guideline.
+        Open Examples on the demo Home page to see outlines and element names. Use Highlight all
+        examples to hide or show them together, or choose Highlight on an individual card. Browse
+        the full index to find criteria by title, number, level, or guideline.
       </p>
       <Link href="/criteria-map" className={linkStyle}>
         Browse the WCAG 2.2 Criteria Map

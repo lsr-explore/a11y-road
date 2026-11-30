@@ -34,34 +34,23 @@ describe('A11yNamesOverlay', () => {
     });
   });
 
-  it('shows a numbered label on the selected target while the names view is off', () => {
-    const SelectTarget = () => {
-      const { select } = useA11yNames();
-      return (
-        <button
-          type="button"
-          onClick={() => select({ id: 'hero', name: 'Hero heading', number: 1 })}
-        >
-          Highlight
-        </button>
-      );
-    };
-
-    const { getByRole } = render(
-      <Harness>
-        <SelectTarget />
+  it('highlights only the mapped example names and clears them when the list is removed', () => {
+    const ExampleView = ({ active }: { active: boolean }) => (
+      <A11yNamesProvider>
+        <A11yNamesOverlay exampleNumbers={active ? new Map([['Hero heading', 2]]) : undefined} />
         <h1 data-a11y-name="Hero heading">Your Health</h1>
         <p data-a11y-name="Hero description">Description</p>
-      </Harness>,
+      </A11yNamesProvider>
     );
 
-    act(() => getByRole('button', { name: 'Highlight' }).click());
-
+    const { getByRole, getByText, rerender } = render(<ExampleView active />);
     expect(getByRole('heading')).toHaveAttribute('data-a11y-selected');
-    const labels = document.querySelectorAll('[data-a11y-name-label]');
-    expect(labels).toHaveLength(1);
-    expect(labels[0]?.textContent).toBe('1. h1: Hero heading');
-    expect(labels[0]).toHaveAttribute('aria-hidden', 'true');
+    expect(getByText('2: Hero heading - h1')).toHaveAttribute('aria-hidden', 'true');
+    expect(getByText('Description')).not.toHaveAttribute('data-a11y-selected');
+
+    rerender(<ExampleView active={false} />);
+    expect(getByRole('heading')).not.toHaveAttribute('data-a11y-selected');
+    expect(document.querySelectorAll('[data-a11y-name-label]')).toHaveLength(0);
   });
 
   it('renders no labels when toggle is off', () => {

@@ -14,7 +14,6 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { registry } from '../../data/issues-registry';
 import { getPageByRoute } from '../../data/page-metadata';
-import { useA11yNames } from '../providers/a11y-names-provider';
 import { useSidePanel } from '../providers/side-panel-provider';
 
 const showDemoTools = process.env.NEXT_PUBLIC_SHOW_A11Y_TOOLS !== 'false';
@@ -51,23 +50,6 @@ const SidePanelToggle = () => {
           {resolved.length}
         </span>
       )}
-    </button>
-  );
-};
-
-const A11yNamesToggle = () => {
-  const { isOn, toggle } = useA11yNames();
-
-  return (
-    <button
-      onClick={toggle}
-      type="button"
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-        isOn ? 'bg-yellow-400 text-gray-900' : 'bg-yellow-50 text-yellow-800 hover:bg-yellow-100'
-      }`}
-      aria-pressed={isOn}
-    >
-      <span>{isOn ? 'Hide a11y names' : 'Show a11y names'}</span>
     </button>
   );
 };
@@ -132,7 +114,6 @@ const MobileNavLink = ({
 export const SiteHeader = () => {
   const pathname = usePathname();
   const isMobile = useIsMobile();
-  const isGuidePage = pathname.startsWith('/maple-valley-health/getting-started');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
@@ -154,7 +135,6 @@ export const SiteHeader = () => {
   const page = getPageByRoute(pathname);
   const showIssuesToggle =
     showDemoTools && !!page && registry.getResolvedByPage(page.id).length > 0;
-  const showA11yNamesToggle = showDemoTools && !isGuidePage;
 
   if (isMobile) {
     return (
@@ -164,7 +144,6 @@ export const SiteHeader = () => {
             A11y Road
           </Link>
           <div className="flex items-center gap-2">
-            {showA11yNamesToggle && <A11yNamesToggle />}
             {showIssuesToggle && <SidePanelToggle />}
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
@@ -249,7 +228,6 @@ export const SiteHeader = () => {
                 ))}
               </ul>
             </nav>
-            {showA11yNamesToggle && <A11yNamesToggle />}
             {showIssuesToggle && <SidePanelToggle />}
           </div>
         </div>

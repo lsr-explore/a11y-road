@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { A11yDemo } from '../a11y-demo';
-import { AnnotationMarker } from '../side-panel/annotation-marker';
 
 export const CtaSection = () => {
   return (
@@ -37,7 +36,6 @@ export const CtaSection = () => {
               </Link>
             }
           />
-          <AnnotationMarker instanceId="landing-cta-contrast" />
         </div>
       </div>
     </section>

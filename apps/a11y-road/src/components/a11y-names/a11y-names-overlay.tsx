@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { type AnnotationSelection, useA11yNames } from '../providers/a11y-names-provider';
+import { formatExampleTitle, useA11yNames } from '../providers/a11y-names-provider';
 
 const LABEL_MARKER = 'data-a11y-name-label';
 const ABSOLUTE_MARKER = 'data-a11y-label-absolute';
@@ -64,19 +64,21 @@ const positionLabel = (label: HTMLElement, element: Element) => {
 
 const SELECTED_ATTR = 'data-a11y-selected';
 
-const syncLabels = (showAll: boolean, selected: AnnotationSelection | null) => {
+const syncLabels = (showAll: boolean, exampleNumbers?: ReadonlyMap<string, number>) => {
   const tagged = document.querySelectorAll<HTMLElement>(`[${TAG_ATTR}]`);
   const orphaned = new Set<Element>(document.querySelectorAll(`[${LABEL_MARKER}]`));
 
   tagged.forEach((element) => {
     const name = element.getAttribute(TAG_ATTR);
-    const isSelected = selected !== null && name === selected.name;
-    element.toggleAttribute(SELECTED_ATTR, isSelected);
-    if (!name || (!showAll && !isSelected)) return;
+    if (!name) return;
+    const number = exampleNumbers?.get(name);
+    element.toggleAttribute(SELECTED_ATTR, number !== undefined);
+    if (!showAll && number === undefined) return;
 
-    const expectedText = isSelected
-      ? `${selected.number}. ${formatLabel(element)}`
-      : formatLabel(element);
+    const expectedText =
+      number === undefined
+        ? formatLabel(element)
+        : formatExampleTitle(number, name, element.tagName.toLowerCase());
     const next = element.nextElementSibling;
     let label: HTMLElement;
 
@@ -122,14 +124,18 @@ const mutationsAreSelfTriggered = (mutations: MutationRecord[]): boolean =>
     return (mutation.type === 'childList' && addedAreLabels && removedAreLabels) || targetIsLabel;
   });
 
-export const A11yNamesOverlay = () => {
-  const { isOn, selected } = useA11yNames();
+export const A11yNamesOverlay = ({
+  exampleNumbers,
+}: {
+  exampleNumbers?: ReadonlyMap<string, number>;
+}) => {
+  const { isOn } = useA11yNames();
 
   useEffect(() => {
-    if (!isOn && !selected) return;
+    if (!isOn && !exampleNumbers?.size) return;
 
     document.documentElement.classList.toggle(ACTIVE_CLASS, isOn);
-    syncLabels(isOn, selected);
+    syncLabels(isOn, exampleNumbers);
 
     let scheduled = false;
     let disposed = false;
@@ -138,7 +144,7 @@ export const A11yNamesOverlay = () => {
       scheduled = true;
       queueMicrotask(() => {
         scheduled = false;
-        if (!disposed) syncLabels(isOn, selected);
+        if (!disposed) syncLabels(isOn, exampleNumbers);
       });
     };
 
@@ -167,7 +173,7 @@ export const A11yNamesOverlay = () => {
         element.removeAttribute(SELECTED_ATTR);
       });
     };
-  }, [isOn, selected]);
+  }, [isOn, exampleNumbers]);
 
   return null;
 };
