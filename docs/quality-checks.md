@@ -10,6 +10,7 @@ summarizes any failures and exits with status 1 if a check failed.
 | `pnpm stylelint` | CSS in apps and libraries |
 | `pnpm markdownlint` | Markdown in docs and MDX in apps and libraries |
 | `pnpm typecheck` | TypeScript checks across Nx projects |
+| `pnpm circular` | Import resolution and workspace package boundaries |
 | `pnpm knip` | Unused code and dependencies within the configured scope |
 | `pnpm test:all:coverage` | Vitest suites for the app and a11y-kit, with coverage |
 
@@ -18,9 +19,8 @@ coverage. Reports are written to `coverage/apps/a11y-road/` and
 `coverage/libs/a11y-kit/`.
 
 GitHub Actions runs the formatting, lint, type and Knip checks, builds the
-application and uploads coverage from both unit-test suites. CI installs
+application, checks dependency rules and the bundle budget, and uploads coverage from both unit-test suites. CI installs
 dependencies with `pnpm install --frozen-lockfile`.
 
 Playwright end-to-end tests are deferred in CI while the product flows are
-being finalized. Use `pnpm circular` for dependency analysis and `pnpm size`
-for the production bundle budget.
+being finalized. Use `pnpm size` to build and check the production bundle budget locally.

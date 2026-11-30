@@ -53,6 +53,9 @@ jobs:
       - name: Knip (unused exports/deps)
         run: pnpm knip
 
+      - name: Dependency rules
+        run: pnpm circular
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -76,6 +79,9 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Verify bundle size
+        run: pnpm exec size-limit
 
   test:
     name: Unit Tests

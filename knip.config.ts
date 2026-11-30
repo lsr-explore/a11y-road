@@ -48,8 +48,6 @@ const config: KnipConfig = {
     // Nx plugins used implicitly via nx.json
     '@nx/*',
     '@swc/*',
-    // pino-pretty is loaded at runtime via pino transport config
-    'pino-pretty',
   ],
 };
 
