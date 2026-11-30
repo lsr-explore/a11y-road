@@ -1,110 +1,101 @@
 'use client';
 
-import type { ResolvedInstance } from '@a11y-road/a11y-kit';
 import {
   highlightElementByRef,
-  testingMethodLabels,
+  type ResolvedInstance,
   useElementRegistry,
 } from '@a11y-road/a11y-kit';
-import { useState } from 'react';
+import { useA11yMode } from '../providers/a11y-mode-provider';
+import { useA11yNames } from '../providers/a11y-names-provider';
 
-const levelColors: Record<string, string> = {
-  A: 'bg-blue-100 text-blue-800',
-  AA: 'bg-purple-100 text-purple-800',
-  AAA: 'bg-orange-100 text-orange-800',
+const elementTags: Record<string, string> = {
+  'landing-hero-img-alt': 'img',
+  'landing-cta-contrast': 'a',
+  'landing-page-language': 'html',
+  'contact-focus-indicator': 'input',
+  'booking-date-error': 'input',
+  'booking-confirmation-status': 'p',
+  'accessibility-video-title': 'iframe',
 };
 
-export const IssueCard = ({ resolved }: { resolved: ResolvedInstance }) => {
-  const [expanded, setExpanded] = useState(false);
+export const IssueCard = ({ resolved, number }: { resolved: ResolvedInstance; number: number }) => {
   const { instance, definition } = resolved;
+  const { isAccessible } = useA11yMode();
   const { getElement } = useElementRegistry();
+  const { selected, select } = useA11yNames();
+  const active = selected?.id === instance.id;
+  const tag = elementTags[instance.id];
 
   const handleHighlight = () => {
-    const registered = getElement(instance.id);
-    if (registered) {
-      highlightElementByRef(registered.ref);
+    const target = Array.from(document.querySelectorAll('[data-a11y-name]')).find(
+      (element) => element.getAttribute('data-a11y-name') === instance.label,
+    );
+    select({ id: instance.id, name: instance.label, number });
+    if (target) {
+      target.scrollIntoView({ block: 'center' });
+      return;
     }
+    const registered = getElement(instance.id);
+    if (registered) highlightElementByRef(registered.ref);
   };
 
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden">
-      <button
-        onClick={() => setExpanded(!expanded)}
-        type="button"
-        className="w-full px-4 py-3 text-left flex items-center justify-between bg-white hover:bg-gray-50 transition-colors"
-        aria-expanded={expanded}
-      >
-        <span className="font-medium text-sm text-gray-900">{definition.title}</span>
-        <svg
-          className={`w-4 h-4 text-gray-500 transition-transform ${expanded ? 'rotate-180' : ''}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      {expanded && (
-        <div className="px-4 py-3 border-t border-gray-100 bg-gray-50 space-y-3">
-          <p className="text-sm text-gray-700">{instance.description}</p>
-          <p className="text-xs text-gray-500 italic">{definition.description}</p>
-
-          <div className="flex flex-wrap gap-1">
-            {definition.wcagCriteria.map((criterion) => (
-              <span
-                key={criterion.id}
-                className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${levelColors[criterion.level] || ''}`}
-              >
-                {criterion.id} ({criterion.level})
+    <article
+      id={instance.id}
+      className={`scroll-mt-32 rounded-xl border p-4 space-y-3 ${active ? 'border-teal-700 bg-teal-50' : 'border-gray-300 bg-white'}`}
+    >
+      <h3 className="flex items-start gap-2 font-semibold">
+        <span className="rounded-full bg-teal-700 px-2 text-white">{number}</span>
+        <span>
+          {definition.wcagCriteria.map((criterion) => (
+            <span key={criterion.id} className="block">
+              {criterion.id} {criterion.title}{' '}
+              <span className="rounded bg-indigo-100 px-1.5 text-sm text-indigo-900">
+                {criterion.level}
               </span>
-            ))}
-          </div>
-
-          <div>
-            <p className="text-xs font-medium text-gray-500 mb-1">Impacted Users</p>
-            <div className="flex flex-wrap gap-1">
-              {definition.impactedUsers.map((user) => (
-                <span
-                  key={user}
-                  className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-red-50 text-red-700"
-                >
-                  {user}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex flex-wrap gap-1">
-              {definition.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-gray-200 text-gray-700"
-                >
-                  {tag}
-                </span>
-              ))}
-              {definition.testingMethods.map((method) => (
-                <span
-                  key={method}
-                  className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-teal-100 text-teal-800"
-                >
-                  {testingMethodLabels[method].label}
-                </span>
-              ))}
-            </div>
-
-            <button
-              onClick={handleHighlight}
-              type="button"
-              className="text-xs font-medium text-teal-700 hover:text-teal-900 underline"
-            >
-              Highlight
-            </button>
-          </div>
-        </div>
+            </span>
+          ))}
+        </span>
+      </h3>
+      <p className="text-sm font-semibold text-teal-800">
+        {tag && (
+          <>
+            <code>{tag}</code>
+            {' · '}
+          </>
+        )}
+        {instance.label}
+      </p>
+      <p className="text-sm text-gray-700">
+        {instance.id === 'landing-page-language'
+          ? 'The document identifies its default language with the lang attribute.'
+          : isAccessible
+            ? (instance.solutionDescription ?? definition.description)
+            : instance.description}
+      </p>
+      <div>
+        <p className="text-sm font-medium">People who may benefit</p>
+        <ul className="mt-1 flex flex-wrap gap-1">
+          {definition.impactedUsers.map((user) => (
+            <li key={user} className="rounded-full bg-teal-100 px-2 py-1 text-xs text-teal-900">
+              {user}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {instance.id === 'landing-page-language' ? (
+        <p className="text-sm">Inspect the language attribute on the document’s root element.</p>
+      ) : (
+        <button
+          type="button"
+          aria-label={`Highlight ${instance.label}`}
+          aria-pressed={active}
+          onClick={handleHighlight}
+          className="min-h-8 text-sm font-semibold text-teal-800 underline"
+        >
+          Highlight
+        </button>
       )}
-    </div>
+    </article>
   );
 };

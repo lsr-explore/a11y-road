@@ -4,11 +4,11 @@ import { ServicesOverview } from '@/components/landing/services-overview';
 
 const LandingPage = () => {
   return (
-    <main>
+    <>
       <HeroSection />
       <ServicesOverview />
       <CtaSection />
-    </main>
+    </>
   );
 };
 export default LandingPage;

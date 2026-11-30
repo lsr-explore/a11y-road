@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { A11yDemo } from '../a11y-demo';
+import { AnnotationMarker } from '../side-panel/annotation-marker';
 
 export const HeroSection = () => {
   return (
@@ -19,7 +20,7 @@ export const HeroSection = () => {
             wellness services for patients of all ages.
           </p>
         </div>
-        <div className="flex-1 flex justify-center">
+        <div className="relative flex-1 flex justify-center">
           <A11yDemo
             instanceId="landing-hero-img-alt"
             label="Hero image"
@@ -44,6 +45,7 @@ export const HeroSection = () => {
               />
             }
           />
+          <AnnotationMarker instanceId="landing-hero-img-alt" />
         </div>
       </div>
     </section>
