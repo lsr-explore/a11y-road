@@ -4,13 +4,13 @@ import { expect, test } from '@playwright/test';
 test('landing page has no critical a11y violations when accessible mode is on', async ({
   page,
 }) => {
-  await page.goto('/');
-
-  // Enable accessible mode
-  await page.evaluate(() => {
-    sessionStorage.setItem('a11y-kit-mode', 'true');
-  });
-  await page.reload();
+  await page.addInitScript(() => sessionStorage.setItem('a11y-kit-mode', 'true'));
+  await page.goto('/maple-valley-health');
+  await expect(page.getByRole('switch', { name: /Accessibility mode/ })).toBeChecked();
+  await expect(page.locator('[data-a11y-name="Book appointment button"]')).toHaveCSS(
+    'color',
+    'rgb(255, 255, 255)',
+  );
 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -19,16 +19,14 @@ test('landing page has no critical a11y violations when accessible mode is on', 
   expect(results.violations).toEqual([]);
 });
 
-test('contact page has no critical a11y violations when accessible mode is on', async ({
+test('booking contact step has no critical a11y violations when accessible mode is on', async ({
   page,
 }) => {
-  await page.goto('/contact');
-
-  // Enable accessible mode
-  await page.evaluate(() => {
-    sessionStorage.setItem('a11y-kit-mode', 'true');
-  });
-  await page.reload();
+  await page.addInitScript(() => sessionStorage.setItem('a11y-kit-mode', 'true'));
+  await page.goto('/book');
+  await page.locator('input[type=date]').fill('2026-12-15');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Contact and instructions' })).toBeVisible();
 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -38,13 +36,9 @@ test('contact page has no critical a11y violations when accessible mode is on', 
 });
 
 test('landing page has a11y violations when accessible mode is off', async ({ page }) => {
-  await page.goto('/');
-
-  // Ensure accessible mode is off
-  await page.evaluate(() => {
-    sessionStorage.setItem('a11y-kit-mode', 'false');
-  });
-  await page.reload();
+  await page.addInitScript(() => sessionStorage.setItem('a11y-kit-mode', 'false'));
+  await page.goto('/maple-valley-health');
+  await expect(page.getByRole('switch', { name: /Accessibility mode/ })).not.toBeChecked();
 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

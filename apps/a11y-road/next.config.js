@@ -21,6 +21,7 @@ const cspHeader = `
   object-src 'none';
   base-uri 'self';
   form-action 'self';
+  frame-src https://www.youtube-nocookie.com;
   frame-ancestors 'none';
   ${isDev ? '' : 'upgrade-insecure-requests;'}
 `
@@ -71,6 +72,20 @@ const nextConfig = {
         hostname: 'images.unsplash.com',
       },
     ],
+  },
+  async redirects() {
+    return [
+      ...['/team/:path*', '/maple-valley-health/team/:path*'].map((source) => ({
+        source,
+        destination: '/maple-valley-health#team',
+        permanent: true,
+      })),
+      ...['/contact', '/maple-valley-health/contact'].map((source) => ({
+        source,
+        destination: '/maple-valley-health#contact',
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     return [

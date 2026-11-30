@@ -4,11 +4,13 @@ const desktopSizes = {
   desktop: { width: 1280, height: 800 },
   'small-desktop': { width: 1024, height: 768 },
   'ipad-landscape': { width: 1024, height: 768 },
+  'ipad-portrait': { width: 768, height: 1024 },
+  'wide-mobile-landscape': { width: 844, height: 390 },
 } as const;
 
 const mobileSizes = {
-  'ipad-portrait': { width: 768, height: 1024 },
-  'mobile-landscape': { width: 844, height: 390 },
+  'below-tablet-breakpoint': { width: 767, height: 1024 },
+  'mobile-landscape': { width: 740, height: 390 },
   'mobile-portrait': { width: 390, height: 844 },
 } as const;
 
@@ -30,8 +32,18 @@ test.describe('Demo site desktop navigation', () => {
 
         await expect(siteNav.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Team' })).toBeVisible();
-        await expect(siteNav.getByRole('link', { name: 'Contact' })).toBeVisible();
+        await expect(siteNav.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(siteNav.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
         await expect(platformNav.getByRole('link', { name: 'Tutorial' })).toBeVisible();
+        await expect(platformNav.getByRole('link', { name: 'Guide' })).toBeVisible();
+        await expect(platformNav.getByRole('link', { name: 'Criteria Map' })).toBeVisible();
+        const about = page.getByRole('banner').getByRole('link', { name: 'About', exact: true });
+        await expect(about).toHaveAttribute('href', '/about');
+        await page.getByRole('button', { name: 'Open WCAG examples' }).focus();
+        await page.keyboard.press('Tab');
+        await expect(about).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect(page.getByRole('heading', { name: /Codex by OpenAI/ })).toBeVisible();
       });
 
       test('A11y Road link points to hub', async ({ page }) => {
@@ -47,7 +59,9 @@ test.describe('Demo site desktop navigation', () => {
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
         await expect(page.getByText('Demo Site for Accessibility Learning')).toBeVisible();
-        await expect(page.getByText('About this project')).toBeVisible();
+        const footer = page.getByRole('contentinfo');
+        await expect(footer.getByRole('link', { name: /About/ })).toHaveCount(0);
+        await expect(footer.getByText('Built by Laurie with', { exact: false })).toHaveCount(0);
       });
     });
   }
@@ -64,6 +78,10 @@ test.describe('Demo site mobile navigation', () => {
       test('hamburger opens sheet with all nav links', async ({ page }) => {
         await page.goto('/maple-valley-health');
 
+        const about = page.getByRole('banner').getByRole('link', { name: 'About', exact: true });
+        await expect(about).toBeVisible();
+        await expect(about).toHaveAttribute('href', '/about');
+
         const menuButton = page.getByLabel('Open navigation menu');
         await expect(menuButton).toBeVisible();
         await menuButton.click();
@@ -71,8 +89,11 @@ test.describe('Demo site mobile navigation', () => {
         await expect(page.getByText('Maple Valley Health', { exact: false }).first()).toBeVisible();
         await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Team' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Contact' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
         await expect(page.getByRole('link', { name: 'Tutorial' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Guide' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Criteria Map' })).toBeVisible();
       });
 
       test('A11y Road link points to hub', async ({ page }) => {
@@ -88,7 +109,9 @@ test.describe('Demo site mobile navigation', () => {
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
         await expect(page.getByText('Demo Site for Accessibility Learning')).toBeVisible();
-        await expect(page.getByText('About this project')).toBeVisible();
+        const footer = page.getByRole('contentinfo');
+        await expect(footer.getByRole('link', { name: /About/ })).toHaveCount(0);
+        await expect(footer.getByText('Built by Laurie with', { exact: false })).toHaveCount(0);
       });
     });
   }
@@ -116,7 +139,7 @@ test.describe('Demo site mobile navigation', () => {
       await menuButton.click();
 
       await page.getByRole('link', { name: 'Team' }).click();
-      await expect(page).toHaveURL(/\/maple-valley-health\/team/);
+      await expect(page).toHaveURL(/\/maple-valley-health#team/);
     });
   });
 });

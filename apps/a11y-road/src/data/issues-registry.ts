@@ -1,5 +1,6 @@
 import type { A11yIssueDefinition, A11yIssueInstance } from '@a11y-road/a11y-kit';
 import { A11yRegistry } from '@a11y-road/a11y-kit';
+import { contactExamples, reviewExamples } from './booking-examples';
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
@@ -66,19 +67,6 @@ export const issueDefinitions: A11yIssueDefinition[] = [
     testingMethods: ['semi-automated', 'screen-reader'],
   },
   {
-    id: 'non-semantic-dialog',
-    title: 'Non-semantic dialog',
-    description:
-      'Dialogs must use the native <dialog> element or have role="dialog" with proper ARIA attributes. A plain <div> overlay has no semantic meaning, traps no focus, and cannot be dismissed with the Escape key.',
-    wcagCriteria: [
-      { id: '4.1.2', title: 'Name, Role, Value', level: 'A' },
-      { id: '2.4.3', title: 'Focus Order', level: 'A' },
-    ],
-    impactedUsers: ['Screen reader users', 'Keyboard users'],
-    tags: ['dialog', 'focus'],
-    testingMethods: ['keyboard', 'screen-reader'],
-  },
-  {
     id: 'inaccessible-notification',
     title: 'Inaccessible status notification',
     description:
@@ -89,17 +77,23 @@ export const issueDefinitions: A11yIssueDefinition[] = [
     testingMethods: ['screen-reader'],
   },
   {
-    id: 'non-interactive-delete',
-    title: 'Non-interactive delete control',
+    id: 'repeated-edit-names',
+    title: 'Repeated Edit link names',
+    description: 'Each review link has a name that identifies the section it edits.',
+    wcagCriteria: [{ id: '2.4.9', title: 'Link Purpose (Link Only)', level: 'AAA' }],
+    impactedUsers: ['Screen reader users'],
+    tags: ['links', 'names'],
+    testingMethods: ['screen-reader'],
+  },
+  {
+    id: 'cancel-return-focus',
+    title: 'Return focus after Cancel',
     description:
-      'Interactive controls must use semantic elements like <button>. A <div> with an onClick handler has no role, no keyboard access, and no accessible name. Screen reader users and keyboard users cannot activate it.',
-    wcagCriteria: [
-      { id: '4.1.2', title: 'Name, Role, Value', level: 'A' },
-      { id: '2.1.1', title: 'Keyboard', level: 'A' },
-    ],
-    impactedUsers: ['Screen reader users', 'Keyboard users', 'Users with motor disabilities'],
-    tags: ['buttons', 'keyboard'],
-    testingMethods: ['automated', 'keyboard'],
+      'Restoring focus to the initiating control lets keyboard users resume where they left off.',
+    wcagCriteria: [{ id: '2.4.3', title: 'Focus Order', level: 'A' }],
+    impactedUsers: ['Keyboard users', 'Screen reader users'],
+    tags: ['keyboard', 'focus'],
+    testingMethods: ['keyboard', 'screen-reader'],
   },
   {
     id: 'descriptive-frame-title',
@@ -142,61 +136,31 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'contact-form-labels',
     issueId: 'missing-form-labels',
-    pageId: 'contact',
-    label: 'Name field group',
+    pageId: 'booking-contact',
+    label: contactExamples.label,
     description:
-      'The contact form inputs rely on placeholder text only — no <label> elements are present.',
-    solutionDescription: 'Add visible <label> elements associated with each input via htmlFor/id.',
+      'The sample contact selector has no associated label. Inspect its accessible name.',
+    solutionDescription:
+      'The visible label stays in place after selection and provides the accessible name.',
   },
   {
     id: 'contact-focus-indicator',
     issueId: 'missing-focus-indicator',
-    pageId: 'contact',
-    label: 'Name input',
-    description:
-      'Contact form inputs have outline: none applied via CSS, removing all visible focus indication.',
+    pageId: 'booking-contact',
+    label: contactExamples.focus,
+    description: 'Tab to the sample contact selector. Its focus outline is suppressed.',
     solutionDescription:
-      'Remove outline: none and ensure a visible focus indicator is present on all interactive elements.',
+      'Tab to the sample contact selector and look for its visible focus outline.',
   },
   {
     id: 'contact-error-announcement',
     issueId: 'errors-not-announced',
-    pageId: 'contact',
-    label: 'Name error message',
+    pageId: 'booking-contact',
+    label: contactExamples.error,
     description:
-      'Contact form error messages appear visually but lack role="alert" and aria-describedby, so screen readers do not announce them.',
+      'Choose “Choose a sample contact” and activate Continue. The written error appears without a live announcement or a programmatic association with the selector.',
     solutionDescription:
-      'Add role="alert" to error message containers and aria-describedby on the associated inputs.',
-  },
-  {
-    id: 'team-delete-dialog',
-    issueId: 'non-semantic-dialog',
-    pageId: 'team',
-    label: 'Delete confirmation dialog',
-    description:
-      'The delete confirmation dialog is a plain <div> overlay with no semantic role, no focus management, and no keyboard support.',
-    solutionDescription:
-      'Replace the <div> overlay with a native <dialog> element with proper focus management and Escape key dismissal.',
-  },
-  {
-    id: 'team-notification',
-    issueId: 'inaccessible-notification',
-    pageId: 'team',
-    label: 'Team notification',
-    description:
-      'Success notifications use window.alert() for additions, an auto-dismiss toast without ARIA for edits, and no notification at all for deletions.',
-    solutionDescription:
-      'Use a live region with role="status" for all success notifications instead of window.alert() or unsemantic toasts.',
-  },
-  {
-    id: 'team-delete-button',
-    issueId: 'non-interactive-delete',
-    pageId: 'team',
-    label: 'Delete member button',
-    description:
-      'The delete button on team cards is a <div> with onClick — it has no role, no accessible name, no focus indicator, and cannot be activated via keyboard.',
-    solutionDescription:
-      'Replace the <div> with a <button> element with an accessible name like "Delete [member name]".',
+      'Choose “Choose a sample contact” and activate Continue. Listen for the alert, then return to the selector to hear its invalid state and associated error.',
   },
   {
     id: 'booking-date-error',
@@ -207,6 +171,26 @@ const issueInstances: A11yIssueInstance[] = [
       'Choose Continue with the date blank. The message appears, but the field does not expose its invalid state or reference the error.',
     solutionDescription:
       'Choose Continue with the date blank. The date field exposes its invalid state and references the written error. The error is also announced.',
+  },
+  {
+    id: 'booking-edit-names',
+    issueId: 'repeated-edit-names',
+    pageId: 'booking-review',
+    label: reviewExamples.names,
+    description:
+      'Open your screen reader’s links list on the review page. All three links are named “Edit”.',
+    solutionDescription:
+      'Open your screen reader’s links list on the review page. Look for “Edit provider”, “Edit date and time”, and “Edit contact details”.',
+  },
+  {
+    id: 'booking-cancel-focus',
+    issueId: 'cancel-return-focus',
+    pageId: 'booking-review',
+    label: reviewExamples.focus,
+    description:
+      'Tab to each Edit link, press Enter, change a value, then activate Cancel. Focus lands on the review heading. The original values are preserved.',
+    solutionDescription:
+      'Tab to each Edit link, press Enter, change a value, then activate Cancel. Check that focus returns to the same Edit link and that the original values are preserved.',
   },
   {
     id: 'booking-confirmation-status',
