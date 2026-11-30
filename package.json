@@ -28,7 +28,7 @@
     "stylelint:fix": "stylelint \"apps/**/*.css\" \"libs/**/*.css\" --fix",
     "markdownlint": "markdownlint-cli2 'apps/**/*.mdx' 'libs/**/*.mdx' 'docs/**/*.md'",
     "markdownlint:fix": "markdownlint-cli2 --fix 'apps/**/*.mdx' 'libs/**/*.mdx' 'docs/**/*.md'",
-    "check:all": "pnpm format:check;  pnpm lint; pnpm stylelint; pnpm markdownlint; pnpm typecheck; pnpm knip; pnpm test:all:coverage ",
+    "check:all": "sh scripts/check-all.sh",
     "------------------- testing -------------------": "noop",
     "test:all": "vitest run --config apps/a11y-road/vitest.config.ts && vitest run --config libs/a11y-kit/vitest.config.ts",
     "test:all:coverage": "vitest run --coverage --config apps/a11y-road/vitest.config.ts && vitest run --coverage --config libs/a11y-kit/vitest.config.ts",
