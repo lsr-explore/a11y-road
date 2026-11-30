@@ -130,6 +130,7 @@ export const SiteHeader = () => {
     { href: '/maple-valley-health', label: 'Home' },
     { href: '/maple-valley-health#team', label: 'Team' },
     { href: '/book', label: 'Book an Appointment' },
+    { href: '/maple-valley-health/test-results', label: 'Test Results' },
     { href: '/accessibility', label: 'Accessibility' },
   ];
 

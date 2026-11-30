@@ -3,14 +3,6 @@ import { notFound } from 'next/navigation';
 import maps from '@/data/criterion-maps.json';
 import criteria from '@/data/wcag-criteria.json';
 
-const liveExamples: Record<string, string> = {
-  '1.1.1': '/maple-valley-health',
-  '1.4.3': '/maple-valley-health',
-  '3.1.1': '/maple-valley-health',
-  '3.3.1': '/book',
-  '3.3.2': '/book',
-};
-
 export const generateStaticParams = () => maps.map(({ id }) => ({ 'map-id': id }));
 
 export const generateMetadata = async ({ params }: { params: Promise<{ 'map-id': string }> }) => {
@@ -73,14 +65,15 @@ export default async function CriterionGroupPage({
                 <span className="text-base">· {criterion.level}</span>
               </h2>
               <p>{entry.target}</p>
-              {liveExamples[entry.id] && (
+              {entry.examples?.map(({ href, label }) => (
                 <Link
-                  href={liveExamples[entry.id]}
+                  key={href}
+                  href={href}
                   className="block text-teal-800 dark:text-teal-200 underline"
                 >
-                  Open the Maple Valley Health example
+                  {label}
                 </Link>
-              )}
+              ))}
               <a
                 href={`https://www.w3.org/WAI/WCAG22/quickref/?showtechniques=${criterion.id}`}
                 className="text-teal-800 dark:text-teal-200 underline"
