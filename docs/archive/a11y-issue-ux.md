@@ -4,7 +4,7 @@
 
 This feature adds a user-facing experience for practicing accessibility evaluations on the Maple Valley Health demo site. Users can log findings, associate them with WCAG criteria, and receive feedback on their evaluation.
 
-See `docs/a11y-workflow.md` for the data model (issue definitions, instances, registry) and `docs/a11y-userflow.md` for role-based user flows.
+See `docs/a11y-workflow.md` for the data model (issue definitions, instances, registry) and `docs/archive/a11y-userflow.md` for role-based user flows.
 
 ## Goals
 
@@ -33,7 +33,7 @@ See `docs/a11y-workflow.md` for the data model (issue definitions, instances, re
 - [x] Issue sets model (curated subsets of definitions and instances)
 - [x] Login page with demo credentials display and show/hide passwords
 
-### Pending changes (see `docs/a11y-observations.md`)
+### Pending changes (see `docs/archive/a11y-observations.md`)
 
 - [ ] Rename admin routes from `/admin` to `/editor`
 - [ ] Rename dashboard to "Accessibility Issues Dashboard"
@@ -177,7 +177,7 @@ AI-assisted solution matching will be added later to reduce the manual review bu
 
 ## Issue Sets ✅ Implemented (with pending changes)
 
-Issue sets are curated subsets used for evaluations. Currently implemented with both `definitionIds` and `instanceIds`, but will be simplified to instances only (see `docs/a11y-observations.md`).
+Issue sets are curated subsets used for evaluations. Currently implemented with both `definitionIds` and `instanceIds`, but will be simplified to instances only (see `docs/archive/a11y-observations.md`).
 
 ### Use cases
 
@@ -238,7 +238,7 @@ Currently implemented as a right-side panel (replaces the side panel for testers
 ## Related Docs
 
 - `docs/a11y-workflow.md` — data model, registry helpers, side panel and summary page, auth system
-- `docs/a11y-userflow.md` — role-based user flows, demo accounts, UI visibility matrix
-- `docs/a11y-observations.md` — backlog of UI/UX refinements with checkboxes
+- `docs/archive/a11y-userflow.md` — role-based user flows, demo accounts, UI visibility matrix
+- `docs/archive/a11y-observations.md` — backlog of UI/UX refinements with checkboxes
 - `docs/a11y-issue-ux.md` (docs root) — evaluation review workflow and AI matching notes
 - `docs/features/ai-tutorial-assistant.md` — the AI assistant could help users during evaluations

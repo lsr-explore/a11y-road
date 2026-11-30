@@ -1,0 +1,30 @@
+# Quality Checks
+
+Run `pnpm check:all` from the repository root. It runs every check below,
+summarizes any failures and exits with status 1 if a check failed.
+
+| Command | What it checks |
+| ------- | -------------- |
+| `pnpm format:check` | Formatting with Oxfmt |
+| `pnpm lint` | Source linting with Oxlint, including JSX accessibility rules |
+| `pnpm stylelint` | CSS in apps and libraries |
+| `pnpm markdownlint` | Markdown in docs and MDX in apps and libraries |
+| `pnpm typecheck` | TypeScript checks across Nx projects |
+| `pnpm circular` | Import resolution and workspace package boundaries |
+| `pnpm knip` | Unused code and dependencies within the configured scope |
+| `pnpm test:all:coverage` | Vitest suites for the app and a11y-kit, with coverage |
+
+`pnpm test` runs the app suite. `pnpm test:all` runs both suites without
+coverage. Reports are written to `coverage/apps/a11y-road/` and
+`coverage/libs/a11y-kit/`.
+
+The pre-commit hook runs formatting, lint, and full workspace typechecking.
+Run `pnpm check:all` before opening a PR to include unit tests and the other
+local checks.
+
+GitHub Actions runs the formatting, lint, type and Knip checks, builds the
+application, checks dependency rules and the bundle budget, and uploads coverage from both unit-test suites. CI installs
+dependencies with `pnpm install --frozen-lockfile`.
+
+Playwright end-to-end tests are deferred in CI while the product flows are
+being finalized. Use `pnpm size` to build and check the production bundle budget locally.

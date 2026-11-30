@@ -29,7 +29,7 @@ interface CriterionText {
   notes?: { handle: string; text: string }[];
 }
 
-// Excerpts from the WCAG 2.2 snapshot in docs/accessibility-first-ai-guidelines.
+// Excerpts from the W3C snapshot in src/data/sources/wcag2-2.json.
 const textById: Record<string, CriterionText> = criterionTexts;
 const criteriaById = new Map(criteria.map((criterion) => [criterion.id, criterion]));
 

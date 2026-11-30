@@ -1,138 +1,58 @@
 # A11y Road
 
-An accessibility workflow tutorial built with Next.js, Nx, and MDX. The tutorial walks through building accessibility into every stage of a product team's workflow — from user research through monitoring and feedback.
+A11y Road teaches accessibility across a product team’s workflow, from user research through monitoring. The Maple Valley Health demo lets learners compare accessible and intentionally broken implementations, then explore the related Web Content Accessibility Guidelines (WCAG) 2.2 criteria.
 
-## Prerequisites
+- [Accessibility workflow tutorial](https://a11y-road.vercel.app/tutorial)
+- [Maple Valley Health demo guide](https://a11y-road.vercel.app/maple-valley-health/getting-started)
+- [WCAG 2.2 criteria map](https://a11y-road.vercel.app/criteria-map)
 
-- **Node.js** 24.18.0 (pinned in `.nvmrc`)
-- **pnpm** (package manager)
+## Run locally
 
-### Optional global tools
-
-These are not required for development but are used by specific scripts.
-
-#### Pandoc (PDF export)
-
-[Pandoc](https://pandoc.org/) converts the tutorial MDX pages into a single PDF. It requires a LaTeX engine (`xelatex`), which is included with BasicTeX.
-
-**macOS (Homebrew):**
+Use the Node.js version in [.nvmrc](.nvmrc) and install pnpm 9. From the repository root, install dependencies and start the development server.
 
 ```sh
-brew install pandoc
-brew install --cask basictex
-```
-
-After installing BasicTeX, open a new terminal and run:
-
-```sh
-sudo tlmgr update --self
-sudo tlmgr install fancyhdr
-```
-
-The `fancyhdr` package is used by the PDF header template.
-
-**Verify installation:**
-
-```sh
-pandoc --version
-xelatex --version
-```
-
-## Getting Started
-
-### Local
-
-Use `nvm install` to install the pinned version and `nvm use` to select it in an existing shell.
-
-```sh
+nvm install
 nvm use
-cp apps/a11y-road/.env.example apps/a11y-road/.env
-# Edit .env — at minimum set COOKIE_SECRET (e.g. output of `openssl rand -hex 32`)
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The dev server runs at `http://localhost:3000` (or the next available port).
+Open [the local site](http://localhost:3000) or use the URL printed by the development server. The default configuration shows the demo tools. To customize the app, use [the environment example](apps/a11y-road/.env.example) as a reference for `apps/a11y-road/.env.local`.
 
-### Docker
-
-A development container is available for local development with hot reload.
+To run the development server in Docker with hot reload, use the repository’s Compose configuration.
 
 ```sh
-cp apps/a11y-road/.env.example apps/a11y-road/.env
-# Edit .env — at minimum set COOKIE_SECRET
 docker compose -f docker-compose.dev.yml up --build
 ```
 
-The container volume-mounts the project directory so file changes are reflected immediately. The container runs as a non-root user (`appuser`).
+## Build and check changes
 
-### Environment Variables
+| Command | Purpose |
+| --- | --- |
+| `pnpm check:all` | Run all local quality checks and report failures at the end |
+| `pnpm test:all` | Run the app and a11y-kit unit tests |
+| `pnpm build` | Build the site and generate the Pagefind search index |
+| `pnpm size` | Build the site and check the bundle budget |
+| `pnpm wcag:generate` | Rebuild the criteria index from the local W3C snapshot |
+| `pnpm pandoc` | Generate the tutorial PDF after installing Pandoc and XeLaTeX |
 
-Copy `apps/a11y-road/.env.example` to `apps/a11y-road/.env` and configure:
+Development search uses the most recent Pagefind index. Run `pnpm build` before testing search locally. To regenerate the index from an existing build, run `pnpm search:index`.
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `COOKIE_SECRET` | Yes | Secret key for HMAC cookie signing. Generate with `openssl rand -hex 32` |
-| `NEXT_PUBLIC_SHOW_A11Y_TOOLS` | No | Set to `"false"` to hide the a11y demo tools. Defaults to visible |
-| `SITE_AUTH_ENABLED` | No | Set to `"true"` to enable the site-wide auth gate |
-| `SITE_AUTH_USERNAME` | When gate enabled | Username for the site auth gate |
-| `SITE_AUTH_PASSWORD` | When gate enabled | Password for the site auth gate |
+Run `pnpm check:all` before opening a pull request. Playwright end-to-end tests remain deferred in CI. See [quality checks](docs/development/quality-checks.md) for the local and CI check lists.
 
-## Scripts
+## Repository structure
 
-| Script | Description |
-|---|---|
-| `pnpm dev` | Start the Next.js dev server |
-| `pnpm build` | Production build (also generates the search index) |
-| `pnpm test` | Run Vitest unit/component tests |
-| `pnpm test:all` | Run tests for all projects |
-| `pnpm test:all:coverage` | Run all tests with coverage |
-| `pnpm lint` | Oxlint (includes jsx-a11y) |
-| `pnpm format:check` | Oxfmt formatting check |
-| `pnpm stylelint` | CSS linting |
-| `pnpm markdownlint` | MDX linting |
-| `pnpm typecheck` | TypeScript type checking |
-| `pnpm knip` | Unused code detection |
-| `pnpm check:all` | Run all quality checks and tests |
-| `pnpm e2e` | Playwright end-to-end tests |
-| `pnpm search:index` | Rebuild the Pagefind search index (requires a prior build) |
-| `pnpm pandoc` | Generate the tutorial PDF via Pandoc |
-| `pnpm clean` | Remove build artifacts and caches |
+| Path | Contents |
+| --- | --- |
+| `apps/a11y-road` | Next.js app, MDX tutorial, Maple Valley Health demo, and criteria map |
+| `apps/maple-valley-health-e2e` | Playwright tests for the demo |
+| `libs/a11y-kit` | Shared accessibility example components, providers, and issue registry |
+| `libs/a11y-ui` | Shared UI components |
 
-## Search
+## Project documentation
 
-Site search is powered by [Pagefind](https://pagefind.app/). The search index is generated automatically during `pnpm build` via the `postbuild` script. Only tutorial pages marked with `data-pagefind-body` are indexed.
-
-- The generated index lives in `apps/a11y-road/public/pagefind/` and is gitignored.
-- In development, search uses the index from the most recent build. Run `pnpm build` at least once to populate it.
-- To re-index without a full build, run `pnpm search:index` (requires a prior build).
-
-## PDF Export
-
-The `pnpm pandoc` script uses Pandoc with `xelatex` to compile all tutorial MDX pages into a single PDF. Configuration lives in `pandoc/pdf-templates/`:
-
-- `pdf-defaults.yaml` — Pandoc defaults file listing input pages, output path, and layout options
-- `pdf-header.tex` — LaTeX header (page numbering, footer)
-
-Output is written to `pandoc/output/a11y-road-tutorial.pdf`.
-
-## Project Structure
-
-This is an Nx monorepo with the following projects:
-
-- **apps/a11y-road** — The main Next.js tutorial application
-- **apps/maple-valley-health-e2e** — Playwright e2e tests
-- **libs/a11y-kit** — Shared accessibility types and utilities
-- **libs/a11y-ui** — Shared UI component library (shadcn-based)
-
-## Tooling
-
-- **Nx** — Task orchestration
-- **Oxfmt** — Formatting
-- **Oxlint** — Accessibility linting (jsx-a11y) and semantic checks
-- **Stylelint** — CSS linting
-- **Vitest** — Unit and component tests
-- **Playwright** — End-to-end tests
-- **knip** — Unused code detection
-- **Pagefind** — Static search indexing
-- **Pandoc** — PDF generation
+- Requirements and acceptance criteria live in the [visual map spec](docs/specs/A11y-Road-WCAG-Visual-Map-Site-Spec.md), with related work in [implementation tasks](docs/specs/tasks.md).
+- See the [tutorial outline](docs/a11y-workflow-tutorial.md) for the teaching structure and the [accessibility issue workflow](docs/a11y-workflow.md) to add demo examples.
+- Follow the [demo data map](docs/development/data-map.md) to trace example data or refresh the WCAG snapshot.
+- See [PDF export](docs/development/generate-pdf.md) for setup and output details.
+- Find accepted [architecture decisions](docs/decision-records/) and the [engineering review](docs/engineering-review.md) in the repository docs.

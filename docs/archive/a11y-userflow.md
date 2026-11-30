@@ -93,7 +93,7 @@ When a finding is submitted, it is compared against the active issue set using P
 - **Partial** — Page and element match, but WCAG criteria do not overlap
 - **Not Found** — Element does not match any known issue in the set
 
-See `docs/features/evaluation-scoring.md` for the full scoring model.
+See `docs/archive/evaluation-scoring.md` for the full scoring model.
 
 ## Content Editor Flow
 

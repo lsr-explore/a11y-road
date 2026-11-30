@@ -12,7 +12,7 @@ const A11ySummaryPage = () => {
   const definitions = registry.getDefinitions();
 
   return (
-    <main className="py-16">
+    <div className="py-16">
       <div className="max-w-6xl mx-auto px-4">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
           Accessibility Issues Summary
@@ -61,7 +61,7 @@ const A11ySummaryPage = () => {
           <SummaryTable resolved={resolved} />
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 export default A11ySummaryPage;

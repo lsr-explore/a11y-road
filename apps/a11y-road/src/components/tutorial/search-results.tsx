@@ -84,7 +84,7 @@ export const SearchResultsList = ({ query }: SearchResultsProps) => {
   if (status === 'error') {
     return (
       <p className="text-gray-500 dark:text-gray-400">
-        Search is not available. Run <code>pnpm build</code> to generate the search index.
+        Search is currently unavailable. Try again later.
       </p>
     );
   }

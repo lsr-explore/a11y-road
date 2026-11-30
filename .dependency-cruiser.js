@@ -2,6 +2,21 @@
 module.exports = {
   forbidden: [
     {
+      name: 'libraries-must-not-import-apps',
+      severity: 'error',
+      from: { path: '^libs/' },
+      to: { path: '^apps/' },
+    },
+    {
+      name: 'app-must-use-library-exports',
+      severity: 'error',
+      from: { path: '^apps/' },
+      to: {
+        path: '^libs/(?:a11y-kit|a11y-ui)/src/',
+        pathNot: '^libs/(?:a11y-kit/src/index|a11y-ui/src/(?:index|lib/utils))[.]ts$',
+      },
+    },
+    {
       name: 'no-circular',
       severity: 'warn',
       comment:
@@ -25,6 +40,7 @@ module.exports = {
         orphan: true,
         pathNot: [
           '(^|/)[.][^/]+[.](?:js|cjs|mjs|ts|cts|mts|json)$', // dot files
+          '^apps/a11y-road/src/app/(?:error|loading)[.]tsx$',
           '[.]d[.]ts$', // TypeScript declaration files
           '(^|/)tsconfig[.]json$', // TypeScript config
           '(^|/)(?:babel|webpack)[.]config[.](?:js|cjs|mjs|ts|cts|mts|json)$', // other configs
@@ -141,7 +157,10 @@ module.exports = {
         'from.pathNot re of the not-to-dev-dep rule in the dependency-cruiser configuration',
       from: {
         path: '^(apps/a11y-road/src)',
-        pathNot: '[.](?:spec|test)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$',
+        pathNot: [
+          '[.](?:spec|test|stories)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$',
+          '/test-setup[.]ts$',
+        ],
       },
       to: {
         dependencyTypes: ['npm-dev'],
@@ -175,6 +194,7 @@ module.exports = {
       from: {},
       to: {
         dependencyTypes: ['npm-peer'],
+        pathNot: '(^|/)node_modules/(?:react|react-dom)/',
       },
     },
   ],
@@ -249,7 +269,7 @@ module.exports = {
     // dependency-cruiser's current working directory). When not provided
     // defaults to './tsconfig.json'.
     tsConfig: {
-      fileName: 'tsconfig.json',
+      fileName: 'apps/a11y-road/tsconfig.json',
     },
 
     // Webpack configuration to use to get resolve options from.

@@ -2,7 +2,9 @@
 
 **Status:** Active specification, updated November 30, 2026
 
-**Previous version:** [Archived implementation brief](archive/A11y-Road-WCAG-Visual-Map-Site-Spec.md)
+**Previous version:** [Archived implementation brief](../archive/A11y-Road-WCAG-Visual-Map-Site-Spec.md)
+
+**Companion:** [Implementation tasks](tasks.md)
 
 **Scope:** WCAG 2.2, all 86 currently applicable success criteria, Levels A, AA, and AAA
 
@@ -15,13 +17,13 @@ Build an interactive learning site that maps WCAG success criteria to specific e
 3. Use the accessible version to experience the same tasks and workflows.
 4. See how a page element or behavior connects to WCAG principles, guidelines, success criteria, levels, techniques, and user needs.
 
-This is a learning and reference tool, not a conformance certification. Clearly distinguish between a visible example or test prompt, an observed failure in the deliberately broken mode, an accessible implementation pattern, and a success criterion that applies only when a particular media type, feature, or condition exists.
+This is a learning and reference tool. Clearly distinguish between a visible example or test prompt, an observed failure in the deliberately broken mode, an accessible implementation pattern, and a success criterion that applies only when a particular media type, feature, or condition exists.
 
 A criterion can map to multiple examples, and an example can involve multiple criteria. Each mapping must explain why it applies and whether it is primary or conditional.
 
 ## 2. Audiences and learning goals
 
-Support product managers, UX and content designers, developers, testers, and people studying WCAG or IAAP certifications.
+Support product managers, UX and content designers, developers, testers, and people studying WCAG.
 
 Offer optional role prompts without changing WCAG requirements:
 
@@ -34,7 +36,7 @@ Do not describe a community icon as a definitive WCAG mapping. Use “people who
 
 ## 3. Page inventory and current milestone
 
-The Home and Booking consolidation is implemented. The visual-map, print, activity, and example requirements below describe the broader roadmap. Authentication, scoring, the mock portal, and browser-local learning notes remain deferred.
+The Home and Booking consolidation is implemented. The visual-map, print, activity, and example requirements below describe the broader roadmap. Authentication, the mock portal, and browser-local learning notes remain deferred.
 
 | Route / page | Purpose |
 |---|---|
@@ -157,7 +159,7 @@ Do not claim that the site simulates a disability or replaces a real assistive t
 
 ### Progress and privacy
 
-The current demo uses synthetic data and requires no account. Browser-local notes, scoring, and progress features are deferred. Future progress requirements follow.
+The current demo uses synthetic data and requires no account. Browser-local notes and progress features are deferred. Future progress requirements follow.
 
 - Store optional learning progress locally in the browser.
 - Let users download their progress as a JSON or human-readable file.

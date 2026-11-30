@@ -24,7 +24,7 @@ const SortButton = ({ field, activeField, sortDir, onSort, children }: SortButto
   >
     {children}
     {activeField === field && (
-      <span className="text-teal-600 dark:text-teal-300">
+      <span aria-hidden="true" className="text-teal-600 dark:text-teal-300">
         {sortDir === 'asc' ? '\u2191' : '\u2193'}
       </span>
     )}
@@ -96,6 +96,11 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
     }
   };
 
+  const getAriaSort = (field: SortField) => {
+    if (sortField !== field) return undefined;
+    return sortDir === 'asc' ? 'ascending' : 'descending';
+  };
+
   const sortProps = { activeField: sortField, sortDir, onSort: handleSort };
 
   const pageNameMap = Object.fromEntries(pages.map((page) => [page.id, page.name]));
@@ -152,25 +157,25 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
         <table className="w-full text-sm text-left">
           <thead className="bg-gray-50 dark:bg-background border-b border-gray-200 dark:border-gray-700">
             <tr>
-              <th className="px-4 py-3">
+              <th aria-sort={getAriaSort('page')} className="px-4 py-3">
                 <SortButton field="page" {...sortProps}>
                   Page
                 </SortButton>
               </th>
-              <th className="px-4 py-3">
+              <th aria-sort={getAriaSort('issue')} className="px-4 py-3">
                 <SortButton field="issue" {...sortProps}>
                   Issue Type
                 </SortButton>
               </th>
               <th className="px-4 py-3">Instance</th>
               <th className="px-4 py-3">WCAG Criteria</th>
-              <th className="px-4 py-3">
+              <th aria-sort={getAriaSort('level')} className="px-4 py-3">
                 <SortButton field="level" {...sortProps}>
                   Level
                 </SortButton>
               </th>
               <th className="px-4 py-3">Impacted Users</th>
-              <th className="px-4 py-3">
+              <th aria-sort={getAriaSort('testingMethods')} className="px-4 py-3">
                 <SortButton field="testingMethods" {...sortProps}>
                   Testing
                 </SortButton>

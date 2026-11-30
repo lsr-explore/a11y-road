@@ -7,7 +7,12 @@ export interface PageMeta {
 
 export const pages: PageMeta[] = [
   { id: 'landing', name: 'Home', route: '/maple-valley-health' },
-  { id: 'booking', name: 'Booking', route: '/book', aliases: ['/book/edit/date-and-time'] },
+  {
+    id: 'booking',
+    name: 'Booking',
+    route: '/book',
+    aliases: ['/book/edit/provider', '/book/edit/date-and-time'],
+  },
   {
     id: 'booking-contact',
     name: 'Booking Contact Details',

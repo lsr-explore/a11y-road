@@ -8,6 +8,7 @@
     "**/*.md",
     "**/*.mdx",
     "docs/**/*.html",
+    "apps/a11y-road/src/data/sources/wcag2-2.json",
     "**/*.yml",
     "**/*.yaml",
     "**/.next/**",

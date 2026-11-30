@@ -7,7 +7,11 @@ const HubPage = () => {
       <header className="mx-auto flex w-full max-w-7xl justify-end px-4 py-3">
         <ThemeToggle />
       </header>
-      <main className="flex-1 flex items-center justify-center px-4 py-16">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 flex items-center justify-center px-4 py-16"
+      >
         <div className="max-w-2xl w-full text-center">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">A11y Road</h1>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">

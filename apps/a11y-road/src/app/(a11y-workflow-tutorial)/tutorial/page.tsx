@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { tutorialPages, tutorialSections } from '@/data/tutorial-navigation';
 
 export const metadata = {
-  title: 'Tutorial | A11y Road',
+  title: 'Tutorial',
   description:
     'Learn accessibility foundations and a step-by-step workflow for building inclusive products.',
 };

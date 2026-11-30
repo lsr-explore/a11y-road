@@ -13,6 +13,13 @@ const liveExamples: Record<string, string> = {
 
 export const generateStaticParams = () => maps.map(({ id }) => ({ 'map-id': id }));
 
+export const generateMetadata = async ({ params }: { params: Promise<{ 'map-id': string }> }) => {
+  const { 'map-id': mapId } = await params;
+  const map = maps.find(({ id }) => id === mapId);
+  if (!map) notFound();
+  return { title: map.title };
+};
+
 export default async function CriterionGroupPage({
   params,
 }: {
@@ -23,7 +30,11 @@ export default async function CriterionGroupPage({
   if (!map) notFound();
 
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-6 px-5 py-10 print:text-[12pt]">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="mx-auto w-full max-w-4xl space-y-6 px-5 py-10 print:text-[12pt]"
+    >
       <nav aria-label="Breadcrumb">
         <Link href="/criteria-map" className="text-teal-800 dark:text-teal-200 underline">
           WCAG 2.2 Criteria Map
