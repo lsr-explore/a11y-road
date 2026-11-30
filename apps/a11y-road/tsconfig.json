@@ -56,9 +56,6 @@
     "../../libs/a11y-kit/src/test-setup.ts",
     "../../libs/a11y-ui/src/**/*.test.ts",
     "../../libs/a11y-ui/src/**/*.test.tsx",
-    ".next",
-    "eslint.config.js",
-    "eslint.config.cjs",
-    "eslint.config.mjs"
+    ".next"
   ]
 }

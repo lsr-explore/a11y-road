@@ -27,19 +27,19 @@ jobs:
         with:
           version: 9
 
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Biome (format + lint)
-        run: pnpm biome check .
+      - name: Oxfmt
+        run: pnpm format:check
 
-      - name: ESLint (accessibility + module boundaries)
-        run: pnpm nx run-many -t lint --no-tui -- --verbose
+      - name: Oxlint (including JSX accessibility)
+        run: pnpm lint
 
       - name: Stylelint
         run: pnpm stylelint "apps/**/*.css" "libs/**/*.css"
@@ -63,9 +63,9 @@ jobs:
         with:
           version: 9
 
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies
@@ -87,9 +87,9 @@ jobs:
         with:
           version: 9
 
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies
@@ -119,9 +119,9 @@ jobs:
         with:
           version: 9
 
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies

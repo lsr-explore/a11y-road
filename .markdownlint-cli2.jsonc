@@ -26,12 +26,7 @@
     // Not all docs files start with a top-level heading
     "MD041": false,
     // Blank lines around headings not always followed in notes
-    "MD022": false
+    "MD022": false,
   },
-  "ignores": [
-    "node_modules/**",
-    ".next/**",
-    "coverage/**",
-    "storybook-static/**"
-  ]
+  "ignores": ["node_modules/**", ".next/**", "coverage/**", "storybook-static/**"],
 }

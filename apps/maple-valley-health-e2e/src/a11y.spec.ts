@@ -1,56 +1,54 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test.describe('Accessibility audit', () => {
-  test('landing page has no critical a11y violations when accessible mode is on', async ({
-    page,
-  }) => {
-    await page.goto('/');
+test('landing page has no critical a11y violations when accessible mode is on', async ({
+  page,
+}) => {
+  await page.goto('/');
 
-    // Enable accessible mode
-    await page.evaluate(() => {
-      sessionStorage.setItem('a11y-kit-mode', 'true');
-    });
-    await page.reload();
-
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
-
-    expect(results.violations).toEqual([]);
+  // Enable accessible mode
+  await page.evaluate(() => {
+    sessionStorage.setItem('a11y-kit-mode', 'true');
   });
+  await page.reload();
 
-  test('contact page has no critical a11y violations when accessible mode is on', async ({
-    page,
-  }) => {
-    await page.goto('/contact');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
 
-    // Enable accessible mode
-    await page.evaluate(() => {
-      sessionStorage.setItem('a11y-kit-mode', 'true');
-    });
-    await page.reload();
+  expect(results.violations).toEqual([]);
+});
 
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
+test('contact page has no critical a11y violations when accessible mode is on', async ({
+  page,
+}) => {
+  await page.goto('/contact');
 
-    expect(results.violations).toEqual([]);
+  // Enable accessible mode
+  await page.evaluate(() => {
+    sessionStorage.setItem('a11y-kit-mode', 'true');
   });
+  await page.reload();
 
-  test('landing page has a11y violations when accessible mode is off', async ({ page }) => {
-    await page.goto('/');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
 
-    // Ensure accessible mode is off
-    await page.evaluate(() => {
-      sessionStorage.setItem('a11y-kit-mode', 'false');
-    });
-    await page.reload();
+  expect(results.violations).toEqual([]);
+});
 
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
+test('landing page has a11y violations when accessible mode is off', async ({ page }) => {
+  await page.goto('/');
 
-    expect(results.violations.length).toBeGreaterThan(0);
+  // Ensure accessible mode is off
+  await page.evaluate(() => {
+    sessionStorage.setItem('a11y-kit-mode', 'false');
   });
+  await page.reload();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+
+  expect(results.violations.length).toBeGreaterThan(0);
 });
