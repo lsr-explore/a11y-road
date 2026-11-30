@@ -41,8 +41,8 @@ export const SearchResultsList = ({ query }: SearchResultsProps) => {
     try {
       if (!pagefindRef.current) {
         const pagefindPath = '/pagefind/pagefind.js';
-        const module = await import(/* webpackIgnore: true */ pagefindPath);
-        pagefindRef.current = module.default ?? module;
+        const pagefindModule = await import(/* webpackIgnore: true */ pagefindPath);
+        pagefindRef.current = pagefindModule.default ?? pagefindModule;
       }
 
       const pagefind = pagefindRef.current;
@@ -110,7 +110,6 @@ export const SearchResultsList = ({ query }: SearchResultsProps) => {
             </Link>
             <p
               className="text-sm text-gray-600 mt-1"
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: Pagefind returns pre-sanitised excerpt HTML with <mark> highlights
               dangerouslySetInnerHTML={{ __html: result.excerpt }}
             />
           </li>

@@ -1,3 +1,1 @@
-{
-  "recommendations": ["biomejs.biome", "dbaeumer.vscode-eslint", "ms-playwright.playwright"]
-}
+{ "recommendations": ["oxc.oxc", "ms-playwright.playwright"] }

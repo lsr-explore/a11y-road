@@ -11,9 +11,7 @@ const liveExamples: Record<string, string> = {
   '3.3.2': '/maple-valley-health/contact',
 };
 
-export function generateStaticParams() {
-  return maps.map(({ id }) => ({ 'map-id': id }));
-}
+export const generateStaticParams = () => maps.map(({ id }) => ({ 'map-id': id }));
 
 export default async function CriterionGroupPage({
   params,
