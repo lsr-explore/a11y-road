@@ -4,7 +4,7 @@ An accessibility workflow tutorial built with Next.js, Nx, and MDX. The tutorial
 
 ## Prerequisites
 
-- **Node.js** >= 20
+- **Node.js** 24.18.0 (pinned in `.nvmrc`)
 - **pnpm** (package manager)
 
 ### Optional global tools
@@ -42,7 +42,10 @@ xelatex --version
 
 ### Local
 
+Use `nvm install` to install the pinned version and `nvm use` to select it in an existing shell.
+
 ```sh
+nvm use
 cp apps/a11y-road/.env.example apps/a11y-road/.env
 # Edit .env — at minimum set COOKIE_SECRET (e.g. output of `openssl rand -hex 32`)
 pnpm install
@@ -84,8 +87,8 @@ Copy `apps/a11y-road/.env.example` to `apps/a11y-road/.env` and configure:
 | `pnpm test` | Run Vitest unit/component tests |
 | `pnpm test:all` | Run tests for all projects |
 | `pnpm test:all:coverage` | Run all tests with coverage |
-| `pnpm lint` | ESLint (includes jsx-a11y) |
-| `pnpm format:check` | Biome formatting check |
+| `pnpm lint` | Oxlint (includes jsx-a11y) |
+| `pnpm format:check` | Oxfmt formatting check |
 | `pnpm stylelint` | CSS linting |
 | `pnpm markdownlint` | MDX linting |
 | `pnpm typecheck` | TypeScript type checking |
@@ -125,8 +128,8 @@ This is an Nx monorepo with the following projects:
 ## Tooling
 
 - **Nx** — Task orchestration
-- **Biome** — Formatting and JS/TS linting
-- **ESLint** — Accessibility linting (jsx-a11y) and semantic checks
+- **Oxfmt** — Formatting
+- **Oxlint** — Accessibility linting (jsx-a11y) and semantic checks
 - **Stylelint** — CSS linting
 - **Vitest** — Unit and component tests
 - **Playwright** — End-to-end tests

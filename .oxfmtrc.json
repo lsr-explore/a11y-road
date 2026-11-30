@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".agents/**",
+    ".claude/**",
+    "**/*.md",
+    "**/*.mdx",
+    "docs/**/*.html",
+    "**/*.yml",
+    "**/*.yaml",
+    "**/.next/**",
+    "**/dist/**",
+    "**/out-tsc/**",
+    "**/coverage/**",
+    "**/next-env.d.ts",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/test-output/**",
+    "**/public/pagefind/**",
+    "storybook-static/**"
+  ]
+}

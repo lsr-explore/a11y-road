@@ -48,13 +48,6 @@ const config: KnipConfig = {
     // Nx plugins used implicitly via nx.json
     '@nx/*',
     '@swc/*',
-    // ESLint plugins loaded via flat config
-    'eslint-plugin-import',
-    'eslint-plugin-react',
-    'eslint-plugin-react-hooks',
-    'eslint-plugin-storybook',
-    'typescript-eslint',
-    '@eslint/js',
     // pino-pretty is loaded at runtime via pino transport config
     'pino-pretty',
   ],
