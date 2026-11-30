@@ -6,7 +6,6 @@ const robots = (): MetadataRoute.Robots => ({
   rules: {
     userAgent: '*',
     allow: '/',
-    disallow: ['/maple-valley-health/api/'],
   },
   sitemap: `${siteUrl}/sitemap.xml`,
 });

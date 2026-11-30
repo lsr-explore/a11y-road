@@ -372,47 +372,4 @@ const counts = registry.getInstanceCountByDefinition();
 
 ### App-specific data
 
-The actual issue definitions and instances live in the app at `src/data/issues-registry.ts`. The app creates an `A11yRegistry` singleton from its data and exports it for use by components, the API route, and the summary page.
-
-## API Route
-
-`GET /api/a11y-issues` returns resolved instances as JSON. This creates a clean boundary for swapping the in-memory registry with a database in the future.
-
-### Query parameters
-
-| Parameter | Description |
-| --------- | ----------- |
-| `page` | Filter by page id (e.g. `?page=landing`) |
-| `definition` | Filter by definition id (e.g. `?definition=missing-alt-text`) |
-| `view` | Set to `definitions` to get the definitions list with instance counts |
-
-### Example responses
-
-**`GET /api/a11y-issues`** — all instances:
-
-```json
-{
-  "instances": [
-    {
-      "id": "landing-hero-img-alt",
-      "issueId": "missing-alt-text",
-      "pageId": "landing",
-      "label": "Hero image",
-      "description": "The hero image has no alt attribute...",
-      "definition": { "id": "missing-alt-text", "title": "Missing alt text", ... }
-    }
-  ],
-  "total": 6
-}
-```
-
-**`GET /api/a11y-issues?page=contact`** — instances on the contact page only.
-
-**`GET /api/a11y-issues?view=definitions`** — all definitions with instance counts:
-
-```json
-{
-  "definitions": [ ... ],
-  "counts": { "missing-alt-text": 1, "low-contrast-text": 1, ... }
-}
-```
+The actual issue definitions and instances live in the app at `src/data/issues-registry.ts`. The app creates an `A11yRegistry` singleton from its data and exports it for use by the teaching components and summary page.

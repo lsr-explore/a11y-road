@@ -81,20 +81,21 @@ After decoupling:
 | **Evaluations + Findings** | No (tester work) | Tester | localStorage (`a11y-road-evaluations`) | Test Platform (scoring, review) | Tester submissions, compared against answer key |
 | **Match results** | Partial (reveals correctness) | `matchFinding()` | Finding object in localStorage | Test Platform (feedback UI) | Real-time scoring feedback |
 | **Admin editable copies** | YES | Content editor role | localStorage (`a11y-road-admin-*`) | Admin UI | Lets content editors modify the answer key without code changes |
-| **`/api/a11y-issues` endpoint** | YES | Server route | Runtime | Currently: reference/learning | Serves the full registry over HTTP |
 | **`window.__a11yManifest()`** | YES | `a11y-export-bridge.tsx` | Runtime (global function) | Manifest Generator (Playwright) | Removed after separation — manifest scrapes DOM directly |
 
 ---
 
-## Where the answer key leaks today
+## Where the answer key is exposed
+
+The demo's public issues API has been removed. Any future graded assessment
+should keep its answer key in the private Test Platform.
 
 The core problem: all three apps share the same codebase and the same runtime, so answer key data is accessible to testers in multiple ways:
 
 1. **Source code** — `issues-registry.ts` is right there in the repo
-2. **API** — `/api/a11y-issues` serves the full registry, no auth gating
-3. **Real-time scoring** — `matchFinding()` gives immediate correct/partial/not-found feedback during testing
-4. **Admin localStorage** — editable answer key copies sitting in the browser
-5. **Bundle** — the issue definitions and instances ship in the client JS bundle
+2. **Real-time scoring** — `matchFinding()` gives immediate correct/partial/not-found feedback during testing
+3. **Admin localStorage** — editable answer key copies sitting in the browser
+4. **Bundle** — the issue definitions and instances ship in the client JS bundle
 
 ---
 
@@ -104,7 +105,7 @@ The core problem: all three apps share the same codebase and the same runtime, s
 |---|---|---|
 | **Demo Site** | Page metadata, `A11yDemo` toggle (broken/fixed), `data-a11y-name` attributes, access gating for paid pages | Test set membership (to know which pages are free vs gated) |
 | **Manifest Generator** | `export-manifest.ts`, page visit config | Access to running Demo Site |
-| **Test Platform** (private repo) | Issue definitions, issue instances, issue sets, scoring logic (`matchFinding`), evaluations, admin editor, summary page, `/api/a11y-issues` | `manifest.json` (element catalog from Manifest Generator) |
+| **Test Platform** (private repo) | Issue definitions, issue instances, issue sets, scoring logic (`matchFinding`), evaluations, admin editor, summary page, any private grading API | `manifest.json` (element catalog from Manifest Generator) |
 
 ---
 
@@ -125,7 +126,6 @@ The core problem: all three apps share the same codebase and the same runtime, s
 | `a11y-summary/` pages | `apps/a11y-road/src/app/.../a11y-summary/` | Test Platform |
 | `log-issue/` pages | `apps/a11y-road/src/app/.../log-issue/` | Test Platform |
 | `evaluation/` pages | `apps/a11y-road/src/app/.../evaluation/` | Test Platform |
-| `/api/a11y-issues` route | `apps/a11y-road/src/app/.../api/a11y-issues/` | Test Platform |
 | `issue-logger-provider.tsx` | `apps/a11y-road/src/components/providers/` | Test Platform |
 | `admin-data-provider.tsx` | `apps/a11y-road/src/components/providers/` | Test Platform |
 
