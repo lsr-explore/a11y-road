@@ -83,7 +83,7 @@ export const SearchResultsList = ({ query }: SearchResultsProps) => {
 
   if (status === 'error') {
     return (
-      <p className="text-gray-500">
+      <p className="text-gray-500 dark:text-gray-400">
         Search is not available. Run <code>pnpm build</code> to generate the search index.
       </p>
     );
@@ -99,17 +99,23 @@ export const SearchResultsList = ({ query }: SearchResultsProps) => {
 
   return (
     <div aria-live="polite">
-      <p className="text-sm text-gray-500 mb-4">
+      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
         {results.length} result{results.length === 1 ? '' : 's'} for <strong>{query}</strong>
       </p>
       <ul className="space-y-4 list-none pl-0">
         {results.map((result) => (
-          <li key={result.id} className="border-b border-gray-100 pb-4 last:border-b-0">
-            <Link href={result.url} className="text-indigo-700 font-medium hover:underline">
+          <li
+            key={result.id}
+            className="border-b border-gray-100 dark:border-gray-800 pb-4 last:border-b-0"
+          >
+            <Link
+              href={result.url}
+              className="text-indigo-700 dark:text-indigo-300 font-medium hover:underline"
+            >
               {result.title}
             </Link>
             <p
-              className="text-sm text-gray-600 mt-1"
+              className="text-sm text-gray-600 dark:text-gray-300 mt-1"
               dangerouslySetInnerHTML={{ __html: result.excerpt }}
             />
           </li>

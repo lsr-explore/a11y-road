@@ -19,7 +19,7 @@ export const TutorialLayoutShell = ({ sidebar, header, children }: TutorialLayou
             <SidebarTrigger />
           </div>
           <div className="flex-1 px-4 py-8 max-w-4xl mx-auto w-full">
-            <article className="prose prose-gray max-w-none" data-pagefind-body>
+            <article className="prose prose-gray dark:prose-invert max-w-none" data-pagefind-body>
               {children}
             </article>
           </div>

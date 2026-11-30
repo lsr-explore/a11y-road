@@ -61,7 +61,7 @@ export const BookingReview = () => {
                       href={`/book/edit/${section}`}
                       scroll={false}
                       aria-label={isAccessible ? `Edit ${title.toLowerCase()}` : undefined}
-                      className="col-start-2 row-start-1 scroll-mt-40 text-teal-800 underline"
+                      className="col-start-2 row-start-1 scroll-mt-40 text-teal-800 dark:text-teal-200 underline"
                     >
                       Edit
                     </Link>

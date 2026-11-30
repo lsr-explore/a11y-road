@@ -25,12 +25,12 @@ export default async function CriterionGroupPage({
   return (
     <main className="mx-auto w-full max-w-4xl space-y-6 px-5 py-10 print:text-[12pt]">
       <nav aria-label="Breadcrumb">
-        <Link href="/criteria-map" className="text-teal-800 underline">
+        <Link href="/criteria-map" className="text-teal-800 dark:text-teal-200 underline">
           WCAG 2.2 Criteria Map
         </Link>
       </nav>
       <h1 className="text-3xl font-bold">{map.title}</h1>
-      <p className="text-gray-700">{map.example}</p>
+      <p className="text-gray-700 dark:text-gray-200">{map.example}</p>
       <nav aria-label="Examples" className="print:hidden">
         <ol className="flex flex-wrap gap-2">
           {map.criteria.map((entry, index) => (
@@ -54,22 +54,25 @@ export default async function CriterionGroupPage({
             <li
               key={entry.id}
               id={`sc-${entry.id}`}
-              className="space-y-3 rounded-xl border border-gray-300 p-5 target:border-teal-800 target:bg-teal-50 print:break-inside-avoid"
+              className="space-y-3 rounded-xl border border-gray-300 dark:border-gray-500 p-5 target:border-teal-800 target:bg-teal-50 dark:target:bg-teal-950 print:break-inside-avoid"
             >
               <h2 className="text-xl font-semibold">
-                <span className="mr-2 text-teal-800">{index + 1}.</span>
+                <span className="mr-2 text-teal-800 dark:text-teal-200">{index + 1}.</span>
                 {criterion.id} {criterion.title}{' '}
                 <span className="text-base">· {criterion.level}</span>
               </h2>
               <p>{entry.target}</p>
               {liveExamples[entry.id] && (
-                <Link href={liveExamples[entry.id]} className="block text-teal-800 underline">
+                <Link
+                  href={liveExamples[entry.id]}
+                  className="block text-teal-800 dark:text-teal-200 underline"
+                >
                   Open the Maple Valley Health example
                 </Link>
               )}
               <a
                 href={`https://www.w3.org/WAI/WCAG22/quickref/?showtechniques=${criterion.id}`}
-                className="text-teal-800 underline"
+                className="text-teal-800 dark:text-teal-200 underline"
               >
                 W3C guidance and techniques for {criterion.id}
               </a>
@@ -77,7 +80,7 @@ export default async function CriterionGroupPage({
           );
         })}
       </ol>
-      <p className="text-sm text-gray-700">
+      <p className="text-sm text-gray-700 dark:text-gray-200">
         W3C techniques provide informative implementation guidance.
       </p>
     </main>

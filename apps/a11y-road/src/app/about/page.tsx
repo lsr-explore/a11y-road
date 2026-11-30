@@ -11,24 +11,28 @@ const AboutPage = () => {
     <main className="flex-1 max-w-3xl mx-auto px-4 py-16">
       <Link
         href="/"
-        className="text-sm text-gray-500 underline underline-offset-2 hover:text-gray-900"
+        className="text-sm text-gray-500 dark:text-gray-400 underline underline-offset-2 hover:text-gray-900 dark:hover:text-gray-100"
       >
         &larr; Back to home
       </Link>
 
-      <h1 className="mt-6 text-3xl font-bold text-gray-900">About A11y Road</h1>
+      <h1 className="mt-6 text-3xl font-bold text-gray-900 dark:text-gray-100">About A11y Road</h1>
 
-      <p className="mt-4 text-gray-700 leading-relaxed">
+      <p className="mt-4 text-gray-700 dark:text-gray-200 leading-relaxed">
         A11y Road is an open learning project that teaches web accessibility through hands-on
         examples. It pairs a step-by-step tutorial with an interactive demo site (Maple Valley
         Health) where you can see — and fix — real accessibility issues.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-gray-900">Who built this</h2>
+      <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
+        Who built this
+      </h2>
 
-      <div className="mt-4 space-y-6 text-gray-700 leading-relaxed">
+      <div className="mt-4 space-y-6 text-gray-700 dark:text-gray-200 leading-relaxed">
         <div>
-          <h3 className="font-semibold text-gray-900">Laurie — Creator &amp; architect</h3>
+          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
+            Laurie — Creator &amp; architect
+          </h3>
           <p className="mt-1">
             Laurie conceived, designed, and directs the project. She sets the vision, makes
             architectural decisions, reviews all output, and provides the accessibility domain
@@ -37,7 +41,7 @@ const AboutPage = () => {
         </div>
 
         <div>
-          <h3 className="font-semibold text-gray-900">
+          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
             Claude by Anthropic — Coding &amp; writing collaborator
           </h3>
           <p className="mt-1">
@@ -49,7 +53,9 @@ const AboutPage = () => {
         </div>
 
         <div>
-          <h3 className="font-semibold text-gray-900">Codex by OpenAI — Coding collaborator</h3>
+          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
+            Codex by OpenAI — Coding collaborator
+          </h3>
           <p className="mt-1">
             Codex helped Laurie bring the provider directory onto Home, consolidate the sample
             booking flow, and test the keyboard and focus examples learners can try in Maple Valley
@@ -58,21 +64,23 @@ const AboutPage = () => {
         </div>
       </div>
 
-      <h2 className="mt-10 text-xl font-semibold text-gray-900">How AI was used</h2>
+      <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
+        How AI was used
+      </h2>
 
-      <p className="mt-4 text-gray-700 leading-relaxed">
+      <p className="mt-4 text-gray-700 dark:text-gray-200 leading-relaxed">
         This project was built through a human–AI collaboration. Laurie provides the direction,
         expertise, and quality review. Claude and Codex have contributed code, content drafts, and
         technical implementation. Every commit reflects work that Laurie has reviewed, refined, and
         approved.
       </p>
 
-      <p className="mt-4 text-gray-700 leading-relaxed">
+      <p className="mt-4 text-gray-700 dark:text-gray-200 leading-relaxed">
         We believe in transparency about AI-assisted work. If you have questions about how this
         project was built, feel free to explore the{' '}
         <a
           href="https://github.com"
-          className="text-indigo-700 underline underline-offset-2 hover:text-indigo-900"
+          className="text-indigo-700 dark:text-indigo-300 underline underline-offset-2 hover:text-indigo-900 dark:hover:text-indigo-100"
           target="_blank"
           rel="noopener noreferrer"
         >

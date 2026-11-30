@@ -7,11 +7,21 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'src'),
-      '@a11y-road/a11y-kit': path.resolve(__dirname, '../../libs/a11y-kit/src/index.ts'),
-      '@a11y-road/a11y-ui': path.resolve(__dirname, '../../libs/a11y-ui/src/index.ts'),
-    },
+    alias: [
+      { find: '@', replacement: path.resolve(__dirname, 'src') },
+      {
+        find: '@a11y-road/a11y-kit',
+        replacement: path.resolve(__dirname, '../../libs/a11y-kit/src/index.ts'),
+      },
+      {
+        find: /^@a11y-road\/a11y-ui$/,
+        replacement: path.resolve(__dirname, '../../libs/a11y-ui/src/index.ts'),
+      },
+      {
+        find: '@a11y-road/a11y-ui',
+        replacement: path.resolve(__dirname, '../../libs/a11y-ui/src'),
+      },
+    ],
   },
   test: {
     root: __dirname,

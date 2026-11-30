@@ -67,12 +67,12 @@ export const IssueCard = ({
   return (
     <article
       id={instance.id}
-      className="scroll-mt-32 rounded-xl border border-gray-300 bg-white p-4 space-y-3"
+      className="scroll-mt-32 rounded-xl border border-gray-300 dark:border-gray-500 bg-white dark:bg-gray-900 p-4 space-y-3"
     >
-      <h3 className="font-semibold text-teal-800">
+      <h3 className="font-semibold text-teal-800 dark:text-teal-200">
         {formatExampleTitle(number, instance.label, tag)}
       </h3>
-      <p className="text-sm text-gray-700">
+      <p className="text-sm text-gray-700 dark:text-gray-200">
         {instance.id === pageLanguageExampleId
           ? 'The document identifies its default language with the lang attribute.'
           : isAccessible
@@ -83,7 +83,10 @@ export const IssueCard = ({
         <p className="text-sm font-medium">People who may benefit</p>
         <ul className="mt-1 flex flex-wrap gap-1">
           {definition.impactedUsers.map((user) => (
-            <li key={user} className="rounded-full bg-teal-100 px-2 py-1 text-xs text-teal-900">
+            <li
+              key={user}
+              className="rounded-full bg-teal-100 dark:bg-teal-900 px-2 py-1 text-xs text-teal-900 dark:text-teal-100"
+            >
               {user}
             </li>
           ))}
@@ -92,7 +95,7 @@ export const IssueCard = ({
       {instance.id === pageLanguageExampleId ? (
         <p className="text-sm">Inspect the language attribute on the document’s root element.</p>
       ) : (
-        <label className="flex w-fit min-h-8 items-center gap-2 text-sm font-semibold text-teal-800">
+        <label className="flex w-fit min-h-8 items-center gap-2 text-sm font-semibold text-teal-800 dark:text-teal-200">
           <input
             type="checkbox"
             aria-label={`Highlight ${instance.label}`}
@@ -107,14 +110,17 @@ export const IssueCard = ({
         const metadata = criteriaById.get(criterion.id);
         const text = textById[criterion.id];
         return (
-          <details key={criterion.id} className="border-t border-gray-200 pt-3 text-sm">
-            <summary className="cursor-pointer font-semibold text-teal-800">
+          <details
+            key={criterion.id}
+            className="border-t border-gray-200 dark:border-gray-700 pt-3 text-sm"
+          >
+            <summary className="cursor-pointer font-semibold text-teal-800 dark:text-teal-200">
               {metadata &&
                 `${criterion.id.split('.')[0]}. ${metadata.principle} · ${metadata.guideline} · `}
               {criterion.id} {metadata?.title ?? criterion.title} (Level{' '}
               {metadata?.level ?? criterion.level})
             </summary>
-            <div className="mt-3 space-y-3 text-gray-700">
+            <div className="mt-3 space-y-3 text-gray-700 dark:text-gray-200">
               {text && (
                 <>
                   <p>{text.text}</p>
@@ -136,7 +142,7 @@ export const IssueCard = ({
                 </>
               )}
               <a
-                className="text-teal-800 underline"
+                className="text-teal-800 dark:text-teal-200 underline"
                 target="_blank"
                 rel="noopener noreferrer"
                 href={
@@ -150,7 +156,7 @@ export const IssueCard = ({
               {text && (
                 <p>
                   <a
-                    className="text-teal-800 underline"
+                    className="text-teal-800 dark:text-teal-200 underline"
                     target="_blank"
                     rel="noopener noreferrer"
                     href={`https://www.w3.org/WAI/WCAG22/Understanding/${text.anchor}`}

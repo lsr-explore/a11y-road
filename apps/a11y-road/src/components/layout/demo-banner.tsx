@@ -6,7 +6,7 @@ export const DemoBanner = () => {
   const { isAccessible, toggle } = useA11yMode();
 
   return (
-    <div className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-sm text-amber-900">
+    <div className="bg-amber-100 dark:bg-amber-950 border-b border-amber-300 dark:border-amber-800 px-4 py-2 text-sm text-amber-900 dark:text-amber-200">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <p>
           <strong>Demo Site:</strong> This site intentionally contains accessibility issues for
@@ -21,11 +21,11 @@ export const DemoBanner = () => {
             aria-checked={isAccessible}
             aria-label={`Accessibility mode: ${isAccessible ? 'accessible' : 'broken'}. Click to switch.`}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              isAccessible ? 'bg-green-600' : 'bg-gray-400'
+              isAccessible ? 'bg-green-600' : 'bg-gray-500 dark:bg-gray-400'
             }`}
           >
             <span
-              className={`inline-block h-4 w-4 rounded-full bg-white transition-transform ${
+              className={`inline-block h-4 w-4 rounded-full bg-white dark:bg-gray-900 transition-transform ${
                 isAccessible ? 'translate-x-6' : 'translate-x-1'
               }`}
             />

@@ -7,9 +7,10 @@ import { useA11yMode } from '@/components/providers/a11y-mode-provider';
 import { contactExamples, type EditSection, editSections } from '@/data/booking-examples';
 import { useBooking } from './booking-state';
 
-const inputStyle = 'block w-full rounded border border-gray-500 bg-white p-2';
+const inputStyle =
+  'block w-full rounded border border-gray-500 dark:border-gray-400 bg-white dark:bg-gray-900 p-2';
 const focusStyle =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800';
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 dark:focus-visible:outline-teal-300';
 
 export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection }) => {
   const router = useRouter();
@@ -90,7 +91,7 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
                 <p
                   id="date-error"
                   role={isAccessible ? 'alert' : undefined}
-                  className="font-semibold text-red-800"
+                  className="font-semibold text-red-800 dark:text-red-300"
                 >
                   Choose an appointment date before continuing.
                 </p>
@@ -133,7 +134,7 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
               <p
                 id="sample-contact-error"
                 role={isAccessible ? 'alert' : undefined}
-                className="font-semibold text-red-800"
+                className="font-semibold text-red-800 dark:text-red-300"
                 data-a11y-name={error ? contactExamples.error : undefined}
               >
                 {error ? 'Choose a sample contact before continuing.' : ''}

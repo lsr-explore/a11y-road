@@ -23,7 +23,7 @@ const LandingPage = () => {
         </h2>
         <p data-a11y-name="Contact intro" className="mt-2">
           Maple Valley Health is a fictional clinic. To try scheduling a visit, use the{' '}
-          <Link href="/book" className="text-teal-800 underline">
+          <Link href="/book" className="text-teal-800 dark:text-teal-200 underline">
             sample appointment booking
           </Link>
           .
