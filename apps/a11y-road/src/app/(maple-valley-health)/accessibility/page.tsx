@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AuthoredMediaExamples } from './authored-media-examples';
 
 export const metadata = { title: 'Accessibility | Maple Valley Health' };
 
@@ -26,8 +27,9 @@ export default function AccessibilityPage() {
           Compare captions, transcripts, descriptions, and interpretation. Review their coverage and
           accuracy as part of the exercise.
         </p>
+        <AuthoredMediaExamples />
         {videos.map(({ id, label }) => (
-          <div key={id} className="space-y-2">
+          <div key={id} id={id} className="scroll-mt-40 space-y-2">
             <h3 className="font-semibold">{label}</h3>
             <iframe
               title={label}
