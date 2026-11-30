@@ -81,6 +81,6 @@ Developers add `data-a11y-name` to all major elements on each page — both issu
 
 ## Related
 
-- `docs/a11y-observations.md` — backlog items for the element selector
+- `docs/archive/a11y-observations.md` — backlog items for the element selector
 - `docs/features/a11y-issue-ux.md` — element identification decision record (original ref registry decision)
 - `libs/a11y-kit/src/components/a11y-demo.tsx` — current `A11yDemo` implementation

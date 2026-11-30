@@ -83,13 +83,8 @@
 - [ ] Design Footer
 - [ ] Before/after code comparison view — show how simple the fixes are (code diff or inline code view, not side-by-side pages)
 - [ ] Accessibility metrics dashboard — stats view on top of the summary page (issues by category, WCAG level coverage, pass rate)
-- [ ] Export evaluation as PDF/report — downloadable report of user findings with grading results
 - [ ] Hide "Highlight" button in IssueCard when element is not in the ref registry (e.g., `landing-page-language`, `team-notification`)
 - [x] ~~Remove unused `elementSelector` field from `A11yIssueInstance` type and registry data~~ — removed, replaced by `label` field and `data-a11y-name` attributes
-
-## A11y Issue UX and management
-
-- [x] ~~See design doc at `docs/a11y-issue-ux.md`~~ — content moved to `docs/features/evaluation-scoring.md` and `docs/backlog/a11y-observations.md`
 
 ## Design
 
@@ -108,7 +103,6 @@
   - [ ] Add image
   - [ ] Add more description
   - [ ] Add "who this is for" section and different ways to use the site
-  - [ ] Highlight the interactive evaluation mode as a key feature
 
 ## Quality
 

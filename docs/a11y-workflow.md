@@ -2,32 +2,8 @@
 
 This document describes how accessibility issues are defined, applied to elements, and surfaced in the side panel and summary page.
 
-## Authentication & Roles
-
-The site uses role-based authentication. See [a11y-userflow.md](a11y-userflow.md) for full details on roles, user flows, and demo accounts.
-
-Route protection is handled by `src/proxy.ts`:
-
-- Public routes (`/`, `/login`, `/about`, `/tutorial/*`) require no authentication
-- Protected routes (`/maple-valley-health/*`) require any authenticated role
-- Admin routes (`/maple-valley-health/editor/*`) require the `content-editor` role
-
-Auth utilities live in `src/lib/auth.ts`. Demo credentials are in `src/data/users.json`.
-
-### Role-Based UI
-
-The maple-valley-health layout uses a server/client split:
-
-- **Server wrapper** (`src/app/(maple-valley-health)/layout.tsx`) — reads the session cookie and passes user data to the client layout
-- **Client layout** (`src/app/(maple-valley-health)/client-layout.tsx`) — wraps children with `UserRoleProvider`, conditionally renders the demo banner, side panel, or issue logger based on role
-
-| Role | Demo Banner | Side Panel | Issue Logger | Admin |
-|------|------------|------------|-------------|-------|
-| Learner | Yes | Yes | No | No |
-| Tester | No | No | Yes | No |
-| Content Editor | Yes | Yes | No | Yes |
-
-Testers are locked to broken mode via the `forceBroken` prop on `A11yModeProvider`.
+See the [demo data map](development/data-map.md) for how the toggle, registry, panel, and
+summary use the same example data.
 
 ## Data Model
 
@@ -62,39 +38,15 @@ Fields:
 | `pageId` | Route segment matching `page-metadata.ts` (e.g. `"landing"`, `"contact"`) |
 | `label` | Human-readable name matching the `data-a11y-name` attribute and `A11yDemo` label prop |
 | `description` | Instance-specific context explaining how this issue manifests here |
-| `solutionDescription` | (optional) Describes what the fixed version does, used for evaluation matching |
+| `solutionDescription` | (optional) Describes what the fixed version does |
 
 ### Resolved Instance (`ResolvedInstance`)
 
 A joined pair of `{ instance, definition }`, created at runtime by the registry helpers. This is what the side panel and summary page consume.
 
-### Issue Set (`IssueSet`)
-
-Defined in `src/data/issue-sets.json` and editable via the editor UI. A curated subset of instances used for tester evaluations. Content editors create these to scope what testers are evaluated against.
-
-Fields:
-
-| Field | Description |
-|-------|-------------|
-| `id` | Unique slug (e.g. `"default-full"`) |
-| `name` | Display name |
-| `description` | What this set covers |
-| `instanceIds` | Array of instance IDs, or `["all"]` for all |
-
-### Evaluation & Finding
-
-Evaluations track a tester's session of findings against an issue set. Types are defined in `src/data/evaluation-types.ts`.
-
-| Type | Key Fields |
-|------|------------|
-| `Evaluation` | `id`, `issueSetId`, `userId`, `startedAt`, `submittedAt`, `status`, `findings[]` |
-| `Finding` | `id`, `pageId`, `elementId`, `issueTypeId`, `wcagCriteria`, `description`, `proposedSolution`, `matchResult`, `matchedInstanceId`, `matchDetails` |
-
 ## Type Definitions
 
-Core types (`A11yIssueDefinition`, `A11yIssueInstance`, `ResolvedInstance`, `UserRole`, `UserProfile`) live in `libs/a11y-kit/src/types.ts` and are exported from `@a11y-road/a11y-kit`.
-
-Evaluation types (`IssueSet`, `Evaluation`, `Finding`) live in `src/data/evaluation-types.ts`.
+Core types (`A11yIssueDefinition`, `A11yIssueInstance`, `ResolvedInstance`) live in `libs/a11y-kit/src/types.ts` and are exported from `@a11y-road/a11y-kit`.
 
 The registry data and helper functions live in `src/data/issues-registry.ts`.
 
@@ -182,86 +134,24 @@ Children mode is useful when:
 
 That's it. No other files need updating. The side panel and summary page pick up the new instance automatically.
 
-## How the Side Panel Works
+## How the Examples Panel Works
 
-The side panel (`src/components/side-panel/side-panel.tsx`) reads the current route via `usePathname()`, maps it to a `pageId` using `page-metadata.ts`, then calls `getInstancesByPage(pageId)` from the registry. This returns `ResolvedInstance[]` — each instance joined with its definition.
+The panel resolves the current route through `getPageByRoute()` and loads
+the page's examples through `registry.getResolvedByPage()`. Issue cards use
+the shared mode to explain the broken behavior or the accessible version.
 
-Each instance renders as an expandable `IssueCard` showing:
-
-- The definition's title (collapsed header)
-- The instance's description (instance-specific context)
-- The definition's description (general explanation)
-- WCAG criteria badges, impacted users, tags, testing method
-
-The side panel is visible to learners and content editors. Testers see the issue logger panel instead.
-
-### Highlighting
-
-Each `IssueCard` has a "Highlight" button. When clicked, it:
-
-1. Looks up the element ref from the `ElementRegistryProvider` using the instance ID
-2. Scrolls the element into view with `scrollIntoView({ behavior: 'smooth', block: 'center' })`
-3. Applies a red pulsing outline animation via inline styles and the `a11y-highlight-pulse` CSS class
-4. Removes the highlight after 3 seconds
-
-This works because `A11yDemo` registers its wrapper `<div>` ref with the `ElementRegistryProvider` on mount.
-
-## How the Issue Logger Works
-
-The issue logger (`src/components/issue-logger/`) is visible only to testers. It appears as a right-side panel replacing the issues side panel.
-
-Components:
-
-| Component | Description |
-|-----------|-------------|
-| `IssueLoggerProvider` | Context holding current evaluation, findings, and issue sets. Persists to localStorage. |
-| `IssueLoggerPanel` | Form for submitting findings with element dropdown (from `data-a11y-name`), free-text issue type, WCAG multi-select, proposed solution, and inline feedback. Hidden on evaluation pages. |
-| `FindingsList` | Scrollable list of submitted findings with color-coded match status |
-
-### Matching logic
-
-When a finding is submitted, it is compared against the active issue set using Page + Element + WCAG:
-
-- **Correct** — Page matches, element label matches a known instance, and at least one WCAG criterion overlaps
-- **Partial** — Page and element match, but WCAG criteria do not overlap
-- **Not Found** — Element does not match any known issue in the set
-
-See `docs/features/evaluation-scoring.md` for the full scoring model and open challenges.
-
-### Evaluation pages
-
-- `/maple-valley-health/evaluation` — Current evaluation summary or list of past evaluations
-- `/maple-valley-health/evaluation/[id]` — View a specific past evaluation
-
-## How the Editor View Works
-
-The editor view (`src/app/(maple-valley-health)/maple-valley-health/editor/`) is accessible only to the `content-editor` role. Route protection is enforced by `src/proxy.ts`.
-
-Components:
-
-| Component | Description |
-|-----------|-------------|
-| `AdminDataProvider` | Context holding editable copies of definitions, instances, and issue sets. Initializes from registry + localStorage, persists edits back to localStorage. Includes data migration for old formats. |
-| `AdminDefinitionsTable` | Table with inline edit forms, WCAG multi-select with chiclets, testing methods checkboxes, success banners |
-| `AdminInstancesTable` | Table with dropdowns for issue type and page, label field, solution description, sortable columns, success banners |
-| `AdminIssueSetsTable` | Table with multi-select checkboxes for instances |
-
-Editor pages:
-
-| Page | Path | Description |
-|------|------|-------------|
-| Dashboard | `/editor` | Accessibility Issues Dashboard — counts and links, reset to defaults |
-| Definitions | `/editor/definitions` | CRUD for issue definitions |
-| Instances | `/editor/instances` | CRUD for issue instances |
-| Issue Sets | `/editor/issue-sets` | Create/edit curated subsets for evaluations |
+Highlight controls mark matching `data-a11y-name` elements with example
+numbers. When scrolling to an example, the card looks for a matching label
+first, then falls back to the wrapper ref that `A11yDemo` registered by
+instance ID.
 
 ## How the Summary Page Works
 
-The summary page (`src/app/a11y-summary/page.tsx`) is a server component that calls:
+The summary at `/maple-valley-health/a11y-summary` reads the registry on the server:
 
-- `getDefinitions()` — all issue definitions
-- `getAllInstances()` — all resolved instances
-- `getInstanceCountByDefinition()` — a `Map<definitionId, count>`
+- `registry.getDefinitions()` — all issue definitions
+- `registry.getAllResolved()` — all resolved instances
+- `registry.getInstanceCountByDefinition()` — a `Map<definitionId, count>`
 
 It renders two sections:
 
@@ -281,8 +171,8 @@ A client component (`SummaryTable`) with:
 
 | Function | Returns | Description |
 |----------|---------|-------------|
-| `getInstancesByPage(pageId)` | `ResolvedInstance[]` | All instances on a given page, joined with definitions |
-| `getAllInstances()` | `ResolvedInstance[]` | All instances across all pages |
+| `getResolvedByPage(pageId)` | `ResolvedInstance[]` | All instances on a given page, joined with definitions |
+| `getAllResolved()` | `ResolvedInstance[]` | All instances across all pages |
 | `getDefinitions()` | `A11yIssueDefinition[]` | All issue definitions |
 | `getInstanceCountByDefinition()` | `Map<string, number>` | Count of instances per definition id |
 
@@ -317,19 +207,6 @@ See `.env.example` in the app directory for reference. To set locally, create a 
 NEXT_PUBLIC_SHOW_A11Y_TOOLS=false
 ```
 
-## Data Persistence
-
-Currently all user-generated data is stored in localStorage:
-
-| Key | Data | Used by |
-|-----|------|---------|
-| `a11y-road-evaluations` | Evaluation sessions and findings | Tester |
-| `a11y-road-admin-definitions` | Edited issue definitions | Content Editor |
-| `a11y-road-admin-instances` | Edited issue instances | Content Editor |
-| `a11y-road-issue-sets` | Issue sets (curated subsets) | Content Editor / Tester |
-
-Future: replace with database persistence.
-
 ## Library: `@a11y-road/a11y-kit`
 
 The reusable parts of the a11y system live in `libs/a11y-kit/`. Any Next.js or React app can use this library to implement the same pattern.
@@ -343,11 +220,9 @@ The reusable parts of the a11y system live in `libs/a11y-kit/`. Any Next.js or R
 | `ResolvedInstance` | Type for joined instance + definition pair |
 | `TestingMethod` | Type for testing method values |
 | `testingMethodLabels` | Labels and descriptions for each testing method |
-| `UserRole` | Type for user roles (`'learner' \| 'tester' \| 'content-editor'`) |
-| `UserProfile` | Type for user data (username, password, role, displayName) |
 | `A11yRegistry` | Class that takes definitions and instances, provides query helpers |
 | `A11yDemo` | React component for annotating elements (toggle mode or children mode) |
-| `A11yModeProvider` / `useA11yMode` | Context for the accessible/broken toggle (supports `forceBroken` prop) |
+| `A11yModeProvider` / `useA11yMode` | Context for the accessible/broken toggle |
 | `SidePanelProvider` / `useSidePanel` | Context for side panel open/close state |
 | `highlightElement` | Function to scroll to and pulse-highlight a DOM element by selector |
 | `highlightCss` | CSS string for the pulse animation (include in your global styles) |

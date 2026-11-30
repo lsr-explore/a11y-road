@@ -65,7 +65,7 @@ Milestones
 
 ## Evaluation Scoring
 
-See `docs/features/evaluation-scoring.md` for the full scoring model, open challenges, and manual review workflow.
+See `docs/archive/evaluation-scoring.md` for the full scoring model, open challenges, and manual review workflow.
 
 ## Evaluation
 
@@ -78,7 +78,7 @@ See `docs/features/evaluation-scoring.md` for the full scoring model, open chall
 - [x] ~~Identify issues that don't match known issues~~ — findings with `not-found` status show "Needs review" label, and a summary banner shows the count of flagged findings
 - [x] ~~Figure out how to present the tester's answer and the expected answer in the table.~~ — For submitted evaluations, WCAG criteria are shown inline under the tester's answer (and expected answer) instead of a separate column. Findings heading shows count.
 - [x] ~~Issue Logger side panel should be hidden when in the Evaluation view~~ — panel hidden when pathname starts with `/maple-valley-health/evaluation`
-- [x] ~~Description of scoring criteria~~ — see `docs/features/evaluation-scoring.md`
+- [x] ~~Description of scoring criteria~~ — see `docs/archive/evaluation-scoring.md`
 - [x] ~~Include page in the Findings displayed on the Evaluation~~ — page column added, auto-detected from current route
 - [x] ~~Saved results should include which fields matched and why~~ — `matchDetails` on Finding stores `pageMatched`, `elementMatched`, `wcagMatched`, and `reason`
 - [ ] Before starting an evaluation, provide a form where someone can enter in the devices and tools they used.  They should also be able to edit this on the evaluations page.  This way if someone is reporting an issue that we haven't flagged, we can better understand the context.

@@ -277,7 +277,7 @@ Other CI notes:
 **P2: Smaller security items.**
 
 - **Hard-coded password.** `scripts/export-manifest.ts:123` has a default password (`learnA11y123`). It's a demo credential, but secret scanners will flag it, and the script is stale anyway (see 3.2).
-- **Completed** — **Public issues API.** Removed `/maple-valley-health/api/a11y-issues` and its crawler rule. The teaching examples and summary still use the public demo registry. Any future grading answer key belongs in the private Test Platform.
+- **Completed** — **Public issues API.** Removed `/maple-valley-health/api/a11y-issues` and its crawler rule. The teaching examples and summary still use the public demo registry.
 - **Unsafe HTML in search results.** `dangerouslySetInnerHTML` in `search-results.tsx:119` renders Pagefind excerpts built from first-party content, so the risk is low. Add a comment that records why it's safe.
 - **Partial** — **Audit findings.** Commit `973a85f` fixes both production Immutable findings. The production audit returned no known vulnerabilities. An audit CI gate is open.
   - `pnpm audit --prod` reports two high advisories in `immutable@5.1.5`, pulled in through `next → sass` (a peer dependency), and one low in `@babel/core` through `styled-jsx`.
@@ -326,11 +326,11 @@ Other CI notes:
 
 | Doc | Problem |
 |---|---|
-| `docs/quality-checks.md` | Describes Biome, ESLint, `eslint.config.mjs` and an e2e CI job. None of these exist; the repo uses oxfmt and oxlint, and e2e is disabled. |
-| `docs/backlog/infra_ToDo.md` | All 15 items appear to be done, but none are ticked. Still lists Biome and ESLint as "in place". |
-| `docs/backlog/Bugs.md` | Stack traces for `/login`, `/site-auth` and `/maple-valley-health/editor/*`, routes that no longer exist |
+| [Quality checks](development/quality-checks.md) | Describes Biome, ESLint, `eslint.config.mjs` and an e2e CI job. None of these exist; the repo uses oxfmt and oxlint, and e2e is disabled. |
+| [Archived infrastructure notes](archive/infra_ToDo.md) | All 15 items appear to be done, but none are ticked. Still lists Biome and ESLint as "in place". |
+| [Archived bug reports](archive/bugs.md) | **Completed** — Archived the old static-generation and coverage reports |
 | `README.md` | Says `COOKIE_SECRET` is **required**, but nothing reads it |
-| `docs/A11y-Road-WCAG-Visual-Map-Site-Spec.md` | The same filename also exists in `docs/archive/` |
+| [Visual map specification](specs/A11y-Road-WCAG-Visual-Map-Site-Spec.md) | **Completed** — The active spec links to the archived implementation brief |
 | `docs/decision-records/` | **Completed** — Standardized the location and numbering and moved the existing records and template. |
 
 - No `CONTRIBUTING.md`.
@@ -356,7 +356,7 @@ The overall posture is good. Total client JS is **292 kB gzipped across 22 chunk
 **P2: Other performance items.**
 
 - **Large JSON in client components.** `criteria-index.tsx` and `issue-card.tsx` are client components that import `wcag-criteria.json` (16 kB), `criterion-maps.json` (17 kB) and `wcag-example-text.json` (6 kB). Render the static parts on the server and pass a slim index.
-- **Unnecessarily dynamic API route.** It reads `request.url`, which makes it dynamic. Precompute the data at build time and use `force-static`, or move filtering to the client.
+- **Completed** — Removed the unused dynamic issues API route.
 - **Partial** — **Budget measures the wrong thing.** CI enforces the existing bundle budget. Per-route budgets are open.
   - `.size-limit.json` sums every chunk, which doesn't tell you what a user downloads on first load of a page. Budget per route, using `.next` build manifests or `@next/bundle-analyzer`.
   - The budget is also missing from CI.
@@ -480,7 +480,7 @@ The findings above retain the original review observations.
 1. **Open** — Set up Vercel Web Analytics on Hobby for page views. Use existing runtime logs for server-side troubleshooting. Defer dedicated error reporting and Web Vitals monitoring.
 2. **Partial** — Remove pino from the client bundle; guard `sessionStorage`. Pino was removed. Storage guards are open.
 3. **Open** — Add LICENSE, SECURITY.md and CODEOWNERS. Delete `Archive.zip`.
-4. **Partial** — Rewrite `quality-checks.md`, the README env table and `.env.example`, and prune the backlog docs. The setup and quality docs were refreshed, and the infrastructure backlog was archived. The broader backlog review is open.
+4. **Completed** — The setup and quality docs were refreshed. Legacy backlog notes and bug reports were archived. [Implementation tasks](specs/tasks.md) tracks the remaining work alongside the spec.
 5. **Partial** — Write ADRs for the decisions this review raises: CSP posture, library packaging, demo indexing, AI crawler policy. Library packaging, demo indexing, and AI crawler policy are recorded. CSP hardening is deferred.
 
 ### Phase 4: Discoverability (SEO and AEO)
@@ -508,5 +508,5 @@ The findings above retain the original review observations.
 | D4 | AI crawler policy and `llms.txt` | **Accepted** — Keep the current crawler rules, allow training and search crawlers on public content, and skip `llms.txt`. | [ADR-004](decision-records/0004-ai-crawler-policy.md) |
 | D5 | Observability vendor | **Accepted** — Use Vercel Web Analytics on Hobby for page views and defer paid monitoring. Setup is pending. | [ADR-005](decision-records/0005-vercel-web-analytics.md) |
 | D6 | Pre-commit cost | **Accepted** — Keep formatting, lint, and full workspace typechecking in the pre-commit hook. Run `pnpm check:all` before opening a PR. | 3.3 |
-| D7 | Is the issues API meant to be public? | **Accepted and completed** — Remove the unused public endpoint. Keep any future grading answer key private. | 3.4 |
+| D7 | Is the issues API meant to be public? | **Accepted and completed** — Remove the unused public endpoint. | 3.4 |
 | D8 | ADR location and naming | **Accepted and completed** — Use `docs/decision-records/NNNN-name.md` with sequential four-digit numbers. | [Decision record template](decision-records/template.md) |
