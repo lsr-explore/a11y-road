@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import criteria from '@/data/wcag-criteria.json';
 import { CriteriaIndex } from './criteria-index';
 
 export const metadata: Metadata = { title: 'WCAG 2.2 Criteria Map' };
@@ -12,7 +13,8 @@ export default function CriteriaMapPage() {
       </Link>
       <h1 className="mt-4 text-4xl font-bold">WCAG 2.2 Criteria Map</h1>
       <p className="mb-6 mt-2 text-gray-700 dark:text-gray-200">
-        Explore 86 success criteria through the pages and workflows of Maple Valley Health.
+        Explore {criteria.length} success criteria through the pages and workflows of Maple Valley
+        Health.
       </p>
       <CriteriaIndex />
     </main>
