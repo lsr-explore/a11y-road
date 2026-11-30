@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CriteriaIndex } from './criteria-index';
 
-export const metadata: Metadata = { title: 'WCAG 2.2 Criteria Map | A11y Road' };
+export const metadata: Metadata = { title: 'WCAG 2.2 Criteria Map' };
 
 export default function CriteriaMapPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-5 py-10">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl px-5 py-10">
       <Link href="/" className="text-teal-800 dark:text-teal-200 underline">
         A11y Road
       </Link>

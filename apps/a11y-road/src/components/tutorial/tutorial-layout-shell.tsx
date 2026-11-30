@@ -14,7 +14,7 @@ export const TutorialLayoutShell = ({ sidebar, header, children }: TutorialLayou
       {header}
       <SidebarProvider>
         {sidebar}
-        <SidebarInset>
+        <SidebarInset id="main-content" tabIndex={-1}>
           <div className="md:hidden px-4 pt-2">
             <SidebarTrigger />
           </div>

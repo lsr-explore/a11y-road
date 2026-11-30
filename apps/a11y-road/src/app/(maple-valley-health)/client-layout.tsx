@@ -29,7 +29,9 @@ export const MapleValleyHealthClientLayout = ({ children }: { children: React.Re
               <SiteHeader />
             </div>
             <div className="flex-1 flex flex-col lg:flex-row">
-              <main className="flex-1 min-w-0">{children}</main>
+              <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
+                {children}
+              </main>
               {showTools ? <SidePanel /> : <A11yNamesOverlay />}
             </div>
           </SidePanelProvider>

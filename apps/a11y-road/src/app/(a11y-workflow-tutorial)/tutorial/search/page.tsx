@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { SearchPageContent } from './search-page-content';
 
 export const metadata = {
-  title: 'Search Tutorial | A11y Road',
+  title: 'Search Tutorial',
   description: 'Search the A11y Road tutorial content.',
 };
 

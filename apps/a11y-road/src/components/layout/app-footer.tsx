@@ -1,10 +1,9 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { useSelectedLayoutSegment } from 'next/navigation';
 
 export const AppFooter = () => {
-  const pathname = usePathname();
-  const isDemoSite = pathname.startsWith('/maple-valley-health');
+  const isDemoSite = useSelectedLayoutSegment() === '(maple-valley-health)';
 
   return (
     <footer className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-background py-6 mt-auto">

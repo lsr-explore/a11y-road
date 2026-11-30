@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About — A11y Road',
+  title: 'About',
   description: 'About the A11y Road project and the people behind it.',
 };
 
 const AboutPage = () => {
   return (
-    <main className="flex-1 max-w-3xl mx-auto px-4 py-16">
+    <main id="main-content" tabIndex={-1} className="flex-1 max-w-3xl mx-auto px-4 py-16">
       <Link
         href="/"
         className="text-sm text-gray-500 dark:text-gray-400 underline underline-offset-2 hover:text-gray-900 dark:hover:text-gray-100"
