@@ -18,7 +18,8 @@
 
 .show-a11y-names [data-a11y-name],
 [data-a11y-selected] {
-  outline: 2px solid #facc15;
+  /* Override inline outline resets on intentionally broken examples. */
+  outline: 2px solid #facc15 !important;
   outline-offset: 2px;
 }
 

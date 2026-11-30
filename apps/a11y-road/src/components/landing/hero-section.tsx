@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { A11yDemo } from '../a11y-demo';
-import { AnnotationMarker } from '../side-panel/annotation-marker';
 
 export const HeroSection = () => {
   return (
@@ -45,7 +44,6 @@ export const HeroSection = () => {
               />
             }
           />
-          <AnnotationMarker instanceId="landing-hero-img-alt" />
         </div>
       </div>
     </section>
