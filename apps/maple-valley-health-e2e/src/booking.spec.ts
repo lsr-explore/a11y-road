@@ -50,6 +50,10 @@ for (const accessible of [true, false]) {
     const original = (await edits.textContent()) ?? '';
     await page.getByRole('button', { name: 'Open WCAG examples' }).click();
 
+    await expect(
+      page.getByRole('checkbox', { name: 'Highlight Confirm sample appointment' }),
+    ).toBeChecked();
+
     for (const [section, name] of sections) {
       const link = page.locator(`a[href="/book/edit/${section}"]`);
       await expect(link).toHaveAccessibleName(accessible ? name : 'Edit');
@@ -110,6 +114,9 @@ test('legacy routes and the Team link open the corresponding Home section', asyn
   await expect(page).toHaveURL(/\/maple-valley-health#team$/);
   await expect(page.locator('#team').getByRole('link', { name: /edit|add/i })).toHaveCount(0);
   await expect(page.locator('main form')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Open WCAG examples' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Highlight Provider directory' })).toBeChecked();
+  await expect(page.locator('#team')).toHaveAttribute('data-a11y-selected', '');
 });
 
 test('example highlights stay independent and scroll to an individually enabled target', async ({

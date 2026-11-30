@@ -4,6 +4,28 @@ import { contactExamples, reviewExamples } from './booking-examples';
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'provider-directory',
+    title: 'Provider portraits and headings',
+    description:
+      'Check whether provider portraits have useful text alternatives and headings identify each provider.',
+    wcagCriteria: [
+      { id: '1.1.1', title: 'Non-text Content', level: 'A' },
+      { id: '2.4.6', title: 'Headings and Labels', level: 'AA' },
+    ],
+    impactedUsers: ['Screen reader users', 'People who navigate by headings'],
+    tags: ['images', 'headings'],
+    testingMethods: ['screen-reader'],
+  },
+  {
+    id: 'booking-review-before-confirmation',
+    title: 'Review before confirming',
+    description: 'A review step lets people check and correct their selections before submitting.',
+    wcagCriteria: [{ id: '3.3.6', title: 'Error Prevention (All)', level: 'AAA' }],
+    impactedUsers: ['People with cognitive disabilities', 'People who need to correct an entry'],
+    tags: ['forms', 'review'],
+    testingMethods: ['keyboard', 'screen-reader'],
+  },
+  {
     id: 'missing-alt-text',
     title: 'Missing alt text',
     description:
@@ -134,6 +156,14 @@ const issueInstances: A11yIssueInstance[] = [
     solutionDescription: 'Add lang="en" to the <html> element.',
   },
   {
+    id: 'landing-provider-directory',
+    issueId: 'provider-directory',
+    pageId: 'landing',
+    label: 'Provider directory',
+    description:
+      'In the Home Team section, inspect a portrait’s text alternative and use a headings list to find the same provider by name.',
+  },
+  {
     id: 'contact-form-labels',
     issueId: 'missing-form-labels',
     pageId: 'booking-contact',
@@ -191,6 +221,14 @@ const issueInstances: A11yIssueInstance[] = [
       'Tab to each Edit link, press Enter, change a value, then activate Cancel. Focus lands on the review heading. The original values are preserved.',
     solutionDescription:
       'Tab to each Edit link, press Enter, change a value, then activate Cancel. Check that focus returns to the same Edit link and that the original values are preserved.',
+  },
+  {
+    id: 'booking-review-confirmation',
+    issueId: 'booking-review-before-confirmation',
+    pageId: 'booking-review',
+    label: 'Confirm sample appointment',
+    description:
+      'Complete the sample booking to reach Review. Edit one selection, then check that the corrected value appears before you confirm.',
   },
   {
     id: 'booking-confirmation-status',

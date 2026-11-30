@@ -76,6 +76,7 @@ export const BookingReview = () => {
             </Link>
             <Link
               href="/book/confirmation"
+              data-a11y-name="Confirm sample appointment"
               className="rounded bg-teal-800 px-4 py-2 font-semibold text-white"
             >
               Confirm sample appointment

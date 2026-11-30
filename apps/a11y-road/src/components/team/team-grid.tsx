@@ -4,6 +4,7 @@ import { TeamCard } from './team-card';
 export const TeamGrid = () => (
   <section
     id="team"
+    data-a11y-name="Provider directory"
     tabIndex={-1}
     aria-labelledby="team-heading"
     className="mx-auto max-w-7xl scroll-mt-40 px-4 py-16"
