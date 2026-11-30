@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { mediaSidebarExamples } from '@/data/media-sidebar-examples';
 import { AuthoredMediaExamples } from './authored-media-examples';
 
 export const metadata = { title: 'Accessibility | Maple Valley Health' };
@@ -29,7 +30,12 @@ export default function AccessibilityPage() {
         </p>
         <AuthoredMediaExamples />
         {videos.map(({ id, label }) => (
-          <div key={id} id={id} className="scroll-mt-40 space-y-2">
+          <div
+            key={id}
+            id={id}
+            data-a11y-name={id === 'MRy2-eheMGw' ? mediaSidebarExamples[id].label : undefined}
+            className="scroll-mt-40 space-y-2"
+          >
             <h3 className="font-semibold">{label}</h3>
             <iframe
               title={label}

@@ -15,7 +15,13 @@ const updates = [
   },
 ];
 
-export const SimulatedBroadcast = ({ audioOnly = false }: { audioOnly?: boolean }) => {
+export const SimulatedBroadcast = ({
+  audioOnly = false,
+  textAvailable,
+}: {
+  audioOnly?: boolean;
+  textAvailable: boolean;
+}) => {
   const [index, setIndex] = useState(0);
   const [showCaptions, setShowCaptions] = useState(true);
   const update = updates[index];
@@ -40,17 +46,19 @@ export const SimulatedBroadcast = ({ audioOnly = false }: { audioOnly?: boolean 
           <p className="rounded-lg bg-slate-900 p-6 text-center text-lg font-semibold text-teal-200">
             {update.sign}
           </p>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={showCaptions}
-              onChange={(event) => setShowCaptions(event.target.checked)}
-            />
-            Show simulated live captions
-          </label>
+          {textAvailable && (
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={showCaptions}
+                onChange={(event) => setShowCaptions(event.target.checked)}
+              />
+              Show simulated live captions
+            </label>
+          )}
         </>
       )}
-      {/* Each audio-only update has equivalent text in this simulation. */}
+      {/* Accessible mode supplies equivalent text for each simulated update. */}
       {/* oxlint-disable-next-line jsx-a11y/media-has-caption */}
       <audio
         key={update.audio}
@@ -60,13 +68,13 @@ export const SimulatedBroadcast = ({ audioOnly = false }: { audioOnly?: boolean 
         aria-label={`Play scripted update ${index + 1}`}
         className="block max-w-full"
       />
-      {audioOnly && (
+      {audioOnly && textAvailable && (
         <div className="space-y-1">
           <p className="font-semibold">Simulated live transcript</p>
           <p>{update.transcript}</p>
         </div>
       )}
-      {!audioOnly && showCaptions && (
+      {!audioOnly && textAvailable && showCaptions && (
         <p className="rounded-md bg-slate-900 p-3 text-white">{update.transcript}</p>
       )}
     </div>
