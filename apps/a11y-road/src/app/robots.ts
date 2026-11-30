@@ -1,12 +1,14 @@
 import type { MetadataRoute } from 'next';
 
+import { siteUrl } from '@/data/site-url';
+
 const robots = (): MetadataRoute.Robots => ({
   rules: {
     userAgent: '*',
     allow: '/',
-    disallow: ['/api/'],
+    disallow: ['/maple-valley-health/api/'],
   },
-  sitemap: 'https://a11y-road.vercel.app/sitemap.xml',
+  sitemap: `${siteUrl}/sitemap.xml`,
 });
 
 export default robots;

@@ -3,6 +3,7 @@ import { SearchPageContent } from './search-page-content';
 
 export const metadata = {
   title: 'Search Tutorial',
+  robots: { index: false, follow: true },
   description: 'Search the A11y Road tutorial content.',
 };
 
