@@ -16,9 +16,14 @@
   animation: a11y-pulse 0.6s ease-in-out infinite;
 }
 
-.show-a11y-names [data-a11y-name] {
+.show-a11y-names [data-a11y-name],
+[data-a11y-selected] {
   outline: 2px solid #facc15;
   outline-offset: 2px;
+}
+
+[data-a11y-selected] {
+  scroll-margin-block: 8rem 2rem;
 }
 
 .a11y-name-label {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useA11yNames } from '../providers/a11y-names-provider';
+import { type AnnotationSelection, useA11yNames } from '../providers/a11y-names-provider';
 
 const LABEL_MARKER = 'data-a11y-name-label';
 const ABSOLUTE_MARKER = 'data-a11y-label-absolute';
@@ -62,14 +62,21 @@ const positionLabel = (label: HTMLElement, element: Element) => {
   label.style.left = `${rect.left + window.scrollX}px`;
 };
 
-const syncLabels = () => {
+const SELECTED_ATTR = 'data-a11y-selected';
+
+const syncLabels = (showAll: boolean, selected: AnnotationSelection | null) => {
   const tagged = document.querySelectorAll<HTMLElement>(`[${TAG_ATTR}]`);
   const orphaned = new Set<Element>(document.querySelectorAll(`[${LABEL_MARKER}]`));
 
   tagged.forEach((element) => {
-    if (!element.getAttribute(TAG_ATTR)) return;
+    const name = element.getAttribute(TAG_ATTR);
+    const isSelected = selected !== null && name === selected.name;
+    element.toggleAttribute(SELECTED_ATTR, isSelected);
+    if (!name || (!showAll && !isSelected)) return;
 
-    const expectedText = formatLabel(element);
+    const expectedText = isSelected
+      ? `${selected.number}. ${formatLabel(element)}`
+      : formatLabel(element);
     const next = element.nextElementSibling;
     let label: HTMLElement;
 
@@ -82,6 +89,7 @@ const syncLabels = () => {
     } else {
       label = document.createElement('span');
       label.setAttribute(LABEL_MARKER, '');
+      label.setAttribute('aria-hidden', 'true');
       label.className = 'a11y-name-label';
       label.textContent = expectedText;
       element.insertAdjacentElement('afterend', label);
@@ -111,25 +119,26 @@ const mutationsAreSelfTriggered = (mutations: MutationRecord[]): boolean =>
       mutation.type === 'characterData' &&
       mutation.target.parentElement !== null &&
       mutation.target.parentElement.hasAttribute(LABEL_MARKER);
-    return (addedAreLabels && removedAreLabels) || targetIsLabel;
+    return (mutation.type === 'childList' && addedAreLabels && removedAreLabels) || targetIsLabel;
   });
 
 export const A11yNamesOverlay = () => {
-  const { isOn } = useA11yNames();
+  const { isOn, selected } = useA11yNames();
 
   useEffect(() => {
-    if (!isOn) return;
+    if (!isOn && !selected) return;
 
-    document.documentElement.classList.add(ACTIVE_CLASS);
-    syncLabels();
+    document.documentElement.classList.toggle(ACTIVE_CLASS, isOn);
+    syncLabels(isOn, selected);
 
     let scheduled = false;
+    let disposed = false;
     const schedule = () => {
       if (scheduled) return;
       scheduled = true;
       queueMicrotask(() => {
         scheduled = false;
-        syncLabels();
+        if (!disposed) syncLabels(isOn, selected);
       });
     };
 
@@ -149,12 +158,16 @@ export const A11yNamesOverlay = () => {
     window.addEventListener('resize', handleResize);
 
     return () => {
+      disposed = true;
       observer.disconnect();
       window.removeEventListener('resize', handleResize);
       document.documentElement.classList.remove(ACTIVE_CLASS);
       clearLabels();
+      document.querySelectorAll(`[${SELECTED_ATTR}]`).forEach((element) => {
+        element.removeAttribute(SELECTED_ATTR);
+      });
     };
-  }, [isOn]);
+  }, [isOn, selected]);
 
   return null;
 };
