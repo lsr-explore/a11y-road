@@ -14,6 +14,7 @@
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
     "postbuild": "pagefind --site apps/a11y-road/.next/server/app --output-path apps/a11y-road/public/pagefind",
+    "wcag:generate": "node scripts/generate-wcag-criteria.mjs && oxfmt apps/a11y-road/src/data/wcag-criteria.json",
     "search:index": "pagefind --site apps/a11y-road/.next/server/app --output-path apps/a11y-road/public/pagefind",
     "pandoc": "pandoc --defaults pandoc/pdf-templates/pdf-defaults.yaml",
     "vercel-deploy": "vercel --prod --confirm",
