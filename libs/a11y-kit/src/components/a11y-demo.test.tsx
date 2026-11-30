@@ -11,6 +11,14 @@ const renderWithProviders = (ui: React.ReactElement) =>
     </A11yModeProvider>,
   );
 
+type GetAllElements = ReturnType<typeof useElementRegistry>['getAllElements'];
+
+const RegistryReader = ({ onRead }: { onRead: (getAllElements: GetAllElements) => void }) => {
+  const { getAllElements } = useElementRegistry();
+  onRead(getAllElements);
+  return null;
+};
+
 describe('A11yDemo', () => {
   it('renders broken content by default', () => {
     renderWithProviders(
@@ -47,13 +55,7 @@ describe('A11yDemo', () => {
   });
 
   it('registers element with the registry', async () => {
-    let getAll: ReturnType<typeof useElementRegistry>['getAllElements'] = () => [];
-
-    const RegistryReader = () => {
-      const { getAllElements } = useElementRegistry();
-      getAll = getAllElements;
-      return null;
-    };
+    let getAll: GetAllElements = () => [];
 
     await act(async () => {
       render(
@@ -62,7 +64,11 @@ describe('A11yDemo', () => {
             <A11yDemo instanceId="test-registered" label="Test label">
               <span>content</span>
             </A11yDemo>
-            <RegistryReader />
+            <RegistryReader
+              onRead={(getAllElements) => {
+                getAll = getAllElements;
+              }}
+            />
           </ElementRegistryProvider>
         </A11yModeProvider>,
       );

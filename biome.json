@@ -9,7 +9,7 @@
       "*.json",
       "*.ts",
       "*.js",
-      "*.md",
+      "!**/*.md",
       "!**/node_modules",
       "!**/.next",
       "!**/dist",

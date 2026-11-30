@@ -2,11 +2,32 @@
 
 import type { ResolvedInstance } from '@a11y-road/a11y-kit';
 import { testingMethodLabels } from '@a11y-road/a11y-kit';
-import { useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { pages } from '@/data/page-metadata';
 
 type SortField = 'page' | 'issue' | 'level' | 'testingMethods';
 type SortDir = 'asc' | 'desc';
+
+type SortButtonProps = {
+  field: SortField;
+  activeField: SortField;
+  sortDir: SortDir;
+  onSort: (field: SortField) => void;
+  children: ReactNode;
+};
+
+const SortButton = ({ field, activeField, sortDir, onSort, children }: SortButtonProps) => (
+  <button
+    type="button"
+    onClick={() => onSort(field)}
+    className="flex items-center gap-1 font-semibold text-left hover:text-teal-700 transition-colors"
+  >
+    {children}
+    {activeField === field && (
+      <span className="text-teal-600">{sortDir === 'asc' ? '\u2191' : '\u2193'}</span>
+    )}
+  </button>
+);
 
 export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => {
   const [filterPage, setFilterPage] = useState('all');
@@ -73,18 +94,7 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
     }
   };
 
-  const SortButton = ({ field, children }: { field: SortField; children: React.ReactNode }) => (
-    <button
-      type="button"
-      onClick={() => handleSort(field)}
-      className="flex items-center gap-1 font-semibold text-left hover:text-teal-700 transition-colors"
-    >
-      {children}
-      {sortField === field && (
-        <span className="text-teal-600">{sortDir === 'asc' ? '\u2191' : '\u2193'}</span>
-      )}
-    </button>
-  );
+  const sortProps = { activeField: sortField, sortDir, onSort: handleSort };
 
   const pageNameMap = Object.fromEntries(pages.map((page) => [page.id, page.name]));
 
@@ -138,19 +148,27 @@ export const SummaryTable = ({ resolved }: { resolved: ResolvedInstance[] }) => 
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
               <th className="px-4 py-3">
-                <SortButton field="page">Page</SortButton>
+                <SortButton field="page" {...sortProps}>
+                  Page
+                </SortButton>
               </th>
               <th className="px-4 py-3">
-                <SortButton field="issue">Issue Type</SortButton>
+                <SortButton field="issue" {...sortProps}>
+                  Issue Type
+                </SortButton>
               </th>
               <th className="px-4 py-3">Instance</th>
               <th className="px-4 py-3">WCAG Criteria</th>
               <th className="px-4 py-3">
-                <SortButton field="level">Level</SortButton>
+                <SortButton field="level" {...sortProps}>
+                  Level
+                </SortButton>
               </th>
               <th className="px-4 py-3">Impacted Users</th>
               <th className="px-4 py-3">
-                <SortButton field="testingMethods">Testing</SortButton>
+                <SortButton field="testingMethods" {...sortProps}>
+                  Testing
+                </SortButton>
               </th>
             </tr>
           </thead>

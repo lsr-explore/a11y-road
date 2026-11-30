@@ -386,4 +386,3 @@ Use the criterion number as the stable key. Do not treat a technique ID as a sub
 - [Intopia WCAG 2.2 map (PDF)](https://intopia.digital/wp-content/uploads/2023/12/Intopia-WCAG-2.2-Map-Landscape-version.pdf)
 - [YouTube example FWvRs9nqGt0](https://www.youtube.com/watch?v=FWvRs9nqGt0)
 - [YouTube example MRy2-eheMGw](https://www.youtube.com/watch?v=MRy2-eheMGw)
-
