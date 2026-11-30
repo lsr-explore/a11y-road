@@ -9,7 +9,7 @@ Apply to all application code unless a more specific rule file overrides this on
 - **No single-character variables** — minimum 2 characters. Use descriptive names in callbacks (e.g., `item` not `r`, `criterion` not `c`, `event` not `e`, `left`/`right` not `a`/`b`).
 - Use descriptive names in callbacks and comparisons.
 - Prefer `const` over `let` unless reassignment is required.
-- Follow Biome defaults for import ordering and formatting.
+- Use Oxfmt for formatting.
 - Use kebab-case for file and directory names unless framework conventions require otherwise.
 
 ## TypeScript

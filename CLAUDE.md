@@ -10,8 +10,8 @@ Before executing any shell command:
 
 - **pnpm** as package manager.
 - **Nx** for task orchestration — use `run-many -t <target>` to cover all projects.
-- **Biome** for formatting + general JS/TS linting.
-- **ESLint** for accessibility (jsx-a11y) and semantic linting.
+- **Oxfmt** for formatting.
+- **Oxlint** for accessibility (jsx-a11y) and semantic linting.
 - **Stylelint** for CSS.
 - **Vitest** for unit/component tests, **Playwright** for e2e.
 - **knip** for unused code detection.
@@ -21,8 +21,8 @@ Before executing any shell command:
 Run `pnpm check:all` to verify everything, or individual checks:
 
 ```sh
-pnpm format:check   # Biome formatting
-pnpm lint            # ESLint (all projects)
+pnpm format:check   # Oxfmt formatting
+pnpm lint            # Oxlint (all projects)
 pnpm stylelint       # CSS linting
 pnpm typecheck       # TypeScript
 pnpm knip            # Unused code
