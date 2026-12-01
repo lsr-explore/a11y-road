@@ -53,7 +53,7 @@
     "clean": "rm -rf dist out-tsc  .next apps/*/.next apps/*/out-tsc apps/*/dist libs/*/dist .nx/cache apps/a11y-road/public/pagefind .source .vercel tmp .nx/workspace-data",
     "clean:tests": "rm -rf playwright-report blob-report test-results test-output coverage *.lcov",
     "clean:pandoc": "rm -rf apps/a11y-road/pandoc/output",
-    "clean:all": "pnpm clean && pnpm nx:reset && rm -rf node_modules && pnpm clean:pandoc && pnpm clean:tests",
+    "clean:all": "pnpm clean && pnpm nx:reset && rm -rf node_modules && rm -rf libs/*/node_modules && rm -rf apps/*/node_modules && pnpm clean:pandoc && pnpm clean:tests",
     "prepare": "husky"
   },
   "private": true,
