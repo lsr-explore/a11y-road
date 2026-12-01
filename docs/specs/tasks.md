@@ -17,8 +17,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 #### 1.3 Adaptable
 
-- [ ] **1.3.3 Sensory Characteristics (A)**. Appointment instructions that identify a time slot
-  by more than position, shape, color, or sound alone.
+- [x] **1.3.3 Sensory Characteristics (A)**. Compare the morning appointment instruction. Check
+  whether it identifies 9:00 a.m. by its label or relies on the position of the option.
 - [ ] **1.3.5 Identify Input Purpose (AA)**. Contact fields with appropriate programmatic
   autocomplete purpose tokens.
 - [ ] **1.3.6 Identify Purpose (AAA)**. Programmatically identifiable purposes for common
@@ -33,8 +33,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 #### 1.4 Distinguishable — Enhanced presentation
 
-- [ ] **1.4.6 Contrast (Enhanced) (AAA)**. Text and images of text with contrast exceeding the
-  Level AA minimum.
+- [x] **1.4.6 Contrast (Enhanced) (AAA)**. Measure the contrast of the normal-size clinic-hours
+  text in both modes. Compare each reading with the 7:1 Level AAA threshold.
 - [ ] **1.4.8 Visual Presentation (AAA)**. Long health-information article checked for the
   criterion’s limits on line length, justification, line/paragraph spacing, and user-selectable
   foreground/background colors.
@@ -108,11 +108,11 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 - [x] **3.1.2 Language of Parts (AA)**. Compare the Spanish check-in instruction in both demo
   modes. Inspect its language attribute or listen with a screen reader configured to switch
   languages.
-- [ ] **3.1.3 Unusual Words (AAA)**. Medical term with a definition or glossary explanation.
+- [x] **3.1.3 Unusual Words (AAA)**. Compare the definition of “ambulatory visit” in check-in.
 - [x] **3.1.4 Abbreviations (AAA)**. Compare the first use of PCP in both demo modes. Check
   whether its full meaning is available in the surrounding sentence.
-- [ ] **3.1.5 Reading Level (AAA)**. Complex patient instructions with a simpler version or
-  supplemental explanation.
+- [x] **3.1.5 Reading Level (AAA)**. Compare the formal notice with the plain-language version.
+  Check whether the shorter version keeps the information needed to prepare for the visit.
 - [ ] **3.1.6 Pronunciation (AAA)**. Name or term with a pronunciation aid where pronunciation
   is needed to understand meaning.
 
@@ -127,7 +127,7 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 #### 3.3 Input Assistance
 
-- [ ] **3.3.5 Help (AAA)**. Contextual help for complex booking or portal fields.
+- [x] **3.3.5 Help (AAA)**. Compare the contextual date instructions in the Booking form.
 - [ ] **3.3.7 Redundant Entry (A)**. Multi-step booking avoids asking the user to re-enter
   information already supplied.
 

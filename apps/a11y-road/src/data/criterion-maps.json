@@ -179,7 +179,13 @@
       },
       {
         "id": "1.3.3",
-        "target": "Appointment instructions that identify a time slot by more than position, shape, color, or sound alone."
+        "target": "Compare the morning appointment instruction. Check whether it identifies 9:00 a.m. by its label or relies on the position of the option.",
+        "examples": [
+          {
+            "label": "Morning appointment instructions",
+            "href": "/book#appointment-time-instructions"
+          }
+        ]
       },
       {
         "id": "1.3.4",
@@ -257,7 +263,13 @@
     "criteria": [
       {
         "id": "1.4.6",
-        "target": "Text and images of text with contrast exceeding the Level AA minimum."
+        "target": "Measure the contrast of the normal-size clinic-hours text in both modes. Compare each reading with the 7:1 Level AAA threshold.",
+        "examples": [
+          {
+            "label": "Clinic hours text contrast",
+            "href": "/maple-valley-health#sample-clinic-hours"
+          }
+        ]
       },
       {
         "id": "1.4.7",
@@ -615,7 +627,13 @@
       },
       {
         "id": "3.1.3",
-        "target": "Medical term with a definition or glossary explanation."
+        "target": "Read “ambulatory visit” in both modes and check whether the text explains what it means.",
+        "examples": [
+          {
+            "label": "Ambulatory visit definition",
+            "href": "/maple-valley-health#ambulatory-visit"
+          }
+        ]
       },
       {
         "id": "3.1.4",
@@ -629,7 +647,13 @@
       },
       {
         "id": "3.1.5",
-        "target": "Complex patient instructions with a simpler version or supplemental explanation."
+        "target": "Compare the formal notice with the plain-language version. Check whether the shorter version keeps the information needed to prepare for the visit.",
+        "examples": [
+          {
+            "label": "Visit preparation reading level",
+            "href": "/maple-valley-health#visit-preparation"
+          }
+        ]
       },
       {
         "id": "3.1.6",
@@ -746,7 +770,13 @@
     "criteria": [
       {
         "id": "3.3.5",
-        "target": "Contextual help for complex booking or portal fields."
+        "target": "Before entering a date, compare the guidance near the date field in both modes. Check the field’s accessible description.",
+        "examples": [
+          {
+            "label": "Appointment date instructions",
+            "href": "/book#appointment-date-example"
+          }
+        ]
       },
       {
         "id": "3.3.6",

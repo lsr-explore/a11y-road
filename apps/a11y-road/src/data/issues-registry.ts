@@ -5,6 +5,39 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'position-only-instructions',
+    title: 'Position-only instructions',
+    description:
+      'Identify the control and option by name so the instructions work without depending on spatial position.',
+    wcagCriteria: [{ id: '1.3.3', title: 'Sensory Characteristics', level: 'A' }],
+    impactedUsers: ['Screen reader users', 'People using magnification'],
+    tags: ['forms'],
+    testingMethods: ['screen-reader'],
+  },
+  {
+    id: 'below-enhanced-text-contrast',
+    title: 'Text below enhanced contrast',
+    description:
+      'Check the enhanced contrast threshold for normal-size text against its background.',
+    wcagCriteria: [{ id: '1.4.6', title: 'Contrast (Enhanced)', level: 'AAA' }],
+    impactedUsers: ['People with low vision', 'People reading in bright environments'],
+    tags: ['contrast'],
+    testingMethods: ['color-contrast'],
+  },
+  {
+    id: 'missing-plain-language-version',
+    title: 'Formal notice without a plain-language version',
+    description:
+      'Provide a simpler version or supplemental content when text requires reading ability above lower secondary education.',
+    wcagCriteria: [{ id: '3.1.5', title: 'Reading Level', level: 'AAA' }],
+    impactedUsers: [
+      'People with reading or learning disabilities',
+      'People still learning English',
+    ],
+    tags: ['language'],
+    testingMethods: ['semi-automated'],
+  },
+  {
     id: 'unidentified-language-change',
     title: 'Unidentified language change',
     description:
@@ -13,6 +46,27 @@ export const issueDefinitions: A11yIssueDefinition[] = [
     impactedUsers: ['Screen reader users'],
     tags: ['language'],
     testingMethods: ['screen-reader'],
+  },
+  {
+    id: 'undefined-clinical-term',
+    title: 'Undefined clinical term',
+    description: 'Explain specialized terms where they appear, or provide a way to look them up.',
+    wcagCriteria: [{ id: '3.1.3', title: 'Unusual Words', level: 'AAA' }],
+    impactedUsers: [
+      'People unfamiliar with clinical terminology',
+      'Users with cognitive disabilities',
+    ],
+    tags: ['language'],
+    testingMethods: ['semi-automated'],
+  },
+  {
+    id: 'missing-date-help',
+    title: 'Missing contextual date help',
+    description: 'Provide help beside the field that explains what to enter and how to enter it.',
+    wcagCriteria: [{ id: '3.3.5', title: 'Help', level: 'AAA' }],
+    impactedUsers: ['Users with cognitive disabilities', 'Screen reader users'],
+    tags: ['forms', 'help'],
+    testingMethods: ['keyboard', 'screen-reader'],
   },
   {
     id: 'unexpanded-abbreviation',
@@ -153,6 +207,36 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 
 const issueInstances: A11yIssueInstance[] = [
   {
+    id: 'booking-morning-instructions',
+    issueId: 'position-only-instructions',
+    pageId: 'booking',
+    label: 'Morning appointment instructions',
+    description:
+      'Read the morning appointment instruction. It identifies the option only by its position in the list.',
+    solutionDescription:
+      'Read the instruction and find the Appointment time list. The instruction names both the list and 9:00 a.m.',
+  },
+  {
+    id: 'landing-clinic-hours-contrast',
+    issueId: 'below-enhanced-text-contrast',
+    pageId: 'landing',
+    label: 'Clinic hours text contrast',
+    description:
+      'Measure the clinic-hours text against its white background. It is about 5.74:1, which meets the normal-text AA threshold and falls below the 7:1 AAA threshold.',
+    solutionDescription:
+      'Measure the same text again. Dark gray on white reaches about 12.63:1 and meets the normal-text AAA threshold.',
+  },
+  {
+    id: 'landing-visit-preparation',
+    issueId: 'missing-plain-language-version',
+    pageId: 'landing',
+    label: 'Visit preparation reading level',
+    description:
+      'Read the preparation notice. It uses formal wording and long sentences without a simpler version.',
+    solutionDescription:
+      'Read the plain-language version. The three steps cover bringing identification and a medicine list, and calling if you cannot attend.',
+  },
+  {
     id: 'landing-hero-img-alt',
     issueId: 'missing-alt-text',
     pageId: 'landing',
@@ -187,6 +271,15 @@ const issueInstances: A11yIssueInstance[] = [
       'Inspect the Spanish sentence. It inherits English from the page, so a screen reader may pronounce it as English.',
     solutionDescription:
       'Inspect the Spanish sentence and look for lang="es". With automatic language switching enabled, listen for Spanish pronunciation.',
+  },
+  {
+    id: 'landing-ambulatory-visit',
+    issueId: 'undefined-clinical-term',
+    pageId: 'landing',
+    label: 'Ambulatory visit definition',
+    description: 'Read the check-in text. It uses “ambulatory visit” without explaining the term.',
+    solutionDescription:
+      'Read the check-in text. The meaning of “ambulatory visit” appears immediately after the term.',
   },
   {
     id: 'landing-primary-care-abbreviation',
@@ -233,6 +326,16 @@ const issueInstances: A11yIssueInstance[] = [
       'Choose “Choose a sample contact” and activate Continue. The written error appears without a live announcement or a programmatic association with the selector.',
     solutionDescription:
       'Choose “Choose a sample contact” and activate Continue. Listen for the alert, then return to the selector to hear its invalid state and associated error.',
+  },
+  {
+    id: 'booking-date-help',
+    issueId: 'missing-date-help',
+    pageId: 'booking',
+    label: 'Appointment date instructions',
+    description:
+      'Before entering a date, look for guidance about which dates are allowed and how to enter one. The field has a label and a required indicator, but no contextual help.',
+    solutionDescription:
+      'Read the help below the date field. Tab to the field with a screen reader to hear the same guidance before entering a date.',
   },
   {
     id: 'booking-date-error',

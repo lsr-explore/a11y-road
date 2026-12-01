@@ -33,6 +33,10 @@
     "anchor": "info-and-relationships",
     "text": "Information, structure, and relationships conveyed through presentation can be programmatically determined or are available in text."
   },
+  "1.3.3": {
+    "anchor": "sensory-characteristics",
+    "text": "Instructions provided for understanding and operating content do not rely solely on sensory characteristics of components such as shape, color, size, visual location, orientation, or sound."
+  },
   "1.4.3": {
     "anchor": "contrast-minimum",
     "text": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following:",
@@ -40,6 +44,24 @@
       {
         "handle": "Large Text",
         "text": "Large-scale text and images of large-scale text have a contrast ratio of at least 3:1;"
+      },
+      {
+        "handle": "Incidental",
+        "text": "Text or images of text that are part of an inactive user interface component, that are pure decoration, that are not visible to anyone, or that are part of a picture that contains significant other visual content, have no contrast requirement."
+      },
+      {
+        "handle": "Logotypes",
+        "text": "Text that is part of a logo or brand name has no contrast requirement."
+      }
+    ]
+  },
+  "1.4.6": {
+    "anchor": "contrast-enhanced",
+    "text": "The visual presentation of text and images of text has a contrast ratio of at least 7:1, except for the following.",
+    "exceptions": [
+      {
+        "handle": "Large Text",
+        "text": "Large-scale text and images of large-scale text have a contrast ratio of at least 4.5:1."
       },
       {
         "handle": "Incidental",
@@ -85,13 +107,25 @@
     "anchor": "language-of-parts",
     "text": "The human language of each passage or phrase in the content can be programmatically determined except for proper names, technical terms, words of indeterminate language, and words or phrases that have become part of the vernacular of the immediately surrounding text."
   },
+  "3.1.3": {
+    "anchor": "unusual-words",
+    "text": "A mechanism is available for identifying specific definitions of words or phrases used in an unusual or restricted way, including idioms and jargon."
+  },
   "3.1.4": {
     "anchor": "abbreviations",
     "text": "A mechanism for identifying the expanded form or meaning of abbreviations is available."
   },
+  "3.1.5": {
+    "anchor": "reading-level",
+    "text": "When text requires reading ability more advanced than the lower secondary education level after removal of proper names and titles, supplemental content, or a version that does not require reading ability more advanced than the lower secondary education level, is available."
+  },
   "3.3.1": {
     "anchor": "error-identification",
     "text": "If an input error is automatically detected, the item that is in error is identified and the error is described to the user in text."
+  },
+  "3.3.5": {
+    "anchor": "help",
+    "text": "Context-sensitive help is available."
   },
   "4.1.2": {
     "anchor": "name-role-value",

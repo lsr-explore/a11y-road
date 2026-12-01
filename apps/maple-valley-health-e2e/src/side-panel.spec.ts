@@ -72,3 +72,28 @@ test('example cards have a bounded scroll area at a narrow viewport', async ({ p
     await cards.evaluate((element) => element.clientHeight),
   );
 });
+
+test('the example card list can be scrolled with the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/maple-valley-health');
+
+  const toggle = page.getByRole('button', { name: 'Open WCAG Examples' });
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  const panel = page.getByRole('complementary', { name: 'WCAG examples' });
+  await expect(panel.getByRole('button', { name: 'Close panel' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(panel.getByRole('checkbox', { name: 'Highlight all examples' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  const cards = panel.getByRole('region', { name: 'Example cards' });
+  await expect(cards).toBeFocused();
+  const initialPageScroll = await page.evaluate(() => window.scrollY);
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => cards.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(initialPageScroll);
+
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Enter');
+  await expect(toggle).toBeFocused();
+});
