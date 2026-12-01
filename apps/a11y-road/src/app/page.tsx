@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ThemeToggle } from '../components/layout/theme-toggle';
+import { LearnerGuide } from '../components/learner-guide';
 
 const HubPage = () => {
   return (
@@ -10,9 +11,9 @@ const HubPage = () => {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 flex items-center justify-center px-4 py-16"
+        className="mx-auto w-full max-w-4xl flex-1 space-y-12 px-4 py-12 sm:py-16"
       >
-        <div className="max-w-2xl w-full text-center">
+        <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">A11y Road</h1>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
             Learn accessibility by doing. Explore the tutorial or dive into the interactive demo.
@@ -57,6 +58,7 @@ const HubPage = () => {
             </Link>
           </div>
         </div>
+        <LearnerGuide />
       </main>
     </>
   );

@@ -136,7 +136,7 @@ export const SiteHeader = () => {
 
   const platformLinks: NavLinkItem[] = [
     { href: '/criteria-map', label: 'Criteria Map' },
-    { href: '/maple-valley-health/getting-started', label: 'Guide' },
+    { href: '/#guide', label: 'Guide' },
     { href: '/tutorial', label: 'Tutorial' },
   ];
 

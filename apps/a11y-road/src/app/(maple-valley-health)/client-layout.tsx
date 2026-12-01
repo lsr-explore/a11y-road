@@ -1,6 +1,5 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
 import { type ReactNode, useLayoutEffect, useRef } from 'react';
 import { A11yNamesOverlay } from '@/components/a11y-names/a11y-names-overlay';
 import { DemoBanner } from '@/components/layout/demo-banner';
@@ -22,8 +21,6 @@ export const MapleValleyHealthClientLayout = ({
   children: ReactNode;
   footer: ReactNode;
 }) => {
-  const isGuidePage = usePathname().startsWith('/maple-valley-health/getting-started');
-  const showTools = showDemoTools && !isGuidePage;
   const layoutRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -50,7 +47,7 @@ export const MapleValleyHealthClientLayout = ({
           <SidePanelProvider>
             <div ref={layoutRef} className="flex min-h-dvh flex-1 flex-col">
               <div ref={headerRef} className="sticky top-0 z-30">
-                {showTools && <DemoBanner />}
+                {showDemoTools && <DemoBanner />}
                 <SiteHeader />
               </div>
               <div className="flex flex-1 flex-col lg:flex-row">
@@ -60,7 +57,7 @@ export const MapleValleyHealthClientLayout = ({
                   </main>
                   {footer}
                 </div>
-                {showTools ? <SidePanel /> : <A11yNamesOverlay />}
+                {showDemoTools ? <SidePanel /> : <A11yNamesOverlay />}
               </div>
             </div>
           </SidePanelProvider>
