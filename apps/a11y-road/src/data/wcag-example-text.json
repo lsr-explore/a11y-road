@@ -99,6 +99,36 @@
     "anchor": "link-purpose-link-only",
     "text": "A mechanism is available to allow the purpose of each link to be identified from link text alone, except where the purpose of the link would be ambiguous to users in general."
   },
+  "2.5.2": {
+    "anchor": "pointer-cancellation",
+    "text": "For functionality that can be operated using a single pointer, at least one of the following is true:",
+    "notes": [
+      {
+        "handle": "No Down-Event",
+        "text": "The down-event of the pointer is not used to execute any part of the function."
+      },
+      {
+        "handle": "Abort or Undo",
+        "text": "Completion of the function is on the up-event, and a mechanism is available to abort the function before completion or to undo the function after completion."
+      },
+      {
+        "handle": "Up Reversal",
+        "text": "The up-event reverses any outcome of the preceding down-event."
+      },
+      {
+        "handle": "Essential",
+        "text": "Completing the function on the down-event is essential."
+      }
+    ]
+  },
+  "2.5.5": {
+    "anchor": "target-size-enhanced",
+    "text": "The size of the target for pointer inputs is at least 44 by 44 CSS pixels, with exceptions for equivalent controls, inline targets, user agent controls, and essential presentation."
+  },
+  "2.5.8": {
+    "anchor": "target-size-minimum",
+    "text": "The size of the target for pointer inputs is at least 24 by 24 CSS pixels, with exceptions for spacing, equivalent controls, inline targets, user agent controls, and essential presentation."
+  },
   "3.1.1": {
     "anchor": "language-of-page",
     "text": "The default human language of each web page can be programmatically determined."

@@ -5,6 +5,35 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'practice-slot-below-minimum-size',
+    title: 'Undersized, closely spaced time controls',
+    description:
+      'Compare the size and spacing of the pointer targets with the AA minimum requirement.',
+    wcagCriteria: [{ id: '2.5.8', title: 'Target Size (Minimum)', level: 'AA' }],
+    impactedUsers: ['People with limited dexterity', 'People using touch'],
+    tags: ['pointer'],
+    testingMethods: ['semi-automated'],
+  },
+  {
+    id: 'practice-slot-below-enhanced-size',
+    title: 'Time controls below enhanced target size',
+    description:
+      'Compare the pointer target dimensions with the 44 by 44 CSS pixel enhanced threshold.',
+    wcagCriteria: [{ id: '2.5.5', title: 'Target Size (Enhanced)', level: 'AAA' }],
+    impactedUsers: ['People with limited dexterity', 'People using touch'],
+    tags: ['pointer'],
+    testingMethods: ['semi-automated'],
+  },
+  {
+    id: 'practice-slot-activates-on-press',
+    title: 'Selection activates on pointer-down',
+    description: 'Let a pointer user abandon a selection by moving away before releasing.',
+    wcagCriteria: [{ id: '2.5.2', title: 'Pointer Cancellation', level: 'A' }],
+    impactedUsers: ['People with limited dexterity', 'People who use a mouse or trackpad'],
+    tags: ['pointer'],
+    testingMethods: ['semi-automated'],
+  },
+  {
     id: 'position-only-instructions',
     title: 'Position-only instructions',
     description:
@@ -206,6 +235,36 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 ];
 
 const issueInstances: A11yIssueInstance[] = [
+  {
+    id: 'booking-minimum-slot-targets',
+    issueId: 'practice-slot-below-minimum-size',
+    pageId: 'booking',
+    label: 'Minimum-size time controls',
+    description:
+      'Inspect the two buttons. Each measures 18 by 18 CSS pixels, and their centers are 20 CSS pixels apart. The 24 CSS pixel diameter circles centered on the targets overlap.',
+    solutionDescription:
+      'Inspect each button again. Both clickable areas are 24 by 24 CSS pixels and meet the AA size threshold directly.',
+  },
+  {
+    id: 'booking-enhanced-slot-targets',
+    issueId: 'practice-slot-below-enhanced-size',
+    pageId: 'booking',
+    label: 'Enhanced-size time controls',
+    description:
+      'Inspect either button. It measures 24 by 24 CSS pixels, which meets the AA size threshold and is below the AAA threshold.',
+    solutionDescription:
+      'Inspect either button again. The full 44 by 44 CSS pixel area responds to the pointer.',
+  },
+  {
+    id: 'booking-practice-slot-selection',
+    issueId: 'practice-slot-activates-on-press',
+    pageId: 'booking',
+    label: 'Practice slot selection',
+    description:
+      'Press and hold Select 9:00 a.m. Move the mouse outside the button, then release. The time is already selected when you press down.',
+    solutionDescription:
+      'Reset the practice selection. Press and hold Select 9:00 a.m., move outside the button, then release. The time stays unselected. Click normally or press Enter on the button to select it.',
+  },
   {
     id: 'booking-morning-instructions',
     issueId: 'position-only-instructions',

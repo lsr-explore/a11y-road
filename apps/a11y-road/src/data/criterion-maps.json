@@ -555,7 +555,13 @@
       },
       {
         "id": "2.5.2",
-        "target": "Booking action that completes on pointer-up and supports abort, undo, or correction."
+        "target": "Compare what happens when you press the practice slot button, move the mouse outside it, and release.",
+        "examples": [
+          {
+            "label": "Practice slot selection",
+            "href": "/book#practice-slot-selection"
+          }
+        ]
       },
       {
         "id": "2.5.3",
@@ -584,7 +590,13 @@
     "criteria": [
       {
         "id": "2.5.5",
-        "target": "Large appointment slot buttons shown as the enhanced target-size example."
+        "target": "Measure the time controls in both modes and compare them with the 44 by 44 CSS pixel enhanced threshold.",
+        "examples": [
+          {
+            "label": "Enhanced-size time controls",
+            "href": "/book#enhanced-slot-targets"
+          }
+        ]
       },
       {
         "id": "2.5.6",
@@ -596,7 +608,13 @@
       },
       {
         "id": "2.5.8",
-        "target": "Small help, close, and calendar controls compared with the minimum target-size and spacing requirement."
+        "target": "Compare the two closely spaced 18-pixel targets with the 24-pixel targets in Accessible mode.",
+        "examples": [
+          {
+            "label": "Minimum-size time controls",
+            "href": "/book#minimum-slot-targets"
+          }
+        ]
       }
     ]
   },

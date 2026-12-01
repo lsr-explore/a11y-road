@@ -87,21 +87,21 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 - [ ] **2.5.1 Pointer Gestures (A)**. Appointment calendar action that has a single-pointer
   alternative to multipoint/path gestures.
-- [ ] **2.5.2 Pointer Cancellation (A)**. Booking action that completes on pointer-up and
-  supports abort, undo, or correction.
+- [x] **2.5.2 Pointer Cancellation (A)**. Compare what happens when you press the practice slot
+  button, move the mouse outside it, and release.
 - [ ] **2.5.4 Motion Actuation (A)**. Optional device-motion shortcut with an equivalent visible
   control and a way to disable motion actuation.
 
 #### 2.5 Input Modalities — Input methods and target size
 
-- [ ] **2.5.5 Target Size (Enhanced) (AAA)**. Large appointment slot buttons shown as the
-  enhanced target-size example.
+- [x] **2.5.5 Target Size (Enhanced) (AAA)**. Measure the time controls in both modes and
+  compare them with the 44 by 44 CSS pixel enhanced threshold.
 - [ ] **2.5.6 Concurrent Input Mechanisms (AAA)**. Booking remains usable with available
   pointer, keyboard, touch, and assistive input methods.
 - [ ] **2.5.7 Dragging Movements (AA)**. Calendar appointment move/reorder with a non-dragging
   alternative.
-- [ ] **2.5.8 Target Size (Minimum) (AA)**. Small help, close, and calendar controls compared
-  with the minimum target-size and spacing requirement.
+- [x] **2.5.8 Target Size (Minimum) (AA)**. Compare the two closely spaced 18-pixel targets with
+  the 24-pixel targets in Accessible mode.
 
 #### 3.1 Readable
 
