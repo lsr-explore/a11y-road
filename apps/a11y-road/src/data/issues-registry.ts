@@ -5,6 +5,35 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'practice-flash-count-and-area',
+    title: 'Static report exceeds both flash thresholds',
+    description: 'Evaluate flash frequency and the general flash and red flash thresholds.',
+    wcagCriteria: [{ id: '2.3.1', title: 'Three Flashes or Below Threshold', level: 'A' }],
+    impactedUsers: ['People with photosensitivity', 'People with vestibular disorders'],
+    tags: ['flashes', 'media'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-small-flash-frequency',
+    title: 'Small-area scenario exceeds AAA flash count',
+    description:
+      'At Level AAA, the limit of three flashes in a one-second period applies regardless of the affected area.',
+    wcagCriteria: [{ id: '2.3.2', title: 'Three Flashes', level: 'AAA' }],
+    impactedUsers: ['People with photosensitivity', 'People with vestibular disorders'],
+    tags: ['flashes', 'media'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-motion-cannot-be-disabled',
+    title: 'Interaction motion cannot be disabled',
+    description:
+      'Honor reduced-motion preferences or provide a way to disable nonessential interaction animation.',
+    wcagCriteria: [{ id: '2.3.3', title: 'Animation from Interactions', level: 'AAA' }],
+    impactedUsers: ['People with photosensitivity', 'People with vestibular disorders'],
+    tags: ['motion', 'animation'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
     id: 'practice-schedule-path-only',
     title: 'Day browsing requires a swipe path',
     description:
@@ -339,6 +368,36 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 ];
 
 const issueInstances: A11yIssueInstance[] = [
+  {
+    id: 'accessibility-practice-flash-threshold',
+    issueId: 'practice-flash-count-and-area',
+    pageId: 'accessibility',
+    label: 'Flash count and area at Level A',
+    description:
+      'Count the four reported flashes. The combined area exceeds 0.006 steradians within a 10° visual field, so this scenario exceeds both the frequency and area limits.',
+    solutionDescription:
+      'Count three reported flashes. This scenario meets the frequency limit. The report stays static in both modes.',
+  },
+  {
+    id: 'accessibility-practice-flash-frequency',
+    issueId: 'practice-small-flash-frequency',
+    pageId: 'accessibility',
+    label: 'Flash count at Level AAA',
+    description:
+      'The area falls below the Level A area threshold. Count the four timestamps to see why the scenario still fails the Level AAA frequency limit.',
+    solutionDescription:
+      'The report shows three complete flashes in the one-second window, meeting the Level AAA frequency limit.',
+  },
+  {
+    id: 'accessibility-practice-interaction-motion',
+    issueId: 'practice-motion-cannot-be-disabled',
+    pageId: 'accessibility',
+    label: 'Optional schedule motion',
+    description:
+      'The practice card slides when Move card is activated, even with a system preference for reduced motion. Inspect its CSS transition without activating it if you prefer.',
+    solutionDescription:
+      'Move card still changes the position. Set your system preference to reduced motion or check Move card without animation to make the change instant.',
+  },
   {
     id: 'booking-practice-swipe-schedule',
     issueId: 'practice-schedule-path-only',

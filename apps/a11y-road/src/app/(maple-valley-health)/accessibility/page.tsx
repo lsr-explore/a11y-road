@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { mediaSidebarExamples } from '@/data/media-sidebar-examples';
 import { AuthoredMediaExamples } from './authored-media-examples';
+import { MotionPractice } from './motion-practice';
 
 export const metadata = { title: 'Accessibility | Maple Valley Health' };
 
@@ -20,6 +21,7 @@ export default function AccessibilityPage() {
       <Link href="/criteria-map" className="text-teal-800 dark:text-teal-200 underline">
         Explore the WCAG criteria map
       </Link>
+      <MotionPractice />
       <section className="space-y-6" aria-labelledby="media">
         <h2 id="media" className="text-2xl font-semibold">
           Time-based media examples

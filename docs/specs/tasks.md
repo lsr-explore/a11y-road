@@ -57,12 +57,12 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 #### 2.3 Seizures and Physical Reactions
 
-- [ ] **2.3.1 Three Flashes or Below Threshold (A)**. Static storyboard explaining
-  flash-rate/area evaluation; do not play hazardous flashing content.
-- [ ] **2.3.2 Three Flashes (AAA)**. Static storyboard showing the stricter AAA criterion and
-  test decision; do not add real flashing playback.
-- [ ] **2.3.3 Animation from Interactions (AAA)**. Appointment panel animation with a
-  reduced-motion setting or preference-respecting alternative.
+- [x] **2.3.1 Three Flashes or Below Threshold (A)**. Use the static report to compare frequency
+  and area against the Level A requirements.
+- [x] **2.3.2 Three Flashes (AAA)**. Compare the two static timelines for a small-area flash
+  scenario using the stricter AAA frequency limit.
+- [x] **2.3.3 Animation from Interactions (AAA)**. Compare the card’s transition with a reduced-
+  motion preference or the in-page animation setting.
 
 #### 2.4 Navigable — Bypass blocks
 

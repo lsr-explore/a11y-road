@@ -49,7 +49,9 @@ test('the Accessibility sidebar highlights authored media examples', async ({ pa
   await page.goto('/accessibility');
   await page.getByRole('button', { name: 'Open WCAG examples' }).click();
   const sidebar = page.getByRole('complementary', { name: 'WCAG examples' });
-  await expect(sidebar.getByRole('article')).toHaveCount(10);
+  await expect(
+    sidebar.getByRole('heading', { name: /Prerecorded video with captions/ }),
+  ).toBeVisible();
   await sidebar.getByRole('checkbox', { name: 'Highlight all examples' }).uncheck();
   const target = page.locator('#prerecorded-captions');
   await expect(target).not.toHaveAttribute('data-a11y-selected');

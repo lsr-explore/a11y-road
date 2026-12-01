@@ -117,6 +117,18 @@
       }
     ]
   },
+  "2.3.1": {
+    "anchor": "three-flashes-or-below-threshold",
+    "text": "Web pages do not contain anything that flashes more than three times in any one second period, or the flash is below the general flash and red flash thresholds."
+  },
+  "2.3.2": {
+    "anchor": "three-flashes",
+    "text": "Web pages do not contain anything that flashes more than three times in any one second period."
+  },
+  "2.3.3": {
+    "anchor": "animation-from-interactions",
+    "text": "Motion animation triggered by interaction can be disabled, unless the animation is essential to the functionality or the information being conveyed."
+  },
   "2.4.3": {
     "anchor": "focus-order",
     "text": "If a web page can be navigated sequentially and the navigation sequences affect meaning or operation, focusable components receive focus in an order that preserves meaning and operability."

@@ -427,15 +427,33 @@
     "criteria": [
       {
         "id": "2.3.1",
-        "target": "Static storyboard explaining flash-rate/area evaluation; do not play hazardous flashing content."
+        "target": "Use the static report to compare frequency and area against the Level A requirements.",
+        "examples": [
+          {
+            "label": "Flash count and area at Level A",
+            "href": "/accessibility#practice-flash-threshold"
+          }
+        ]
       },
       {
         "id": "2.3.2",
-        "target": "Static storyboard showing the stricter AAA criterion and test decision; do not add real flashing playback."
+        "target": "Compare the two static timelines for a small-area flash scenario using the stricter AAA frequency limit.",
+        "examples": [
+          {
+            "label": "Flash count at Level AAA",
+            "href": "/accessibility#practice-flash-frequency"
+          }
+        ]
       },
       {
         "id": "2.3.3",
-        "target": "Appointment panel animation with a reduced-motion setting or preference-respecting alternative."
+        "target": "Compare the card’s transition with a reduced-motion preference or the in-page animation setting.",
+        "examples": [
+          {
+            "label": "Optional schedule motion",
+            "href": "/accessibility#practice-interaction-motion"
+          }
+        ]
       }
     ]
   },
