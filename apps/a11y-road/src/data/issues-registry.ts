@@ -5,6 +5,30 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'results-chart-hidden',
+    title: 'Chart missing a screen-reader alternative',
+    description:
+      'Expose the chart and provide a text summary and a structured alternative for the underlying data.',
+    wcagCriteria: [
+      { id: '1.1.1', title: 'Non-text Content', level: 'A' },
+      { id: '1.4.1', title: 'Use of Color', level: 'A' },
+      { id: '1.4.11', title: 'Non-text Contrast', level: 'AA' },
+    ],
+    impactedUsers: ['Screen reader users', 'People with low vision or color vision differences'],
+    tags: ['charts', 'contrast'],
+    testingMethods: ['screen-reader', 'color-contrast'],
+  },
+  {
+    id: 'results-table-missing-semantics',
+    title: 'Results grid missing table semantics',
+    description:
+      'Use a semantic table with caption, rows, cells, and associated column and row headers.',
+    wcagCriteria: [{ id: '1.3.1', title: 'Info and Relationships', level: 'A' }],
+    impactedUsers: ['Screen reader users'],
+    tags: ['tables'],
+    testingMethods: ['screen-reader'],
+  },
+  {
     id: 'practice-hours-baked-into-image',
     title: 'Clinic hours are rendered as an image of text',
     description: 'Present replaceable information as real text, which users can customize.',
@@ -399,6 +423,26 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 ];
 
 const issueInstances: A11yIssueInstance[] = [
+  {
+    id: 'test-results-hemoglobin-chart',
+    issueId: 'results-chart-hidden',
+    pageId: 'test-results',
+    label: 'Hemoglobin chart',
+    description:
+      'Use a screen reader to look for the chart. It is visible on screen but missing from the accessibility tree, and there is no summary or table view for its data.',
+    solutionDescription:
+      'Find the named chart and its trend summary. Use the Hemoglobin results table below the chart to inspect the exact dates and values. You can also check the visible month and value labels and the contrast of the bars and scale.',
+  },
+  {
+    id: 'test-results-potassium-table',
+    issueId: 'results-table-missing-semantics',
+    pageId: 'test-results',
+    label: 'Potassium results table',
+    description:
+      'Try the screen reader’s table navigation commands. The visual grid is read as separate items, so cells have no associated headers or row and column positions.',
+    solutionDescription:
+      'Navigate the semantic table with your screen reader’s table commands. Check the table dimensions and how it announces dates, values, and associated headers as you move between cells.',
+  },
   {
     id: 'landing-practice-hours-text',
     issueId: 'practice-hours-baked-into-image',

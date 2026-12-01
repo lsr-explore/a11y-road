@@ -6,7 +6,7 @@
     "criteria": [
       {
         "id": "1.1.1",
-        "target": "Inspect provider portrait text alternatives in the Home Team section and compare them with the hero image in both demo modes. The results chart has a text summary and an equivalent data table.",
+        "target": "Inspect provider portrait text alternatives in the Home Team section and compare them with the hero image in both demo modes. Compare the results chart in both demo modes. In Accessible mode, find the chart, listen to its trend summary, and use the equivalent data table below the chart.",
         "examples": [
           {
             "label": "Home hero",
@@ -147,11 +147,11 @@
     "criteria": [
       {
         "id": "1.3.1",
-        "target": "Inspect the team heading and provider headings, then compare the programmatic label of the Sample contact control in both modes. Select a date and Continue to reach the contact step. The results table associates dates and values with labeled headers.",
+        "target": "Inspect the team heading and provider headings, then compare the programmatic label of the Sample contact control in both modes. Select a date and Continue to reach the contact step. Compare the visual potassium results grid with the semantic table. Check whether your screen reader can navigate by cell and identify headers and positions.",
         "examples": [
           {
-            "label": "Hemoglobin results table",
-            "href": "/maple-valley-health/test-results#hemoglobin-data"
+            "label": "Potassium results table",
+            "href": "/maple-valley-health/test-results#potassium-data"
           },
           {
             "label": "Booking date field",
