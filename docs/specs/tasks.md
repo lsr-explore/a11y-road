@@ -1,9 +1,214 @@
 # Implementation tasks
 
 The [visual map specification](A11y-Road-WCAG-Visual-Map-Site-Spec.md)
-defines requirements and acceptance criteria. This list tracks complementary
-work and items to verify. Keep visual-map features and example coverage in the
-specification.
+defines the teaching targets and acceptance criteria.
+
+## WCAG demo examples
+
+Complete each criterion by adding two states to the same example: a broken state
+that demonstrates the barrier and an accessible state that preserves the task
+and corrects it. Register a WCAG Examples side-panel card with instructions for
+each mode, give the demo element a stable name and anchor, and link to the
+example from the criterion card. Verify the card link, both modes, and the side
+panel through the learner's workflow. Use static comparisons for flash hazards
+and avoid creating a keyboard trap that prevents learners from leaving.
+
+### New examples and demo links
+
+#### 1.3 Adaptable
+
+- [ ] **1.3.3 Sensory Characteristics (A)**. Appointment instructions that identify a time slot
+  by more than position, shape, color, or sound alone.
+- [ ] **1.3.5 Identify Input Purpose (AA)**. Contact fields with appropriate programmatic
+  autocomplete purpose tokens.
+- [ ] **1.3.6 Identify Purpose (AAA)**. Programmatically identifiable purposes for common
+  interface components, such as navigation, search, and appointment actions.
+
+#### 1.4 Distinguishable — Audio and images of text
+
+- [ ] **1.4.2 Audio Control (A)**. Media example with audio that starts automatically and a
+  visible, keyboard-operable way to stop or control it.
+- [ ] **1.4.5 Images of Text (AA)**. Clinic-hours or service graphic compared with equivalent
+  real text; use text except where the criterion’s exceptions apply.
+
+#### 1.4 Distinguishable — Enhanced presentation
+
+- [ ] **1.4.6 Contrast (Enhanced) (AAA)**. Text and images of text with contrast exceeding the
+  Level AA minimum.
+- [ ] **1.4.8 Visual Presentation (AAA)**. Long health-information article checked for the
+  criterion’s limits on line length, justification, line/paragraph spacing, and user-selectable
+  foreground/background colors.
+- [ ] **1.4.9 Images of Text (No Exception) (AAA)**. Promotional graphic with text rendered as
+  an image, compared with a text-based version; explain the stricter AAA scope.
+
+#### 1.4 Distinguishable — Hover and focus content
+
+- [ ] **1.4.13 Content on Hover or Focus (AA)**. Provider-card tooltip or calendar help popover
+  that is dismissible, hoverable, and persistent as required.
+
+#### 2.1 Keyboard Accessible
+
+- [ ] **2.1.2 No Keyboard Trap (A)**. Booking dialog or date picker that returns focus and
+  allows keyboard exit.
+- [ ] **2.1.3 Keyboard (No Exception) (AAA)**. Calendar or schedule interaction with every
+  operation available from the keyboard.
+- [ ] **2.1.4 Character Key Shortcuts (A)**. Optional shortcut demo showing single-character
+  shortcuts can be turned off, remapped, or limited to focus.
+
+#### 2.3 Seizures and Physical Reactions
+
+- [ ] **2.3.1 Three Flashes or Below Threshold (A)**. Static storyboard explaining
+  flash-rate/area evaluation; do not play hazardous flashing content.
+- [ ] **2.3.2 Three Flashes (AAA)**. Static storyboard showing the stricter AAA criterion and
+  test decision; do not add real flashing playback.
+- [ ] **2.3.3 Animation from Interactions (AAA)**. Appointment panel animation with a
+  reduced-motion setting or preference-respecting alternative.
+
+#### 2.4 Navigable — Bypass blocks
+
+- [ ] **2.4.1 Bypass Blocks (A)**. Skip link bypassing repeated navigation and moving focus to
+  main content.
+
+#### 2.4 Navigable — Multiple ways
+
+- [ ] **2.4.5 Multiple Ways (AA)**. Navigation, search, and site map or directory as multiple
+  ways to find provider and service pages.
+
+#### 2.4 Navigable — Focus visibility and appearance
+
+- [ ] **2.4.11 Focus Not Obscured (Minimum) (AA)**. Sticky header or criteria drawer checked to
+  ensure focused elements are not entirely hidden.
+- [ ] **2.4.12 Focus Not Obscured (Enhanced) (AAA)**. Same sticky header/drawer scenario checked
+  against the enhanced focus visibility requirement.
+- [ ] **2.4.13 Focus Appearance (AAA)**. Focus indicator example with sufficient visible area
+  and contrast change.
+
+#### 2.5 Input Modalities — Gestures, cancellation, and motion
+
+- [ ] **2.5.1 Pointer Gestures (A)**. Appointment calendar action that has a single-pointer
+  alternative to multipoint/path gestures.
+- [ ] **2.5.2 Pointer Cancellation (A)**. Booking action that completes on pointer-up and
+  supports abort, undo, or correction.
+- [ ] **2.5.4 Motion Actuation (A)**. Optional device-motion shortcut with an equivalent visible
+  control and a way to disable motion actuation.
+
+#### 2.5 Input Modalities — Input methods and target size
+
+- [ ] **2.5.5 Target Size (Enhanced) (AAA)**. Large appointment slot buttons shown as the
+  enhanced target-size example.
+- [ ] **2.5.6 Concurrent Input Mechanisms (AAA)**. Booking remains usable with available
+  pointer, keyboard, touch, and assistive input methods.
+- [ ] **2.5.7 Dragging Movements (AA)**. Calendar appointment move/reorder with a non-dragging
+  alternative.
+- [ ] **2.5.8 Target Size (Minimum) (AA)**. Small help, close, and calendar controls compared
+  with the minimum target-size and spacing requirement.
+
+#### 3.1 Readable
+
+- [x] **3.1.2 Language of Parts (AA)**. Compare the Spanish check-in instruction in both demo
+  modes. Inspect its language attribute or listen with a screen reader configured to switch
+  languages.
+- [ ] **3.1.3 Unusual Words (AAA)**. Medical term with a definition or glossary explanation.
+- [x] **3.1.4 Abbreviations (AAA)**. Compare the first use of PCP in both demo modes. Check
+  whether its full meaning is available in the surrounding sentence.
+- [ ] **3.1.5 Reading Level (AAA)**. Complex patient instructions with a simpler version or
+  supplemental explanation.
+- [ ] **3.1.6 Pronunciation (AAA)**. Name or term with a pronunciation aid where pronunciation
+  is needed to understand meaning.
+
+#### 3.2 Predictable
+
+- [ ] **3.2.4 Consistent Identification (AA)**. Same icon and label identify the same
+  provider/contact actions throughout the site.
+- [ ] **3.2.5 Change on Request (AAA)**. Major context changes occur only after a user request
+  or clear confirmation.
+- [ ] **3.2.6 Consistent Help (A)**. Help/contact route appears in a consistent relative
+  location across pages.
+
+#### 3.3 Input Assistance
+
+- [ ] **3.3.5 Help (AAA)**. Contextual help for complex booking or portal fields.
+- [ ] **3.3.7 Redundant Entry (A)**. Multi-step booking avoids asking the user to re-enter
+  information already supplied.
+
+### Existing linked examples to verify and complete
+
+A link indicates a demo location. For each criterion below, verify the broken and
+accessible states and the side-panel instructions, then add any missing pieces.
+Prioritize the existing clinical media, Booking, Home, and Test Results examples.
+
+#### Level A
+
+- [ ] **1.1.1 Non-text Content**
+- [ ] **1.2.1 Audio-only and Video-only (Prerecorded)**
+- [ ] **1.2.2 Captions (Prerecorded)**
+- [ ] **1.2.3 Audio Description or Media Alternative (Prerecorded)**
+- [ ] **1.3.1 Info and Relationships**
+- [ ] **1.3.2 Meaningful Sequence**
+- [ ] **1.4.1 Use of Color**
+- [ ] **2.1.1 Keyboard**
+- [ ] **2.4.2 Page Titled**
+- [ ] **2.4.3 Focus Order**
+- [ ] **2.4.4 Link Purpose (In Context)**
+- [ ] **2.5.3 Label in Name**
+- [ ] **3.1.1 Language of Page**
+- [ ] **3.2.1 On Focus**
+- [ ] **3.2.2 On Input**
+- [ ] **3.3.1 Error Identification**
+- [ ] **3.3.2 Labels or Instructions**
+- [ ] **4.1.2 Name, Role, Value**
+
+#### Level AA
+
+- [ ] **1.2.4 Captions (Live)**
+- [ ] **1.2.5 Audio Description (Prerecorded)**
+- [ ] **1.3.4 Orientation**
+- [ ] **1.4.3 Contrast (Minimum)**
+- [ ] **1.4.4 Resize Text**
+- [ ] **1.4.10 Reflow**
+- [ ] **1.4.11 Non-text Contrast**
+- [ ] **1.4.12 Text Spacing**
+- [ ] **2.4.6 Headings and Labels**
+- [ ] **2.4.7 Focus Visible**
+- [ ] **3.2.3 Consistent Navigation**
+- [ ] **3.3.3 Error Suggestion**
+- [ ] **4.1.3 Status Messages**
+
+#### Level AAA
+
+- [ ] **1.2.6 Sign Language (Prerecorded)**
+- [ ] **1.2.7 Extended Audio Description (Prerecorded)**
+- [ ] **1.2.8 Media Alternative (Prerecorded)**
+- [ ] **1.2.9 Audio-only (Live)**
+- [ ] **1.4.7 Low or No Background Audio**
+- [ ] **2.4.8 Location**
+- [ ] **2.4.9 Link Purpose (Link Only)**
+- [ ] **2.4.10 Section Headings**
+- [ ] **3.3.6 Error Prevention (All)**
+
+### Deferred portal, authentication, and timing examples
+
+The spec defers this work. Each deferred example has the same two-mode,
+side-panel, and criterion-link requirements when it is implemented.
+
+- [ ] **2.2.1 Timing Adjustable (A)**. Appointment hold countdown with an accessible way to turn
+  off, adjust, or extend the time limit when applicable.
+- [ ] **2.2.2 Pause, Stop, Hide (A)**. Auto-advancing provider/testimonial carousel with
+  pause/stop/hide controls.
+- [ ] **2.2.3 No Timing (AAA)**. Booking task in which a time limit is not essential; compare a
+  timed broken state with an untimed or adjustable accessible state.
+- [ ] **2.2.4 Interruptions (AAA)**. Portal notification that can be postponed or suppressed
+  except where interruption is essential.
+- [ ] **2.2.5 Re-authenticating (AAA)**. Mock portal session expiry that preserves user-entered
+  booking information after re-authentication.
+- [ ] **2.2.6 Timeouts (AAA)**. Portal timeout warning and data-preservation behavior for
+  inactivity that could cause data loss.
+- [ ] **3.3.4 Error Prevention (Legal, Financial, Data) (AA)**. Mock portal update to stored
+  profile data, with a way to reverse, check, or confirm the change before it is finalized.
+- [ ] **3.3.8 Accessible Authentication (Minimum) (AA)**. Mock sign-in supports password
+  managers and paste; no prohibited cognitive-function test.
+- [ ] **3.3.9 Accessible Authentication (Enhanced) (AAA)**. Enhanced mock sign-in example with
+  authentication alternatives that avoid cognitive-function tests.
 
 ## Tutorial and navigation
 

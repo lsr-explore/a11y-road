@@ -605,7 +605,13 @@
       },
       {
         "id": "3.1.2",
-        "target": "Spanish phrase or quotation within otherwise English health content with its language identified."
+        "target": "Compare the Spanish check-in instruction in both demo modes. Inspect its language attribute or listen with a screen reader configured to switch languages.",
+        "examples": [
+          {
+            "label": "Check-in instructions in Spanish",
+            "href": "/maple-valley-health#check-in-language"
+          }
+        ]
       },
       {
         "id": "3.1.3",
@@ -613,7 +619,13 @@
       },
       {
         "id": "3.1.4",
-        "target": "“PCP” or another abbreviation with expansion or explanation."
+        "target": "Compare the first use of PCP in both demo modes. Check whether its full meaning is available in the surrounding sentence.",
+        "examples": [
+          {
+            "label": "Primary care abbreviation",
+            "href": "/maple-valley-health#primary-care-abbreviation"
+          }
+        ]
       },
       {
         "id": "3.1.5",

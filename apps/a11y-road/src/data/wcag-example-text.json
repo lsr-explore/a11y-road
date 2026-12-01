@@ -81,6 +81,14 @@
     "anchor": "language-of-page",
     "text": "The default human language of each web page can be programmatically determined."
   },
+  "3.1.2": {
+    "anchor": "language-of-parts",
+    "text": "The human language of each passage or phrase in the content can be programmatically determined except for proper names, technical terms, words of indeterminate language, and words or phrases that have become part of the vernacular of the immediately surrounding text."
+  },
+  "3.1.4": {
+    "anchor": "abbreviations",
+    "text": "A mechanism for identifying the expanded form or meaning of abbreviations is available."
+  },
   "3.3.1": {
     "anchor": "error-identification",
     "text": "If an input error is automatically detected, the item that is in error is identified and the error is described to the user in text."

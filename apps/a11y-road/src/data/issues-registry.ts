@@ -5,6 +5,28 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'unidentified-language-change',
+    title: 'Unidentified language change',
+    description:
+      'Identify passages in a different language so assistive technology can switch pronunciation.',
+    wcagCriteria: [{ id: '3.1.2', title: 'Language of Parts', level: 'AA' }],
+    impactedUsers: ['Screen reader users'],
+    tags: ['language'],
+    testingMethods: ['screen-reader'],
+  },
+  {
+    id: 'unexpanded-abbreviation',
+    title: 'Unexpanded abbreviation',
+    description: 'Provide the expanded form or meaning of an abbreviation.',
+    wcagCriteria: [{ id: '3.1.4', title: 'Abbreviations', level: 'AAA' }],
+    impactedUsers: [
+      'Users with cognitive disabilities',
+      'People unfamiliar with clinical terminology',
+    ],
+    tags: ['language'],
+    testingMethods: ['semi-automated'],
+  },
+  {
     id: 'provider-directory',
     title: 'Provider portraits and headings',
     description:
@@ -155,6 +177,25 @@ const issueInstances: A11yIssueInstance[] = [
     label: 'Page language',
     description: 'The <html> element is missing a lang attribute on this page.',
     solutionDescription: 'Add lang="en" to the <html> element.',
+  },
+  {
+    id: 'landing-check-in-language',
+    issueId: 'unidentified-language-change',
+    pageId: 'landing',
+    label: 'Spanish check-in instruction',
+    description:
+      'Inspect the Spanish sentence. It inherits English from the page, so a screen reader may pronounce it as English.',
+    solutionDescription:
+      'Inspect the Spanish sentence and look for lang="es". With automatic language switching enabled, listen for Spanish pronunciation.',
+  },
+  {
+    id: 'landing-primary-care-abbreviation',
+    issueId: 'unexpanded-abbreviation',
+    pageId: 'landing',
+    label: 'Primary care abbreviation',
+    description: 'Read the check-in instruction. PCP appears without an explanation.',
+    solutionDescription:
+      'Read the check-in instruction. It expands PCP as primary care provider on first use.',
   },
   {
     id: 'landing-provider-directory',

@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { type ReactNode, useLayoutEffect, useRef } from 'react';
 import { A11yNamesOverlay } from '@/components/a11y-names/a11y-names-overlay';
 import { DemoBanner } from '@/components/layout/demo-banner';
 import { SiteHeader } from '@/components/layout/site-header';
@@ -14,9 +15,32 @@ import { SidePanel } from '@/components/side-panel/side-panel';
 const showDemoTools = process.env.NEXT_PUBLIC_SHOW_A11Y_TOOLS !== 'false';
 const enableManifestExport = process.env.NEXT_PUBLIC_ENABLE_MANIFEST_EXPORT === 'true';
 
-export const MapleValleyHealthClientLayout = ({ children }: { children: React.ReactNode }) => {
+export const MapleValleyHealthClientLayout = ({
+  children,
+  footer,
+}: {
+  children: ReactNode;
+  footer: ReactNode;
+}) => {
   const isGuidePage = usePathname().startsWith('/maple-valley-health/getting-started');
   const showTools = showDemoTools && !isGuidePage;
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const layout = layoutRef.current;
+    const header = headerRef.current;
+    if (!layout || !header) return;
+
+    const updateHeaderHeight = () => {
+      layout.style.setProperty('--demo-header-height', `${header.offsetHeight}px`);
+    };
+
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header, { box: 'border-box' });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <A11yModeProvider>
@@ -24,15 +48,20 @@ export const MapleValleyHealthClientLayout = ({ children }: { children: React.Re
         {enableManifestExport && <A11yExportBridge />}
         <A11yNamesProvider>
           <SidePanelProvider>
-            <div className="sticky top-0 z-30">
-              {showTools && <DemoBanner />}
-              <SiteHeader />
-            </div>
-            <div className="flex-1 flex flex-col lg:flex-row">
-              <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
-                {children}
-              </main>
-              {showTools ? <SidePanel /> : <A11yNamesOverlay />}
+            <div ref={layoutRef} className="flex min-h-dvh flex-1 flex-col">
+              <div ref={headerRef} className="sticky top-0 z-30">
+                {showTools && <DemoBanner />}
+                <SiteHeader />
+              </div>
+              <div className="flex flex-1 flex-col lg:flex-row">
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <main id="main-content" tabIndex={-1} className="flex-1">
+                    {children}
+                  </main>
+                  {footer}
+                </div>
+                {showTools ? <SidePanel /> : <A11yNamesOverlay />}
+              </div>
             </div>
           </SidePanelProvider>
         </A11yNamesProvider>
