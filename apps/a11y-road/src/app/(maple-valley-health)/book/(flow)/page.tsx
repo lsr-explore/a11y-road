@@ -1,4 +1,5 @@
 import { BookingForm } from './booking-form';
+import { FormPractice } from './form-practice';
 import { KeyboardExamples } from './keyboard-examples';
 import { PointerExamples } from './pointer-examples';
 
@@ -10,6 +11,7 @@ export default function BookingPage() {
       <BookingForm step="visit" />
       <PointerExamples />
       <KeyboardExamples />
+      <FormPractice />
     </>
   );
 }

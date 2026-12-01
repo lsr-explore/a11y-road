@@ -19,8 +19,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 - [x] **1.3.3 Sensory Characteristics (A)**. Compare the morning appointment instruction. Check
   whether it identifies 9:00 a.m. by its label or relies on the position of the option.
-- [ ] **1.3.5 Identify Input Purpose (AA)**. Contact fields with appropriate programmatic
-  autocomplete purpose tokens.
+- [x] **1.3.5 Identify Input Purpose (AA)**. Inspect the practice name and email fields for the
+  name and email autocomplete tokens.
 - [ ] **1.3.6 Identify Purpose (AAA)**. Programmatically identifiable purposes for common
   interface components, such as navigation, search, and appointment actions.
 
@@ -43,8 +43,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 #### 1.4 Distinguishable — Hover and focus content
 
-- [ ] **1.4.13 Content on Hover or Focus (AA)**. Provider-card tooltip or calendar help popover
-  that is dismissible, hoverable, and persistent as required.
+- [x] **1.4.13 Content on Hover or Focus (AA)**. Compare whether the notes help stays visible
+  when hovered and can be dismissed with Escape.
 
 #### 2.1 Keyboard Accessible
 
@@ -120,16 +120,16 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 - [ ] **3.2.4 Consistent Identification (AA)**. Same icon and label identify the same
   provider/contact actions throughout the site.
-- [ ] **3.2.5 Change on Request (AAA)**. Major context changes occur only after a user request
-  or clear confirmation.
+- [x] **3.2.5 Change on Request (AAA)**. Compare what happens when you select a visit type, then
+  request the review step explicitly.
 - [ ] **3.2.6 Consistent Help (A)**. Help/contact route appears in a consistent relative
   location across pages.
 
 #### 3.3 Input Assistance
 
 - [x] **3.3.5 Help (AAA)**. Compare the contextual date instructions in the Booking form.
-- [ ] **3.3.7 Redundant Entry (A)**. Multi-step booking avoids asking the user to re-enter
-  information already supplied.
+- [x] **3.3.7 Redundant Entry (A)**. Enter a fictional email, continue to review, and check
+  whether it is filled in automatically.
 
 ### Existing linked examples to verify and complete
 
@@ -153,7 +153,8 @@ Prioritize the existing clinical media, Booking, Home, and Test Results examples
 - [ ] **2.5.3 Label in Name**
 - [ ] **3.1.1 Language of Page**
 - [ ] **3.2.1 On Focus**
-- [ ] **3.2.2 On Input**
+- [x] **3.2.2 On Input (A)**. Compare what happens when you select a visit type, then request
+  the review step explicitly.
 - [ ] **3.3.1 Error Identification**
 - [ ] **3.3.2 Labels or Instructions**
 - [ ] **4.1.2 Name, Role, Value**

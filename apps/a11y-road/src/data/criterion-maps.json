@@ -199,7 +199,13 @@
       },
       {
         "id": "1.3.5",
-        "target": "Contact fields with appropriate programmatic autocomplete purpose tokens."
+        "target": "Inspect the practice name and email fields for the name and email autocomplete tokens.",
+        "examples": [
+          {
+            "label": "Contact input purpose",
+            "href": "/book#practice-contact-purpose"
+          }
+        ]
       },
       {
         "id": "1.3.6",
@@ -332,7 +338,13 @@
       },
       {
         "id": "1.4.13",
-        "target": "Provider-card tooltip or calendar help popover that is dismissible, hoverable, and persistent as required."
+        "target": "Compare whether the notes help stays visible when hovered and can be dismissed with Escape.",
+        "examples": [
+          {
+            "label": "Hover and focus help",
+            "href": "/book#practice-hover-help"
+          }
+        ]
       }
     ]
   },
@@ -720,11 +732,11 @@
       },
       {
         "id": "3.2.2",
-        "target": "Choose a different provider or appointment time and check that you stay on the current step until you activate Continue.",
+        "target": "Compare what happens when you select a visit type, then request the review step explicitly.",
         "examples": [
           {
-            "label": "Start sample booking",
-            "href": "/book"
+            "label": "Practice visit context change",
+            "href": "/book#practice-visit-change"
           }
         ]
       },
@@ -748,7 +760,13 @@
       },
       {
         "id": "3.2.5",
-        "target": "Major context changes occur only after a user request or clear confirmation."
+        "target": "Compare what happens when you select a visit type, then request the review step explicitly.",
+        "examples": [
+          {
+            "label": "Practice visit context change",
+            "href": "/book#practice-visit-change"
+          }
+        ]
       },
       {
         "id": "3.2.6",
@@ -832,7 +850,13 @@
       },
       {
         "id": "3.3.7",
-        "target": "Multi-step booking avoids asking the user to re-enter information already supplied."
+        "target": "Enter a fictional email, continue to review, and check whether it is filled in automatically.",
+        "examples": [
+          {
+            "label": "Contact email reuse",
+            "href": "/book#practice-contact-reuse"
+          }
+        ]
       },
       {
         "id": "3.3.8",

@@ -5,6 +5,48 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'missing-practice-contact-purpose',
+    title: 'Contact inputs do not expose specific purposes',
+    description:
+      'Programmatically identify the purpose of fields that collect information about the user.',
+    wcagCriteria: [{ id: '1.3.5', title: 'Identify Input Purpose', level: 'AA' }],
+    impactedUsers: ['Keyboard users', 'People who use assistive technology'],
+    tags: ['forms', 'input-purpose'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-contact-repeated-entry',
+    title: 'Previously entered email is requested again',
+    description: 'Reuse information already entered when it is required again in the same process.',
+    wcagCriteria: [{ id: '3.3.7', title: 'Redundant Entry', level: 'A' }],
+    impactedUsers: ['Keyboard users', 'People who use assistive technology'],
+    tags: ['forms', 'redundant-entry'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-visit-change-on-input',
+    title: 'Selecting a visit type changes context',
+    description:
+      'Keep a selection separate from a change of context unless the user requests the change or can turn it off.',
+    wcagCriteria: [
+      { id: '3.2.2', title: 'On Input', level: 'A' },
+      { id: '3.2.5', title: 'Change on Request', level: 'AAA' },
+    ],
+    impactedUsers: ['Keyboard users', 'People who use assistive technology'],
+    tags: ['forms', 'context'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-help-cannot-be-dismissed',
+    title: 'Help vanishes on hover and cannot be dismissed',
+    description:
+      'Make additional content triggered by hover or focus dismissible, hoverable, and persistent where applicable.',
+    wcagCriteria: [{ id: '1.4.13', title: 'Content on Hover or Focus', level: 'AA' }],
+    impactedUsers: ['Keyboard users', 'People who use assistive technology'],
+    tags: ['hover', 'focus'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
     id: 'unscoped-practice-shortcut',
     title: 'Character shortcut fires outside its control',
     description: 'A single-character shortcut can be limited to the component that has focus.',
@@ -266,6 +308,46 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 ];
 
 const issueInstances: A11yIssueInstance[] = [
+  {
+    id: 'booking-practice-contact-purpose',
+    issueId: 'missing-practice-contact-purpose',
+    pageId: 'booking',
+    label: 'Contact input purpose',
+    description:
+      'Inspect the practice name and email fields. The labels are present, but neither field specifies an autocomplete purpose.',
+    solutionDescription:
+      'Inspect the same fields. The full name uses autocomplete=name and the email address uses autocomplete=email.',
+  },
+  {
+    id: 'booking-practice-contact-reuse',
+    issueId: 'practice-contact-repeated-entry',
+    pageId: 'booking',
+    label: 'Contact email reuse',
+    description:
+      'Enter fictional contact details and continue. The review step asks you to type the same email address again.',
+    solutionDescription:
+      'Continue from the first step. The review field reuses the email you entered, and you can still correct it.',
+  },
+  {
+    id: 'booking-practice-visit-change',
+    issueId: 'practice-visit-change-on-input',
+    pageId: 'booking',
+    label: 'Practice visit context change',
+    description:
+      'Select a visit type. The controls are replaced by the review step and focus moves there immediately.',
+    solutionDescription:
+      'Select a visit type and check that the selection remains in place. Activate Review selected visit type when ready to move to review.',
+  },
+  {
+    id: 'booking-practice-hover-help',
+    issueId: 'practice-help-cannot-be-dismissed',
+    pageId: 'booking',
+    label: 'Hover and focus help',
+    description:
+      'Hover over the practice notes field and move the pointer onto the help. It disappears. Focus the field and press Escape. The help stays visible.',
+    solutionDescription:
+      'Move the pointer from the field to the help. It remains visible over the help and closes on Escape without moving focus or the pointer.',
+  },
   {
     id: 'booking-practice-key-shortcut',
     issueId: 'unscoped-practice-shortcut',
