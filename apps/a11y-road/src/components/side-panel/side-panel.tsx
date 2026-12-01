@@ -19,6 +19,51 @@ const OpenExamplesPanel = ({
 }) => {
   const page = getPageByRoute(pathname);
   const resolved = useMemo(() => (page ? registry.getResolvedByPage(page.id) : []), [page]);
+  const [labelsInPageOrder, setLabelsInPageOrder] = useState<string[]>([]);
+
+  useEffect(() => {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    const exampleLabels = new Set(resolved.map(({ instance }) => instance.label));
+    const readPageOrder = () => {
+      const labels = new Set<string>();
+      for (const element of main.querySelectorAll('[data-a11y-name]')) {
+        const label = element.getAttribute('data-a11y-name');
+        if (label && exampleLabels.has(label)) labels.add(label);
+      }
+      const next = [...labels];
+      setLabelsInPageOrder((current) =>
+        current.length === next.length && current.every((label, index) => label === next[index])
+          ? current
+          : next,
+      );
+    };
+
+    readPageOrder();
+    const observer = new MutationObserver(readPageOrder);
+    observer.observe(main, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-a11y-name'],
+    });
+    return () => observer.disconnect();
+  }, [resolved]);
+
+  const pagePositions = useMemo(
+    () => new Map(labelsInPageOrder.map((label, index) => [label, index])),
+    [labelsInPageOrder],
+  );
+  const orderedExamples = useMemo(
+    () =>
+      [...resolved].sort(
+        (first, second) =>
+          (pagePositions.get(first.instance.label) ?? labelsInPageOrder.length) -
+          (pagePositions.get(second.instance.label) ?? labelsInPageOrder.length),
+      ),
+    [resolved, pagePositions, labelsInPageOrder.length],
+  );
   const highlightableIds = resolved
     .filter(({ instance }) => instance.id !== pageLanguageExampleId)
     .map(({ instance }) => instance.id);
@@ -27,11 +72,11 @@ const OpenExamplesPanel = ({
     highlightableIds.length > 0 && highlightedIds.size === highlightableIds.length;
   const exampleNumbers = useMemo(() => {
     const numbers = new Map<string, number>();
-    resolved.forEach(({ instance }, index) => {
+    orderedExamples.forEach(({ instance }, index) => {
       if (highlightedIds.has(instance.id)) numbers.set(instance.label, index + 1);
     });
     return numbers;
-  }, [highlightedIds, resolved]);
+  }, [highlightedIds, orderedExamples]);
 
   const setExampleHighlight = (id: string, checked: boolean) => {
     setHighlightedIds((current) => {
@@ -47,72 +92,77 @@ const OpenExamplesPanel = ({
       <A11yNamesOverlay exampleNumbers={exampleNumbers} />
       <aside
         aria-label="WCAG examples"
-        className="w-full shrink-0 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 lg:w-96 lg:border-l"
+        className="w-full max-h-dvh shrink-0 flex flex-col border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 lg:sticky lg:top-[var(--demo-header-height)] lg:h-[calc(100dvh-var(--demo-header-height))] lg:w-96 lg:self-start lg:border-t-0 lg:border-l"
       >
-        <div className="flex flex-col">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-              {page ? `${page.name} WCAG Examples` : 'Accessibility Issues'}
-            </h2>
-            <button
-              ref={closeButtonRef}
-              onClick={() => {
-                close();
-                document.getElementById('examples-toggle')?.focus();
-              }}
-              type="button"
-              className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              aria-label="Close panel"
+        <div className="flex shrink-0 items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+            {page ? `${page.name} WCAG Examples` : 'Accessibility Issues'}
+          </h2>
+          <button
+            ref={closeButtonRef}
+            onClick={() => {
+              close();
+              document.getElementById('examples-toggle')?.focus();
+            }}
+            type="button"
+            className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            aria-label="Close panel"
+          >
+            <svg
+              className="w-5 h-5 text-gray-500 dark:text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <svg
-                className="w-5 h-5 text-gray-500 dark:text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
 
-          <label className="flex min-h-11 items-center gap-2 border-b border-gray-200 dark:border-gray-700 px-4 py-2 text-sm font-medium">
-            <input
-              type="checkbox"
-              checked={highlightAll}
-              disabled={highlightableIds.length === 0}
-              ref={(input) => {
-                if (input) input.indeterminate = !highlightAll && highlightedIds.size > 0;
-              }}
-              onChange={(event) =>
-                setHighlightedIds(new Set(event.target.checked ? highlightableIds : []))
-              }
-              className="size-4 accent-teal-800"
-            />
-            Highlight all examples
-          </label>
+        <label className="flex min-h-11 shrink-0 items-center gap-2 border-b border-gray-200 dark:border-gray-700 px-4 py-2 text-sm font-medium">
+          <input
+            type="checkbox"
+            checked={highlightAll}
+            disabled={highlightableIds.length === 0}
+            ref={(input) => {
+              if (input) input.indeterminate = !highlightAll && highlightedIds.size > 0;
+            }}
+            onChange={(event) =>
+              setHighlightedIds(new Set(event.target.checked ? highlightableIds : []))
+            }
+            className="size-4 accent-teal-800"
+          />
+          Highlight all examples
+        </label>
 
-          <div className="overflow-y-auto flex-1 p-4 space-y-3">
-            {resolved.length === 0 ? (
-              <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-8">
-                No tracked accessibility issues for this page.
-              </p>
-            ) : (
-              resolved.map((item, index) => (
-                <IssueCard
-                  key={item.instance.id}
-                  resolved={item}
-                  number={index + 1}
-                  highlighted={highlightedIds.has(item.instance.id)}
-                  onHighlightChange={(checked) => setExampleHighlight(item.instance.id, checked)}
-                />
-              ))
-            )}
-          </div>
+        <div
+          role="region"
+          aria-label="Example cards"
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- The scroll region needs a keyboard focus stop.
+          tabIndex={0}
+          className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4"
+        >
+          {resolved.length === 0 ? (
+            <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-8">
+              No tracked accessibility issues for this page.
+            </p>
+          ) : (
+            orderedExamples.map((item, index) => (
+              <IssueCard
+                key={item.instance.id}
+                resolved={item}
+                number={index + 1}
+                hasPageTarget={pagePositions.has(item.instance.label)}
+                highlighted={highlightedIds.has(item.instance.id)}
+                onHighlightChange={(checked) => setExampleHighlight(item.instance.id, checked)}
+              />
+            ))
+          )}
         </div>
       </aside>
     </>

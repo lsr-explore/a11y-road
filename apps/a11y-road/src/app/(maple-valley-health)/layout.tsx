@@ -1,3 +1,4 @@
+import { DemoFooter } from '@/components/layout/app-footer';
 import { MapleValleyHealthClientLayout } from './client-layout';
 
 export const metadata = {
@@ -6,7 +7,7 @@ export const metadata = {
 };
 
 const MapleValleyHealthLayout = ({ children }: { children: React.ReactNode }) => (
-  <MapleValleyHealthClientLayout>{children}</MapleValleyHealthClientLayout>
+  <MapleValleyHealthClientLayout footer={<DemoFooter />}>{children}</MapleValleyHealthClientLayout>
 );
 
 export default MapleValleyHealthLayout;

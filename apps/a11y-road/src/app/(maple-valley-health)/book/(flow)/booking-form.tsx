@@ -22,6 +22,7 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
 
   const editing = step !== 'visit' && step !== 'contact';
   const showDate = step === 'visit' || step === 'date-and-time';
+  const dateDescription = error ? 'appointment-date-help date-error' : 'appointment-date-help';
   const showContact = step === 'contact' || step === 'contact-details';
 
   useEffect(() => {
@@ -71,7 +72,11 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
           )}
           {showDate && (
             <>
-              <label className="block space-y-1">
+              <label
+                id="appointment-date-example"
+                data-a11y-name="Appointment date instructions"
+                className="block scroll-mt-48 space-y-1"
+              >
                 <span>Appointment date (required)</span>
                 <input
                   type="date"
@@ -80,13 +85,19 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
                   required
                   data-a11y-name="Appointment date"
                   aria-invalid={isAccessible && error ? true : undefined}
-                  aria-describedby={isAccessible && error ? 'date-error' : undefined}
+                  aria-describedby={isAccessible ? dateDescription : undefined}
                   onChange={(event) => {
                     setDraft({ ...draft, day: event.target.value });
                     setError(false);
                   }}
                 />
               </label>
+              {isAccessible && (
+                <p id="appointment-date-help" className="text-sm">
+                  Use any calendar date for this practice booking. Type it in the format shown in
+                  the field, or choose a date with your browser’s calendar picker if available.
+                </p>
+              )}
               {error && (
                 <p
                   id="date-error"
@@ -96,6 +107,14 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
                   Choose an appointment date before continuing.
                 </p>
               )}
+              <p
+                id="appointment-time-instructions"
+                data-a11y-name="Morning appointment instructions"
+                className="scroll-mt-48"
+              >
+                To match the sample booking, choose{' '}
+                {isAccessible ? '9:00 a.m. from the Appointment time list' : 'the top option'}.
+              </p>
               <label className="block space-y-1">
                 <span>Appointment time</span>
                 <select

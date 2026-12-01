@@ -36,11 +36,13 @@ const criteriaById = new Map(criteria.map((criterion) => [criterion.id, criterio
 export const IssueCard = ({
   resolved,
   number,
+  hasPageTarget,
   highlighted,
   onHighlightChange,
 }: {
   resolved: ResolvedInstance;
   number: number;
+  hasPageTarget: boolean;
   highlighted: boolean;
   onHighlightChange: (checked: boolean) => void;
 }) => {
@@ -49,11 +51,9 @@ export const IssueCard = ({
   const { getElement } = useElementRegistry();
   const tag = elementTags[instance.id];
 
-  const handleHighlight = (checked: boolean) => {
-    onHighlightChange(checked);
-    if (!checked) return;
-
-    const target = Array.from(document.querySelectorAll('[data-a11y-name]')).find(
+  const scrollToExample = () => {
+    const elements = document.getElementById('main-content')?.querySelectorAll('[data-a11y-name]');
+    const target = Array.from(elements ?? []).find(
       (element) => element.getAttribute('data-a11y-name') === instance.label,
     );
     if (target) {
@@ -62,6 +62,11 @@ export const IssueCard = ({
     }
     const registered = getElement(instance.id);
     registered?.ref.current?.scrollIntoView({ block: 'center' });
+  };
+
+  const handleHighlight = (checked: boolean) => {
+    onHighlightChange(checked);
+    if (checked) scrollToExample();
   };
 
   return (
@@ -105,6 +110,16 @@ export const IssueCard = ({
           />
           Highlight
         </label>
+      )}
+      {hasPageTarget && (
+        <button
+          type="button"
+          aria-label={`Scroll to example: ${instance.label}`}
+          onClick={scrollToExample}
+          className="min-h-8 rounded text-sm font-semibold text-teal-800 underline dark:text-teal-200"
+        >
+          Scroll to example
+        </button>
       )}
       {definition.wcagCriteria.map((criterion) => {
         const metadata = criteriaById.get(criterion.id);

@@ -179,7 +179,13 @@
       },
       {
         "id": "1.3.3",
-        "target": "Appointment instructions that identify a time slot by more than position, shape, color, or sound alone."
+        "target": "Compare the morning appointment instruction. Check whether it identifies 9:00 a.m. by its label or relies on the position of the option.",
+        "examples": [
+          {
+            "label": "Morning appointment instructions",
+            "href": "/book#appointment-time-instructions"
+          }
+        ]
       },
       {
         "id": "1.3.4",
@@ -193,7 +199,13 @@
       },
       {
         "id": "1.3.5",
-        "target": "Contact fields with appropriate programmatic autocomplete purpose tokens."
+        "target": "Inspect the practice name and email fields for the name and email autocomplete tokens.",
+        "examples": [
+          {
+            "label": "Contact input purpose",
+            "href": "/book#practice-contact-purpose"
+          }
+        ]
       },
       {
         "id": "1.3.6",
@@ -246,7 +258,13 @@
       },
       {
         "id": "1.4.5",
-        "target": "Clinic-hours or service graphic compared with equivalent real text; use text except where the criterion’s exceptions apply."
+        "target": "Compare the bitmap notice with the same information in HTML. Test whether the visible words can be selected and resized as text.",
+        "examples": [
+          {
+            "label": "Clinic hours image and text",
+            "href": "/maple-valley-health#practice-hours-text"
+          }
+        ]
       }
     ]
   },
@@ -257,7 +275,13 @@
     "criteria": [
       {
         "id": "1.4.6",
-        "target": "Text and images of text with contrast exceeding the Level AA minimum."
+        "target": "Measure the contrast of the normal-size clinic-hours text in both modes. Compare each reading with the 7:1 Level AAA threshold.",
+        "examples": [
+          {
+            "label": "Clinic hours text contrast",
+            "href": "/maple-valley-health#sample-clinic-hours"
+          }
+        ]
       },
       {
         "id": "1.4.7",
@@ -271,11 +295,23 @@
       },
       {
         "id": "1.4.8",
-        "target": "Long health-information article checked for the criterion’s limits on line length, justification, line/paragraph spacing, and user-selectable foreground/background colors."
+        "target": "Compare paragraph alignment and spacing, then change both colors and double the text size.",
+        "examples": [
+          {
+            "label": "Reading presentation",
+            "href": "/maple-valley-health#practice-reading-presentation"
+          }
+        ]
       },
       {
         "id": "1.4.9",
-        "target": "Promotional graphic with text rendered as an image, compared with a text-based version; explain the stricter AAA scope."
+        "target": "Compare the bitmap notice with the same information in HTML. Test whether the visible words can be selected and resized as text.",
+        "examples": [
+          {
+            "label": "Clinic hours image and text",
+            "href": "/maple-valley-health#practice-hours-text"
+          }
+        ]
       }
     ]
   },
@@ -320,7 +356,13 @@
       },
       {
         "id": "1.4.13",
-        "target": "Provider-card tooltip or calendar help popover that is dismissible, hoverable, and persistent as required."
+        "target": "Compare whether the notes help stays visible when hovered and can be dismissed with Escape.",
+        "examples": [
+          {
+            "label": "Hover and focus help",
+            "href": "/book#practice-hover-help"
+          }
+        ]
       }
     ]
   },
@@ -345,11 +387,23 @@
       },
       {
         "id": "2.1.3",
-        "target": "Calendar or schedule interaction with every operation available from the keyboard."
+        "target": "Compare dragging the appointment with using the Move button by keyboard, click, or tap.",
+        "examples": [
+          {
+            "label": "Move a practice appointment",
+            "href": "/book#practice-drag-appointment"
+          }
+        ]
       },
       {
         "id": "2.1.4",
-        "target": "Optional shortcut demo showing single-character shortcuts can be turned off, remapped, or limited to focus."
+        "target": "Press G while Provider help has focus, then repeat with focus on the practice time button.",
+        "examples": [
+          {
+            "label": "Practice character shortcut",
+            "href": "/book#practice-key-shortcut"
+          }
+        ]
       }
     ]
   },
@@ -391,15 +445,33 @@
     "criteria": [
       {
         "id": "2.3.1",
-        "target": "Static storyboard explaining flash-rate/area evaluation; do not play hazardous flashing content."
+        "target": "Use the static report to compare frequency and area against the Level A requirements.",
+        "examples": [
+          {
+            "label": "Flash count and area at Level A",
+            "href": "/accessibility#practice-flash-threshold"
+          }
+        ]
       },
       {
         "id": "2.3.2",
-        "target": "Static storyboard showing the stricter AAA criterion and test decision; do not add real flashing playback."
+        "target": "Compare the two static timelines for a small-area flash scenario using the stricter AAA frequency limit.",
+        "examples": [
+          {
+            "label": "Flash count at Level AAA",
+            "href": "/accessibility#practice-flash-frequency"
+          }
+        ]
       },
       {
         "id": "2.3.3",
-        "target": "Appointment panel animation with a reduced-motion setting or preference-respecting alternative."
+        "target": "Compare the card’s transition with a reduced-motion preference or the in-page animation setting.",
+        "examples": [
+          {
+            "label": "Optional schedule motion",
+            "href": "/accessibility#practice-interaction-motion"
+          }
+        ]
       }
     ]
   },
@@ -520,15 +592,33 @@
       },
       {
         "id": "2.4.11",
-        "target": "Sticky header or criteria drawer checked to ensure focused elements are not entirely hidden."
+        "target": "Activate Focus the 11:00 a.m. slot and check how much of the focused control remains visible below the sticky header.",
+        "examples": [
+          {
+            "label": "Sticky schedule header",
+            "href": "/book#schedule-focus-visibility"
+          }
+        ]
       },
       {
         "id": "2.4.12",
-        "target": "Same sticky header/drawer scenario checked against the enhanced focus visibility requirement."
+        "target": "Activate Focus the 11:00 a.m. slot and check how much of the focused control remains visible below the sticky header.",
+        "examples": [
+          {
+            "label": "Sticky schedule header",
+            "href": "/book#schedule-focus-visibility"
+          }
+        ]
       },
       {
         "id": "2.4.13",
-        "target": "Focus indicator example with sufficient visible area and contrast change."
+        "target": "Tab to Focus indicator practice and compare the area and contrast change of the blue outline in both modes.",
+        "examples": [
+          {
+            "label": "Practice focus indicator",
+            "href": "/book#practice-focus-indicator"
+          }
+        ]
       }
     ]
   },
@@ -539,11 +629,23 @@
     "criteria": [
       {
         "id": "2.5.1",
-        "target": "Appointment calendar action that has a single-pointer alternative to multipoint/path gestures."
+        "target": "Advance the schedule using a straight swipe, then compare with the single-click or tap alternative.",
+        "examples": [
+          {
+            "label": "Schedule swipe and button",
+            "href": "/book#practice-swipe-schedule"
+          }
+        ]
       },
       {
         "id": "2.5.2",
-        "target": "Booking action that completes on pointer-up and supports abort, undo, or correction."
+        "target": "Compare what happens when you press the practice slot button, move the mouse outside it, and release.",
+        "examples": [
+          {
+            "label": "Practice slot selection",
+            "href": "/book#practice-slot-selection"
+          }
+        ]
       },
       {
         "id": "2.5.3",
@@ -572,19 +674,43 @@
     "criteria": [
       {
         "id": "2.5.5",
-        "target": "Large appointment slot buttons shown as the enhanced target-size example."
+        "target": "Measure the time controls in both modes and compare them with the 44 by 44 CSS pixel enhanced threshold.",
+        "examples": [
+          {
+            "label": "Enhanced-size time controls",
+            "href": "/book#enhanced-slot-targets"
+          }
+        ]
       },
       {
         "id": "2.5.6",
-        "target": "Booking remains usable with available pointer, keyboard, touch, and assistive input methods."
+        "target": "Click Morning with a pointer, then use the keyboard to choose Afternoon.",
+        "examples": [
+          {
+            "label": "Switch input methods while scheduling",
+            "href": "/book#practice-mixed-input"
+          }
+        ]
       },
       {
         "id": "2.5.7",
-        "target": "Calendar appointment move/reorder with a non-dragging alternative."
+        "target": "Compare dragging the appointment with using the Move button by keyboard, click, or tap.",
+        "examples": [
+          {
+            "label": "Move a practice appointment",
+            "href": "/book#practice-drag-appointment"
+          }
+        ]
       },
       {
         "id": "2.5.8",
-        "target": "Small help, close, and calendar controls compared with the minimum target-size and spacing requirement."
+        "target": "Compare the two closely spaced 18-pixel targets with the 24-pixel targets in Accessible mode.",
+        "examples": [
+          {
+            "label": "Minimum-size time controls",
+            "href": "/book#minimum-slot-targets"
+          }
+        ]
       }
     ]
   },
@@ -605,23 +731,53 @@
       },
       {
         "id": "3.1.2",
-        "target": "Spanish phrase or quotation within otherwise English health content with its language identified."
+        "target": "Compare the Spanish check-in instruction in both demo modes. Inspect its language attribute or listen with a screen reader configured to switch languages.",
+        "examples": [
+          {
+            "label": "Check-in instructions in Spanish",
+            "href": "/maple-valley-health#check-in-language"
+          }
+        ]
       },
       {
         "id": "3.1.3",
-        "target": "Medical term with a definition or glossary explanation."
+        "target": "Read “ambulatory visit” in both modes and check whether the text explains what it means.",
+        "examples": [
+          {
+            "label": "Ambulatory visit definition",
+            "href": "/maple-valley-health#ambulatory-visit"
+          }
+        ]
       },
       {
         "id": "3.1.4",
-        "target": "“PCP” or another abbreviation with expansion or explanation."
+        "target": "Compare the first use of PCP in both demo modes. Check whether its full meaning is available in the surrounding sentence.",
+        "examples": [
+          {
+            "label": "Primary care abbreviation",
+            "href": "/maple-valley-health#primary-care-abbreviation"
+          }
+        ]
       },
       {
         "id": "3.1.5",
-        "target": "Complex patient instructions with a simpler version or supplemental explanation."
+        "target": "Compare the formal notice with the plain-language version. Check whether the shorter version keeps the information needed to prepare for the visit.",
+        "examples": [
+          {
+            "label": "Visit preparation reading level",
+            "href": "/maple-valley-health#visit-preparation"
+          }
+        ]
       },
       {
         "id": "3.1.6",
-        "target": "Name or term with a pronunciation aid where pronunciation is needed to understand meaning."
+        "target": "Use the pronunciation aids to distinguish the two meanings of lead.",
+        "examples": [
+          {
+            "label": "Pronunciation of two meanings of lead",
+            "href": "/maple-valley-health#practice-pronunciation"
+          }
+        ]
       }
     ]
   },
@@ -642,11 +798,11 @@
       },
       {
         "id": "3.2.2",
-        "target": "Choose a different provider or appointment time and check that you stay on the current step until you activate Continue.",
+        "target": "Compare what happens when you select a visit type, then request the review step explicitly.",
         "examples": [
           {
-            "label": "Start sample booking",
-            "href": "/book"
+            "label": "Practice visit context change",
+            "href": "/book#practice-visit-change"
           }
         ]
       },
@@ -670,7 +826,13 @@
       },
       {
         "id": "3.2.5",
-        "target": "Major context changes occur only after a user request or clear confirmation."
+        "target": "Compare what happens when you select a visit type, then request the review step explicitly.",
+        "examples": [
+          {
+            "label": "Practice visit context change",
+            "href": "/book#practice-visit-change"
+          }
+        ]
       },
       {
         "id": "3.2.6",
@@ -734,7 +896,13 @@
     "criteria": [
       {
         "id": "3.3.5",
-        "target": "Contextual help for complex booking or portal fields."
+        "target": "Before entering a date, compare the guidance near the date field in both modes. Check the field’s accessible description.",
+        "examples": [
+          {
+            "label": "Appointment date instructions",
+            "href": "/book#appointment-date-example"
+          }
+        ]
       },
       {
         "id": "3.3.6",
@@ -748,7 +916,13 @@
       },
       {
         "id": "3.3.7",
-        "target": "Multi-step booking avoids asking the user to re-enter information already supplied."
+        "target": "Enter a fictional email, continue to review, and check whether it is filled in automatically.",
+        "examples": [
+          {
+            "label": "Contact email reuse",
+            "href": "/book#practice-contact-reuse"
+          }
+        ]
       },
       {
         "id": "3.3.8",
