@@ -147,14 +147,14 @@ export const SiteHeader = () => {
   if (isMobile) {
     return (
       <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
-        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-2">
+        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/"
             className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
           >
             A11y Road
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             {showIssuesToggle && <SidePanelToggle />}
             <NavLink link={{ href: '/about', label: 'About' }} pathname={pathname} />
             <ThemeToggle />

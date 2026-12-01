@@ -21,6 +21,7 @@ export const pages: PageMeta[] = [
   },
   { id: 'booking-review', name: 'Booking Review', route: '/book/review' },
   { id: 'booking-confirmation', name: 'Booking Confirmation', route: '/book/confirmation' },
+  { id: 'test-results', name: 'Test Results', route: '/maple-valley-health/test-results' },
   { id: 'accessibility', name: 'Accessibility', route: '/accessibility' },
 ];
 

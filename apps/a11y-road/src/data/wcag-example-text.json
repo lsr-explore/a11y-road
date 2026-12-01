@@ -41,6 +41,10 @@
     "anchor": "identify-input-purpose",
     "text": "The purpose of each input field collecting information about the user can be programmatically determined when the field serves a purpose identified in the Input Purposes for User Interface Components section and the technology supports identifying its expected meaning."
   },
+  "1.4.1": {
+    "anchor": "use-of-color",
+    "text": "Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element."
+  },
   "1.4.3": {
     "anchor": "contrast-minimum",
     "text": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following:",
@@ -110,6 +114,10 @@
   "1.4.9": {
     "anchor": "images-of-text-no-exception",
     "text": "Images of text are only used for pure decoration or where a particular presentation of text is essential to the information being conveyed."
+  },
+  "1.4.11": {
+    "anchor": "non-text-contrast",
+    "text": "Visual information required to identify user interface components and states, and parts of graphics required to understand the content, has a contrast ratio of at least 3:1 against adjacent colors, subject to the criterion’s exceptions."
   },
   "1.4.13": {
     "anchor": "content-on-hover-or-focus",

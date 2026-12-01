@@ -10,7 +10,7 @@ export interface BarChartProps {
   /** Values must be finite and nonnegative. */
   data: readonly BarChartDatum[];
   label: string;
-  describedBy: string;
+  describedBy?: string;
   unit?: string;
   /** Minimum upper bound for the scale. The scale grows to fit larger values. */
   maximum?: number;
