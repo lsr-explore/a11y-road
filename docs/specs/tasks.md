@@ -52,8 +52,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
   allows keyboard exit.
 - [ ] **2.1.3 Keyboard (No Exception) (AAA)**. Calendar or schedule interaction with every
   operation available from the keyboard.
-- [ ] **2.1.4 Character Key Shortcuts (A)**. Optional shortcut demo showing single-character
-  shortcuts can be turned off, remapped, or limited to focus.
+- [x] **2.1.4 Character Key Shortcuts (A)**. Press G while Provider help has focus, then repeat
+  with focus on the practice time button.
 
 #### 2.3 Seizures and Physical Reactions
 
@@ -76,12 +76,12 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 #### 2.4 Navigable — Focus visibility and appearance
 
-- [ ] **2.4.11 Focus Not Obscured (Minimum) (AA)**. Sticky header or criteria drawer checked to
-  ensure focused elements are not entirely hidden.
-- [ ] **2.4.12 Focus Not Obscured (Enhanced) (AAA)**. Same sticky header/drawer scenario checked
-  against the enhanced focus visibility requirement.
-- [ ] **2.4.13 Focus Appearance (AAA)**. Focus indicator example with sufficient visible area
-  and contrast change.
+- [x] **2.4.11 Focus Not Obscured (Minimum) (AA)**. Activate Focus the 11:00 a.m. slot and check
+  how much of the focused control remains visible below the sticky header.
+- [x] **2.4.12 Focus Not Obscured (Enhanced) (AAA)**. Activate Focus the 11:00 a.m. slot and
+  check how much of the focused control remains visible below the sticky header.
+- [x] **2.4.13 Focus Appearance (AAA)**. Tab to Focus indicator practice and compare the area
+  and contrast change of the blue outline in both modes.
 
 #### 2.5 Input Modalities — Gestures, cancellation, and motion
 

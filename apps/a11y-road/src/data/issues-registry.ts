@@ -5,6 +5,37 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'unscoped-practice-shortcut',
+    title: 'Character shortcut fires outside its control',
+    description: 'A single-character shortcut can be limited to the component that has focus.',
+    wcagCriteria: [{ id: '2.1.4', title: 'Character Key Shortcuts', level: 'A' }],
+    impactedUsers: ['Keyboard users', 'People with low vision'],
+    tags: ['keyboard', 'focus'],
+    testingMethods: ['keyboard'],
+  },
+  {
+    id: 'practice-focus-under-header',
+    title: 'Focused slot is covered by the sticky header',
+    description: 'Account for sticky headers when scrolling a focused control into view.',
+    wcagCriteria: [
+      { id: '2.4.11', title: 'Focus Not Obscured (Minimum)', level: 'AA' },
+      { id: '2.4.12', title: 'Focus Not Obscured (Enhanced)', level: 'AAA' },
+    ],
+    impactedUsers: ['Keyboard users', 'People with low vision'],
+    tags: ['keyboard', 'focus'],
+    testingMethods: ['keyboard'],
+  },
+  {
+    id: 'thin-practice-focus-outline',
+    title: 'Focus outline is too thin for enhanced appearance',
+    description:
+      'Check the indicator area and the contrast change between focused and unfocused states.',
+    wcagCriteria: [{ id: '2.4.13', title: 'Focus Appearance', level: 'AAA' }],
+    impactedUsers: ['Keyboard users', 'People with low vision'],
+    tags: ['keyboard', 'focus'],
+    testingMethods: ['keyboard'],
+  },
+  {
     id: 'practice-slot-below-minimum-size',
     title: 'Undersized, closely spaced time controls',
     description:
@@ -235,6 +266,35 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 ];
 
 const issueInstances: A11yIssueInstance[] = [
+  {
+    id: 'booking-practice-key-shortcut',
+    issueId: 'unscoped-practice-shortcut',
+    pageId: 'booking',
+    label: 'Practice character shortcut',
+    description: 'With focus on Provider help, press G. The unrelated practice time changes.',
+    solutionDescription:
+      'Focus Provider help and press G again. The practice time stays as it was. Tab to or focus the practice time button and press G to toggle it.',
+  },
+  {
+    id: 'booking-schedule-focus-visibility',
+    issueId: 'practice-focus-under-header',
+    pageId: 'booking',
+    label: 'Sticky schedule header',
+    description:
+      'Activate Focus the 11:00 a.m. slot with the keyboard. Focus moves to the Bookmark button, which is entirely covered by the sticky schedule header.',
+    solutionDescription:
+      'Activate the same jump control. The Bookmark button and its focus outline appear fully below the sticky header.',
+  },
+  {
+    id: 'booking-practice-focus-indicator',
+    issueId: 'thin-practice-focus-outline',
+    pageId: 'booking',
+    label: 'Practice focus indicator',
+    description:
+      'Tab to Focus indicator practice. The outline is visible, but it is only 1 CSS pixel thick and covers less than the required area.',
+    solutionDescription:
+      'Tab to the same control. Its 3 CSS pixel blue outline against white exceeds the area and 3:1 contrast-change requirements.',
+  },
   {
     id: 'booking-minimum-slot-targets',
     issueId: 'practice-slot-below-minimum-size',

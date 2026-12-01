@@ -361,7 +361,13 @@
       },
       {
         "id": "2.1.4",
-        "target": "Optional shortcut demo showing single-character shortcuts can be turned off, remapped, or limited to focus."
+        "target": "Press G while Provider help has focus, then repeat with focus on the practice time button.",
+        "examples": [
+          {
+            "label": "Practice character shortcut",
+            "href": "/book#practice-key-shortcut"
+          }
+        ]
       }
     ]
   },
@@ -532,15 +538,33 @@
       },
       {
         "id": "2.4.11",
-        "target": "Sticky header or criteria drawer checked to ensure focused elements are not entirely hidden."
+        "target": "Activate Focus the 11:00 a.m. slot and check how much of the focused control remains visible below the sticky header.",
+        "examples": [
+          {
+            "label": "Sticky schedule header",
+            "href": "/book#schedule-focus-visibility"
+          }
+        ]
       },
       {
         "id": "2.4.12",
-        "target": "Same sticky header/drawer scenario checked against the enhanced focus visibility requirement."
+        "target": "Activate Focus the 11:00 a.m. slot and check how much of the focused control remains visible below the sticky header.",
+        "examples": [
+          {
+            "label": "Sticky schedule header",
+            "href": "/book#schedule-focus-visibility"
+          }
+        ]
       },
       {
         "id": "2.4.13",
-        "target": "Focus indicator example with sufficient visible area and contrast change."
+        "target": "Tab to Focus indicator practice and compare the area and contrast change of the blue outline in both modes.",
+        "examples": [
+          {
+            "label": "Practice focus indicator",
+            "href": "/book#practice-focus-indicator"
+          }
+        ]
       }
     ]
   },

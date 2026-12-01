@@ -87,6 +87,24 @@
       }
     ]
   },
+  "2.1.4": {
+    "anchor": "character-key-shortcuts",
+    "text": "If a keyboard shortcut is implemented using only letter, punctuation, number, or symbol characters, at least one of the following is true:",
+    "notes": [
+      {
+        "handle": "Turn off",
+        "text": "A mechanism is available to turn the shortcut off."
+      },
+      {
+        "handle": "Remap",
+        "text": "A mechanism is available to remap the shortcut to include one or more non-printable keyboard characters."
+      },
+      {
+        "handle": "Active only on focus",
+        "text": "The keyboard shortcut for a user interface component is only active when that component has focus."
+      }
+    ]
+  },
   "2.4.3": {
     "anchor": "focus-order",
     "text": "If a web page can be navigated sequentially and the navigation sequences affect meaning or operation, focusable components receive focus in an order that preserves meaning and operability."
@@ -98,6 +116,28 @@
   "2.4.9": {
     "anchor": "link-purpose-link-only",
     "text": "A mechanism is available to allow the purpose of each link to be identified from link text alone, except where the purpose of the link would be ambiguous to users in general."
+  },
+  "2.4.11": {
+    "anchor": "focus-not-obscured-minimum",
+    "text": "When a user interface component receives keyboard focus, the component is not entirely hidden due to author-created content."
+  },
+  "2.4.12": {
+    "anchor": "focus-not-obscured-enhanced",
+    "text": "When a user interface component receives keyboard focus, no part of the component is hidden by author-created content."
+  },
+  "2.4.13": {
+    "anchor": "focus-appearance",
+    "text": "When the keyboard focus indicator is visible, an area of the focus indicator is at least as large as a 2 CSS pixel thick perimeter of the unfocused component or sub-component and has a contrast ratio of at least 3:1 between the same pixels in the focused and unfocused states.",
+    "exceptions": [
+      {
+        "handle": "User agent indicator",
+        "text": "The focus indicator is determined by the user agent and cannot be adjusted by the author."
+      },
+      {
+        "handle": "Unmodified indicator and background",
+        "text": "The focus indicator and its background color are not modified by the author."
+      }
+    ]
   },
   "2.5.2": {
     "anchor": "pointer-cancellation",

@@ -1,4 +1,5 @@
 import { BookingForm } from './booking-form';
+import { KeyboardExamples } from './keyboard-examples';
 import { PointerExamples } from './pointer-examples';
 
 export const metadata = { title: 'Book an Appointment | Maple Valley Health' };
@@ -8,6 +9,7 @@ export default function BookingPage() {
     <>
       <BookingForm step="visit" />
       <PointerExamples />
+      <KeyboardExamples />
     </>
   );
 }
