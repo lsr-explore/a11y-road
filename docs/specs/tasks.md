@@ -50,8 +50,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 - [ ] **2.1.2 No Keyboard Trap (A)**. Booking dialog or date picker that returns focus and
   allows keyboard exit.
-- [ ] **2.1.3 Keyboard (No Exception) (AAA)**. Calendar or schedule interaction with every
-  operation available from the keyboard.
+- [x] **2.1.3 Keyboard (No Exception) (AAA)**. Compare dragging the appointment with using the
+  Move button by keyboard, click, or tap.
 - [x] **2.1.4 Character Key Shortcuts (A)**. Press G while Provider help has focus, then repeat
   with focus on the practice time button.
 
@@ -85,8 +85,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 #### 2.5 Input Modalities — Gestures, cancellation, and motion
 
-- [ ] **2.5.1 Pointer Gestures (A)**. Appointment calendar action that has a single-pointer
-  alternative to multipoint/path gestures.
+- [x] **2.5.1 Pointer Gestures (A)**. Advance the schedule using a straight swipe, then compare
+  with the single-click or tap alternative.
 - [x] **2.5.2 Pointer Cancellation (A)**. Compare what happens when you press the practice slot
   button, move the mouse outside it, and release.
 - [ ] **2.5.4 Motion Actuation (A)**. Optional device-motion shortcut with an equivalent visible
@@ -96,10 +96,10 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 - [x] **2.5.5 Target Size (Enhanced) (AAA)**. Measure the time controls in both modes and
   compare them with the 44 by 44 CSS pixel enhanced threshold.
-- [ ] **2.5.6 Concurrent Input Mechanisms (AAA)**. Booking remains usable with available
-  pointer, keyboard, touch, and assistive input methods.
-- [ ] **2.5.7 Dragging Movements (AA)**. Calendar appointment move/reorder with a non-dragging
-  alternative.
+- [x] **2.5.6 Concurrent Input Mechanisms (AAA)**. Click Morning with a pointer, then use the
+  keyboard to choose Afternoon.
+- [x] **2.5.7 Dragging Movements (AA)**. Compare dragging the appointment with using the Move
+  button by keyboard, click, or tap.
 - [x] **2.5.8 Target Size (Minimum) (AA)**. Compare the two closely spaced 18-pixel targets with
   the 24-pixel targets in Accessible mode.
 

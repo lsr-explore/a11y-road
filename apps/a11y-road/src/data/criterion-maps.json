@@ -369,7 +369,13 @@
       },
       {
         "id": "2.1.3",
-        "target": "Calendar or schedule interaction with every operation available from the keyboard."
+        "target": "Compare dragging the appointment with using the Move button by keyboard, click, or tap.",
+        "examples": [
+          {
+            "label": "Move a practice appointment",
+            "href": "/book#practice-drag-appointment"
+          }
+        ]
       },
       {
         "id": "2.1.4",
@@ -587,7 +593,13 @@
     "criteria": [
       {
         "id": "2.5.1",
-        "target": "Appointment calendar action that has a single-pointer alternative to multipoint/path gestures."
+        "target": "Advance the schedule using a straight swipe, then compare with the single-click or tap alternative.",
+        "examples": [
+          {
+            "label": "Schedule swipe and button",
+            "href": "/book#practice-swipe-schedule"
+          }
+        ]
       },
       {
         "id": "2.5.2",
@@ -636,11 +648,23 @@
       },
       {
         "id": "2.5.6",
-        "target": "Booking remains usable with available pointer, keyboard, touch, and assistive input methods."
+        "target": "Click Morning with a pointer, then use the keyboard to choose Afternoon.",
+        "examples": [
+          {
+            "label": "Switch input methods while scheduling",
+            "href": "/book#practice-mixed-input"
+          }
+        ]
       },
       {
         "id": "2.5.7",
-        "target": "Calendar appointment move/reorder with a non-dragging alternative."
+        "target": "Compare dragging the appointment with using the Move button by keyboard, click, or tap.",
+        "examples": [
+          {
+            "label": "Move a practice appointment",
+            "href": "/book#practice-drag-appointment"
+          }
+        ]
       },
       {
         "id": "2.5.8",

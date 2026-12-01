@@ -5,6 +5,37 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'practice-schedule-path-only',
+    title: 'Day browsing requires a swipe path',
+    description:
+      'Provide a single-pointer action for functionality that uses a path-based gesture.',
+    wcagCriteria: [{ id: '2.5.1', title: 'Pointer Gestures', level: 'A' }],
+    impactedUsers: ['Keyboard users', 'People who use assistive technology'],
+    tags: ['pointer', 'gestures'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-appointment-drag-only',
+    title: 'Moving the appointment requires dragging',
+    description: 'Offer an alternative that works with one pointer action and with the keyboard.',
+    wcagCriteria: [
+      { id: '2.1.3', title: 'Keyboard (No Exception)', level: 'AAA' },
+      { id: '2.5.7', title: 'Dragging Movements', level: 'AA' },
+    ],
+    impactedUsers: ['Keyboard users', 'People who use assistive technology'],
+    tags: ['pointer', 'dragging', 'keyboard'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-pointer-restricts-keyboard',
+    title: 'Using the pointer disables later keyboard activation',
+    description: 'Allow people to switch between available input mechanisms during an interaction.',
+    wcagCriteria: [{ id: '2.5.6', title: 'Concurrent Input Mechanisms', level: 'AAA' }],
+    impactedUsers: ['Keyboard users', 'People who use assistive technology'],
+    tags: ['pointer', 'keyboard', 'input-methods'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
     id: 'missing-practice-contact-purpose',
     title: 'Contact inputs do not expose specific purposes',
     description:
@@ -308,6 +339,36 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 ];
 
 const issueInstances: A11yIssueInstance[] = [
+  {
+    id: 'booking-practice-swipe-schedule',
+    issueId: 'practice-schedule-path-only',
+    pageId: 'booking',
+    label: 'Schedule swipe and button',
+    description:
+      'The calendar advances only when the pointer follows a straight leftward path. An arcing drag with the same endpoints does not work.',
+    solutionDescription:
+      'The same swipe works, and clicking or tapping Next practice day advances without requiring a swipe.',
+  },
+  {
+    id: 'booking-practice-drag-appointment',
+    issueId: 'practice-appointment-drag-only',
+    pageId: 'booking',
+    label: 'Move a practice appointment',
+    description:
+      'Drag the sample appointment from one slot to the other. The exercise has no way to move it with a click or with the keyboard.',
+    solutionDescription:
+      'Use the Move button with a click, tap, Enter, or Space. It moves the appointment and stays focused so you can move it back.',
+  },
+  {
+    id: 'booking-practice-mixed-input',
+    issueId: 'practice-pointer-restricts-keyboard',
+    pageId: 'booking',
+    label: 'Switch input methods while scheduling',
+    description:
+      'Click Morning. Tab to Afternoon and press Enter. The button receives focus, but the previous pointer use prevents keyboard activation.',
+    solutionDescription:
+      'Click Morning, then Tab to Afternoon and press Enter. The choice changes even though you started with the pointer.',
+  },
   {
     id: 'booking-practice-contact-purpose',
     issueId: 'missing-practice-contact-purpose',
