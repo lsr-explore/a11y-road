@@ -59,6 +59,10 @@
       }
     ]
   },
+  "1.4.5": {
+    "anchor": "images-of-text",
+    "text": "If the technologies being used can achieve the visual presentation, text is used to convey information rather than images of text except when the image of text is customizable or essential."
+  },
   "1.4.6": {
     "anchor": "contrast-enhanced",
     "text": "The visual presentation of text and images of text has a contrast ratio of at least 7:1, except for the following.",
@@ -76,6 +80,36 @@
         "text": "Text that is part of a logo or brand name has no contrast requirement."
       }
     ]
+  },
+  "1.4.8": {
+    "anchor": "visual-presentation",
+    "text": "For the visual presentation of blocks of text, a mechanism is available to achieve the following:",
+    "notes": [
+      {
+        "handle": "Colors",
+        "text": "Foreground and background colors can be selected by the user."
+      },
+      {
+        "handle": "Line width",
+        "text": "Width is no more than 80 characters or glyphs (40 if CJK)."
+      },
+      {
+        "handle": "Alignment",
+        "text": "Text is not justified (aligned to both the left and the right margins)."
+      },
+      {
+        "handle": "Spacing",
+        "text": "Line spacing is at least space and a half within paragraphs, and paragraph spacing is at least 1.5 times larger than the line spacing."
+      },
+      {
+        "handle": "Text enlargement",
+        "text": "Text can be resized without assistive technology up to 200 percent without requiring the user to scroll horizontally to read a line of text on a full-screen window."
+      }
+    ]
+  },
+  "1.4.9": {
+    "anchor": "images-of-text-no-exception",
+    "text": "Images of text are only used for pure decoration or where a particular presentation of text is essential to the information being conveyed."
   },
   "1.4.13": {
     "anchor": "content-on-hover-or-focus",
@@ -224,6 +258,10 @@
   "3.1.5": {
     "anchor": "reading-level",
     "text": "When text requires reading ability more advanced than the lower secondary education level after removal of proper names and titles, supplemental content, or a version that does not require reading ability more advanced than the lower secondary education level, is available."
+  },
+  "3.1.6": {
+    "anchor": "pronunciation",
+    "text": "A mechanism is available for identifying specific pronunciation of words where meaning of the words, in context, is ambiguous without knowing the pronunciation."
   },
   "3.2.2": {
     "anchor": "on-input",

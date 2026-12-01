@@ -28,18 +28,17 @@ and avoid creating a keyboard trap that prevents learners from leaving.
 
 - [ ] **1.4.2 Audio Control (A)**. Media example with audio that starts automatically and a
   visible, keyboard-operable way to stop or control it.
-- [ ] **1.4.5 Images of Text (AA)**. Clinic-hours or service graphic compared with equivalent
-  real text; use text except where the criterion’s exceptions apply.
+- [x] **1.4.5 Images of Text (AA)**. Compare the bitmap notice with the same information in
+  HTML. Test whether the visible words can be selected and resized as text.
 
 #### 1.4 Distinguishable — Enhanced presentation
 
 - [x] **1.4.6 Contrast (Enhanced) (AAA)**. Measure the contrast of the normal-size clinic-hours
   text in both modes. Compare each reading with the 7:1 Level AAA threshold.
-- [ ] **1.4.8 Visual Presentation (AAA)**. Long health-information article checked for the
-  criterion’s limits on line length, justification, line/paragraph spacing, and user-selectable
-  foreground/background colors.
-- [ ] **1.4.9 Images of Text (No Exception) (AAA)**. Promotional graphic with text rendered as
-  an image, compared with a text-based version; explain the stricter AAA scope.
+- [x] **1.4.8 Visual Presentation (AAA)**. Compare paragraph alignment and spacing, then change
+  both colors and double the text size.
+- [x] **1.4.9 Images of Text (No Exception) (AAA)**. Compare the bitmap notice with the same
+  information in HTML. Test whether the visible words can be selected and resized as text.
 
 #### 1.4 Distinguishable — Hover and focus content
 
@@ -113,8 +112,8 @@ and avoid creating a keyboard trap that prevents learners from leaving.
   whether its full meaning is available in the surrounding sentence.
 - [x] **3.1.5 Reading Level (AAA)**. Compare the formal notice with the plain-language version.
   Check whether the shorter version keeps the information needed to prepare for the visit.
-- [ ] **3.1.6 Pronunciation (AAA)**. Name or term with a pronunciation aid where pronunciation
-  is needed to understand meaning.
+- [x] **3.1.6 Pronunciation (AAA)**. Use the pronunciation aids to distinguish the two meanings
+  of lead.
 
 #### 3.2 Predictable
 

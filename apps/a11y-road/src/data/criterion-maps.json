@@ -258,7 +258,13 @@
       },
       {
         "id": "1.4.5",
-        "target": "Clinic-hours or service graphic compared with equivalent real text; use text except where the criterion’s exceptions apply."
+        "target": "Compare the bitmap notice with the same information in HTML. Test whether the visible words can be selected and resized as text.",
+        "examples": [
+          {
+            "label": "Clinic hours image and text",
+            "href": "/maple-valley-health#practice-hours-text"
+          }
+        ]
       }
     ]
   },
@@ -289,11 +295,23 @@
       },
       {
         "id": "1.4.8",
-        "target": "Long health-information article checked for the criterion’s limits on line length, justification, line/paragraph spacing, and user-selectable foreground/background colors."
+        "target": "Compare paragraph alignment and spacing, then change both colors and double the text size.",
+        "examples": [
+          {
+            "label": "Reading presentation",
+            "href": "/maple-valley-health#practice-reading-presentation"
+          }
+        ]
       },
       {
         "id": "1.4.9",
-        "target": "Promotional graphic with text rendered as an image, compared with a text-based version; explain the stricter AAA scope."
+        "target": "Compare the bitmap notice with the same information in HTML. Test whether the visible words can be selected and resized as text.",
+        "examples": [
+          {
+            "label": "Clinic hours image and text",
+            "href": "/maple-valley-health#practice-hours-text"
+          }
+        ]
       }
     ]
   },
@@ -753,7 +771,13 @@
       },
       {
         "id": "3.1.6",
-        "target": "Name or term with a pronunciation aid where pronunciation is needed to understand meaning."
+        "target": "Use the pronunciation aids to distinguish the two meanings of lead.",
+        "examples": [
+          {
+            "label": "Pronunciation of two meanings of lead",
+            "href": "/maple-valley-health#practice-pronunciation"
+          }
+        ]
       }
     ]
   },

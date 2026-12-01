@@ -5,6 +5,37 @@ import { mediaIssueDefinitions, mediaIssueInstances } from './media-sidebar-exam
 
 export const issueDefinitions: A11yIssueDefinition[] = [
   {
+    id: 'practice-hours-baked-into-image',
+    title: 'Clinic hours are rendered as an image of text',
+    description: 'Present replaceable information as real text, which users can customize.',
+    wcagCriteria: [
+      { id: '1.4.5', title: 'Images of Text', level: 'AA' },
+      { id: '1.4.9', title: 'Images of Text (No Exception)', level: 'AAA' },
+    ],
+    impactedUsers: ['People with low vision', 'People with reading disabilities'],
+    tags: ['images', 'text'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-reading-fixed-presentation',
+    title: 'Reading sample lacks presentation settings',
+    description:
+      'Give the user control over text colors and support readable line length, alignment, spacing, and enlargement.',
+    wcagCriteria: [{ id: '1.4.8', title: 'Visual Presentation', level: 'AAA' }],
+    impactedUsers: ['People with low vision', 'People with reading disabilities'],
+    tags: ['text', 'presentation'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
+    id: 'practice-lead-missing-pronunciation',
+    title: 'The same spelling has two ambiguous pronunciations',
+    description: 'Provide pronunciation information when the pronunciation distinguishes meanings.',
+    wcagCriteria: [{ id: '3.1.6', title: 'Pronunciation', level: 'AAA' }],
+    impactedUsers: ['People with low vision', 'People with reading disabilities'],
+    tags: ['language', 'pronunciation'],
+    testingMethods: ['keyboard', 'semi-automated'],
+  },
+  {
     id: 'practice-flash-count-and-area',
     title: 'Static report exceeds both flash thresholds',
     description: 'Evaluate flash frequency and the general flash and red flash thresholds.',
@@ -368,6 +399,36 @@ export const issueDefinitions: A11yIssueDefinition[] = [
 ];
 
 const issueInstances: A11yIssueInstance[] = [
+  {
+    id: 'landing-practice-hours-text',
+    issueId: 'practice-hours-baked-into-image',
+    pageId: 'landing',
+    label: 'Clinic hours image and text',
+    description:
+      'Try selecting a line of the notice or changing its text size. The words are part of an image. Alternate text conveys the hours, but the visible text is still a bitmap.',
+    solutionDescription:
+      'Select a line of the HTML notice or adjust text size. The same hours are real, reflowable text.',
+  },
+  {
+    id: 'landing-practice-reading-presentation',
+    issueId: 'practice-reading-fixed-presentation',
+    pageId: 'landing',
+    label: 'Reading presentation',
+    description:
+      'Look at the justified paragraphs and tight spacing. The sample provides no way to choose its foreground or background color.',
+    solutionDescription:
+      'Choose a text and background color, then double the text size. The sample uses left alignment, shorter lines, 1.5 line spacing, and wider paragraph gaps. Enlarged text wraps within the page.',
+  },
+  {
+    id: 'landing-practice-pronunciation',
+    issueId: 'practice-lead-missing-pronunciation',
+    pageId: 'landing',
+    label: 'Pronunciation of two meanings of lead',
+    description:
+      'Read the two identical labels aloud. With no pronunciation aid, it is unclear which refers to the metal and which refers to a wire.',
+    solutionDescription:
+      'Read both labels again. One rhymes with red and names the metal. The other rhymes with seed and names a wire.',
+  },
   {
     id: 'accessibility-practice-flash-threshold',
     issueId: 'practice-flash-count-and-area',
