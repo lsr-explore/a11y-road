@@ -80,8 +80,10 @@ The review used six desktop screenshots and a live check of the landing links, C
 
   - **Implementation.** The Playbook links directly to Product, UX, Development, and Testing. Each role has a provider-directory decision, an example artifact, and a link to its handoff.
 
-- [ ] **07 · Pilot the criterion-detail layout.** Start with 1.1.1 and one booking criterion tied to a verified demo behavior. Reuse the existing anchored routes if they orient the learner to the relevant criterion. Remove redundant numbering and give each example its own instructions, expected result, and link.
+- [x] **07 · Pilot the criterion-detail layout.** Start with 1.1.1 and one booking criterion tied to a verified demo behavior. Reuse the existing anchored routes if they orient the learner to the relevant criterion. Remove redundant numbering and give each example its own instructions, expected result, and link.
   - **Acceptance.** A developer can use the detail to make an implementation decision. A tester can independently verify the expected behavior. An example offers a return path to its criterion.
+
+  - **Implementation.** Existing criterion anchors show the criterion title and level prominently. The 1.1.1 and 3.3.1 pilots give each example an individual task, expected result, and launch link. Pilot inspection cards link back to criterion guidance.
 
 - [ ] **08 · Refine visual hierarchy and expand coverage.** Simplify the playbook overview, test long titles in compact map results, and make learning controls recognizable within the clinic. Check both themes and make example outlines distinguishable from keyboard focus. Extend the patterns to a second workflow after observing people use the booking pilot. Keep the full criterion inventory searchable with accurate example availability.
   - **Acceptance.** The primary action is easy to locate on each surface. The layout and controls remain usable across themes, narrow viewports, and browser zoom.
