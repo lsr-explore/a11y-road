@@ -55,7 +55,7 @@ The review used six desktop screenshots and a live check of the landing links, C
 - [x] **02 · Build the booking practice loop.** Start with a patient goal and a specific keyboard task. Have the learner try the workflow with barriers present and answer overlays off. Offer an optional hint and an observation reveal. Make it easy to repeat the same task with fixes enabled. Verify which booking behaviors actually differ before writing the prompts.
   - **Acceptance.** A learner can attempt, compare, reveal, and exit using the keyboard. The learning controls remain reachable when a clinic control illustrates a barrier. The current mode and the alternate action are clear. A mode change communicates the new state and preserves task context where feasible.
 
-  - **Implementation.** The challenge compares missing-date feedback. Both modes show the same written message. Accessible mode adds alert, invalid state, and field association. The mode switch keeps the current form state.
+  - **Implementation.** The challenge compares missing-date feedback. Both modes show the same written message. Accessible mode returns keyboard focus to the date field, marks it invalid, associates the message, and exposes an alert. The mode switch keeps the current form state.
 
 - [x] **03 · Implement the requirements checklist as an exercise.** Reuse the existing mockup as the planning entry to the booking scenario. Let learners draft or jot down requirements before revealing the team’s examples. Start with a small set covering the appointment action, visible focus, missing-date feedback, and one applicable image or heading decision. Give each example a user need, an observable acceptance condition, a verification step, and a link to the relevant element or criterion.
   - **Example acceptance condition.** Submitting without a date identifies the date field and tells the user what they need to enter.
@@ -66,7 +66,7 @@ The review used six desktop screenshots and a live check of the landing links, C
 - [x] **04 · Make the Criteria Map searchable by everyday terms.** Extend existing search with curated terms such as “alt text,” “focus ring,” “form error,” and “booking button.” Rename “Map group” to “Guideline” if it continues to filter by guideline. Show example queries and offer a recovery action when there are no results. Surface actual example names and preserve query and filter context when users return from a detail page.
   - **Acceptance.** “Alt text” surfaces 1.1.1, official criterion numbers still work, and links to implemented examples take the learner to the intended element. Returning to the map restores the relevant search context.
 
-  - **Implementation.** Common terms and example names are searchable. Search and filters are stored in the URL so browser Back can restore them. Results link to up to two existing examples and identify entries without a linked example.
+  - **Implementation.** Common terms and example names are searchable. Search and filters are stored in the URL. Browser Back and the criterion page’s map link restore them. Results link to up to two existing examples and identify entries without a linked example.
 
 - [x] **05 · Make inspection selective.** Put the observation and jump action near the top of each example card. Move the full guideline hierarchy and technical detail into secondary content. When a learner follows a targeted example link, identify the selected card and element. Make all highlights an explicit inspection action. Pair outlines with matching text identifiers.
   - **Acceptance.** Keyboard users can open the panel, reach the selected example, return to the card, and close the panel. The panel and target remain reachable on narrow or zoomed layouts. The challenge keeps answers hidden until the learner chooses to reveal them.
@@ -88,7 +88,7 @@ The review used six desktop screenshots and a live check of the landing links, C
 - [ ] **08 · Refine visual hierarchy and expand coverage.** Simplify the playbook overview, test long titles in compact map results, and make learning controls recognizable within the clinic. Check both themes and make example outlines distinguishable from keyboard focus. Extend the patterns to a second workflow after observing people use the booking pilot. Keep the full criterion inventory searchable with accurate example availability.
   - **Acceptance.** The primary action is easy to locate on each surface. The layout and controls remain usable across themes, narrow viewports, and browser zoom.
 
-  - **Partial.** Phase cards show the outcome and first step. Phase checklists moved to individual lessons. Learning controls have their own visual treatment, and inspection outlines use a dashed style. Expansion to a second workflow is pending the learner observation required by this item.
+  - **Partial.** Phase cards show the outcome and first step. Phase checklists moved to individual lessons. Learning controls have their own visual treatment, and inspection outlines use a dashed style. The booking pilot passed narrow-layout and zoom checks. Expansion to a second workflow is pending observation with learners.
 
 ## Validate before expanding
 
@@ -102,3 +102,10 @@ Run these tasks from the specified entry pages without pointing participants to 
 | Criteria Map | Search for “alt text,” find a concrete example, and locate implementation and test guidance. | Search success, correct example selection, and ability to return to the results. |
 
 Verify direct links, browser Back, keyboard-only use, focus visibility and return, one screen reader, narrow layouts, browser zoom, and both themes. The booking pilot is ready to extend when learners can complete the journey and explain one specific patient impact and the requirement or test that addresses it.
+
+### Pilot verification
+
+- The production build, formatting, lint, type checking, and stylesheet lint passed.
+- All 32 unit tests and 83 Chrome end-to-end tests passed. The suite covers the keyboard booking comparison, example focus and return, and Criteria Map navigation.
+- Chrome smoke checks covered direct entry, browser Back, role handoffs, and 320 CSS-pixel layouts in light and dark themes. The pilot routes and example jump also passed at 400% browser zoom.
+- Manual screen-reader testing and observation with learners are pending. Use the tasks above to check what a screen reader announces and whether learners can explain the patient impact without prompting before extending the pilot.
