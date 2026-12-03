@@ -1,16 +1,20 @@
+import { PlaybookPhaseDetails } from '@/components/tutorial/playbook-phase-details';
+
 export const metadata = { title: "Development" };
 
 # Development
 
 ---
 
-*Priya was reviewing the first pull request for the Meet the Team rebuild. The doctor cards rendered correctly and matched Ava's designs. But the markup told a different story.*
+Priya was reviewing the first pull request for the Meet the Team rebuild. The doctor cards rendered correctly and matched Ava's designs. But the markup told a different story.
 
-*"The doctor names are styled as headings but they're `<div>` tags with a large font size," Priya said. "And the delete buttons are `<span>` elements with onClick handlers."*
+"The doctor names are styled as headings but they're `<div>` tags with a large font size," Priya said. "And the delete buttons are `<span>` elements with onClick handlers."
 
-*"The research participant using JAWS said they couldn't scan by heading," Marcus reminded the team. "If we use real `<h3>` elements, that's fixed. And the participant using a switch device struggled with the delete buttons — `<span>` elements aren't focusable, so the switch can't even reach them."*
+"The research participant using JAWS said they couldn't scan by heading," Marcus reminded the team. "If we use real `<h3>` elements, that's fixed. And the participant using a switch device struggled with the delete buttons — `<span>` elements aren't focusable, so the switch can't even reach them."
 
-*"Every time we use a `<div>` where we should use a `<button>`, we're creating the same barriers our users described," Priya said. "Semantic HTML isn't pedantic — it's the difference between a page that works for everyone and one that only works with a mouse."*
+"Every time we use a `<div>` where we should use a `<button>`, we're creating the same barriers our users described," Priya said. "Semantic HTML isn't pedantic — it's the difference between a page that works for everyone and one that only works with a mouse."
+
+[Inspect the provider directory in the demo](/maple-valley-health?example=landing-provider-directory#team) or [find your role’s handoff](/tutorial#roles).
 
 ---
 
@@ -192,3 +196,5 @@ Good document structure helps everyone, but it's essential for screen reader use
 - WebAIM — Keyboard Accessibility: https://webaim.org/techniques/keyboard/
 - Deque — ARIA Examples: https://dequeuniversity.com/library/
 - Scott O'Hara — Accessible Component Patterns: https://www.scottohara.me/
+
+<PlaybookPhaseDetails phaseId="implementation" />

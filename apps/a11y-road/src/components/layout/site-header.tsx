@@ -135,9 +135,9 @@ export const SiteHeader = () => {
   ];
 
   const platformLinks: NavLinkItem[] = [
-    { href: '/criteria-map', label: 'Criteria Map' },
-    { href: '/#guide', label: 'Guide' },
-    { href: '/tutorial', label: 'Tutorial' },
+    { href: '/criteria-map', label: 'WCAG 2.2 Criteria Map' },
+    { href: '/#guide', label: 'Booking requirements' },
+    { href: '/tutorial', label: 'Accessibility Playbook' },
   ];
 
   const page = getPageByRoute(pathname);
@@ -172,8 +172,8 @@ export const SiteHeader = () => {
                 <SheetHeader>
                   <SheetTitle className="text-left">Navigation</SheetTitle>
                 </SheetHeader>
-                <nav aria-label="Mobile navigation" className="mt-4 flex flex-col gap-6">
-                  <div>
+                <div className="mt-4 flex flex-col gap-6">
+                  <nav aria-label="Maple Valley Health">
                     <p className="px-3 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">
                       Maple Valley Health
                     </p>
@@ -187,8 +187,8 @@ export const SiteHeader = () => {
                         />
                       ))}
                     </div>
-                  </div>
-                  <div>
+                  </nav>
+                  <nav aria-label="A11y Road resources">
                     <p className="px-3 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">
                       A11y Road
                     </p>
@@ -202,8 +202,8 @@ export const SiteHeader = () => {
                         />
                       ))}
                     </div>
-                  </div>
-                </nav>
+                  </nav>
+                </div>
               </SheetContent>
             </Sheet>
           </div>
@@ -215,7 +215,7 @@ export const SiteHeader = () => {
   return (
     <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
       {/* Top bar: A11y Road platform nav */}
-      <div className="border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-background">
+      <div className="border-b border-gray-100 dark:border-gray-800 bg-indigo-50 dark:bg-indigo-950">
         <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
           <Link
             href="/"
@@ -224,7 +224,7 @@ export const SiteHeader = () => {
             A11y Road
           </Link>
           <div className="flex items-center gap-4">
-            <nav aria-label="Platform navigation">
+            <nav aria-label="A11y Road resources">
               <ul className="flex items-center gap-4">
                 {platformLinks.map((link) => (
                   <li key={link.href}>
@@ -255,7 +255,7 @@ export const SiteHeader = () => {
         >
           Maple Valley Health
         </Link>
-        <nav aria-label="Site navigation">
+        <nav aria-label="Maple Valley Health">
           <ul className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
             {siteLinks.map((link) => (
               <li key={link.href}>

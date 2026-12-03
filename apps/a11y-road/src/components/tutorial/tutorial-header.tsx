@@ -28,8 +28,9 @@ export const TutorialHeader = () => {
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   const navLinks = [
-    { href: '/tutorial', label: 'Tutorial' },
-    { href: '/maple-valley-health', label: 'Demo' },
+    { href: '/tutorial', label: 'Accessibility Playbook' },
+    { href: '/maple-valley-health', label: 'Maple Valley Health Demo' },
+    { href: '/criteria-map', label: 'WCAG 2.2 Criteria Map' },
   ];
 
   if (isMobile) {
@@ -50,7 +51,7 @@ export const TutorialHeader = () => {
               href="/tutorial"
               className="text-lg font-bold text-indigo-700 dark:text-indigo-300"
             >
-              Tutorial
+              Accessibility Playbook
             </Link>
           </div>
           <div className="flex items-center gap-1">
@@ -78,7 +79,7 @@ export const TutorialHeader = () => {
                 <SheetHeader>
                   <SheetTitle className="text-left">Navigation</SheetTitle>
                 </SheetHeader>
-                <nav aria-label="Mobile navigation" className="mt-4 flex flex-col gap-1">
+                <nav aria-label="A11y Road resources" className="mt-4 flex flex-col gap-1">
                   {navLinks.map((link) => {
                     const isActive = isLinkActive(pathname, link.href);
                     return (
@@ -127,22 +128,21 @@ export const TutorialHeader = () => {
             /
           </span>
           <Link href="/tutorial" className="text-xl font-bold text-indigo-700 dark:text-indigo-300">
-            Tutorial
+            Accessibility Playbook
           </Link>
         </div>
         <Suspense>
           <TutorialSearch />
         </Suspense>
-        <nav aria-label="Section navigation">
+        <nav aria-label="A11y Road resources">
           <ul className="flex items-center gap-3">
-            <li>
-              <Link
-                href="/maple-valley-health"
-                className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
-              >
-                Demo
-              </Link>
-            </li>
+            {navLinks.slice(1).map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className="text-sm underline">
+                  {label}
+                </Link>
+              </li>
+            ))}
             <li>
               <ThemeToggle />
             </li>

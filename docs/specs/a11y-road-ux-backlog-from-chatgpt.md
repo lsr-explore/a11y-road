@@ -47,8 +47,10 @@ The review used six desktop screenshots and a live check of the landing links, C
 
 ## P0 · Complete one booking journey
 
-- [ ] **01 · Orient learners on every entry page.** Use consistent resource labels across A11y Road. Distinguish platform navigation from clinic navigation visually and give the navigation regions distinct accessible names. Feature “Try the booking challenge” on Home and keep direct links to the playbook, role guidance, and criteria lookup. Add one contextual next action on deep-linked lessons, criterion details, and demo pages.
+- [x] **01 · Orient learners on every entry page.** Use consistent resource labels across A11y Road. Distinguish platform navigation from clinic navigation visually and give the navigation regions distinct accessible names. Feature “Try the booking challenge” on Home and keep direct links to the playbook, role guidance, and criteria lookup. Add one contextual next action on deep-linked lessons, criterion details, and demo pages.
   - **Acceptance.** Someone who lands directly on any of those pages can identify where they are, what they can do next, and how to reach the related resources without returning to Home.
+
+  - **Implementation.** Home leads with the booking challenge. The Playbook, Criteria Map, and clinic use consistent resource labels, and the clinic exposes independently named navigation regions on desktop and mobile. Lessons link to the provider example and role guidance.
 
 - [x] **02 · Build the booking practice loop.** Start with a patient goal and a specific keyboard task. Have the learner try the workflow with barriers present and answer overlays off. Offer an optional hint and an observation reveal. Make it easy to repeat the same task with fixes enabled. Verify which booking behaviors actually differ before writing the prompts.
   - **Acceptance.** A learner can attempt, compare, reveal, and exit using the keyboard. The learning controls remain reachable when a clinic control illustrates a barrier. The current mode and the alternate action are clear. A mode change communicates the new state and preserves task context where feasible.
@@ -73,14 +75,18 @@ The review used six desktop screenshots and a live check of the landing links, C
 
 ## P1 · Extend the proven patterns
 
-- [ ] **06 · Add role entry points to the Playbook.** Use the same Meet the Team scenario for all four roles. Product defines the user outcome and acceptance conditions. UX documents the intended interaction and content. Development implements the agreed behavior. Testing records expected versus observed results.
+- [x] **06 · Add role entry points to the Playbook.** Use the same Meet the Team scenario for all four roles. Product defines the user outcome and acceptance conditions. UX documents the intended interaction and content. Development implements the agreed behavior. Testing records expected versus observed results.
   - **Acceptance.** Each role has a direct entry point, a sample artifact, and a link to the adjacent handoff. Readers can use role guidance alongside the delivery phases.
+
+  - **Implementation.** The Playbook links directly to Product, UX, Development, and Testing. Each role has a provider-directory decision, an example artifact, and a link to its handoff.
 
 - [ ] **07 · Pilot the criterion-detail layout.** Start with 1.1.1 and one booking criterion tied to a verified demo behavior. Reuse the existing anchored routes if they orient the learner to the relevant criterion. Remove redundant numbering and give each example its own instructions, expected result, and link.
   - **Acceptance.** A developer can use the detail to make an implementation decision. A tester can independently verify the expected behavior. An example offers a return path to its criterion.
 
 - [ ] **08 · Refine visual hierarchy and expand coverage.** Simplify the playbook overview, test long titles in compact map results, and make learning controls recognizable within the clinic. Check both themes and make example outlines distinguishable from keyboard focus. Extend the patterns to a second workflow after observing people use the booking pilot. Keep the full criterion inventory searchable with accurate example availability.
   - **Acceptance.** The primary action is easy to locate on each surface. The layout and controls remain usable across themes, narrow viewports, and browser zoom.
+
+  - **Partial.** Phase cards show the outcome and first step. Phase checklists moved to individual lessons. Learning controls have their own visual treatment, and inspection outlines use a dashed style. Expansion to a second workflow is pending the learner observation required by this item.
 
 ## Validate before expanding
 
