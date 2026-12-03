@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import criteria from '@/data/wcag-criteria.json';
 import { CriteriaIndex } from './criteria-index';
 
@@ -12,7 +13,9 @@ export default function CriteriaMapPage() {
         Explore {criteria.length} success criteria through the pages and workflows of Maple Valley
         Health.
       </p>
-      <CriteriaIndex />
+      <Suspense fallback={<p>Loading criteria…</p>}>
+        <CriteriaIndex />
+      </Suspense>
     </main>
   );
 }

@@ -1,13 +1,31 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import maps from '@/data/criterion-maps.json';
 import criteria from '@/data/wcag-criteria.json';
+import quickReference from '@/data/wcag-quick-reference.json';
+
+const principleDescriptions: Readonly<Record<string, string>> = quickReference.principles;
+const guidelineDescriptions: Readonly<Record<string, string>> = quickReference.guidelines;
 
 const mapByCriterion = new Map(
   maps.flatMap((map) => map.criteria.map((criterion) => [criterion.id, map] as const)),
 );
+
+const examplesByCriterion = new Map(
+  maps.flatMap((map) =>
+    map.criteria.map((criterion) => [criterion.id, criterion.examples] as const),
+  ),
+);
+
+const searchAliases: Readonly<Record<string, string>> = {
+  '1.1.1': 'alt text alternative text image photo portrait chart',
+  '2.4.7': 'focus ring keyboard indicator',
+  '3.3.1': 'form error missing date validation',
+  '2.4.4': 'booking button appointment action link',
+  '2.5.3': 'booking button appointment action label',
+};
 
 const guidelinesByPrinciple = new Map<string, Set<string>>();
 for (const { principle, guideline } of criteria) {
@@ -20,17 +38,38 @@ const fieldStyle =
   'min-w-0 w-full rounded border border-gray-500 bg-white px-2 py-2 dark:border-gray-400 dark:bg-gray-900';
 
 export const CriteriaIndex = () => {
-  const [query, setQuery] = useState('');
-  const [level, setLevel] = useState('');
-  const [selectedGuideline, setSelectedGuideline] = useState('');
-  const searchTerm = query.trim().toLowerCase();
+  const params = useSearchParams();
+  const query = params.get('q') ?? '';
+  const level = params.get('level') ?? '';
+  const selectedGuideline = params.get('guideline') ?? '';
+  const searchTerms = query.trim().toLowerCase().split(/\s+/);
+
+  const updateFilters = (updates: Record<string, string>) => {
+    const url = new URL(window.location.href);
+    for (const [key, value] of Object.entries(updates)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    window.history.replaceState(null, '', url);
+  };
+
   const filtered = criteria.filter((criterion) => {
-    const map = mapByCriterion.get(criterion.id);
-    const searchable = `${criterion.id} ${criterion.title} ${criterion.principle} ${criterion.guideline} ${map?.example ?? ''}`;
+    const examples = examplesByCriterion.get(criterion.id) ?? [];
+    const searchable = [
+      criterion.id,
+      criterion.title,
+      criterion.summary,
+      criterion.principle,
+      criterion.guideline,
+      searchAliases[criterion.id],
+      ...examples.map(({ label }) => label),
+    ]
+      .join(' ')
+      .toLowerCase();
     return (
       (!level || level === criterion.level) &&
       (!selectedGuideline || selectedGuideline === criterion.guideline) &&
-      searchable.toLowerCase().includes(searchTerm)
+      searchTerms.every((term) => searchable.includes(term))
     );
   });
 
@@ -42,15 +81,19 @@ export const CriteriaIndex = () => {
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => updateFilters({ q: event.target.value })}
+            aria-describedby="criteria-search-examples"
             className={fieldStyle}
           />
+          <span id="criteria-search-examples" className="text-sm">
+            Try alt text, focus ring, form error, or 1.1.1.
+          </span>
         </label>
         <label className="grid min-w-0 gap-1">
           Level
           <select
             value={level}
-            onChange={(event) => setLevel(event.target.value)}
+            onChange={(event) => updateFilters({ level: event.target.value })}
             className={fieldStyle}
           >
             <option value="">All levels</option>
@@ -60,10 +103,10 @@ export const CriteriaIndex = () => {
           </select>
         </label>
         <label className="grid min-w-0 gap-1 sm:col-span-2 lg:col-span-1">
-          Map group
+          Guideline
           <select
             value={selectedGuideline}
-            onChange={(event) => setSelectedGuideline(event.target.value)}
+            onChange={(event) => updateFilters({ guideline: event.target.value })}
             className={fieldStyle}
           >
             <option value="">All guidelines</option>
@@ -81,11 +124,7 @@ export const CriteriaIndex = () => {
         <button
           type="button"
           className="min-h-9 w-fit text-teal-800 underline dark:text-teal-200"
-          onClick={() => {
-            setQuery('');
-            setLevel('');
-            setSelectedGuideline('');
-          }}
+          onClick={() => updateFilters({ q: '', level: '', guideline: '' })}
         >
           Show all criteria
         </button>
@@ -93,6 +132,7 @@ export const CriteriaIndex = () => {
 
       <p role="status" className="my-4 text-sm text-gray-700 dark:text-gray-200">
         {filtered.length} of {criteria.length} criteria
+        {filtered.length === 0 && '. Try a different term or choose Show all criteria.'}
       </p>
 
       <div className="space-y-10">
@@ -109,6 +149,7 @@ export const CriteriaIndex = () => {
               >
                 {principle}
               </h2>
+              <p>{principleDescriptions[principle]}</p>
               {[...guidelines].map((guideline) => {
                 const guidelineEntries = entries.filter(
                   (criterion) => criterion.guideline === guideline,
@@ -118,20 +159,42 @@ export const CriteriaIndex = () => {
                 return (
                   <div key={guideline} className="space-y-3">
                     <h3 className="text-lg font-semibold">{guideline}</h3>
+                    <p>{guidelineDescriptions[guideline]}</p>
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                       {guidelineEntries.map((criterion) => (
-                        <li key={criterion.id} className="min-w-0 print:break-inside-avoid">
+                        <li
+                          key={criterion.id}
+                          className="min-w-0 space-y-2 rounded-xl border border-gray-300 bg-white p-4 dark:border-gray-600 dark:bg-gray-900 print:break-inside-avoid"
+                        >
+                          <p className="text-sm font-medium">
+                            {criterion.id} · Level {criterion.level}
+                          </p>
                           <Link
-                            className="flex h-full min-w-0 flex-col gap-2 rounded-xl border border-gray-300 bg-white p-4 hover:border-teal-700 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:border-gray-600 dark:bg-gray-900 dark:hover:border-teal-300 dark:hover:bg-teal-950 dark:focus-visible:outline-teal-300"
+                            className="break-words font-semibold text-teal-800 underline dark:text-teal-200"
                             href={`/criteria-map/${mapByCriterion.get(criterion.id)?.id}#sc-${criterion.id}`}
                           >
-                            <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                              {criterion.id} · Level {criterion.level}
-                            </span>
-                            <span className="font-semibold text-teal-800 underline dark:text-teal-200">
-                              {criterion.title}
-                            </span>
+                            {criterion.title}
                           </Link>
+                          <p className="text-sm">{criterion.summary}</p>
+                          {examplesByCriterion.get(criterion.id)?.length ? (
+                            <ul aria-label="Clinic examples" className="space-y-1 text-sm">
+                              {examplesByCriterion
+                                .get(criterion.id)
+                                ?.slice(0, 2)
+                                .map(({ label, href }) => (
+                                  <li key={href}>
+                                    <Link
+                                      href={href}
+                                      className="text-teal-800 underline dark:text-teal-200"
+                                    >
+                                      {label}
+                                    </Link>
+                                  </li>
+                                ))}
+                            </ul>
+                          ) : (
+                            <p className="text-sm">No linked clinic example</p>
+                          )}
                         </li>
                       ))}
                     </ul>
