@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { registry } from '../../data/issues-registry';
 import { getPageByRoute } from '../../data/page-metadata';
@@ -10,10 +10,12 @@ import { IssueCard, pageLanguageExampleId } from './issue-card';
 
 const OpenExamplesPanel = ({
   pathname,
+  selectedId,
   close,
   closeButtonRef,
 }: {
   pathname: string;
+  selectedId: string | undefined;
   close: () => void;
   closeButtonRef: React.RefObject<HTMLButtonElement | null>;
 }) => {
@@ -67,7 +69,9 @@ const OpenExamplesPanel = ({
   const highlightableIds = resolved
     .filter(({ instance }) => instance.id !== pageLanguageExampleId)
     .map(({ instance }) => instance.id);
-  const [highlightedIds, setHighlightedIds] = useState(() => new Set(highlightableIds));
+  const [highlightedIds, setHighlightedIds] = useState(
+    () => new Set(selectedId && highlightableIds.includes(selectedId) ? [selectedId] : []),
+  );
   const highlightAll =
     highlightableIds.length > 0 && highlightedIds.size === highlightableIds.length;
   const exampleNumbers = useMemo(() => {
@@ -91,6 +95,7 @@ const OpenExamplesPanel = ({
     <>
       <A11yNamesOverlay exampleNumbers={exampleNumbers} />
       <aside
+        id="wcag-examples"
         aria-label="WCAG examples"
         className="w-full max-h-dvh shrink-0 flex flex-col border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 lg:sticky lg:top-[var(--demo-header-height)] lg:h-[calc(100dvh-var(--demo-header-height))] lg:w-96 lg:self-start lg:border-t-0 lg:border-l"
       >
@@ -157,6 +162,7 @@ const OpenExamplesPanel = ({
                 key={item.instance.id}
                 resolved={item}
                 number={index + 1}
+                selected={selectedId === item.instance.id}
                 hasPageTarget={pagePositions.has(item.instance.label)}
                 highlighted={highlightedIds.has(item.instance.id)}
                 onHighlightChange={(checked) => setExampleHighlight(item.instance.id, checked)}
@@ -170,18 +176,35 @@ const OpenExamplesPanel = ({
 };
 
 export const SidePanel = () => {
-  const { isOpen, close } = useSidePanel();
+  const { isOpen, open, close } = useSidePanel();
   const pathname = usePathname();
-
+  const requestedId = useSearchParams().get('example');
+  const page = getPageByRoute(pathname);
+  const selectedId =
+    page &&
+    registry.getResolvedByPage(page.id).find(({ instance }) => instance.id === requestedId)
+      ?.instance.id;
+  const selectionKey = selectedId ? `${pathname}:${selectedId}` : '';
+  const previousSelection = useRef('');
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    if (isOpen) closeButtonRef.current?.focus();
-  }, [isOpen]);
+    if (selectionKey && selectionKey !== previousSelection.current) open();
+    previousSelection.current = selectionKey;
+  }, [open, selectionKey]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const selectedCard = selectedId && document.getElementById(selectedId);
+    if (selectedCard) selectedCard.focus();
+    else closeButtonRef.current?.focus();
+  }, [isOpen, selectedId, pathname]);
 
   return isOpen ? (
     <OpenExamplesPanel
-      key={pathname}
+      key={selectionKey || pathname}
       pathname={pathname}
+      selectedId={selectedId || undefined}
       close={close}
       closeButtonRef={closeButtonRef}
     />

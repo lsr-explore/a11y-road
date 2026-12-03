@@ -66,8 +66,10 @@ The review used six desktop screenshots and a live check of the landing links, C
 
   - **Implementation.** Common terms and example names are searchable. Search and filters are stored in the URL so browser Back can restore them. Results link to up to two existing examples and identify entries without a linked example.
 
-- [ ] **05 · Make inspection selective.** Put the observation and jump action near the top of each example card. Move the full guideline hierarchy and technical detail into secondary content. When a learner follows a targeted example link, identify the selected card and element. Make all highlights an explicit inspection action. Pair outlines with matching text identifiers.
+- [x] **05 · Make inspection selective.** Put the observation and jump action near the top of each example card. Move the full guideline hierarchy and technical detail into secondary content. When a learner follows a targeted example link, identify the selected card and element. Make all highlights an explicit inspection action. Pair outlines with matching text identifiers.
   - **Acceptance.** Keyboard users can open the panel, reach the selected example, return to the card, and close the panel. The panel and target remain reachable on narrow or zoomed layouts. The challenge keeps answers hidden until the learner chooses to reveal them.
+
+  - **Implementation.** Opening Examples starts with zero highlights. Pilot deep links open the matching card and highlight its element. Jump moves focus to a target, and Escape from that target returns focus to its card. Technical details and observations are disclosed on demand.
 
 ## P1 · Extend the proven patterns
 

@@ -10,15 +10,15 @@
         "examples": [
           {
             "label": "Home hero",
-            "href": "/maple-valley-health"
+            "href": "/maple-valley-health?example=landing-hero-img-alt"
           },
           {
-            "label": "Team portraits",
-            "href": "/maple-valley-health#team"
+            "label": "Provider portraits",
+            "href": "/maple-valley-health?example=landing-provider-directory#team"
           },
           {
             "label": "Hemoglobin chart",
-            "href": "/maple-valley-health/test-results#hemoglobin"
+            "href": "/maple-valley-health/test-results?example=test-results-hemoglobin-chart#hemoglobin"
           }
         ]
       }
@@ -851,7 +851,7 @@
         "examples": [
           {
             "label": "Booking date field",
-            "href": "/book"
+            "href": "/book?example=booking-date-error#appointment-date-example"
           },
           {
             "label": "Booking sample contact error",

@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useLayoutEffect, useRef } from 'react';
+import { Suspense, type ReactNode, useLayoutEffect, useRef } from 'react';
 import { A11yNamesOverlay } from '@/components/a11y-names/a11y-names-overlay';
 import { DemoBanner } from '@/components/layout/demo-banner';
 import { SiteHeader } from '@/components/layout/site-header';
@@ -46,7 +46,7 @@ export const MapleValleyHealthClientLayout = ({
         <A11yNamesProvider>
           <SidePanelProvider>
             <div ref={layoutRef} className="flex min-h-dvh flex-1 flex-col">
-              <div ref={headerRef} className="sticky top-0 z-30">
+              <div ref={headerRef} className="relative z-30 lg:sticky lg:top-0">
                 {showDemoTools && <DemoBanner />}
                 <SiteHeader />
               </div>
@@ -57,7 +57,13 @@ export const MapleValleyHealthClientLayout = ({
                   </main>
                   {footer}
                 </div>
-                {showDemoTools ? <SidePanel /> : <A11yNamesOverlay />}
+                {showDemoTools ? (
+                  <Suspense fallback={null}>
+                    <SidePanel />
+                  </Suspense>
+                ) : (
+                  <A11yNamesOverlay />
+                )}
               </div>
             </div>
           </SidePanelProvider>
