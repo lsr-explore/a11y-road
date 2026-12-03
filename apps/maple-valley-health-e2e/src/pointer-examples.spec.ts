@@ -21,7 +21,7 @@ test('the practice slot supports aborting a pointer press and keyboard activatio
   await page.mouse.move(0, 0);
   await page.mouse.up();
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await practice.getByRole('button', { name: 'Reset practice selection' }).click();
   await expect(card).toContainText('The time stays unselected');
 
@@ -78,7 +78,7 @@ for (const example of [
       expect(laterLeft - earlierLeft).toBe(20);
     }
 
-    await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+    await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
     await expect(card).toContainText(`${example.accessible} by ${example.accessible}`);
     expect(await later.evaluate(measure)).toEqual({
       width: example.accessible,

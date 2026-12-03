@@ -27,7 +27,7 @@ for (const example of [
       [],
     );
 
-    await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+    await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
     await expect(timestamps).toHaveCount(3);
     expect(await exercise.evaluate((element) => element.getAnimations({ subtree: true }))).toEqual(
       [],
@@ -49,7 +49,7 @@ test('Accessible mode respects system and local reduced-motion choices', async (
   await expect(moving).toHaveCSS('transition-duration', '0.7s');
   await expect(card).toContainText('even with a system preference');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(moving).toHaveCSS('transition-duration', '0s');
   await move.press('Enter');
   await expect(moving).toHaveText('Card position: right');

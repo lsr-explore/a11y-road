@@ -150,7 +150,7 @@ export const SiteHeader = () => {
         <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/"
-            className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+            className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-200"
           >
             A11y Road
           </Link>
@@ -216,16 +216,16 @@ export const SiteHeader = () => {
     <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
       {/* Top bar: A11y Road platform nav */}
       <div className="border-b border-gray-100 dark:border-gray-800 bg-indigo-50 dark:bg-indigo-950">
-        <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/"
-            className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+            className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
           >
             A11y Road
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <nav aria-label="A11y Road resources">
-              <ul className="flex items-center gap-4">
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 {platformLinks.map((link) => (
                   <li key={link.href}>
                     <NavLink
@@ -234,7 +234,7 @@ export const SiteHeader = () => {
                       className={`text-sm font-medium transition-colors hover:text-teal-800 dark:hover:text-teal-300 ${
                         isNavLinkActive(pathname, link.href)
                           ? 'text-teal-700 dark:text-teal-300 underline underline-offset-4'
-                          : 'text-gray-500 dark:text-gray-400'
+                          : 'text-gray-700 dark:text-gray-300'
                       }`}
                     />
                   </li>
@@ -248,7 +248,7 @@ export const SiteHeader = () => {
         </div>
       </div>
       {/* Bottom bar: Maple Valley Health site nav */}
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/maple-valley-health"
           className="text-xl font-bold text-teal-700 dark:text-teal-300"

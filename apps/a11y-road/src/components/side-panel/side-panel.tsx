@@ -187,6 +187,7 @@ export const SidePanel = () => {
   const selectionKey = selectedId ? `${pathname}:${selectedId}` : '';
   const previousSelection = useRef('');
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     if (selectionKey && selectionKey !== previousSelection.current) open();
@@ -194,11 +195,14 @@ export const SidePanel = () => {
   }, [open, selectionKey]);
 
   useEffect(() => {
+    const justOpened = isOpen && !wasOpen.current;
+    wasOpen.current = isOpen;
     if (!isOpen) return;
+
     const selectedCard = selectedId && document.getElementById(selectedId);
     if (selectedCard) selectedCard.focus();
-    else closeButtonRef.current?.focus();
-  }, [isOpen, selectedId, pathname]);
+    else if (justOpened) closeButtonRef.current?.focus();
+  }, [isOpen, selectedId]);
 
   return isOpen ? (
     <OpenExamplesPanel

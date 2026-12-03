@@ -12,12 +12,24 @@ const inputStyle =
 const focusStyle =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 dark:focus-visible:outline-teal-300';
 
-export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection }) => {
+export const BookingForm = ({
+  step,
+  resetFeedbackOnModeChange = false,
+}: {
+  step: 'visit' | 'contact' | EditSection;
+  resetFeedbackOnModeChange?: boolean;
+}) => {
   const router = useRouter();
   const { isAccessible } = useA11yMode();
   const { booking, setBooking, returnFocusRef } = useBooking();
   const [draft, setDraft] = useState(booking);
   const [error, setError] = useState(false);
+  const [previousMode, setPreviousMode] = useState(isAccessible);
+  if (resetFeedbackOnModeChange && previousMode !== isAccessible) {
+    setPreviousMode(isAccessible);
+    setError(false);
+  }
+  const dateInput = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
   const editing = step !== 'visit' && step !== 'contact';
@@ -33,6 +45,7 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
     event.preventDefault();
     if ((showDate && !draft.day) || (showContact && !draft.contact)) {
       setError(true);
+      if (showDate && isAccessible) dateInput.current?.focus();
       return;
     }
     setBooking(draft);
@@ -79,8 +92,9 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
               >
                 <span>Appointment date (required)</span>
                 <input
+                  ref={dateInput}
                   type="date"
-                  className={inputStyle}
+                  className={`${inputStyle} lg:scroll-mt-[calc(var(--demo-header-height)+1rem)]`}
                   value={draft.day}
                   required
                   data-a11y-name="Appointment date"

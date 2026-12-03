@@ -13,7 +13,7 @@ test('morning booking instructions name the control and time in accessible mode'
   const card = page.locator('#booking-morning-instructions');
   await expect(card).toContainText('only by its position');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(instruction).toContainText('9:00 a.m. from the Appointment time list');
   await page
     .getByRole('combobox', { name: 'Appointment time', exact: true })
@@ -36,7 +36,7 @@ test('the preparation notice offers a plain-language alternative in accessible m
   const card = page.locator('#landing-visit-preparation');
   await expect(card).toContainText('without a simpler version');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(simpler).toBeVisible();
   await expect(notice.getByRole('listitem')).toHaveCount(3);
   await expect(card).toContainText('Read the plain-language version');
@@ -54,7 +54,7 @@ test('normal-size clinic hours demonstrate the enhanced contrast threshold', asy
   const card = page.locator('#landing-clinic-hours-contrast');
   await expect(card).toContainText('5.74:1');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(hours).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(hours).toHaveCSS('color', 'rgb(51, 51, 51)');
   await expect(card).toContainText('12.63:1');

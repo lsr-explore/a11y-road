@@ -23,7 +23,10 @@
   outline-offset: 2px;
 }
 
-.dark .show-a11y-names [data-a11y-name],
+[data-a11y-selected] {
+  scroll-margin-block: 8rem 2rem;
+}
+
 .dark [data-a11y-selected],
 .dark.show-a11y-names [data-a11y-name] {
   outline-color: #facc15 !important;
@@ -31,10 +34,6 @@
 
 [data-a11y-selected]:focus-visible {
   box-shadow: 0 0 0 2px hsl(var(--ring));
-}
-
-[data-a11y-selected] {
-  scroll-margin-block: 8rem 2rem;
 }
 
 .a11y-name-label {

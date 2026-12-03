@@ -37,7 +37,7 @@ export const TutorialHeader = () => {
     return (
       <header className="sticky top-0 z-30 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
         <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-2">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
               className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
@@ -116,8 +116,8 @@ export const TutorialHeader = () => {
 
   return (
     <header className="sticky top-0 z-30 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/"
             className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
@@ -135,7 +135,7 @@ export const TutorialHeader = () => {
           <TutorialSearch />
         </Suspense>
         <nav aria-label="A11y Road resources">
-          <ul className="flex items-center gap-3">
+          <ul className="flex flex-wrap items-center gap-3">
             {navLinks.slice(1).map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className="text-sm underline">

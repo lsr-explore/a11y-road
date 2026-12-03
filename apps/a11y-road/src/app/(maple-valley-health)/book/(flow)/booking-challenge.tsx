@@ -22,8 +22,8 @@ export const BookingChallenge = ({ children }: { children: ReactNode }) => {
         </h2>
         <p>
           You’re a patient trying to book a visit. Use only your keyboard to reach Continue. Leave
-          the appointment date blank and submit. What feedback do you notice? Use Shift+Tab to
-          return to the date field to check.
+          the appointment date blank and submit. Where does focus land? What feedback do you notice?
+          If focus stays on Continue, use Shift+Tab to return to the date field.
         </p>
         <p role="status">
           {started
@@ -68,9 +68,10 @@ export const BookingChallenge = ({ children }: { children: ReactNode }) => {
               Reveal the observation
             </summary>
             <p>
-              Both modes show a written error. Accessible mode associates the error with the date
-              field, marks that field invalid, and exposes the message as an alert. A screen reader
-              user can find the error again when returning to the field.
+              Both modes show a written error. In Broken mode, focus stays on Continue. Accessible
+              mode returns focus to the date field, marks it invalid, associates the error with it,
+              and exposes the message as an alert. A screen reader user can find the error again
+              when returning to the field.
             </p>
             <Link href="/criteria-map/p3-g33-errors#sc-3.3.1" className="underline">
               Read 3.3.1 Error Identification

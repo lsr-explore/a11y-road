@@ -1,36 +1,62 @@
 import { expect, test } from '@playwright/test';
 
-test('the A11y Road homepage links to the criteria map and includes the guide after the options', async ({
-  page,
-}) => {
+test('Home leads with the booking challenge and links to learning resources', async ({ page }) => {
   await page.goto('/');
-
   await expect(page.getByRole('heading', { name: 'A11y Road', level: 1 })).toBeVisible();
-  const mapOption = page.getByRole('link', { name: /^WCAG 2\.2 Criteria Map/ });
-  await expect(mapOption).toHaveAttribute('href', '/criteria-map');
-  const guide = page.getByRole('region', { name: 'A11y Road Guide' });
-  const mainHeadings = await page
-    .getByRole('main')
-    .getByRole('heading', { level: 2 })
-    .allTextContents();
-  expect(mainHeadings).toEqual([
-    'A11y Workflow Tutorial',
-    'Maple Valley Health Demo',
-    'WCAG 2.2 Criteria Map',
-    'A11y Road Guide',
-  ]);
-  await expect(guide.getByRole('heading', { level: 3 })).toHaveText([
-    'Plan from a mockup',
-    'Find barriers',
-    'Experience the accessible version',
-    'Explore the criteria map',
-  ]);
-  await guide.getByText('Reveal example requirements', { exact: true }).click();
-  await expect(
-    guide.getByText('Provide an equivalent text alternative', { exact: false }),
-  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Try the booking challenge' })).toHaveAttribute(
+    'href',
+    '/book?challenge=1',
+  );
+  const resources = page.getByRole('navigation', { name: 'A11y Road resources' });
+  await expect(resources.getByRole('link', { name: 'WCAG 2.2 Criteria Map' })).toHaveAttribute(
+    'href',
+    '/criteria-map',
+  );
+  await expect(resources.getByRole('link', { name: 'Find guidance for my role' })).toHaveAttribute(
+    'href',
+    '/tutorial#roles',
+  );
 
   await page.goto('/maple-valley-health/getting-started');
   await expect(page).toHaveURL(/\/#guide$/);
-  await expect(guide).toBeVisible();
+  const guide = page.getByRole('region', { name: 'Draft booking requirements' });
+  const draft = guide.getByRole('textbox', { name: 'Missing-date feedback' });
+  await draft.fill('Identify the date field.');
+  await guide.getByText('Reveal the team’s example for missing-date feedback').click();
+  await expect(draft).toHaveValue('Identify the date field.');
+  await expect(
+    guide.getByText(/submitting without a date identifies the date field/i),
+  ).toBeVisible();
+});
+
+test('the booking challenge compares missing-date feedback and reveals the observation on demand', async ({
+  page,
+}) => {
+  await page.goto('/book?challenge=1');
+  const start = page.getByRole('button', { name: 'Start in Broken mode' });
+  await start.focus();
+  await page.keyboard.press('Enter');
+  const submit = page.getByRole('button', { name: 'Continue', exact: true });
+  const date = page.getByLabel('Appointment date (required)');
+  const feedback = page.getByText('Choose an appointment date before continuing.', { exact: true });
+  await submit.focus();
+  await page.keyboard.press('Enter');
+  await expect(submit).toBeFocused();
+  await expect(feedback).toBeVisible();
+  await expect(date).not.toHaveAttribute('aria-invalid');
+  await expect(page.getByText('Reveal the observation')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Switch to Accessible mode' }).press('Enter');
+  await expect(feedback).toBeHidden();
+  await submit.focus();
+  await page.keyboard.press('Enter');
+  await expect(date).toBeFocused();
+  await expect(date).toHaveAttribute('aria-invalid', 'true');
+  await expect(date).toHaveAccessibleDescription(/Choose an appointment date/);
+  await expect(feedback).toHaveAttribute('role', 'alert');
+
+  const observation = page.getByText('Both modes show a written error.', { exact: false });
+  await expect(observation).toBeHidden();
+  await page.getByText('Reveal the observation').press('Enter');
+  await expect(observation).toBeVisible();
 });

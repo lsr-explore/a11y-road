@@ -19,7 +19,7 @@ test('contact fields expose their purposes and reuse the email on review', async
   await expect(confirmation).toHaveValue('');
   await expect(card).toContainText('type the same email address again');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(confirmation).toHaveValue('jamie@example.test');
   await expect(card).toContainText('reuses the email');
   await confirmation.fill('jamie-review@example.test');
@@ -59,7 +59,7 @@ test('Accessible mode keeps the visit selection separate from review', async ({ 
   await expect(review).toBeFocused();
   await expect(card).toContainText('focus moves there immediately');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await page.getByRole('button', { name: 'Change practice visit type' }).click();
   await type.selectOption({ label: 'In person' });
   await expect(type).toBeVisible();
@@ -89,7 +89,7 @@ test('notes help stays visible under the pointer and dismisses on Escape in Acce
   await expect(tooltip).toBeVisible();
   await expect(card).toContainText('The help stays visible');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await notes.hover();
   await tooltip.hover();
   await expect(tooltip).toBeVisible();

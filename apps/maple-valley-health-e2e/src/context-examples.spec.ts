@@ -11,7 +11,7 @@ test('unusual words map to a check-in definition and side-panel example', async 
   const example = page.locator('#landing-ambulatory-visit');
   await expect(example).toContainText('without explaining the term');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(term).toContainText('a visit where you go home the same day');
   await expect(example).toContainText('immediately after the term');
 });
@@ -30,7 +30,7 @@ test('booking date help is available before entry and stays associated when vali
   const example = page.locator('#booking-date-help');
   await expect(example).toContainText('no contextual help');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(help).toBeVisible();
   await expect(date).toHaveAccessibleDescription(/Use any calendar date/);
   await expect(example).toContainText('Read the help below the date field');

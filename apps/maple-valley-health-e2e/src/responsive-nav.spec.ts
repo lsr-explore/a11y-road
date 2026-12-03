@@ -25,19 +25,25 @@ test.describe('Demo site desktop navigation', () => {
       test('both nav bars are visible with all links', async ({ page }) => {
         await page.goto('/maple-valley-health');
 
-        const platformNav = page.getByLabel('Platform navigation');
-        const siteNav = page.getByLabel('Site navigation');
+        const platformNav = page.getByRole('navigation', { name: 'A11y Road resources' });
+        const siteNav = page.getByRole('navigation', { name: 'Maple Valley Health' });
         await expect(platformNav).toBeVisible();
         await expect(siteNav).toBeVisible();
 
         await expect(siteNav.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Team' })).toBeVisible();
-        await expect(siteNav.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(
+          siteNav.getByRole('link', { name: 'Accessibility', exact: true }),
+        ).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Test Results' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
-        await expect(platformNav.getByRole('link', { name: 'Tutorial' })).toBeVisible();
-        await expect(platformNav.getByRole('link', { name: 'Guide' })).toBeVisible();
-        await expect(platformNav.getByRole('link', { name: 'Criteria Map' })).toBeVisible();
+        await expect(
+          platformNav.getByRole('link', { name: 'Accessibility Playbook' }),
+        ).toBeVisible();
+        await expect(platformNav.getByRole('link', { name: 'Booking requirements' })).toBeVisible();
+        await expect(
+          platformNav.getByRole('link', { name: 'WCAG 2.2 Criteria Map' }),
+        ).toBeVisible();
         const about = page.getByRole('banner').getByRole('link', { name: 'About', exact: true });
         await expect(about).toHaveAttribute('href', '/about');
         await page.getByRole('button', { name: 'Open WCAG examples' }).focus();
@@ -90,12 +96,12 @@ test.describe('Demo site mobile navigation', () => {
         await expect(page.getByText('Maple Valley Health', { exact: false }).first()).toBeVisible();
         await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Team' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Accessibility', exact: true })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Test Results' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
-        await expect(page.getByRole('link', { name: 'Tutorial' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Guide' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Criteria Map' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Accessibility Playbook' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Booking requirements' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'WCAG 2.2 Criteria Map' })).toBeVisible();
       });
 
       test('A11y Road link points to hub', async ({ page }) => {
@@ -159,7 +165,7 @@ test.describe('Tutorial desktop navigation', () => {
 
         await expect(page.getByRole('link', { name: 'A11y Road' }).first()).toBeVisible();
         await expect(page.locator('#tutorial-search-input')).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Demo' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Maple Valley Health Demo' })).toBeVisible();
       });
     });
   }

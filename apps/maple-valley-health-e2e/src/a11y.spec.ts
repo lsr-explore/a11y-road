@@ -24,6 +24,7 @@ test('booking contact step has no critical a11y violations when accessible mode 
 }) => {
   await page.addInitScript(() => sessionStorage.setItem('a11y-kit-mode', 'true'));
   await page.goto('/book');
+  await expect(page.getByRole('switch', { name: 'Accessibility mode' })).toBeChecked();
   await page.locator('input[type=date]').fill('2026-12-15');
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Contact and instructions' })).toBeVisible();

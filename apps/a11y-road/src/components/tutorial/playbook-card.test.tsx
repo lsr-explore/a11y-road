@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 import { PlaybookCard } from './playbook-card';
@@ -12,27 +12,16 @@ describe('PlaybookCard', () => {
     renderCard();
     expect(screen.getByRole('article', { name: '6. Manual Testing' })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: '6. Manual Testing' }),
+      screen.getByRole('heading', { level: 3, name: '6. Manual Testing' }),
     ).toBeInTheDocument();
   });
 
-  it('shows the goal and acceptance criteria', () => {
+  it('shows the goal and first action, with the full checklist on the phase page', () => {
     renderCard();
     expect(screen.getByText('Verify that people can complete key tasks.')).toBeVisible();
-    const criteria = screen.getByRole('heading', { level: 3, name: 'Acceptance criteria' })
-      .nextElementSibling as HTMLElement;
-    expect(within(criteria).getAllByRole('listitem')).toHaveLength(2);
-  });
-
-  it('collapses workflow and references by default', () => {
-    const { container } = renderCard();
-    const disclosures = container.querySelectorAll('details');
-    expect(disclosures).toHaveLength(2);
-    for (const disclosure of disclosures) {
-      expect(disclosure).not.toHaveAttribute('open');
-    }
-    expect(screen.getByText('Workflow', { selector: 'summary' })).toBeInTheDocument();
-    expect(screen.getByText('References', { selector: 'summary' })).toBeInTheDocument();
+    expect(screen.getByText('Tab through the page.')).toBeVisible();
+    expect(screen.queryByText('Check WAVE Structure/Order.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Every control is reachable by keyboard.')).not.toBeInTheDocument();
   });
 
   it('names the phase in the explore link', () => {

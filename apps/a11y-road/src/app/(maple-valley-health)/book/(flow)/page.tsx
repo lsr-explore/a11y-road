@@ -19,7 +19,7 @@ export default async function BookingPage({
   ) {
     return (
       <BookingChallenge>
-        <BookingForm step="visit" />
+        <BookingForm step="visit" resetFeedbackOnModeChange />
       </BookingChallenge>
     );
   }

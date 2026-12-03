@@ -17,7 +17,7 @@ test('the character shortcut runs only on the practice button in Accessible mode
   await help.press('g');
   await expect(time).toHaveAttribute('aria-pressed', 'true');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(card).toContainText('The practice time stays as it was.');
   await help.press('g');
   await expect(time).toHaveAttribute('aria-pressed', 'true');
@@ -54,7 +54,7 @@ test('both focus-obscured criteria link to a sticky header comparison', async ({
     coveringHeader.y + coveringHeader.height,
   );
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(card).toContainText('fully below the sticky header');
   await jump.press('Enter');
   await expect(slot).toBeFocused();
@@ -80,7 +80,7 @@ test('the enhanced focus outline has a greater area on the same background', asy
   await expect(control).toHaveCSS('outline-width', '1px');
   await expect(control).toHaveCSS('outline-style', 'solid');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await page.keyboard.press('Tab');
   await control.focus();
   await expect(control).toHaveCSS('outline-width', '3px');

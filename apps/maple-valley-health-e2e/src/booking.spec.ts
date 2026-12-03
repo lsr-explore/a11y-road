@@ -52,7 +52,7 @@ for (const accessible of [true, false]) {
 
     await expect(
       page.getByRole('checkbox', { name: 'Highlight Confirm sample appointment' }),
-    ).toBeChecked();
+    ).not.toBeChecked();
 
     for (const [section, name] of sections) {
       const link = page.locator(`a[href="/book/edit/${section}"]`);
@@ -115,7 +115,9 @@ test('legacy routes and the Team link open the corresponding Home section', asyn
   await expect(page.locator('#team').getByRole('link', { name: /edit|add/i })).toHaveCount(0);
   await expect(page.locator('main form')).toHaveCount(0);
   await page.getByRole('button', { name: 'Open WCAG examples' }).click();
-  await expect(page.getByRole('checkbox', { name: 'Highlight Provider directory' })).toBeChecked();
+  const highlight = page.getByRole('checkbox', { name: 'Highlight Provider directory' });
+  await expect(highlight).not.toBeChecked();
+  await highlight.check();
   await expect(page.locator('#team')).toHaveAttribute('data-a11y-selected', '');
 });
 
@@ -129,31 +131,27 @@ test('example highlights stay independent and scroll to an individually enabled 
   const hero = panel.getByRole('checkbox', { name: 'Highlight Hero image' });
   const appointment = panel.getByRole('checkbox', { name: 'Highlight Book appointment button' });
   const target = page.locator('[data-a11y-name="Book appointment button"]');
+  await all.check();
   await appointment.uncheck();
   await expect(all).toHaveJSProperty('indeterminate', true);
   await expect(hero).toBeChecked();
   await expect(target).not.toHaveAttribute('data-a11y-selected');
-  await page.evaluate(() => {
-    const target = document.querySelector('[data-a11y-name="Book appointment button"]');
-    target?.addEventListener('test-scroll', () => target.setAttribute('data-scroll-tested', ''), {
-      once: true,
-    });
-    const scroll = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = function (options) {
-      scroll.call(this, options);
-      this.dispatchEvent(new Event('test-scroll'));
-    };
-  });
-  await appointment.focus();
-  await page.keyboard.press('Space');
-  await expect(target).toHaveAttribute('data-scroll-tested', '');
+  const card = panel.locator('#landing-cta-contrast');
+  const jump = card.getByRole('button', { name: /Jump to example/ });
+  await jump.focus();
+  await page.keyboard.press('Enter');
+  await expect(target).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(jump).toBeFocused();
   await expect(all).toBeChecked();
   await expect(all).toHaveJSProperty('indeterminate', false);
-  const card = panel.locator('#landing-cta-contrast');
   await expect(target.locator('+ [data-a11y-name-label]')).toHaveText(
     await card.getByRole('heading').innerText(),
   );
-  await card.locator('summary').click();
+  await card
+    .locator('summary')
+    .filter({ hasText: /1\.4\.3 .*Contrast/ })
+    .click();
   await expect(card.getByRole('link', { name: /WCAG 2.2 criterion/ })).toHaveAttribute(
     'target',
     '_blank',

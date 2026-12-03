@@ -5,8 +5,10 @@ test('the chart is visual only in Broken mode and has an equivalent table in Acc
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/criteria-map/p1-g11');
-  await page.getByRole('link', { name: 'Hemoglobin chart' }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health\/test-results#hemoglobin$/);
+  await page.getByRole('link', { name: 'Try hemoglobin chart' }).click();
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/test-results\?example=test-results-hemoglobin-chart#hemoglobin$/,
+  );
 
   const example = page.getByRole('region', { name: 'Hemoglobin chart' });
   const chart = example.getByRole('img', { name: 'Hemoglobin over time' });
@@ -15,7 +17,7 @@ test('the chart is visual only in Broken mode and has an equivalent table in Acc
   await expect(example.locator('table')).toHaveCount(0);
   await expect(example.locator('#hemoglobin-summary')).toHaveCount(0);
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(chart).toBeVisible();
   await expect(chart).toHaveAccessibleDescription(/rose from 12\.4 to 13\.8 g\/dL/);
   const data = example.getByRole('table', { name: 'Hemoglobin results by date' });
@@ -47,12 +49,10 @@ test('the visual results grid becomes a semantic table with associated headers',
   await expect(table).toHaveCount(0);
   await expect(example.getByRole('columnheader')).toHaveCount(0);
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(chartCard).toContainText('Find the named chart and its trend summary');
   await expect(tableCard).toContainText('Navigate the semantic table');
-  await tableCard
-    .getByRole('button', { name: 'Scroll to example: Potassium results table' })
-    .click();
+  await tableCard.getByRole('button', { name: 'Jump to example: Potassium results table' }).click();
   await expect(table).toBeInViewport();
   await expect(example).toHaveAttribute('data-a11y-selected', '');
   await expect(table.getByRole('row')).toHaveCount(4);

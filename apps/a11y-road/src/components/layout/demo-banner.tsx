@@ -30,8 +30,8 @@ export const DemoBanner = () => {
             type="button"
             role="switch"
             aria-checked={isAccessible}
-            aria-label="Accessible mode"
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+            aria-label="Accessibility mode"
+            className={`relative inline-flex h-7 w-11 items-center rounded-full transition-colors ${
               isAccessible ? 'bg-green-600' : 'bg-gray-500 dark:bg-gray-400'
             }`}
           >
