@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import maps from '@/data/criterion-maps.json';
 import criteria from '@/data/wcag-criteria.json';
+import { MapResultsLink } from '../map-results-link';
 
 const pilotWalkthroughs: Record<
   string,
@@ -28,9 +30,9 @@ const pilotWalkthroughs: Record<
       },
       'Hemoglobin chart': {
         action:
-          'Find the chart and read the trend summary. In the Hemoglobin results table, select a date and retrieve its exact result. Compare the result with the corresponding bar.',
+          'Find the chart and read the trend summary. In the Hemoglobin results table, find the result for October 5, 2026. Compare the result with the corresponding bar.',
         expected:
-          'The chart has a distinct accessible name. The summary conveys the trend, and the table exposes the same dates and values as the bars.',
+          'The chart has a distinct accessible name. The summary conveys the trend, and the table gives 13.8 g/dL for October 5, matching that day’s bar.',
       },
     },
   },
@@ -42,7 +44,7 @@ const pilotWalkthroughs: Record<
         action:
           'Leave the date blank and activate Continue in each mode. Check the field’s invalid state and accessible description, then listen for any announcement with a screen reader.',
         expected:
-          'The written error asks for an appointment date in both modes. In Accessible mode, the field is marked invalid, its description includes the message, and the message is exposed as an alert.',
+          'The written error asks for an appointment date in both modes. In Accessible mode, focus returns to the date field, which is marked invalid. Its description includes the message, and the message is exposed as an alert.',
       },
       'Booking sample contact error': {
         action:
@@ -81,9 +83,15 @@ export default async function CriterionGroupPage({
       className="mx-auto w-full max-w-4xl space-y-6 px-5 py-10 print:text-[12pt]"
     >
       <nav aria-label="Breadcrumb">
-        <Link href="/criteria-map" className="text-teal-800 dark:text-teal-200 underline">
-          WCAG 2.2 Criteria Map
-        </Link>
+        <Suspense
+          fallback={
+            <Link href="/criteria-map" className="text-teal-800 underline dark:text-teal-200">
+              WCAG 2.2 Criteria Map
+            </Link>
+          }
+        >
+          <MapResultsLink />
+        </Suspense>
       </nav>
       {singleCriterion ? (
         <p className="text-gray-700 dark:text-gray-200">{map.title}</p>

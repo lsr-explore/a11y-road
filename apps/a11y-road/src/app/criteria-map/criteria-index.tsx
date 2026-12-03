@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import maps from '@/data/criterion-maps.json';
 import criteria from '@/data/wcag-criteria.json';
 import quickReference from '@/data/wcag-quick-reference.json';
@@ -39,12 +40,20 @@ const fieldStyle =
 
 export const CriteriaIndex = () => {
   const params = useSearchParams();
-  const query = params.get('q') ?? '';
+  const [query, setQuery] = useState(() => params.get('q') ?? '');
   const level = params.get('level') ?? '';
   const selectedGuideline = params.get('guideline') ?? '';
+  const context = params.toString() ? `?${params.toString()}` : '';
   const searchTerms = query.trim().toLowerCase().split(/\s+/);
 
+  useEffect(() => {
+    const restoreQuery = () => setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
+    window.addEventListener('popstate', restoreQuery);
+    return () => window.removeEventListener('popstate', restoreQuery);
+  }, []);
+
   const updateFilters = (updates: Record<string, string>) => {
+    if (updates.q !== undefined) setQuery(updates.q);
     const url = new URL(window.location.href);
     for (const [key, value] of Object.entries(updates)) {
       if (value) url.searchParams.set(key, value);
@@ -76,9 +85,10 @@ export const CriteriaIndex = () => {
   return (
     <>
       <div className="grid gap-3 rounded-xl bg-gray-100 p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,8rem)_minmax(0,1fr)] dark:bg-gray-800 print:hidden">
-        <label className="grid min-w-0 gap-1">
-          Search criteria
+        <div className="grid min-w-0 gap-1">
+          <label htmlFor="criteria-search">Search criteria</label>
           <input
+            id="criteria-search"
             type="search"
             value={query}
             onChange={(event) => updateFilters({ q: event.target.value })}
@@ -88,10 +98,11 @@ export const CriteriaIndex = () => {
           <span id="criteria-search-examples" className="text-sm">
             Try alt text, focus ring, form error, or 1.1.1.
           </span>
-        </label>
-        <label className="grid min-w-0 gap-1">
-          Level
+        </div>
+        <div className="grid min-w-0 gap-1 self-start">
+          <label htmlFor="criterion-level">Level</label>
           <select
+            id="criterion-level"
             value={level}
             onChange={(event) => updateFilters({ level: event.target.value })}
             className={fieldStyle}
@@ -101,10 +112,11 @@ export const CriteriaIndex = () => {
             <option>AA</option>
             <option>AAA</option>
           </select>
-        </label>
-        <label className="grid min-w-0 gap-1 sm:col-span-2 lg:col-span-1">
-          Guideline
+        </div>
+        <div className="grid min-w-0 gap-1 self-start sm:col-span-2 lg:col-span-1">
+          <label htmlFor="criterion-guideline">Guideline</label>
           <select
+            id="criterion-guideline"
             value={selectedGuideline}
             onChange={(event) => updateFilters({ guideline: event.target.value })}
             className={fieldStyle}
@@ -120,7 +132,7 @@ export const CriteriaIndex = () => {
               </optgroup>
             ))}
           </select>
-        </label>
+        </div>
         <button
           type="button"
           className="min-h-9 w-fit text-teal-800 underline dark:text-teal-200"
@@ -171,7 +183,7 @@ export const CriteriaIndex = () => {
                           </p>
                           <Link
                             className="break-words font-semibold text-teal-800 underline dark:text-teal-200"
-                            href={`/criteria-map/${mapByCriterion.get(criterion.id)?.id}#sc-${criterion.id}`}
+                            href={`/criteria-map/${mapByCriterion.get(criterion.id)?.id}${context}#sc-${criterion.id}`}
                           >
                             {criterion.title}
                           </Link>

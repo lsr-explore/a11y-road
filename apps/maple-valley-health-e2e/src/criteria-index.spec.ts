@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('the map filters all cards in a guideline across the detail pages', async ({ page }) => {
   await page.goto('/criteria-map');
-  const mapGroup = page.getByRole('combobox', { name: 'Map group' });
+  const mapGroup = page.getByRole('combobox', { name: 'Guideline' });
   await expect(mapGroup.locator('optgroup')).toHaveCount(4);
   await expect(mapGroup.getByRole('option')).toHaveCount(14);
   await expect(mapGroup.locator('optgroup[label="Perceivable"] option')).toHaveText([
@@ -16,12 +16,10 @@ test('the map filters all cards in a guideline across the detail pages', async (
   await mapGroup.selectOption('1.4 Distinguishable');
   const perceivable = page.getByRole('region', { name: 'Perceivable' });
   await expect(perceivable.getByRole('heading', { name: '1.4 Distinguishable' })).toBeVisible();
-  await expect(perceivable.getByRole('link')).toHaveCount(13);
+  await expect(perceivable.locator('a[href^="/criteria-map/"]')).toHaveCount(13);
   await expect(page.getByRole('region', { name: 'Operable' })).toHaveCount(0);
-  await expect(perceivable.getByRole('link', { name: /1\.4\.2 .* Audio Control/ })).toBeVisible();
-  await expect(
-    perceivable.getByRole('link', { name: /1\.4\.13 .* Content on Hover or Focus/ }),
-  ).toBeVisible();
+  await expect(perceivable.getByRole('link', { name: 'Audio Control' })).toBeVisible();
+  await expect(perceivable.getByRole('link', { name: 'Content on Hover or Focus' })).toBeVisible();
 
   await page.getByRole('combobox', { name: 'Level', exact: true }).selectOption('AA');
   await expect(page.getByRole('status')).toHaveText('7 of 86 criteria');
@@ -38,10 +36,13 @@ test('the map and criterion details share navigation, theme controls and copyrig
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/criteria-map');
-  const nav = page.getByRole('navigation', { name: 'Site navigation' });
+  const nav = page.getByRole('navigation', { name: 'A11y Road resources' });
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-  await expect(nav.getByRole('link', { name: 'Tutorial' })).toHaveAttribute('href', '/tutorial');
-  await expect(nav.getByRole('link', { name: 'Demo' })).toHaveAttribute(
+  await expect(nav.getByRole('link', { name: 'Accessibility Playbook' })).toHaveAttribute(
+    'href',
+    '/tutorial',
+  );
+  await expect(nav.getByRole('link', { name: 'Maple Valley Health Demo' })).toHaveAttribute(
     'href',
     '/maple-valley-health',
   );
@@ -52,8 +53,16 @@ test('the map and criterion details share navigation, theme controls and copyrig
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
-  await page.getByRole('link', { name: /1\.1\.1 .* Non-text Content/ }).click();
-  await expect(page).toHaveURL(/\/criteria-map\/p1-g11#sc-1\.1\.1$/);
+  const search = page.getByRole('searchbox', { name: 'Search criteria' });
+  await search.pressSequentially('alt text');
+  await expect(search).toHaveValue('alt text');
+  await page.getByRole('combobox', { name: 'Level', exact: true }).selectOption('A');
+  await expect(page.getByRole('link', { name: 'Provider portraits' })).toBeVisible();
+  await page.getByRole('link', { name: 'Non-text Content' }).click();
+  await expect(page).toHaveURL(/\/criteria-map\/p1-g11\?q=alt\+text&level=A#sc-1\.1\.1$/);
   await expect(nav.getByRole('button', { name: 'Theme: Dark' })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toContainText('Laurie Reynolds');
+  await page.goBack();
+  await expect(search).toHaveValue('alt text');
+  await expect(page.getByRole('combobox', { name: 'Level', exact: true })).toHaveValue('A');
 });
