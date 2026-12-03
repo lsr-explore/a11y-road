@@ -16,47 +16,31 @@ const HubPage = () => {
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">A11y Road</h1>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-            Learn accessibility by doing. Explore the tutorial or dive into the interactive demo.
+            Learn accessibility by testing and improving a fictional clinic’s appointment workflow.
           </p>
-
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <Link
-              href="/tutorial"
-              className="group block rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-8 text-left shadow-sm transition-shadow hover:shadow-md"
-            >
-              <h2 className="text-xl font-semibold text-indigo-700 dark:text-indigo-300 group-hover:text-indigo-800 dark:group-hover:text-indigo-200">
-                A11y Workflow Tutorial
-              </h2>
-              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                Foundations of accessibility and a step-by-step workflow for building inclusive
-                products.
-              </p>
+          <Link
+            href="/book?challenge=1"
+            className="mt-6 inline-block rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-700"
+          >
+            Try the booking challenge
+          </Link>
+          <nav
+            aria-label="A11y Road resources"
+            className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3 text-teal-800 dark:text-teal-200"
+          >
+            <Link href="/tutorial" className="underline">
+              Accessibility Playbook
             </Link>
-
-            <Link
-              href="/maple-valley-health"
-              className="group block rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-8 text-left shadow-sm transition-shadow hover:shadow-md"
-            >
-              <h2 className="text-xl font-semibold text-teal-700 dark:text-teal-300 group-hover:text-teal-800 dark:group-hover:text-teal-200">
-                Maple Valley Health Demo
-              </h2>
-              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                An interactive demo site with intentional accessibility issues you can toggle and
-                explore.
-              </p>
+            <Link href="/tutorial#roles" className="underline">
+              Find guidance for my role
             </Link>
-            <Link
-              href="/criteria-map"
-              className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-8 text-left shadow-sm hover:shadow-md sm:col-span-2"
-            >
-              <h2 className="text-xl font-semibold text-teal-800 dark:text-teal-200">
-                WCAG 2.2 Criteria Map
-              </h2>
-              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                Find success criteria and their Maple Valley Health examples.
-              </p>
+            <Link href="/criteria-map" className="underline">
+              WCAG 2.2 Criteria Map
             </Link>
-          </div>
+            <Link href="/maple-valley-health" className="underline">
+              Maple Valley Health Demo
+            </Link>
+          </nav>
         </div>
         <LearnerGuide />
       </main>
