@@ -17,12 +17,15 @@ test('check-in criteria link to both demo states and their side-panel examples',
   await expect(abbreviation).toContainText('your PCP');
   await page.getByRole('button', { name: 'Open WCAG Examples', exact: true }).click();
   const panel = page.getByRole('complementary', { name: 'WCAG examples' });
+  for (const id of ['landing-check-in-language', 'landing-primary-care-abbreviation']) {
+    await panel.locator(`#${id}`).getByText('Reveal what changes and who benefits').click();
+  }
   await expect(panel.getByText('It inherits English', { exact: false })).toBeVisible();
   await expect(
     panel.getByText('PCP appears without an explanation', { exact: false }),
   ).toBeVisible();
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(spanish).toHaveAttribute('lang', 'es');
   await expect(abbreviation).toContainText('primary care provider (PCP)');
   await expect(panel.getByText('look for lang="es"', { exact: false })).toBeVisible();

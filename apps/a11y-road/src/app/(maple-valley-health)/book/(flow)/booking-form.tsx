@@ -12,12 +12,25 @@ const inputStyle =
 const focusStyle =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 dark:focus-visible:outline-teal-300';
 
-export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection }) => {
+export const BookingForm = ({
+  step,
+  challenge = false,
+}: {
+  step: 'visit' | 'contact' | EditSection;
+  challenge?: boolean;
+}) => {
   const router = useRouter();
   const { isAccessible } = useA11yMode();
   const { booking, setBooking, returnFocusRef } = useBooking();
   const [draft, setDraft] = useState(booking);
-  const [error, setError] = useState(false);
+  const [feedback, setFeedback] = useState<'missing' | 'valid' | null>(null);
+  const error = feedback === 'missing';
+  const [previousMode, setPreviousMode] = useState(isAccessible);
+  if (challenge && previousMode !== isAccessible) {
+    setPreviousMode(isAccessible);
+    setFeedback(null);
+  }
+  const dateInput = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
   const editing = step !== 'visit' && step !== 'contact';
@@ -32,7 +45,12 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if ((showDate && !draft.day) || (showContact && !draft.contact)) {
-      setError(true);
+      setFeedback('missing');
+      if (showDate && isAccessible) dateInput.current?.focus();
+      return;
+    }
+    if (challenge) {
+      setFeedback('valid');
       return;
     }
     setBooking(draft);
@@ -43,7 +61,7 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
 
   return (
     <>
-      {!editing && <p>Step {step === 'visit' ? 1 : 2} of 3</p>}
+      {!editing && !challenge && <p>Step {step === 'visit' ? 1 : 2} of 3</p>}
       <h2 ref={heading} tabIndex={-1} className="scroll-mt-40 text-xl font-semibold">
         {editing
           ? `Edit ${editSections[step].toLowerCase()}`
@@ -79,8 +97,9 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
               >
                 <span>Appointment date (required)</span>
                 <input
+                  ref={dateInput}
                   type="date"
-                  className={inputStyle}
+                  className={`${inputStyle} lg:scroll-mt-[calc(var(--demo-header-height)+1rem)]`}
                   value={draft.day}
                   required
                   data-a11y-name="Appointment date"
@@ -88,7 +107,7 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
                   aria-describedby={isAccessible ? dateDescription : undefined}
                   onChange={(event) => {
                     setDraft({ ...draft, day: event.target.value });
-                    setError(false);
+                    setFeedback(null);
                   }}
                 />
               </label>
@@ -142,7 +161,7 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
                   aria-describedby={isAccessible && error ? 'sample-contact-error' : undefined}
                   onChange={(event) => {
                     setDraft({ ...draft, contact: event.target.value });
-                    setError(false);
+                    setFeedback(null);
                   }}
                 >
                   <option value="">Choose a sample contact</option>
@@ -188,6 +207,13 @@ export const BookingForm = ({ step }: { step: 'visit' | 'contact' | EditSection 
               </button>
             )}
           </div>
+          {challenge && (
+            <p role="status">
+              {feedback === 'valid'
+                ? 'A date was entered. Clear it and choose Continue to compare the missing-date feedback.'
+                : ''}
+            </p>
+          )}
         </form>
       )}
     </>

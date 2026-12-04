@@ -52,13 +52,16 @@ test('the Accessibility sidebar highlights authored media examples', async ({ pa
   await expect(
     sidebar.getByRole('heading', { name: /Prerecorded video with captions/ }),
   ).toBeVisible();
-  await sidebar.getByRole('checkbox', { name: 'Highlight all examples' }).uncheck();
+  await expect(sidebar.getByRole('checkbox', { name: 'Highlight all examples' })).not.toBeChecked();
   const target = page.locator('#prerecorded-captions');
   await expect(target).not.toHaveAttribute('data-a11y-selected');
   await sidebar
     .getByRole('checkbox', { name: 'Highlight Prerecorded video with captions' })
     .check();
   await expect(target).toHaveAttribute('data-a11y-selected', '');
+  await sidebar
+    .getByRole('button', { name: 'Jump to example: Prerecorded video with captions' })
+    .click();
   await expect(target).toBeInViewport();
 });
 
@@ -84,6 +87,10 @@ test('the demo toggle switches between media barriers and corrected alternatives
 
   await page.getByRole('button', { name: 'Open WCAG examples' }).click();
   const sidebar = page.getByRole('complementary', { name: 'WCAG examples' });
+  await sidebar
+    .getByRole('article', { name: /Prerecorded video with captions/ })
+    .getByText('Reveal what changes and who benefits')
+    .click();
   await expect(
     sidebar.getByText('The spoken directions play without a captions track.'),
   ).toBeVisible();

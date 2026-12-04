@@ -1,9 +1,5 @@
-import { LearnerGuide } from './learner-guide';
+import { redirect } from 'next/navigation';
 
-const GettingStartedPage = () => (
-  <div className="max-w-3xl mx-auto px-4 py-12">
-    <LearnerGuide />
-  </div>
-);
-
-export default GettingStartedPage;
+export default function GettingStartedPage() {
+  redirect('/#guide');
+}

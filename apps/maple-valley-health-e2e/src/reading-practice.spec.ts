@@ -21,7 +21,7 @@ test('clinic hours switch from pixels to selectable HTML without changing the wo
   );
   await expect(card).toContainText('the visible text is still a bitmap');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(image).toHaveCount(0);
   await expect(example.getByText('Monday to Friday', { exact: true })).toBeVisible();
   await expect(example.getByText('9 a.m. to 5 p.m.', { exact: true })).toBeVisible();
@@ -43,7 +43,7 @@ test('reading settings change colors and allow 200 percent text without overflow
   const card = page.locator('#landing-practice-reading-presentation');
   await expect(card).toContainText('no way to choose');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await example.getByRole('combobox', { name: 'Text color' }).selectOption('Navy');
   await example.getByRole('combobox', { name: 'Background color' }).selectOption('Cream');
   await expect(text).toHaveCSS('color', 'rgb(23, 37, 84)');
@@ -67,7 +67,7 @@ test('pronunciation aids distinguish the meanings of lead', async ({ page }) => 
   await expect(example.getByRole('listitem')).toHaveText(['Lead', 'Lead']);
   await expect(card).toContainText('no pronunciation aid');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(example.getByRole('listitem')).toHaveText([
     'Lead (rhymes with red): a metal',
     'Lead (rhymes with seed): a wire that carries a signal',

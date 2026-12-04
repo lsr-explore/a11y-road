@@ -1,9 +1,9 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import { type ReactNode, useLayoutEffect, useRef } from 'react';
+import { Suspense, type ReactNode, useLayoutEffect, useRef } from 'react';
 import { A11yNamesOverlay } from '@/components/a11y-names/a11y-names-overlay';
 import { DemoBanner } from '@/components/layout/demo-banner';
+import { PlatformHeader } from '@/components/layout/platform-header';
 import { SiteHeader } from '@/components/layout/site-header';
 import { A11yExportBridge } from '@/components/providers/a11y-export-bridge';
 import { A11yModeProvider } from '@/components/providers/a11y-mode-provider';
@@ -22,8 +22,6 @@ export const MapleValleyHealthClientLayout = ({
   children: ReactNode;
   footer: ReactNode;
 }) => {
-  const isGuidePage = usePathname().startsWith('/maple-valley-health/getting-started');
-  const showTools = showDemoTools && !isGuidePage;
   const layoutRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -49,8 +47,9 @@ export const MapleValleyHealthClientLayout = ({
         <A11yNamesProvider>
           <SidePanelProvider>
             <div ref={layoutRef} className="flex min-h-dvh flex-1 flex-col">
-              <div ref={headerRef} className="sticky top-0 z-30">
-                {showTools && <DemoBanner />}
+              <div ref={headerRef} className="relative z-30 lg:sticky lg:top-0">
+                {showDemoTools && <DemoBanner />}
+                <PlatformHeader />
                 <SiteHeader />
               </div>
               <div className="flex flex-1 flex-col lg:flex-row">
@@ -60,7 +59,13 @@ export const MapleValleyHealthClientLayout = ({
                   </main>
                   {footer}
                 </div>
-                {showTools ? <SidePanel /> : <A11yNamesOverlay />}
+                {showDemoTools ? (
+                  <Suspense fallback={null}>
+                    <SidePanel />
+                  </Suspense>
+                ) : (
+                  <A11yNamesOverlay />
+                )}
               </div>
             </div>
           </SidePanelProvider>

@@ -30,7 +30,7 @@ test('a path-based swipe has a single-pointer alternative', async ({ page }) => 
   await page.mouse.up();
   await expect(status).toHaveText('Practice day: Tuesday');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(card).toContainText('advances without requiring a swipe');
   await next.click();
   await expect(status).toHaveText('Practice day: Wednesday');
@@ -56,7 +56,7 @@ test('an appointment can move by dragging, a click, or the keyboard', async ({ p
     .dragTo(example.getByRole('group', { name: '11:00 a.m. slot' }));
   await expect(status).toHaveText('Sample appointment: 11:00 a.m.');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(card).toContainText('click, tap, Enter, or Space');
   await example.getByRole('button', { name: 'Move to 9:00 a.m.' }).press('Enter');
   await expect(status).toHaveText('Sample appointment: 9:00 a.m.');
@@ -80,7 +80,7 @@ test('Accessible mode allows a keyboard choice after pointer use', async ({ page
   await afternoon.press('Enter');
   await expect(status).toHaveText('Practice choice: Morning');
 
-  await page.getByRole('switch', { name: /Accessibility mode: broken/ }).click();
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(card).toContainText('even though you started with the pointer');
   await afternoon.press('Enter');
   await expect(status).toHaveText('Practice choice: Afternoon');

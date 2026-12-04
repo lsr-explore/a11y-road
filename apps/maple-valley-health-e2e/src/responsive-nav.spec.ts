@@ -25,25 +25,31 @@ test.describe('Demo site desktop navigation', () => {
       test('both nav bars are visible with all links', async ({ page }) => {
         await page.goto('/maple-valley-health');
 
-        const platformNav = page.getByLabel('Platform navigation');
-        const siteNav = page.getByLabel('Site navigation');
+        const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
+        const siteNav = page.getByRole('navigation', { name: 'Maple Valley Health' });
         await expect(platformNav).toBeVisible();
         await expect(siteNav).toBeVisible();
 
         await expect(siteNav.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Team' })).toBeVisible();
-        await expect(siteNav.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(
+          siteNav.getByRole('link', { name: 'Accessibility', exact: true }),
+        ).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Test Results' })).toBeVisible();
         await expect(siteNav.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
-        await expect(platformNav.getByRole('link', { name: 'Tutorial' })).toBeVisible();
-        await expect(platformNav.getByRole('link', { name: 'Guide' })).toBeVisible();
-        await expect(platformNav.getByRole('link', { name: 'Criteria Map' })).toBeVisible();
+        await expect(
+          platformNav.getByRole('link', { name: 'Accessibility Playbook' }),
+        ).toBeVisible();
+        await expect(platformNav.getByRole('link', { name: 'Challenges' })).toBeVisible();
+        await expect(
+          platformNav.getByRole('link', { name: 'WCAG 2.2 Criteria Map' }),
+        ).toBeVisible();
         const about = page.getByRole('banner').getByRole('link', { name: 'About', exact: true });
         await expect(about).toHaveAttribute('href', '/about');
         await page.getByRole('button', { name: 'Open WCAG examples' }).focus();
         await page.keyboard.press('Tab');
-        await expect(about).toBeFocused();
-        await page.keyboard.press('Enter');
+        await expect(page.getByRole('switch', { name: 'Accessibility mode' })).toBeFocused();
+        await about.press('Enter');
         await expect(page.getByRole('heading', { name: /Codex by OpenAI/ })).toBeVisible();
       });
 
@@ -76,12 +82,23 @@ test.describe('Demo site mobile navigation', () => {
     test.describe(`at ${name} (${size.width}x${size.height})`, () => {
       test.use({ viewport: size });
 
-      test('hamburger opens sheet with all nav links', async ({ page }) => {
+      test('shared links stay visible and the hamburger opens clinic navigation', async ({
+        page,
+      }) => {
         await page.goto('/maple-valley-health');
 
         const about = page.getByRole('banner').getByRole('link', { name: 'About', exact: true });
         await expect(about).toBeVisible();
         await expect(about).toHaveAttribute('href', '/about');
+
+        const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
+        await expect(platformNav.getByRole('link')).toHaveText([
+          'Accessibility Playbook',
+          'WCAG 2.2 Criteria Map',
+          'Maple Valley Health Demo',
+          'Challenges',
+          'About',
+        ]);
 
         const menuButton = page.getByLabel('Open navigation menu');
         await expect(menuButton).toBeVisible();
@@ -90,12 +107,9 @@ test.describe('Demo site mobile navigation', () => {
         await expect(page.getByText('Maple Valley Health', { exact: false }).first()).toBeVisible();
         await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Team' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Accessibility' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Accessibility', exact: true })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Test Results' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
-        await expect(page.getByRole('link', { name: 'Tutorial' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Guide' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Criteria Map' })).toBeVisible();
       });
 
       test('A11y Road link points to hub', async ({ page }) => {
@@ -159,7 +173,7 @@ test.describe('Tutorial desktop navigation', () => {
 
         await expect(page.getByRole('link', { name: 'A11y Road' }).first()).toBeVisible();
         await expect(page.locator('#tutorial-search-input')).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Demo' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Maple Valley Health Demo' })).toBeVisible();
       });
     });
   }
@@ -173,25 +187,15 @@ test.describe('Tutorial mobile navigation', () => {
     test.describe(`at ${name} (${size.width}x${size.height})`, () => {
       test.use({ viewport: size });
 
-      test('header shows hamburger and search icon', async ({ page }) => {
+      test('header shows shared navigation and tutorial search', async ({ page }) => {
         await page.goto('/tutorial');
 
-        await expect(page.getByRole('link', { name: 'A11y Road' }).first()).toBeVisible();
-        await expect(page.getByLabel('Open navigation menu')).toBeVisible();
-        await expect(page.getByLabel(/search/i).first()).toBeVisible();
-      });
-
-      test('search is hidden until toggled', async ({ page }) => {
-        await page.goto('/tutorial');
-
-        const searchInput = page.locator('#tutorial-search-input');
-        await expect(searchInput).toBeHidden();
-
-        await page
-          .getByLabel(/search/i)
-          .first()
-          .click();
-        await expect(searchInput).toBeVisible();
+        const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
+        await expect(
+          platformNav.getByRole('link', { name: 'Maple Valley Health Demo' }),
+        ).toBeVisible();
+        await expect(platformNav.getByRole('link', { name: 'About' })).toBeVisible();
+        await expect(page.locator('#tutorial-search-input')).toBeVisible();
       });
     });
   }
@@ -199,13 +203,8 @@ test.describe('Tutorial mobile navigation', () => {
   test.describe('tutorial mobile search', () => {
     test.use({ viewport: mobileSizes['mobile-portrait'] });
 
-    test('search expands and navigates to results', async ({ page }) => {
+    test('search navigates to results', async ({ page }) => {
       await page.goto('/tutorial');
-
-      await page
-        .getByLabel(/search/i)
-        .first()
-        .click();
 
       const searchInput = page.locator('#tutorial-search-input');
       await expect(searchInput).toBeVisible();

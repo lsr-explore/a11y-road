@@ -8,7 +8,12 @@ test('example numbers follow DOM order and cards scroll to their targets', async
   const headings = panel.getByRole('heading', { level: 3 });
   await expect(headings.first()).toHaveText(/^1: Hero image/);
 
+  const all = panel.getByRole('checkbox', { name: 'Highlight all examples' });
+  await expect(all).not.toBeChecked();
+  await expect(page.locator('main [data-a11y-selected]')).toHaveCount(0);
+  await all.check();
   const annotated = page.locator('main [data-a11y-name-label]').filter({ hasText: /^\d+: / });
+  await expect(annotated.first()).toBeVisible();
   const pageLabels = await annotated.allTextContents();
   const cardLabels = await headings.allTextContents();
   expect(pageLabels.length).toBeGreaterThan(2);
@@ -21,9 +26,12 @@ test('example numbers follow DOM order and cards scroll to their targets', async
   await card.getByRole('checkbox', { name: 'Highlight Hero image' }).uncheck();
   await page.locator('#check-in-heading').scrollIntoViewIfNeeded();
   await expect(hero).not.toBeInViewport();
-  await card.getByRole('button', { name: 'Scroll to example: Hero image' }).click();
+  await card.getByRole('button', { name: 'Jump to example: Hero image' }).click();
   await expect(hero).toBeInViewport();
-  await expect(card.getByRole('checkbox', { name: 'Highlight Hero image' })).not.toBeChecked();
+  await expect(card.getByRole('checkbox', { name: 'Highlight Hero image' })).toBeChecked();
+  await expect(hero).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(card.getByRole('button', { name: 'Jump to example: Hero image' })).toBeFocused();
 });
 
 test('desktop example cards scroll independently and the footer stays in the main column', async ({

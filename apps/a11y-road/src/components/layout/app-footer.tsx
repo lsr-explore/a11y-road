@@ -16,7 +16,7 @@ const Footer = ({ isDemoSite = false }: { isDemoSite?: boolean }) => {
             </p>
           </div>
         )}
-        <p>&copy; {new Date().getFullYear()} Laurie. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Laurie Reynolds. All rights reserved.</p>
       </div>
     </footer>
   );
