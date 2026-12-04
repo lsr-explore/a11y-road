@@ -3,6 +3,13 @@
 The [visual map specification](A11y-Road-WCAG-Visual-Map-Site-Spec.md)
 defines the teaching targets and acceptance criteria.
 
+## W3C attribution
+
+- [ ] Add W3C attribution and links to the original WCAG sources used on the Maple Valley Health demo site.
+- [ ] Add W3C attribution and links to the original WCAG sources used in the tutorial.
+
+Follow [W3C’s guidance on using WAI material](https://www.w3.org/WAI/about/using-wai-material/).
+
 ## WCAG demo examples
 
 Complete each criterion by adding two states to the same example: a broken state
