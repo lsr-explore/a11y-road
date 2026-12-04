@@ -1,7 +1,6 @@
 import { PlatformHeader } from '@/components/layout/platform-header';
 import Image from 'next/image';
 import Link from 'next/link';
-import bookingPreview from '../../public/booking-challenge-preview.jpg';
 import { LearnerGuide } from '../components/learner-guide';
 
 const resources = [
@@ -26,7 +25,7 @@ const resources = [
 const HubPage = () => {
   return (
     <>
-      <PlatformHeader />
+      <PlatformHeader home />
       <main id="main-content" tabIndex={-1} className="flex-1">
         <div className="bg-gray-100 px-4 py-8 sm:px-6 sm:py-12 dark:bg-gray-900">
           <figure className="mx-auto max-w-6xl space-y-6 text-center">
@@ -73,7 +72,9 @@ const HubPage = () => {
                 <span className="text-xs">Maple Valley Health</span>
               </figcaption>
               <Image
-                src={bookingPreview}
+                src="/booking-challenge-preview.jpg"
+                width={1344}
+                height={964}
                 alt="The Book an appointment page with booking challenge instructions and a Start in Broken mode button."
                 sizes="(min-width: 1200px) 544px, (min-width: 768px) 46vw, 100vw"
                 className="block h-auto w-full"

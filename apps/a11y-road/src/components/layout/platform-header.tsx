@@ -13,13 +13,13 @@ const links = [
   { href: '/about', label: 'About' },
 ];
 
-export const PlatformHeader = () => {
+export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
   const pathname = usePathname();
 
   return (
     <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 print:hidden">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
-        {pathname === '/' ? (
+        {home ? (
           <h1>
             <BrandHomeLink />
           </h1>
@@ -32,11 +32,11 @@ export const PlatformHeader = () => {
               const current = pathname === href;
               const active =
                 current ||
-                pathname.startsWith(href + '/') ||
+                pathname?.startsWith(href + '/') ||
                 (href === '/maple-valley-health' &&
                   (pathname === '/accessibility' ||
                     pathname === '/book' ||
-                    pathname.startsWith('/book/')));
+                    pathname?.startsWith('/book/')));
 
               return (
                 <li key={href}>

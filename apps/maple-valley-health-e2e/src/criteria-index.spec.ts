@@ -36,7 +36,7 @@ test('the map and criterion details share navigation, theme controls and copyrig
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/criteria-map');
-  const nav = page.getByRole('navigation', { name: 'A11y Road resources' });
+  const nav = page.getByRole('navigation', { name: 'A11y Road navigation' });
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
   await expect(nav.getByRole('link', { name: 'Accessibility Playbook' })).toHaveAttribute(
     'href',
