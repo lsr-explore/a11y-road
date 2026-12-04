@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookingChallenge } from './booking-challenge';
+import { redirect } from 'next/navigation';
 import { BookingForm } from './booking-form';
 import { FormPractice } from './form-practice';
 import { KeyboardExamples } from './keyboard-examples';
@@ -17,17 +17,13 @@ export default async function BookingPage({
     (await searchParams).challenge === '1' &&
     process.env.NEXT_PUBLIC_SHOW_A11Y_TOOLS !== 'false'
   ) {
-    return (
-      <BookingChallenge>
-        <BookingForm step="visit" resetFeedbackOnModeChange />
-      </BookingChallenge>
-    );
+    redirect('/challenges/booking');
   }
 
   return (
     <>
       {process.env.NEXT_PUBLIC_SHOW_A11Y_TOOLS !== 'false' && (
-        <Link href="/book?challenge=1" className="font-semibold underline">
+        <Link href="/challenges/booking" className="font-semibold underline">
           Try the booking challenge
         </Link>
       )}

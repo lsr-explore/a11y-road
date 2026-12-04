@@ -22,7 +22,7 @@ const requirements = [
       'Submitting without a date identifies the date field and asks the patient to choose a date. The message is announced and associated with the field.',
     verify:
       'Submit the form with the date blank and inspect the date field’s invalid state and description.',
-    href: '/book?challenge=1',
+    href: '/challenges/booking',
   },
   {
     label: 'Clinic photo',

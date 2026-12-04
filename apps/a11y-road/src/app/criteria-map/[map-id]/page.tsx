@@ -168,7 +168,7 @@ export default async function CriterionGroupPage({
               })}
               {entry.id === '3.3.1' && (
                 <Link
-                  href="/book?challenge=1"
+                  href="/challenges/booking"
                   className="block text-teal-800 underline dark:text-teal-200"
                 >
                   Try the guided booking challenge

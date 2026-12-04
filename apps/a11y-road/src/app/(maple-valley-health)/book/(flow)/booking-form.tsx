@@ -14,20 +14,21 @@ const focusStyle =
 
 export const BookingForm = ({
   step,
-  resetFeedbackOnModeChange = false,
+  challenge = false,
 }: {
   step: 'visit' | 'contact' | EditSection;
-  resetFeedbackOnModeChange?: boolean;
+  challenge?: boolean;
 }) => {
   const router = useRouter();
   const { isAccessible } = useA11yMode();
   const { booking, setBooking, returnFocusRef } = useBooking();
   const [draft, setDraft] = useState(booking);
-  const [error, setError] = useState(false);
+  const [feedback, setFeedback] = useState<'missing' | 'valid' | null>(null);
+  const error = feedback === 'missing';
   const [previousMode, setPreviousMode] = useState(isAccessible);
-  if (resetFeedbackOnModeChange && previousMode !== isAccessible) {
+  if (challenge && previousMode !== isAccessible) {
     setPreviousMode(isAccessible);
-    setError(false);
+    setFeedback(null);
   }
   const dateInput = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -44,8 +45,12 @@ export const BookingForm = ({
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if ((showDate && !draft.day) || (showContact && !draft.contact)) {
-      setError(true);
+      setFeedback('missing');
       if (showDate && isAccessible) dateInput.current?.focus();
+      return;
+    }
+    if (challenge) {
+      setFeedback('valid');
       return;
     }
     setBooking(draft);
@@ -56,7 +61,7 @@ export const BookingForm = ({
 
   return (
     <>
-      {!editing && <p>Step {step === 'visit' ? 1 : 2} of 3</p>}
+      {!editing && !challenge && <p>Step {step === 'visit' ? 1 : 2} of 3</p>}
       <h2 ref={heading} tabIndex={-1} className="scroll-mt-40 text-xl font-semibold">
         {editing
           ? `Edit ${editSections[step].toLowerCase()}`
@@ -102,7 +107,7 @@ export const BookingForm = ({
                   aria-describedby={isAccessible ? dateDescription : undefined}
                   onChange={(event) => {
                     setDraft({ ...draft, day: event.target.value });
-                    setError(false);
+                    setFeedback(null);
                   }}
                 />
               </label>
@@ -156,7 +161,7 @@ export const BookingForm = ({
                   aria-describedby={isAccessible && error ? 'sample-contact-error' : undefined}
                   onChange={(event) => {
                     setDraft({ ...draft, contact: event.target.value });
-                    setError(false);
+                    setFeedback(null);
                   }}
                 >
                   <option value="">Choose a sample contact</option>
@@ -202,6 +207,13 @@ export const BookingForm = ({
               </button>
             )}
           </div>
+          {challenge && (
+            <p role="status">
+              {feedback === 'valid'
+                ? 'A date was entered. Clear it and choose Continue to compare the missing-date feedback.'
+                : ''}
+            </p>
+          )}
         </form>
       )}
     </>

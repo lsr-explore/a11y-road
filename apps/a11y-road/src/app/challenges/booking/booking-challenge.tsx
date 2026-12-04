@@ -3,11 +3,9 @@
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { useA11yMode } from '@/components/providers/a11y-mode-provider';
-import { useSidePanel } from '@/components/providers/side-panel-provider';
 
 export const BookingChallenge = ({ children }: { children: ReactNode }) => {
   const { isAccessible, toggle } = useA11yMode();
-  const { close } = useSidePanel();
   const [started, setStarted] = useState(false);
   const [compared, setCompared] = useState(false);
 
@@ -18,7 +16,7 @@ export const BookingChallenge = ({ children }: { children: ReactNode }) => {
         className="space-y-3 rounded-xl border border-teal-700 bg-teal-50 p-4 dark:border-teal-300 dark:bg-teal-950"
       >
         <h2 id="challenge-heading" className="text-xl font-bold">
-          Booking challenge
+          Compare missing-date feedback
         </h2>
         <p>
           You’re a patient trying to book a visit. Use only your keyboard to reach Continue. Leave
@@ -34,7 +32,6 @@ export const BookingChallenge = ({ children }: { children: ReactNode }) => {
           type="button"
           className="rounded bg-teal-800 px-4 py-2 font-semibold text-white"
           onClick={() => {
-            close();
             if (!started) {
               if (isAccessible) toggle();
               setStarted(true);
@@ -82,8 +79,8 @@ export const BookingChallenge = ({ children }: { children: ReactNode }) => {
           <Link href="/#requirements" className="underline">
             Draft a booking requirement
           </Link>
-          <Link href="/" className="underline">
-            Exit the challenge
+          <Link href="/challenges" className="underline">
+            All challenges
           </Link>
         </p>
       </section>

@@ -1,7 +1,7 @@
+import { PlatformHeader } from '@/components/layout/platform-header';
 import Image from 'next/image';
 import Link from 'next/link';
 import bookingPreview from '../../public/booking-challenge-preview.jpg';
-import { ThemeToggle } from '../components/layout/theme-toggle';
 import { LearnerGuide } from '../components/learner-guide';
 
 const resources = [
@@ -26,10 +26,7 @@ const resources = [
 const HubPage = () => {
   return (
     <>
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">A11y Road</h1>
-        <ThemeToggle />
-      </header>
+      <PlatformHeader />
       <main id="main-content" tabIndex={-1} className="flex-1">
         <div className="bg-gray-100 px-4 py-8 sm:px-6 sm:py-12 dark:bg-gray-900">
           <figure className="mx-auto max-w-6xl space-y-6 text-center">
@@ -59,7 +56,7 @@ const HubPage = () => {
                 workflow.
               </h2>
               <Link
-                href="/book?challenge=1"
+                href="/challenges/booking"
                 className="mt-6 inline-block rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800 dark:bg-teal-200 dark:text-teal-950 dark:hover:bg-teal-100 dark:focus-visible:outline-teal-200"
               >
                 Try the booking challenge

@@ -5,17 +5,16 @@ test('Home leads with the booking challenge and links to learning resources', as
   await expect(page.getByRole('heading', { name: 'A11y Road', level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Try the booking challenge' })).toHaveAttribute(
     'href',
-    '/book?challenge=1',
+    '/challenges/booking',
   );
   const resources = page.getByRole('navigation', { name: 'A11y Road resources' });
   await expect(resources.getByRole('link', { name: 'WCAG 2.2 Criteria Map' })).toHaveAttribute(
     'href',
     '/criteria-map',
   );
-  await expect(resources.getByRole('link', { name: 'Find guidance for my role' })).toHaveAttribute(
-    'href',
-    '/tutorial#roles',
-  );
+  await expect(
+    resources.getByRole('link', { name: 'Accessibility Workflow Tutorial' }),
+  ).toHaveAttribute('href', '/tutorial');
 
   await page.goto('/maple-valley-health/getting-started');
   await expect(page).toHaveURL(/\/#guide$/);
@@ -32,7 +31,9 @@ test('Home leads with the booking challenge and links to learning resources', as
 test('the booking challenge compares missing-date feedback and reveals the observation on demand', async ({
   page,
 }) => {
-  await page.goto('/book?challenge=1');
+  await page.goto('/challenges');
+  await page.getByRole('link', { name: 'Booking challenge' }).click();
+  await expect(page).toHaveURL(/\/challenges\/booking$/);
   const start = page.getByRole('button', { name: 'Start in Broken mode' });
   await start.focus();
   await page.keyboard.press('Enter');
