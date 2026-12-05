@@ -6,7 +6,7 @@ import { LearnerGuide } from '../components/learner-guide';
 const resources = [
   {
     href: '/tutorial',
-    title: 'Accessibility Workflow Tutorial',
+    title: 'Accessibility Playbook',
     description: 'Use the Playbook to plan, build, and test for accessibility.',
   },
   {
@@ -25,21 +25,37 @@ const resources = [
 const HubPage = () => {
   return (
     <>
-      <PlatformHeader home />
+      <PlatformHeader />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <div className="bg-gray-100 px-4 py-8 sm:px-6 sm:py-12 dark:bg-gray-900">
-          <figure className="mx-auto max-w-6xl space-y-6 text-center">
-            <div className="flex aspect-video items-center justify-center rounded-xl bg-white text-gray-700 sm:aspect-[8/3] dark:bg-gray-800 dark:text-gray-200">
-              <p className="px-4 text-sm font-medium">Hero image placeholder</p>
+        <section
+          aria-labelledby="home-title"
+          className="bg-gray-100 px-4 py-10 sm:px-6 sm:py-14 dark:bg-gray-950"
+        >
+          <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-10">
+            <div>
+              <h1
+                id="home-title"
+                className="text-4xl font-bold tracking-tight text-balance text-gray-900 sm:text-5xl dark:text-gray-100"
+              >
+                Learn web accessibility by doing
+              </h1>
+              <p className="mt-4 max-w-prose text-lg text-gray-700 dark:text-gray-300">
+                A11y Road is for designers, developers, testers, and anyone learning to build
+                accessible websites. Start with the Accessibility Playbook, then compare the clinic
+                demo in both modes, look up WCAG 2.2 criteria, and try the booking challenge.
+              </p>
             </div>
-            <blockquote className="text-2xl font-semibold italic text-gray-900 sm:text-3xl dark:text-gray-100">
-              <p>“Accessibility: Essential for some, useful for all.”</p>
-            </blockquote>
-            <figcaption className="text-sm font-medium italic text-gray-700 sm:text-base dark:text-gray-300">
-              — Shawn Lawton Henry, W3C Web Accessibility Initiative (WAI)
-            </figcaption>
-          </figure>
-        </div>
+            <Image
+              src="/landing-page-hero.jpeg"
+              width={1376}
+              height={768}
+              alt="An illustrated road connects the Playbook, a side-by-side comparison of broken and accessible booking forms, the booking challenge, and the WCAG map."
+              sizes="(min-width: 1200px) 668px, (min-width: 1024px) 56vw, calc(100vw - 3rem)"
+              fetchPriority="high"
+              className="block h-auto w-full rounded-xl"
+            />
+          </div>
+        </section>
 
         <section
           aria-labelledby="home-booking"
@@ -49,11 +65,14 @@ const HubPage = () => {
             <div>
               <h2
                 id="home-booking"
-                className="text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-100"
+                className="text-2xl font-bold text-balance text-gray-900 sm:text-3xl dark:text-gray-100"
               >
-                Learn accessibility by testing and improving a fictional clinic’s appointment
-                workflow.
+                Find accessibility barriers in a clinic booking flow
               </h2>
+              <p className="mt-4 max-w-prose text-gray-700 dark:text-gray-300">
+                Compare Broken and Accessible modes to see how changes to the form affect the
+                booking experience.
+              </p>
               <Link
                 href="/challenges/booking"
                 className="mt-6 inline-block rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800 dark:bg-teal-200 dark:text-teal-950 dark:hover:bg-teal-100 dark:focus-visible:outline-teal-200"
@@ -84,14 +103,16 @@ const HubPage = () => {
         </section>
 
         <nav
-          aria-label="A11y Road resources"
-          className="bg-indigo-50 px-4 py-10 sm:px-6 sm:py-16 dark:bg-indigo-950"
+          aria-labelledby="home-resources"
+          className="bg-gray-100 px-4 py-10 sm:px-6 sm:pt-16 dark:bg-gray-950"
         >
           <div className="mx-auto max-w-6xl">
-            <p className="mx-auto mb-8 max-w-3xl text-center text-xl font-semibold italic text-gray-900 sm:text-2xl dark:text-gray-100">
-              “Use the Playbook to plan your work, the Criteria Map to see what to check, and the
-              demo to practice.”
-            </p>
+            <h2
+              id="home-resources"
+              className="mb-6 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-100"
+            >
+              Explore the learning tools
+            </h2>
             <ul className="grid gap-4 md:grid-cols-3">
               {resources.map(({ href, title, description }) => (
                 <li key={href}>
@@ -99,9 +120,9 @@ const HubPage = () => {
                     href={href}
                     className="block h-full rounded-xl border border-indigo-200 bg-white p-6 shadow-sm hover:border-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-700 dark:border-indigo-800 dark:bg-gray-900 dark:hover:border-indigo-300 dark:focus-visible:outline-indigo-200"
                   >
-                    <h2 className="text-lg font-semibold text-indigo-900 underline underline-offset-4 dark:text-indigo-100">
+                    <h3 className="text-lg font-semibold text-indigo-900 underline underline-offset-4 dark:text-indigo-100">
                       {title}
-                    </h2>
+                    </h3>
                     <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">{description}</p>
                   </Link>
                 </li>
@@ -110,7 +131,18 @@ const HubPage = () => {
           </div>
         </nav>
 
-        <div className="bg-amber-50 px-4 py-10 sm:px-6 sm:py-16 dark:bg-amber-950">
+        <div className="bg-gray-100 px-4 pb-10 sm:px-6 sm:pb-16 dark:bg-gray-950">
+          <figure className="mx-auto max-w-3xl space-y-2 text-center">
+            <blockquote className="text-xl font-semibold italic text-gray-900 sm:text-2xl dark:text-gray-100">
+              <p>“Accessibility: Essential for some, useful for all.”</p>
+            </blockquote>
+            <figcaption className="text-sm font-medium italic text-gray-700 sm:text-base dark:text-gray-300">
+              — Shawn Lawton Henry, W3C Web Accessibility Initiative (WAI)
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="bg-teal-50 px-4 py-10 sm:px-6 sm:py-16 dark:bg-teal-950">
           <div className="mx-auto max-w-4xl">
             <LearnerGuide />
           </div>

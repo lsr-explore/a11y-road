@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useId, useRef, useState } from 'react';
 import { BrandHomeLink } from './brand-logo';
 import { ThemeToggle } from './theme-toggle';
 
@@ -15,6 +16,9 @@ const links = [
 
 export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
   const pathname = usePathname();
+  const navigationId = useId();
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 print:hidden">
@@ -26,8 +30,22 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
         ) : (
           <BrandHomeLink />
         )}
-        <nav aria-label="A11y Road navigation">
-          <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button
+          ref={menuButton}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls={navigationId}
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="min-h-11 rounded-md border border-gray-300 px-3 text-sm font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 lg:hidden dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800 dark:focus-visible:outline-teal-300"
+        >
+          Menu
+        </button>
+        <nav
+          id={navigationId}
+          aria-label="A11y Road navigation"
+          className={`w-full lg:block lg:w-auto ${menuOpen ? 'block' : 'hidden'}`}
+        >
+          <ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2">
             {links.map(({ href, label }) => {
               const current = pathname === href;
               const active =
@@ -42,8 +60,15 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 <li key={href}>
                   <Link
                     href={href}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape' && menuButton.current?.getClientRects().length) {
+                        setMenuOpen(false);
+                        menuButton.current.focus();
+                      }
+                    }}
+                    onNavigate={() => setMenuOpen(false)}
                     aria-current={current ? 'page' : undefined}
-                    className={`rounded text-sm font-medium hover:underline ${active ? 'text-teal-800 underline underline-offset-4 dark:text-teal-200' : 'text-gray-700 dark:text-gray-200'}`}
+                    className={`flex min-h-11 items-center rounded-md px-2 text-sm font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 ${active ? 'text-teal-800 underline underline-offset-4 dark:text-teal-200' : 'text-gray-700 dark:text-gray-200'}`}
                   >
                     {label}
                   </Link>
