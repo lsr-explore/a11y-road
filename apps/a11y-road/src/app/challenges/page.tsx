@@ -14,11 +14,12 @@ export default function ChallengesPage() {
         <li className="space-y-2 rounded-xl border border-gray-300 p-5 dark:border-gray-600">
           <h2 className="text-xl font-semibold">
             <Link href="/challenges/booking" className="text-teal-800 underline dark:text-teal-200">
-              Booking challenge
+              Book an appointment
             </Link>
           </h2>
           <p>
-            Use your keyboard to compare missing-date feedback in a fictional clinic’s booking form.
+            Plan accessibility requirements, test color contrast, and compare two versions of a
+            fictional clinic’s booking form.
           </p>
         </li>
       </ul>

@@ -33,14 +33,15 @@ export const BookingForm = ({
   const dateInput = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
+  const StepHeading = challenge ? 'h3' : 'h2';
   const editing = step !== 'visit' && step !== 'contact';
   const showDate = step === 'visit' || step === 'date-and-time';
   const dateDescription = error ? 'appointment-date-help date-error' : 'appointment-date-help';
   const showContact = step === 'contact' || step === 'contact-details';
 
   useEffect(() => {
-    if (step !== 'visit') heading.current?.focus();
-  }, [step]);
+    if (challenge || step !== 'visit') heading.current?.focus();
+  }, [challenge, step]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -62,13 +63,13 @@ export const BookingForm = ({
   return (
     <>
       {!editing && !challenge && <p>Step {step === 'visit' ? 1 : 2} of 3</p>}
-      <h2 ref={heading} tabIndex={-1} className="scroll-mt-40 text-xl font-semibold">
+      <StepHeading ref={heading} tabIndex={-1} className="scroll-mt-40 text-xl font-semibold">
         {editing
           ? `Edit ${editSections[step].toLowerCase()}`
           : showContact
             ? 'Contact and instructions'
             : 'Choose a visit'}
-      </h2>
+      </StepHeading>
       {step !== 'visit' && !booking.day ? (
         <Link href="/book" className="underline">
           Start a sample booking
@@ -117,19 +118,17 @@ export const BookingForm = ({
                   the field, or choose a date with your browser’s calendar picker if available.
                 </p>
               )}
-              {error && (
-                <p
-                  id="date-error"
-                  role={isAccessible ? 'alert' : undefined}
-                  className="font-semibold text-red-800 dark:text-red-300"
-                >
-                  Choose an appointment date before continuing.
-                </p>
-              )}
+              <p
+                id="date-error"
+                role={isAccessible ? 'alert' : undefined}
+                className="font-semibold text-red-800 empty:!m-0 dark:text-red-300"
+              >
+                {error ? 'Choose an appointment date before continuing.' : ''}
+              </p>
               <p
                 id="appointment-time-instructions"
                 data-a11y-name="Morning appointment instructions"
-                className="scroll-mt-48"
+                className={`scroll-mt-48 ${challenge && !isAccessible ? 'text-[#888888] dark:text-[#595959]' : ''}`}
               >
                 To match the sample booking, choose{' '}
                 {isAccessible ? '9:00 a.m. from the Appointment time list' : 'the top option'}.
