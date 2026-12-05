@@ -1,7 +1,6 @@
 import { PlatformHeader } from '@/components/layout/platform-header';
 import Image from 'next/image';
 import Link from 'next/link';
-import { LearnerGuide } from '../components/learner-guide';
 
 const resources = [
   {
@@ -40,10 +39,23 @@ const HubPage = () => {
                 Learn web accessibility by doing
               </h1>
               <p className="mt-4 max-w-prose text-lg text-gray-700 dark:text-gray-300">
-                A11y Road is for designers, developers, testers, and anyone learning to build
-                accessible websites. Start with the Accessibility Playbook, then compare the clinic
-                demo in both modes, look up WCAG 2.2 criteria, and try the booking challenge.
+                Practice accessibility with a fictional clinic, learn how it fits into each phase of
+                development, and look up WCAG 2.2 success criteria.
               </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/challenges/booking"
+                  className="rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-700 dark:bg-teal-200 dark:text-teal-950 dark:hover:bg-teal-100"
+                >
+                  Try a challenge
+                </Link>
+                <Link
+                  href="/tutorial"
+                  className="font-semibold text-teal-800 underline dark:text-teal-200"
+                >
+                  Learn the basics
+                </Link>
+              </div>
             </div>
             <Image
               src="/landing-page-hero.jpeg"
@@ -91,10 +103,10 @@ const HubPage = () => {
                 <span className="text-xs">Maple Valley Health</span>
               </figcaption>
               <Image
-                src="/booking-challenge-preview.jpg"
-                width={1344}
-                height={964}
-                alt="The Book an appointment page with booking challenge instructions and a Start in Broken mode button."
+                src="/booking-visit-form.jpg"
+                width={710}
+                height={487}
+                alt="Choose a visit form with a provider selector, required date, appointment time, and Continue button."
                 sizes="(min-width: 1200px) 544px, (min-width: 768px) 46vw, 100vw"
                 className="block h-auto w-full"
               />
@@ -140,12 +152,6 @@ const HubPage = () => {
               — Shawn Lawton Henry, W3C Web Accessibility Initiative (WAI)
             </figcaption>
           </figure>
-        </div>
-
-        <div className="bg-teal-50 px-4 py-10 sm:px-6 sm:py-16 dark:bg-teal-950">
-          <div className="mx-auto max-w-4xl">
-            <LearnerGuide />
-          </div>
         </div>
       </main>
     </>
