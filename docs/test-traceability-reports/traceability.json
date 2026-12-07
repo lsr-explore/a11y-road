@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 61,
+      "vitest": 64,
       "playwright": 25,
-      "all": 86
+      "all": 89
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 28
     },
     "all": {
-      "vitest": 61,
+      "vitest": 64,
       "playwright": 53,
-      "all": 114
+      "all": 117
     }
   },
   "by_flow": {
@@ -127,15 +127,15 @@
       "severity": "P2",
       "title": "Shared navigation, theme, and routing",
       "counts": {
-        "a11y": 12,
+        "a11y": 14,
         "data": 0,
-        "functionality": 4
+        "functionality": 5
       },
       "runners": {
-        "vitest": 5,
+        "vitest": 8,
         "playwright": 11
       },
-      "total": 16,
+      "total": 19,
       "parametrized": 0
     }
   },
@@ -505,38 +505,59 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:107",
-      "name": "shows phase acceptance criteria and references only for a known phase",
-      "runner": "vitest",
-      "flow": "learning.playbook",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:25",
-      "name": "serves the about and challenge pages with platform navigation",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:121",
+      "name": "prints one reference per content URL and omits the section on a page without links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:47",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:152",
       "name": "offers error recovery and keeps public catalog links discoverable",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:70",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:175",
       "name": "prompts for a search term and reports when the generated index is unavailable",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:79",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:184",
       "name": "renders indexed results, preserves link behavior, and announces an empty search",
       "runner": "vitest",
       "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:212",
+      "name": "shows phase acceptance criteria and references only for a known phase",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:32",
+      "name": "serves the about and challenge pages with platform navigation",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:54",
+      "name": "identifies the current About page and exposes the topic and issue links",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:87",
+      "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
+      "runner": "vitest",
+      "flow": "platform.navigation",
       "category": "a11y"
     },
     {
@@ -596,56 +617,56 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:102",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:115",
       "name": "shared links stay visible and the hamburger opens clinic navigation",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:136",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:150",
       "name": "A11y Road link points to hub",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:144",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:158",
       "name": "footer shows demo site text",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:159",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:176",
       "name": "menu opens and closes correctly",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:172",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:189",
       "name": "menu link navigates and closes sheet",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:201",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:218",
       "name": "header shows search and Demo link",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:229",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:246",
       "name": "header shows shared navigation and tutorial search",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:245",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:263",
       "name": "search navigates to results",
       "runner": "playwright",
       "flow": "platform.navigation",
@@ -659,14 +680,14 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:64",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:74",
       "name": "A11y Road link points to hub",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:72",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:82",
       "name": "footer shows demo site text",
       "runner": "playwright",
       "flow": "platform.navigation",

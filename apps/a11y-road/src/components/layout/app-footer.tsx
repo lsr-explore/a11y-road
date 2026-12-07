@@ -24,7 +24,7 @@ const Footer = ({ isDemoSite = false }: { isDemoSite?: boolean }) => {
             </p>
           </div>
         )}
-        <p>&copy; {new Date().getFullYear()} Laurie Reynolds. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Laurie Reynolds.</p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             {aboutLinks.map(({ href, label }) => (

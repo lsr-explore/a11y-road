@@ -13,35 +13,38 @@ Shared navigation, theme, and routing
 | **Severity** | P2 |
 | **Why** | Learning resources and demo controls must remain discoverable. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 16 |
-| **Covered** | a11y 12 · functionality 4 |
+| **Tests** | 19 |
+| **Covered** | a11y 14 · functionality 5 |
 | **Not covered** | data |
 
-## Vitest — 5
+## Vitest — 8
 
 | Category | Test | Location |
 | --- | --- | --- |
 | a11y | marks the active clinic page and keeps platform resources available in mobile navigation | `apps/a11y-road/tests/clinic-navigation.test.tsx:104` |
 | functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:195` |
 | functionality | should render successfully | `apps/a11y-road/tests/index.test.tsx:10` |
-| functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:25` |
-| functionality | offers error recovery and keeps public catalog links discoverable | `apps/a11y-road/tests/platform-pages.test.tsx:47` |
+| functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:32` |
+| a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:54` |
+| a11y | keeps focus within a dropdown until Escape or desktop blur dismisses it | `apps/a11y-road/tests/platform-pages.test.tsx:87` |
+| functionality | prints one reference per content URL and omits the section on a page without links | `apps/a11y-road/tests/platform-pages.test.tsx:121` |
+| functionality | offers error recovery and keeps public catalog links discoverable | `apps/a11y-road/tests/platform-pages.test.tsx:152` |
 
 ## Playwright — 11
 
 | Category | Test | Location |
 | --- | --- | --- |
 | a11y | both nav bars are visible with all links | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:33` |
-| a11y | A11y Road link points to hub | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:64` |
-| a11y | footer shows demo site text | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:72` |
-| a11y | shared links stay visible and the hamburger opens clinic navigation | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:102` |
-| a11y | A11y Road link points to hub | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:136` |
-| a11y | footer shows demo site text | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:144` |
-| a11y | menu opens and closes correctly | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:159` |
-| a11y | menu link navigates and closes sheet | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:172` |
-| a11y | header shows search and Demo link | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:201` |
-| a11y | header shows shared navigation and tutorial search | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:229` |
-| a11y | search navigates to results | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:245` |
+| a11y | A11y Road link points to hub | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:74` |
+| a11y | footer shows demo site text | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:82` |
+| a11y | shared links stay visible and the hamburger opens clinic navigation | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:115` |
+| a11y | A11y Road link points to hub | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:150` |
+| a11y | footer shows demo site text | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:158` |
+| a11y | menu opens and closes correctly | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:176` |
+| a11y | menu link navigates and closes sheet | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:189` |
+| a11y | header shows search and Demo link | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:218` |
+| a11y | header shows shared navigation and tutorial search | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:246` |
+| a11y | search navigates to results | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:263` |
 
 ---
 

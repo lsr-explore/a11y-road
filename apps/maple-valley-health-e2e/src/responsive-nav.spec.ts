@@ -68,7 +68,7 @@ test.describe(
           const about = platformNav.getByRole('link', { name: 'About', exact: true });
           await expect(about).toHaveAttribute('href', '/about');
           await about.press('Enter');
-          await expect(page.getByRole('heading', { name: /Codex by OpenAI/ })).toBeVisible();
+          await expect(page.getByRole('link', { name: 'Codex by OpenAI' })).toBeVisible();
         });
 
         test('A11y Road link points to hub', async ({ page }) => {

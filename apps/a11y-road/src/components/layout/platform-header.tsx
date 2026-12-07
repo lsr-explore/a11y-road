@@ -25,6 +25,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
   const navigationId = useId();
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 print:hidden">
@@ -70,11 +71,11 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                     {...(opensInNewTab ? newTabLinkProps : undefined)}
                     onKeyDown={(event) => {
                       if (event.key === 'Escape' && menuButton.current?.getClientRects().length) {
-                        setMenuOpen(false);
+                        closeMenu();
                         menuButton.current.focus();
                       }
                     }}
-                    onNavigate={() => setMenuOpen(false)}
+                    onNavigate={closeMenu}
                     aria-current={current ? 'page' : undefined}
                     className={`flex min-h-11 items-center rounded-md px-2 text-sm font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 ${active ? 'text-teal-800 underline underline-offset-4 dark:text-teal-200' : 'text-gray-700 dark:text-gray-200'}`}
                   >
@@ -88,7 +89,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 label="Challenges"
                 links={challengeLinks}
                 pathname={pathname}
-                onNavigate={() => setMenuOpen(false)}
+                onNavigate={closeMenu}
               />
             </li>
             <li>
@@ -96,7 +97,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 label="About"
                 links={aboutLinks}
                 pathname={pathname}
-                onNavigate={() => setMenuOpen(false)}
+                onNavigate={closeMenu}
               />
             </li>
             <li>

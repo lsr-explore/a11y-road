@@ -1,5 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import About from '@/app/about/page';
+import AboutLayout from '@/app/about/layout';
+import AccessibilityStatement from '@/app/about/accessibility/page';
+import Privacy from '@/app/about/privacy/page';
+import TermsOfUse from '@/app/about/terms-of-use/page';
+import { AppFooter, DemoFooter } from '@/components/layout/app-footer';
 import ChallengeList from '@/app/challenges/page';
 import ChallengeLayout from '@/app/challenges/layout';
 import CriteriaLayout from '@/app/criteria-map/layout';
@@ -17,6 +22,8 @@ vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<typeof import('next/navigation')>()),
   usePathname: () => window.location.pathname,
   useSearchParams: () => new URLSearchParams(window.location.search),
+  useSelectedLayoutSegment: () =>
+    window.location.pathname.startsWith('/maple-valley-health') ? '(maple-valley-health)' : null,
 }));
 
 afterEach(() => window.history.replaceState(null, '', '/'));
@@ -24,7 +31,7 @@ afterEach(() => window.history.replaceState(null, '', '/'));
 // @trace flow=platform.navigation category=functionality
 it('serves the about and challenge pages with platform navigation', () => {
   const view = render(<About />);
-  expect(screen.getByRole('heading', { name: /Codex by OpenAI/ })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Codex by OpenAI' })).toBeVisible();
   view.rerender(
     <ChallengeLayout>
       <ChallengeList />
@@ -41,6 +48,104 @@ it('serves the about and challenge pages with platform navigation', () => {
   );
   expect(screen.getByRole('navigation', { name: 'A11y Road navigation' })).toBeInTheDocument();
   expect(screen.getByText('Criteria content')).toBeVisible();
+});
+
+// @trace flow=platform.navigation category=a11y
+it('identifies the current About page and exposes the topic and issue links', () => {
+  window.history.replaceState(null, '', '/about/accessibility');
+  const view = render(
+    <AboutLayout>
+      <AccessibilityStatement />
+      <AppFooter />
+    </AboutLayout>,
+  );
+  const sections = screen.getByRole('navigation', { name: 'About section' });
+  expect(within(sections).getByRole('link', { name: 'Accessibility Statement' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(within(sections).getByRole('link', { name: 'Privacy' })).not.toHaveAttribute(
+    'aria-current',
+  );
+  const footer = screen.getByRole('contentinfo');
+  expect(within(footer).getByRole('link', { name: 'File an issue on GitHub' })).toHaveAttribute(
+    'href',
+    expect.stringContaining('/issues/new?template=site-issue.md'),
+  );
+  window.history.replaceState(null, '', '/maple-valley-health');
+  view.rerender(
+    <>
+      <AppFooter />
+      <DemoFooter />
+    </>,
+  );
+  expect(screen.getAllByRole('contentinfo')).toHaveLength(1);
+  expect(screen.getByText(/All content is fictional/)).toBeVisible();
+});
+
+// @trace flow=platform.navigation category=a11y
+it('keeps focus within a dropdown until Escape or desktop blur dismisses it', () => {
+  window.history.replaceState(null, '', '/about');
+  const matchMedia = vi.fn().mockReturnValue({ matches: true });
+  vi.stubGlobal('matchMedia', matchMedia);
+  try {
+    render(
+      <AboutLayout>
+        <About />
+      </AboutLayout>,
+    );
+    const navigation = screen.getByRole('navigation', { name: 'A11y Road navigation' });
+    const summary = within(navigation).getByText('About', { selector: 'summary' });
+    const disclosure = summary.closest('details')!;
+    fireEvent.click(summary);
+    const privacy = within(navigation).getByRole('link', { name: 'Privacy' });
+    fireEvent.blur(summary, { relatedTarget: privacy });
+    expect(disclosure.open).toBe(true);
+    fireEvent.keyDown(privacy, { key: 'Escape' });
+    expect(disclosure.open).toBe(false);
+    expect(summary).toHaveFocus();
+
+    fireEvent.click(summary);
+    const print = screen.getByRole('button', { name: 'Print this page' });
+    matchMedia.mockReturnValueOnce({ matches: false });
+    fireEvent.blur(privacy, { relatedTarget: print });
+    expect(disclosure.open).toBe(true);
+    fireEvent.blur(privacy, { relatedTarget: print });
+    expect(disclosure.open).toBe(false);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+// @trace flow=platform.navigation category=functionality
+it('prints one reference per content URL and omits the section on a page without links', () => {
+  const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+  try {
+    const view = render(
+      <AboutLayout>
+        <Privacy />
+        <a href="https://vercel.com/docs/analytics/privacy-policy">Repeated link</a>
+        <a href="mailto:sample@example.test">Sample email</a>
+      </AboutLayout>,
+    );
+    expect(screen.getByRole('heading', { name: 'Privacy' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Print this page' }));
+    expect(print).toHaveBeenCalledOnce();
+    fireEvent(window, new Event('beforeprint'));
+    const references = screen.getByRole('region', { name: 'References' });
+    expect(within(references).getAllByRole('listitem')).toHaveLength(1);
+    expect(references).toHaveTextContent('https://vercel.com/docs/analytics/privacy-policy');
+    view.rerender(
+      <AboutLayout>
+        <TermsOfUse />
+      </AboutLayout>,
+    );
+    expect(screen.getByRole('heading', { name: 'Terms of use' })).toBeVisible();
+    fireEvent(window, new Event('beforeprint'));
+    expect(screen.queryByRole('region', { name: 'References' })).not.toBeInTheDocument();
+  } finally {
+    print.mockRestore();
+  }
 });
 
 // @trace flow=platform.navigation category=functionality
