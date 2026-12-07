@@ -1,8 +1,9 @@
 [
   {
-    "name": "App JS (First Load)",
+    "name": "App JS (All Static Chunks)",
     "path": "apps/a11y-road/.next/static/chunks/**/*.js",
     "limit": "500 kB",
+    "webpack": false,
     "gzip": true
   }
 ]

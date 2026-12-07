@@ -1,4 +1,4 @@
-import { Analytics } from '@vercel/analytics/next';
+import { AppAnalytics } from '@/components/layout/app-analytics';
 import { AppFooter } from '@/components/layout/app-footer';
 import { themeScript } from '@/components/layout/theme-preference';
 import { siteUrl } from '@/data/site-url';
@@ -25,7 +25,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
         </a>
         {children}
         <AppFooter />
-        <Analytics />
+        <AppAnalytics />
       </body>
     </html>
   );
