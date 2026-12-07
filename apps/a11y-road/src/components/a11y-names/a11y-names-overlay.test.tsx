@@ -26,6 +26,7 @@ const Harness = ({ children }: { children: React.ReactNode }) => (
   </A11yNamesProvider>
 );
 
+// @trace flow=clinic.examples category=a11y
 describe('A11yNamesOverlay', () => {
   afterEach(() => {
     document.documentElement.classList.remove('show-a11y-names');

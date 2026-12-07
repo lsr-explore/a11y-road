@@ -14,6 +14,7 @@ vi.mock('../providers/a11y-mode-provider', () => ({
 const renderWithRegistry = (ui: React.ReactElement) =>
   render(<ElementRegistryProvider>{ui}</ElementRegistryProvider>);
 
+// @trace flow=clinic.contact category=functionality
 describe('ContactForm', () => {
   describe('when accessibility mode is enabled (fixed)', () => {
     beforeEach(() => {
@@ -28,6 +29,8 @@ describe('ContactForm', () => {
       expect(screen.getByLabelText('Message')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Send Message' })).toBeInTheDocument();
     });
+
+    // @trace category=a11y
 
     it('has no accessibility violations', async () => {
       const { container } = renderWithRegistry(<ContactForm />);
@@ -47,6 +50,8 @@ describe('ContactForm', () => {
       expect(nameInput).toHaveAttribute('aria-invalid', 'true');
       expect(nameInput).toHaveAttribute('aria-describedby', 'name-error');
     });
+
+    // @trace category=a11y
 
     it('has no accessibility violations when showing errors', async () => {
       const { container } = renderWithRegistry(<ContactForm />);
@@ -70,6 +75,8 @@ describe('ContactForm', () => {
       expect(screen.queryByLabelText('Full Name')).not.toBeInTheDocument();
       expect(screen.getByPlaceholderText('Full Name')).toBeInTheDocument();
     });
+
+    // @trace category=a11y
 
     it('has accessibility violations (missing labels)', async () => {
       renderWithRegistry(<ContactForm />);

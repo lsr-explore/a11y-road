@@ -19,6 +19,7 @@ const RegistryReader = ({ onRead }: { onRead: (getAllElements: GetAllElements) =
   return null;
 };
 
+// @trace flow=clinic.examples category=functionality
 describe('A11yDemo', () => {
   it('renders broken content by default', () => {
     renderWithProviders(

@@ -5,6 +5,7 @@ vi.mock('../src/lib/auth', () => ({
   getSessionUser: vi.fn().mockResolvedValue(null),
 }));
 
+// @trace flow=platform.navigation category=functionality
 describe('Page', () => {
   it('should render successfully', async () => {
     const Page = (await import('../src/app/page')).default;

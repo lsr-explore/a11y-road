@@ -1,7 +1,7 @@
 #!/bin/sh
 
 failed_checks=
-for check in format:check lint stylelint markdownlint typecheck knip circular test:all:coverage; do
+for check in format:check lint stylelint markdownlint typecheck knip circular traceability:check contrast:check test:all:coverage; do
   printf '\nRunning pnpm %s\n' "$check"
   if ! pnpm "$check"; then
     failed_checks="$failed_checks $check"

@@ -56,3 +56,10 @@ Run `pnpm check:all` before opening a pull request. Playwright end-to-end tests 
 - Follow the [demo data map](docs/development/data-map.md) to trace example data or refresh the WCAG snapshot.
 - See [PDF export](docs/development/generate-pdf.md) for setup and output details.
 - Find accepted [architecture decisions](docs/decision-records/) and the [engineering review](docs/engineering-review.md) in the repository docs.
+
+## Generated reports
+
+- [Test traceability report](docs/test-traceability-reports/traceability.md) maps Vitest and
+  Playwright tests to application flows. Regenerate with `pnpm traceability:report`.
+- [Token contrast report](docs/contrast-report/contrast.md) measures the shared light and
+  dark theme token pairs. Regenerate with `pnpm contrast:report`.

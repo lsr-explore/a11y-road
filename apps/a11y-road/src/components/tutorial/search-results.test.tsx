@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mockSearchResults } from './tutorial-search.mock';
 
+// @trace flow=learning.playbook category=functionality
 describe('SearchResultsList', () => {
   it('mock data has expected shape', () => {
     expect(mockSearchResults).toHaveLength(3);

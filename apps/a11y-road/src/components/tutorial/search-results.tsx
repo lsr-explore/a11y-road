@@ -17,61 +17,71 @@ export interface SearchResult {
 /** Strip `.html` suffix that Pagefind adds from pre-rendered Next.js output. */
 const normaliseUrl = (raw: string): string => raw.replace(/\.html$/, '');
 
+type Pagefind = {
+  search: (query: string) => Promise<{
+    results: Array<{
+      id: string;
+      data: () => Promise<{ url: string; meta: { title?: string }; excerpt: string }>;
+    }>;
+  }>;
+};
+
+const loadPagefind = async (): Promise<Pagefind> => {
+  const path = '/pagefind/pagefind.js';
+  const pagefindModule = await import(/* webpackIgnore: true */ path);
+  return pagefindModule.default ?? pagefindModule;
+};
+
 interface SearchResultsProps {
   query: string;
+  loadIndex?: () => Promise<Pagefind>;
 }
 
-export const SearchResultsList = ({ query }: SearchResultsProps) => {
+export const SearchResultsList = ({ query, loadIndex = loadPagefind }: SearchResultsProps) => {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
-  const pagefindRef = useRef<{
-    search: (query: string) => Promise<{
-      results: Array<{
-        id: string;
-        data: () => Promise<{ url: string; meta: { title?: string }; excerpt: string }>;
-      }>;
-    }>;
-  } | null>(null);
+  const pagefindRef = useRef<Pagefind | null>(null);
 
-  const search = useCallback(async (searchQuery: string) => {
-    if (!searchQuery.trim()) {
-      setResults([]);
-      setStatus('idle');
-      return;
-    }
-
-    setStatus('loading');
-
-    try {
-      if (!pagefindRef.current) {
-        const pagefindPath = '/pagefind/pagefind.js';
-        const pagefindModule = await import(/* webpackIgnore: true */ pagefindPath);
-        pagefindRef.current = pagefindModule.default ?? pagefindModule;
+  const search = useCallback(
+    async (searchQuery: string) => {
+      if (!searchQuery.trim()) {
+        setResults([]);
+        setStatus('idle');
+        return;
       }
 
-      const pagefind = pagefindRef.current;
-      if (!pagefind) return;
+      setStatus('loading');
 
-      const response = await pagefind.search(searchQuery);
-      const resolved = await Promise.all(
-        response.results.map(async (result) => {
-          const data = await result.data();
-          return {
-            id: result.id,
-            url: normaliseUrl(data.url),
-            title: data.meta.title ?? 'Untitled',
-            excerpt: data.excerpt,
-          };
-        }),
-      );
+      try {
+        if (!pagefindRef.current) {
+          pagefindRef.current = await loadIndex();
+        }
 
-      setResults(resolved);
-      setStatus('done');
-    } catch {
-      setResults([]);
-      setStatus('error');
-    }
-  }, []);
+        const pagefind = pagefindRef.current;
+        if (!pagefind) return;
+
+        const response = await pagefind.search(searchQuery);
+        const resolved = await Promise.all(
+          response.results.map(async (result) => {
+            const data = await result.data();
+            return {
+              id: result.id,
+              url: normaliseUrl(data.url),
+              title: data.meta.title ?? 'Untitled',
+              excerpt: data.excerpt,
+            };
+          }),
+        );
+
+        setResults(resolved);
+        setStatus('done');
+      } catch {
+        setResults([]);
+        setStatus('error');
+      }
+    },
+    [loadIndex],
+  );
 
   useEffect(() => {
     search(query);

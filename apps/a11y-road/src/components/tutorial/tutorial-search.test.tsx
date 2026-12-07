@@ -8,6 +8,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush }),
 }));
 
+// @trace flow=learning.playbook category=functionality
 describe('TutorialSearch', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -53,6 +54,8 @@ describe('TutorialSearch', () => {
 
     expect(mockPush).toHaveBeenCalledWith('/tutorial/search?q=keyboard');
   });
+
+  // @trace category=a11y
 
   it('has no accessibility violations', async () => {
     const { container } = render(<TutorialSearch />);
