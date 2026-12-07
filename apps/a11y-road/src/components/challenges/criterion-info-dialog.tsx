@@ -2,6 +2,7 @@
 
 import { Info } from 'lucide-react';
 import Link from 'next/link';
+import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { useId, useRef } from 'react';
 
 type Criterion = {
@@ -42,6 +43,7 @@ export const CriterionInfoDialog = ({ criterion }: { criterion: Criterion }) => 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/criteria-map?q=${id}`}
+            {...newTabLinkProps}
             className="font-semibold text-teal-800 underline dark:text-teal-200"
           >
             Explore {id} in the Criteria Map

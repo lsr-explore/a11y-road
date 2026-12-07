@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { BookingForm } from '@/app/(maple-valley-health)/book/(flow)/booking-form';
 import { BookingStateProvider } from '@/app/(maple-valley-health)/book/(flow)/booking-state';
 import {
@@ -188,7 +189,11 @@ export default function BookingChallengePage() {
               <h3 className="text-lg font-semibold">Try more checks</h3>
               <p>
                 For help setting up the tools, see{' '}
-                <Link href="/tutorial/dev-tools/browser-devtools" className={challengeLink}>
+                <Link
+                  href="/tutorial/dev-tools/browser-devtools"
+                  {...newTabLinkProps}
+                  className={challengeLink}
+                >
                   Browser DevTools in the Playbook
                 </Link>
                 .
@@ -260,17 +265,17 @@ export default function BookingChallengePage() {
           activity: (
             <ul className={challengeList}>
               <li>
-                <Link className={challengeLink} href="/tutorial">
+                <Link className={challengeLink} href="/tutorial" {...newTabLinkProps}>
                   Learn more in the Accessibility Playbook
                 </Link>
                 . Follow accessibility decisions from requirements through testing.
               </li>
               <li>
-                <Link className={challengeLink} href="/criteria-map">
+                <Link className={challengeLink} href="/criteria-map" {...newTabLinkProps}>
                   Explore the WCAG success criteria
                 </Link>
                 . Start with{' '}
-                <Link className={challengeLink} href="/criteria-map?q=3.3.1">
+                <Link className={challengeLink} href="/criteria-map?q=3.3.1" {...newTabLinkProps}>
                   3.3.1 Error Identification
                 </Link>
                 .

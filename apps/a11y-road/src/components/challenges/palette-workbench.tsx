@@ -15,9 +15,14 @@ export type Palette = Record<
   }
 >;
 
+const rgbChannels = (color: string) =>
+  [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16));
+
+const formatRgb = (color: string) => `RGB (${rgbChannels(color).join(', ')})`;
+
 const luminance = (color: string) => {
-  const [red, green, blue] = [1, 3, 5].map((offset) => {
-    const value = Number.parseInt(color.slice(offset, offset + 2), 16) / 255;
+  const [red, green, blue] = rgbChannels(color).map((channel) => {
+    const value = channel / 255;
     return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
@@ -82,6 +87,9 @@ const ContrastSample = ({
           {statusLabel}
         </span>
       </p>
+      <p className="text-sm">
+        {formatRgb(text)} on {formatRgb(background)}
+      </p>
       <ul className="text-sm">
         <li>16 px regular · {regularPasses ? 'Meets' : 'Below'} AA (4.5:1)</li>
         <li>24 px regular · {largePasses ? 'Meets' : 'Below'} AA (3:1)</li>
@@ -92,6 +100,40 @@ const ContrastSample = ({
 
 const colorControlStyle =
   'inline-flex cursor-pointer items-center gap-3 rounded-md border border-gray-500 px-3 py-1.5 font-semibold hover:bg-muted focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal-800 dark:focus-within:outline-teal-200';
+
+const ColorControl = ({
+  label,
+  color,
+  onChange,
+}: {
+  label: string;
+  color: string;
+  onChange: (color: string) => void;
+}) => {
+  const labelId = useId();
+  const valueId = useId();
+
+  return (
+    <label className={colorControlStyle}>
+      <span>
+        <span id={labelId} className="block">
+          {label}
+        </span>
+        <span id={valueId} className="block text-sm font-normal">
+          {formatRgb(color)}
+        </span>
+      </span>
+      <input
+        type="color"
+        aria-labelledby={labelId}
+        aria-describedby={valueId}
+        className="h-8 w-10 shrink-0 cursor-pointer"
+        value={color}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </label>
+  );
+};
 
 export const PaletteWorkbench = ({ defaults }: { defaults: Palette }) => {
   const [mode, setMode] = useState<PaletteMode>('light');
@@ -126,31 +168,18 @@ export const PaletteWorkbench = ({ defaults }: { defaults: Palette }) => {
         <p id={colorHintId} className="w-full text-sm">
           Select either swatch to open the color picker.
         </p>
-        <label className={colorControlStyle}>
-          Edit text color
-          <input
-            type="color"
-            className="h-8 w-10 cursor-pointer"
-            value={colors.actionText}
-            onChange={(event) =>
-              setPalette({ ...palette, [mode]: { ...colors, actionText: event.target.value } })
-            }
-          />
-        </label>
-        <label className={colorControlStyle}>
-          Edit background color
-          <input
-            type="color"
-            className="h-8 w-10 cursor-pointer"
-            value={colors.actionBackground}
-            onChange={(event) =>
-              setPalette({
-                ...palette,
-                [mode]: { ...colors, actionBackground: event.target.value },
-              })
-            }
-          />
-        </label>
+        <ColorControl
+          label="Edit text color"
+          color={colors.actionText}
+          onChange={(actionText) => setPalette({ ...palette, [mode]: { ...colors, actionText } })}
+        />
+        <ColorControl
+          label="Edit background color"
+          color={colors.actionBackground}
+          onChange={(actionBackground) =>
+            setPalette({ ...palette, [mode]: { ...colors, actionBackground } })
+          }
+        />
       </fieldset>
       <div className="grid gap-4 sm:grid-cols-2" aria-live="polite">
         <ContrastSample

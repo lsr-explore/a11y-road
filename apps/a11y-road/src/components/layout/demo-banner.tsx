@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { registry } from '@/data/issues-registry';
 import { getPageByRoute } from '@/data/page-metadata';
@@ -43,7 +42,6 @@ const SidePanelToggle = () => {
 };
 
 export const DemoBanner = () => {
-  const pathname = usePathname();
   const { isAccessible, toggle } = useA11yMode();
 
   return (
@@ -51,15 +49,6 @@ export const DemoBanner = () => {
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <p>
           <strong>A11y Road learning controls</strong>
-          {pathname !== '/book' && (
-            <>
-              {' '}
-              ·{' '}
-              <Link href="/challenges/booking" className="underline">
-                Try the booking challenge
-              </Link>
-            </>
-          )}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <SidePanelToggle />

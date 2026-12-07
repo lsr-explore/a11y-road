@@ -11,6 +11,8 @@ describe('Page', () => {
     const resolvedPage = await Page();
     const { baseElement } = render(resolvedPage);
     expect(baseElement).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'A11y Road' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Learn web accessibility by doing', level: 1 }),
+    ).toBeInTheDocument();
   });
 });

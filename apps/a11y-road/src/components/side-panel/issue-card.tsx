@@ -2,6 +2,7 @@
 
 import { type ResolvedInstance, useElementRegistry } from '@a11y-road/a11y-kit';
 import Link from 'next/link';
+import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { useRef } from 'react';
 import maps from '@/data/criterion-maps.json';
 import criteria from '@/data/wcag-criteria.json';
@@ -185,6 +186,7 @@ export const IssueCard = ({
               {mapIdByCriterion.has(criterion.id) && (
                 <Link
                   href={`/criteria-map/${mapIdByCriterion.get(criterion.id)}#sc-${criterion.id}`}
+                  {...newTabLinkProps}
                   className="underline"
                 >
                   Read criterion guidance for {criterion.id}
