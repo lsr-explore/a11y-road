@@ -76,9 +76,23 @@ const resolve = (tokens, name, seen = new Set()) => {
   return alias ? resolve(tokens, alias[1], new Set([...seen, name])) : toRgb(value);
 };
 
+const describeColor = ({ red, green, blue }) => {
+  const rgb = { red: Math.round(red), green: Math.round(green), blue: Math.round(blue) };
+  const hex =
+    '#' +
+    Object.values(rgb)
+      .map((channel) => channel.toString(16).padStart(2, '0'))
+      .join('');
+  return { hex, rgb };
+};
+
+const formatColor = ({ hex, rgb }) => `\`${hex}\` / \`rgb(${Object.values(rgb).join(', ')})\``;
+
 const rows = Object.entries(modes).flatMap(([mode, tokens]) =>
   pairs.map(([foreground, background, target]) => {
-    const ratio = contrastRatio(resolve(tokens, foreground), resolve(tokens, background));
+    const foregroundRgb = resolve(tokens, foreground);
+    const backgroundRgb = resolve(tokens, background);
+    const ratio = contrastRatio(foregroundRgb, backgroundRgb);
     const status =
       target === null
         ? 'unbarred'
@@ -87,7 +101,16 @@ const rows = Object.entries(modes).flatMap(([mode, tokens]) =>
           : ratio < target + warningMargin
             ? 'warning'
             : 'pass';
-    return { mode, foreground, background, ratio, target, status };
+    return {
+      mode,
+      foreground,
+      foregroundColor: describeColor(foregroundRgb),
+      background,
+      backgroundColor: describeColor(backgroundRgb),
+      ratio,
+      target,
+      status,
+    };
   }),
 );
 const counts = Object.fromEntries(
@@ -107,11 +130,17 @@ const markdown = [
   '',
   `Inputs fingerprint: \`${fingerprint}\`.`,
   '',
-  '| Mode | Foreground | Background | Ratio | Target | Result |',
-  '| --- | --- | --- | --- | --- | --- |',
+  'Unbarred means the report records the ratio without a minimum WCAG contrast target for that',
+  'decorative pairing. The result does not count as a pass or failure.',
+  '',
+  'Hex and RGB values show the nearest 8-bit sRGB colors. The ratios use the original, unrounded',
+  'values derived from the theme tokens.',
+  '',
+  '| Mode | Foreground | Foreground color | Background | Background color | Ratio | Target | Result |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- |',
   ...rows.map(
-    ({ mode, foreground, background, ratio, target, status }) =>
-      `| ${mode} | \`--${foreground}\` | \`--${background}\` | ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1 | ${target === null ? '—' : target + ':1'} | ${status} |`,
+    ({ mode, foreground, foregroundColor, background, backgroundColor, ratio, target, status }) =>
+      `| ${mode} | \`--${foreground}\` | ${formatColor(foregroundColor)} | \`--${background}\` | ${formatColor(backgroundColor)} | ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1 | ${target === null ? '—' : target + ':1'} | ${status} |`,
   ),
   '',
   'The matrix measures configured token pairs. Rendered layouts, custom example colors,',

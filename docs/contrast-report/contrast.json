@@ -1,7 +1,7 @@
 {
   "provenance": {
     "generated_by": "scripts/reports/contrast-report.mjs",
-    "inputs_fingerprint": "00f50633828bcc6a92dd408b2da0ff6598925c5cb116a61027448d70eda6c16e",
+    "inputs_fingerprint": "5c42a5d915c68ab7595921bc38c36aeb6c6d839807cde47a6c825f9973e5db60",
     "inputs": [
       {
         "path": "apps/a11y-road/src/app/global.css",
@@ -13,7 +13,7 @@
       },
       {
         "path": "scripts/reports/contrast-report.mjs",
-        "sha256": "ccfb4c403b3cc999de8fe0ebf62357a92a5e54acd3db7f66e1bf24418a5b303c"
+        "sha256": "ddeb57c46aa9382a54eadb1a01e7349a82b954326300ac15e8865736ac656471"
       }
     ]
   },
@@ -27,7 +27,23 @@
     {
       "mode": "light",
       "foreground": "foreground",
+      "foregroundColor": {
+        "hex": "#111827",
+        "rgb": {
+          "red": 17,
+          "green": 24,
+          "blue": 39
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#ffffff",
+        "rgb": {
+          "red": 255,
+          "green": 255,
+          "blue": 255
+        }
+      },
       "ratio": 17.73206385,
       "target": 4.5,
       "status": "pass"
@@ -35,7 +51,23 @@
     {
       "mode": "light",
       "foreground": "muted-foreground",
+      "foregroundColor": {
+        "hex": "#384252",
+        "rgb": {
+          "red": 56,
+          "green": 66,
+          "blue": 82
+        }
+      },
       "background": "muted",
+      "backgroundColor": {
+        "hex": "#f3f4f6",
+        "rgb": {
+          "red": 243,
+          "green": 244,
+          "blue": 246
+        }
+      },
       "ratio": 9.27625678,
       "target": 4.5,
       "status": "pass"
@@ -43,7 +75,23 @@
     {
       "mode": "light",
       "foreground": "primary-foreground",
+      "foregroundColor": {
+        "hex": "#ffffff",
+        "rgb": {
+          "red": 255,
+          "green": 255,
+          "blue": 255
+        }
+      },
       "background": "primary",
+      "backgroundColor": {
+        "hex": "#0a756c",
+        "rgb": {
+          "red": 10,
+          "green": 117,
+          "blue": 108
+        }
+      },
       "ratio": 5.54114952,
       "target": 4.5,
       "status": "pass"
@@ -51,7 +99,23 @@
     {
       "mode": "light",
       "foreground": "destructive-foreground",
+      "foregroundColor": {
+        "hex": "#ffffff",
+        "rgb": {
+          "red": 255,
+          "green": 255,
+          "blue": 255
+        }
+      },
       "background": "destructive",
+      "backgroundColor": {
+        "hex": "#ba1c1c",
+        "rgb": {
+          "red": 186,
+          "green": 28,
+          "blue": 28
+        }
+      },
       "ratio": 6.40641362,
       "target": 4.5,
       "status": "pass"
@@ -59,7 +123,23 @@
     {
       "mode": "light",
       "foreground": "sidebar-foreground",
+      "foregroundColor": {
+        "hex": "#2b2b31",
+        "rgb": {
+          "red": 43,
+          "green": 43,
+          "blue": 49
+        }
+      },
       "background": "sidebar-background",
+      "backgroundColor": {
+        "hex": "#fafafa",
+        "rgb": {
+          "red": 250,
+          "green": 250,
+          "blue": 250
+        }
+      },
       "ratio": 13.44804554,
       "target": 4.5,
       "status": "pass"
@@ -67,7 +147,23 @@
     {
       "mode": "light",
       "foreground": "sidebar-primary-foreground",
+      "foregroundColor": {
+        "hex": "#fafafa",
+        "rgb": {
+          "red": 250,
+          "green": 250,
+          "blue": 250
+        }
+      },
       "background": "sidebar-primary",
+      "backgroundColor": {
+        "hex": "#18181b",
+        "rgb": {
+          "red": 24,
+          "green": 24,
+          "blue": 27
+        }
+      },
       "ratio": 16.95986918,
       "target": 4.5,
       "status": "pass"
@@ -75,7 +171,23 @@
     {
       "mode": "light",
       "foreground": "sidebar-accent-foreground",
+      "foregroundColor": {
+        "hex": "#18181b",
+        "rgb": {
+          "red": 24,
+          "green": 24,
+          "blue": 27
+        }
+      },
       "background": "sidebar-accent",
+      "backgroundColor": {
+        "hex": "#f4f4f5",
+        "rgb": {
+          "red": 244,
+          "green": 244,
+          "blue": 245
+        }
+      },
       "ratio": 16.1251486,
       "target": 4.5,
       "status": "pass"
@@ -83,7 +195,23 @@
     {
       "mode": "light",
       "foreground": "input",
+      "foregroundColor": {
+        "hex": "#6b7280",
+        "rgb": {
+          "red": 107,
+          "green": 114,
+          "blue": 128
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#ffffff",
+        "rgb": {
+          "red": 255,
+          "green": 255,
+          "blue": 255
+        }
+      },
       "ratio": 4.84990216,
       "target": 3,
       "status": "pass"
@@ -91,7 +219,23 @@
     {
       "mode": "light",
       "foreground": "ring",
+      "foregroundColor": {
+        "hex": "#0a756c",
+        "rgb": {
+          "red": 10,
+          "green": 117,
+          "blue": 108
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#ffffff",
+        "rgb": {
+          "red": 255,
+          "green": 255,
+          "blue": 255
+        }
+      },
       "ratio": 5.54114952,
       "target": 3,
       "status": "pass"
@@ -99,7 +243,23 @@
     {
       "mode": "light",
       "foreground": "sidebar-ring",
+      "foregroundColor": {
+        "hex": "#0a756c",
+        "rgb": {
+          "red": 10,
+          "green": 117,
+          "blue": 108
+        }
+      },
       "background": "sidebar-background",
+      "backgroundColor": {
+        "hex": "#fafafa",
+        "rgb": {
+          "red": 250,
+          "green": 250,
+          "blue": 250
+        }
+      },
       "ratio": 5.30422368,
       "target": 3,
       "status": "pass"
@@ -107,7 +267,23 @@
     {
       "mode": "light",
       "foreground": "border",
+      "foregroundColor": {
+        "hex": "#cbcfd7",
+        "rgb": {
+          "red": 203,
+          "green": 207,
+          "blue": 215
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#ffffff",
+        "rgb": {
+          "red": 255,
+          "green": 255,
+          "blue": 255
+        }
+      },
       "ratio": 1.56007661,
       "target": null,
       "status": "unbarred"
@@ -115,7 +291,23 @@
     {
       "mode": "light",
       "foreground": "sidebar-border",
+      "foregroundColor": {
+        "hex": "#e5e7eb",
+        "rgb": {
+          "red": 229,
+          "green": 231,
+          "blue": 235
+        }
+      },
       "background": "sidebar-background",
+      "backgroundColor": {
+        "hex": "#fafafa",
+        "rgb": {
+          "red": 250,
+          "green": 250,
+          "blue": 250
+        }
+      },
       "ratio": 1.18453916,
       "target": null,
       "status": "unbarred"
@@ -123,7 +315,23 @@
     {
       "mode": "dark",
       "foreground": "foreground",
+      "foregroundColor": {
+        "hex": "#f3f4f6",
+        "rgb": {
+          "red": 243,
+          "green": 244,
+          "blue": 246
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#1b2027",
+        "rgb": {
+          "red": 27,
+          "green": 32,
+          "blue": 39
+        }
+      },
       "ratio": 14.95934647,
       "target": 4.5,
       "status": "pass"
@@ -131,7 +339,23 @@
     {
       "mode": "dark",
       "foreground": "muted-foreground",
+      "foregroundColor": {
+        "hex": "#d1d5db",
+        "rgb": {
+          "red": 209,
+          "green": 213,
+          "blue": 219
+        }
+      },
       "background": "muted",
+      "backgroundColor": {
+        "hex": "#1f2937",
+        "rgb": {
+          "red": 31,
+          "green": 41,
+          "blue": 55
+        }
+      },
       "ratio": 9.94174504,
       "target": 4.5,
       "status": "pass"
@@ -139,7 +363,23 @@
     {
       "mode": "dark",
       "foreground": "primary-foreground",
+      "foregroundColor": {
+        "hex": "#030711",
+        "rgb": {
+          "red": 3,
+          "green": 7,
+          "blue": 17
+        }
+      },
       "background": "primary",
+      "backgroundColor": {
+        "hex": "#5dead5",
+        "rgb": {
+          "red": 93,
+          "green": 234,
+          "blue": 213
+        }
+      },
       "ratio": 13.60535229,
       "target": 4.5,
       "status": "pass"
@@ -147,7 +387,23 @@
     {
       "mode": "dark",
       "foreground": "destructive-foreground",
+      "foregroundColor": {
+        "hex": "#030711",
+        "rgb": {
+          "red": 3,
+          "green": 7,
+          "blue": 17
+        }
+      },
       "background": "destructive",
+      "backgroundColor": {
+        "hex": "#f87272",
+        "rgb": {
+          "red": 248,
+          "green": 114,
+          "blue": 114
+        }
+      },
       "ratio": 7.33504693,
       "target": 4.5,
       "status": "pass"
@@ -155,7 +411,23 @@
     {
       "mode": "dark",
       "foreground": "sidebar-foreground",
+      "foregroundColor": {
+        "hex": "#f4f4f5",
+        "rgb": {
+          "red": 244,
+          "green": 244,
+          "blue": 245
+        }
+      },
       "background": "sidebar-background",
+      "backgroundColor": {
+        "hex": "#212731",
+        "rgb": {
+          "red": 33,
+          "green": 39,
+          "blue": 49
+        }
+      },
       "ratio": 13.66644323,
       "target": 4.5,
       "status": "pass"
@@ -163,7 +435,23 @@
     {
       "mode": "dark",
       "foreground": "sidebar-primary-foreground",
+      "foregroundColor": {
+        "hex": "#ffffff",
+        "rgb": {
+          "red": 255,
+          "green": 255,
+          "blue": 255
+        }
+      },
       "background": "sidebar-primary",
+      "backgroundColor": {
+        "hex": "#1d4ed8",
+        "rgb": {
+          "red": 29,
+          "green": 78,
+          "blue": 216
+        }
+      },
       "ratio": 6.71327387,
       "target": 4.5,
       "status": "pass"
@@ -171,7 +459,23 @@
     {
       "mode": "dark",
       "foreground": "sidebar-accent-foreground",
+      "foregroundColor": {
+        "hex": "#f4f4f5",
+        "rgb": {
+          "red": 244,
+          "green": 244,
+          "blue": 245
+        }
+      },
       "background": "sidebar-accent",
+      "backgroundColor": {
+        "hex": "#303846",
+        "rgb": {
+          "red": 48,
+          "green": 56,
+          "blue": 70
+        }
+      },
       "ratio": 10.75050403,
       "target": 4.5,
       "status": "pass"
@@ -179,7 +483,23 @@
     {
       "mode": "dark",
       "foreground": "input",
+      "foregroundColor": {
+        "hex": "#9ca3b0",
+        "rgb": {
+          "red": 156,
+          "green": 163,
+          "blue": 176
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#1b2027",
+        "rgb": {
+          "red": 27,
+          "green": 32,
+          "blue": 39
+        }
+      },
       "ratio": 6.47555741,
       "target": 3,
       "status": "pass"
@@ -187,7 +507,23 @@
     {
       "mode": "dark",
       "foreground": "ring",
+      "foregroundColor": {
+        "hex": "#5dead5",
+        "rgb": {
+          "red": 93,
+          "green": 234,
+          "blue": 213
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#1b2027",
+        "rgb": {
+          "red": 27,
+          "green": 32,
+          "blue": 39
+        }
+      },
       "ratio": 11.07982318,
       "target": 3,
       "status": "pass"
@@ -195,7 +531,23 @@
     {
       "mode": "dark",
       "foreground": "sidebar-ring",
+      "foregroundColor": {
+        "hex": "#5dead5",
+        "rgb": {
+          "red": 93,
+          "green": 234,
+          "blue": 213
+        }
+      },
       "background": "sidebar-background",
+      "backgroundColor": {
+        "hex": "#212731",
+        "rgb": {
+          "red": 33,
+          "green": 39,
+          "blue": 49
+        }
+      },
       "ratio": 10.13510954,
       "target": 3,
       "status": "pass"
@@ -203,7 +555,23 @@
     {
       "mode": "dark",
       "foreground": "border",
+      "foregroundColor": {
+        "hex": "#4b5563",
+        "rgb": {
+          "red": 75,
+          "green": 85,
+          "blue": 99
+        }
+      },
       "background": "background",
+      "backgroundColor": {
+        "hex": "#1b2027",
+        "rgb": {
+          "red": 27,
+          "green": 32,
+          "blue": 39
+        }
+      },
       "ratio": 2.1609594,
       "target": null,
       "status": "unbarred"
@@ -211,7 +579,23 @@
     {
       "mode": "dark",
       "foreground": "sidebar-border",
+      "foregroundColor": {
+        "hex": "#303846",
+        "rgb": {
+          "red": 48,
+          "green": 56,
+          "blue": 70
+        }
+      },
       "background": "sidebar-background",
+      "backgroundColor": {
+        "hex": "#212731",
+        "rgb": {
+          "red": 33,
+          "green": 39,
+          "blue": 49
+        }
+      },
       "ratio": 1.27123744,
       "target": null,
       "status": "unbarred"

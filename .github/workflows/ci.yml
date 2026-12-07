@@ -113,6 +113,24 @@ jobs:
       - name: Run Vitest with coverage
         run: pnpm test:all:coverage
 
+      - name: Measure coverage at the pull request base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          baseline="$RUNNER_TEMP/a11y-road-coverage-base"
+          git worktree add --detach "$baseline" "$BASE_SHA"
+          cd "$baseline"
+          pnpm install --frozen-lockfile
+          pnpm exec vitest run --coverage --coverage.reporter=json-summary --config apps/a11y-road/vitest.config.ts
+          pnpm exec vitest run --coverage --coverage.reporter=json-summary --config libs/a11y-kit/vitest.config.ts
+
+      - name: Check for coverage regressions
+        if: github.event_name == 'pull_request'
+        run: |
+          node scripts/reports/check-coverage-regression.mjs \
+            "$RUNNER_TEMP/a11y-road-coverage-base/coverage" coverage
+
       - name: Upload coverage
         uses: actions/upload-artifact@v7.0.2
         if: always()

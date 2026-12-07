@@ -28,5 +28,10 @@ from both unit-test suites. CI installs dependencies with
 `pnpm install --frozen-lockfile` and uses `pnpm audit --prod --audit-level high`
 to flag high and critical advisories in production dependencies.
 
+The Unit Tests job validates the contrast and traceability reports on pull
+requests and pushes to `main`. On pull requests, it also measures coverage at
+the target commit and fails if statement, branch, function, or line coverage
+drops in either unit-test suite. The app’s existing 90% minimums still apply.
+
 Playwright end-to-end tests are deferred in CI while the product flows are
 being finalized. Use `pnpm size` to build and check the production bundle budget locally.
