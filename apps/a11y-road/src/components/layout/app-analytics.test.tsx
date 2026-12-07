@@ -11,6 +11,7 @@ describe('AppAnalytics', () => {
     vi.clearAllMocks();
   });
 
+  // @trace flow=platform.navigation category=functionality
   it('skips the analytics SDK in development', () => {
     vi.stubEnv('NODE_ENV', 'development');
 
@@ -19,6 +20,7 @@ describe('AppAnalytics', () => {
     expect(Analytics).not.toHaveBeenCalled();
   });
 
+  // @trace flow=learning.criteria category=functionality
   it('removes search terms while preserving other URL parameters', () => {
     render(<AppAnalytics />);
 

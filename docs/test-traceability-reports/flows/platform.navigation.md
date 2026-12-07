@@ -13,14 +13,15 @@ Shared navigation, theme, and routing
 | **Severity** | P2 |
 | **Why** | Learning resources and demo controls must remain discoverable. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 19 |
-| **Covered** | a11y 14 · functionality 5 |
+| **Tests** | 20 |
+| **Covered** | a11y 14 · functionality 6 |
 | **Not covered** | data |
 
-## Vitest — 8
+## Vitest — 9
 
 | Category | Test | Location |
 | --- | --- | --- |
+| functionality | skips the analytics SDK in development | `apps/a11y-road/src/components/layout/app-analytics.test.tsx:15` |
 | a11y | marks the active clinic page and keeps platform resources available in mobile navigation | `apps/a11y-road/tests/clinic-navigation.test.tsx:104` |
 | functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:195` |
 | functionality | should render successfully | `apps/a11y-road/tests/index.test.tsx:10` |

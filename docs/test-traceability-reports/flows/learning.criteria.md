@@ -13,14 +13,15 @@ WCAG Criteria Map
 | **Severity** | P2 |
 | **Why** | Criteria and their clinic examples must remain searchable and linked. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 5 |
-| **Covered** | a11y 3 · data 1 · functionality 1 |
+| **Tests** | 6 |
+| **Covered** | a11y 3 · data 1 · functionality 2 |
 | **Not covered** | — |
 
-## Vitest — 3
+## Vitest — 4
 
 | Category | Test | Location |
 | --- | --- | --- |
+| functionality | removes search terms while preserving other URL parameters | `apps/a11y-road/src/components/layout/app-analytics.test.tsx:24` |
 | functionality | filters by everyday terms, carries context into the detail link, and clears empty results | `apps/a11y-road/tests/criteria-map.test.tsx:18` |
 | a11y | publishes individual criteria, linked examples, and a return link with search filters | `apps/a11y-road/tests/criteria-map.test.tsx:52` |
 | data | publishes grouped criteria and rejects unknown map pages | `apps/a11y-road/tests/criteria-map.test.tsx:64` |
