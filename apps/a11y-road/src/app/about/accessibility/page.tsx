@@ -36,8 +36,9 @@ export default function AccessibilityPage() {
         Intentional accessibility barriers in the demo
       </h2>
       <p>
-        Some Maple Valley Health exercises deliberately include accessibility barriers so learners
-        can practice identifying and fixing them.
+        Some Maple Valley Health exercises deliberately include accessibility barriers. Use the
+        Accessibility mode switch in the demo’s learning controls to compare Broken and Accessible
+        modes and see how fixes change the experience.
       </p>
 
       <h2 className="pt-4 text-xl font-semibold text-gray-900 dark:text-gray-100">

@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { projectGitHubUrl } from '@/lib/project-github';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'About the A11y Road project and the people behind it.',
+  description: 'About the A11y Road learning project, how AI was used, and image credits.',
 };
+
+const linkClassName =
+  'text-teal-800 underline underline-offset-2 hover:text-teal-950 dark:text-teal-200 dark:hover:text-teal-100';
 
 const AboutPage = () => {
   return (
@@ -13,67 +17,71 @@ const AboutPage = () => {
 
       <p className="mt-4 text-gray-700 dark:text-gray-200 leading-relaxed">
         A11y Road is an open learning project that teaches web accessibility through hands-on
-        examples. It pairs a step-by-step tutorial with an interactive demo site (Maple Valley
-        Health) where you can see — and fix — real accessibility issues.
+        examples. Start with the{' '}
+        <Link href="/tutorial" className={linkClassName}>
+          Accessibility Playbook
+        </Link>{' '}
+        or explore the{' '}
+        <Link href="/maple-valley-health" className={linkClassName}>
+          Maple Valley Health demo
+        </Link>
+        , where you can compare experiences with and without accessibility fixes.
       </p>
-
-      <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
-        Who built this
-      </h2>
-
-      <div className="mt-4 space-y-6 text-gray-700 dark:text-gray-200 leading-relaxed">
-        <div>
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
-            Laurie — Creator &amp; architect
-          </h3>
-          <p className="mt-1">
-            Laurie conceived, designed, and directs the project. She sets the vision, makes
-            architectural decisions, reviews all output, and provides the accessibility domain
-            expertise that shapes every page.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
-            Claude by Anthropic — Coding &amp; writing collaborator
-          </h3>
-          <p className="mt-1">
-            Claude is an AI assistant that helped build this project. Its contributions include
-            drafting tutorial content, writing application code, configuring tooling, and
-            pair-programming on features. All of Claude&rsquo;s work is reviewed and directed by
-            Laurie.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
-            Codex by OpenAI — Coding collaborator
-          </h3>
-          <p className="mt-1">
-            Codex helped Laurie bring the provider directory onto Home, consolidate the sample
-            booking flow, and test the keyboard and focus examples learners can try in Maple Valley
-            Health.
-          </p>
-        </div>
-      </div>
 
       <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
         How AI was used
       </h2>
+      <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-200">
+        Laurie Reynolds directs A11y Road, brings the accessibility expertise, and reviews
+        AI-assisted work before it is published.
+      </p>
+      <ul className="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-gray-700 dark:text-gray-200">
+        <li>
+          <a href="https://claude.com/" className={linkClassName}>
+            Claude by Anthropic
+          </a>{' '}
+          helped draft tutorial content, write code, and set up development tools.
+        </li>
+        <li>
+          <a href="https://openai.com/codex/" className={linkClassName}>
+            Codex by OpenAI
+          </a>{' '}
+          built the challenges and About section, created most of the accessibility examples, and
+          helped build the provider directory and sample booking flow. It also helped test keyboard
+          and focus behavior.
+        </li>
+        <li>
+          Laurie used{' '}
+          <a href="https://gemini.google.com/" className={linkClassName}>
+            Google Gemini
+          </a>{' '}
+          to create the A11y Road homepage hero and logo.
+        </li>
+      </ul>
 
-      <p className="mt-4 text-gray-700 dark:text-gray-200 leading-relaxed">
-        This project was built through a human–AI collaboration. Laurie provides the direction,
-        expertise, and quality review. Claude and Codex have contributed code, content drafts, and
-        technical implementation. Every commit reflects work that Laurie has reviewed, refined, and
-        approved.
+      <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
+        Image credits
+      </h2>
+      <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-200">
+        The Maple Valley Health demo uses photos from{' '}
+        <a href="https://unsplash.com/" className={linkClassName}>
+          Unsplash
+        </a>{' '}
+        for its homepage hero and team portraits.
       </p>
 
-      <p className="mt-4 text-gray-700 dark:text-gray-200 leading-relaxed">
-        We believe in transparency about AI-assisted work. If you have questions about how this
-        project was built, feel free to explore the{' '}
+      <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
+        Hosting and source code
+      </h2>
+      <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-200">
+        A11y Road is hosted on{' '}
+        <a href="https://vercel.com/" className={linkClassName}>
+          Vercel
+        </a>
+        . To try implementing fixes yourself, download the{' '}
         <a
           href={projectGitHubUrl}
-          className="text-indigo-700 dark:text-indigo-300 underline underline-offset-2 hover:text-indigo-900 dark:hover:text-indigo-100"
+          className={linkClassName}
           target="_blank"
           rel="noopener noreferrer"
         >

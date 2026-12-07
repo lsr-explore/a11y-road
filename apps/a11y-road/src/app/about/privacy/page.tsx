@@ -21,9 +21,9 @@ export default function PrivacyPage() {
         Practice forms and search
       </h2>
       <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-200">
-        The Maple Valley Health sample booking and practice forms use temporary page state. Use
-        fictional details for these exercises. Tutorial search terms are included in the search page
-        URL.
+        The Maple Valley Health sample booking and practice forms keep entries in browser memory.
+        Reloading the page clears those entries. Use fictional details for these exercises. Tutorial
+        search terms appear in the search page URL, which can be saved in browser history.
       </p>
       <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
         Planned web analytics
