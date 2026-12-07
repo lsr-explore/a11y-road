@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useId, useRef, useState } from 'react';
 import { isLearningResourceHref, newTabLinkProps } from './learning-resource-links';
+import { aboutLinks } from './about-links';
+import { NavigationDropdown } from './navigation-dropdown';
 import { BrandHomeLink } from './brand-logo';
 import { ThemeToggle } from './theme-toggle';
 
@@ -11,8 +13,11 @@ const links = [
   { href: '/tutorial', label: 'Accessibility Playbook' },
   { href: '/criteria-map', label: 'WCAG 2.2 Criteria Map' },
   { href: '/maple-valley-health', label: 'Maple Valley Health Demo' },
-  { href: '/challenges', label: 'Challenges' },
-  { href: '/about', label: 'About' },
+];
+
+const challengeLinks = [
+  { href: '/challenges', label: 'Challenges overview' },
+  { href: '/challenges/booking', label: 'Booking challenge' },
 ];
 
 export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
@@ -78,6 +83,22 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 </li>
               );
             })}
+            <li>
+              <NavigationDropdown
+                label="Challenges"
+                links={challengeLinks}
+                pathname={pathname}
+                onNavigate={() => setMenuOpen(false)}
+              />
+            </li>
+            <li>
+              <NavigationDropdown
+                label="About"
+                links={aboutLinks}
+                pathname={pathname}
+                onNavigate={() => setMenuOpen(false)}
+              />
+            </li>
             <li>
               <ThemeToggle />
             </li>

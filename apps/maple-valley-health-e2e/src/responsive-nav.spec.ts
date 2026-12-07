@@ -35,6 +35,8 @@ test.describe(
 
           const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
           const siteNav = page.getByRole('navigation', { name: 'Maple Valley Health' });
+          const menu = page.getByRole('button', { name: 'Menu', exact: true });
+          if (await menu.isVisible()) await menu.click();
           await expect(platformNav).toBeVisible();
           await expect(siteNav).toBeVisible();
 
@@ -48,15 +50,23 @@ test.describe(
           await expect(
             platformNav.getByRole('link', { name: 'Accessibility Playbook' }),
           ).toBeVisible();
-          await expect(platformNav.getByRole('link', { name: 'Challenges' })).toBeVisible();
+          await platformNav
+            .locator('summary')
+            .filter({ hasText: /^Challenges$/ })
+            .click();
+          await expect(platformNav.getByRole('link', { name: 'Booking challenge' })).toBeVisible();
           await expect(
             platformNav.getByRole('link', { name: 'WCAG 2.2 Criteria Map' }),
           ).toBeVisible();
-          const about = page.getByRole('banner').getByRole('link', { name: 'About', exact: true });
-          await expect(about).toHaveAttribute('href', '/about');
           await page.getByRole('button', { name: 'Open WCAG examples' }).focus();
           await page.keyboard.press('Tab');
           await expect(page.getByRole('switch', { name: 'Accessibility mode' })).toBeFocused();
+          await platformNav
+            .locator('summary')
+            .filter({ hasText: /^About$/ })
+            .press('Enter');
+          const about = platformNav.getByRole('link', { name: 'About', exact: true });
+          await expect(about).toHaveAttribute('href', '/about');
           await about.press('Enter');
           await expect(page.getByRole('heading', { name: /Codex by OpenAI/ })).toBeVisible();
         });
@@ -75,7 +85,10 @@ test.describe(
 
           await expect(page.getByText('Demo Site for Accessibility Learning')).toBeVisible();
           const footer = page.getByRole('contentinfo');
-          await expect(footer.getByRole('link', { name: /About/ })).toHaveCount(0);
+          await expect(footer.getByRole('link', { name: 'About', exact: true })).toHaveAttribute(
+            'href',
+            '/about',
+          );
           await expect(footer.getByText('Built by Laurie with', { exact: false })).toHaveCount(0);
         });
       });
@@ -104,18 +117,19 @@ test.describe(
         }) => {
           await page.goto('/maple-valley-health');
 
-          const about = page.getByRole('banner').getByRole('link', { name: 'About', exact: true });
-          await expect(about).toBeVisible();
-          await expect(about).toHaveAttribute('href', '/about');
-
+          await page.getByRole('button', { name: 'Menu', exact: true }).click();
           const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
           await expect(platformNav.getByRole('link')).toHaveText([
             'Accessibility Playbook',
             'WCAG 2.2 Criteria Map',
             'Maple Valley Health Demo',
-            'Challenges',
-            'About',
           ]);
+          const aboutToggle = platformNav.locator('summary').filter({ hasText: /^About$/ });
+          await aboutToggle.click();
+          await expect(
+            platformNav.getByRole('link', { name: 'About', exact: true }),
+          ).toHaveAttribute('href', '/about');
+          await aboutToggle.click();
 
           const menuButton = page.getByLabel('Open navigation menu');
           await expect(menuButton).toBeVisible();
@@ -147,7 +161,10 @@ test.describe(
 
           await expect(page.getByText('Demo Site for Accessibility Learning')).toBeVisible();
           const footer = page.getByRole('contentinfo');
-          await expect(footer.getByRole('link', { name: /About/ })).toHaveCount(0);
+          await expect(footer.getByRole('link', { name: 'About', exact: true })).toHaveAttribute(
+            'href',
+            '/about',
+          );
           await expect(footer.getByText('Built by Laurie with', { exact: false })).toHaveCount(0);
         });
       });
@@ -228,12 +245,13 @@ test.describe(
 
         test('header shows shared navigation and tutorial search', async ({ page }) => {
           await page.goto('/tutorial');
+          await page.getByRole('button', { name: 'Menu', exact: true }).click();
 
           const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
           await expect(
             platformNav.getByRole('link', { name: 'Maple Valley Health Demo' }),
           ).toBeVisible();
-          await expect(platformNav.getByRole('link', { name: 'About' })).toBeVisible();
+          await expect(platformNav.locator('summary').filter({ hasText: /^About$/ })).toBeVisible();
           await expect(page.locator('#tutorial-search-input')).toBeVisible();
         });
       });

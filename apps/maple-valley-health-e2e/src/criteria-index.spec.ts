@@ -65,7 +65,34 @@ test(
       await expect(menu).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
     }).toPass({ timeout: 10_000 });
     const nav = page.getByRole('navigation', { name: 'A11y Road navigation' });
-    await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+    const aboutToggle = nav.locator('summary').filter({ hasText: /^About$/ });
+    await aboutToggle.press('Enter');
+    await expect(nav.getByRole('link', { name: 'About', exact: true })).toHaveAttribute(
+      'href',
+      '/about',
+    );
+    const statement = nav.getByRole('link', { name: 'Accessibility Statement' });
+    await expect(statement).toHaveAttribute('href', '/about/accessibility');
+    await expect(nav.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+      'href',
+      '/about/privacy',
+    );
+    await expect(nav.getByRole('link', { name: 'Terms of use' })).toHaveAttribute(
+      'href',
+      '/about/terms-of-use',
+    );
+    await statement.press('Escape');
+    await expect(aboutToggle).toBeFocused();
+    await expect(statement).toBeHidden();
+
+    await nav
+      .locator('summary')
+      .filter({ hasText: /^Challenges$/ })
+      .press('Enter');
+    await expect(nav.getByRole('link', { name: 'Booking challenge' })).toHaveAttribute(
+      'href',
+      '/challenges/booking',
+    );
     await expect(nav.getByRole('link', { name: 'Accessibility Playbook' })).toHaveAttribute(
       'href',
       '/tutorial',
