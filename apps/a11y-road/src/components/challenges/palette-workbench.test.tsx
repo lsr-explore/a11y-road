@@ -16,6 +16,7 @@ const defaults: Palette = {
   },
 };
 
+// @trace flow=learning.booking-challenge category=a11y
 it('shows and describes the current RGB values for both color pickers', () => {
   render(<PaletteWorkbench defaults={defaults} />);
 

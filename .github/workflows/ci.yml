@@ -107,6 +107,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Validate test traceability and token contrast
+        run: pnpm traceability:check && pnpm contrast:check
+
       - name: Run Vitest with coverage
         run: pnpm test:all:coverage
 

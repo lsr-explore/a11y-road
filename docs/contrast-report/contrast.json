@@ -1,0 +1,220 @@
+{
+  "provenance": {
+    "generated_by": "scripts/reports/contrast-report.mjs",
+    "inputs_fingerprint": "00f50633828bcc6a92dd408b2da0ff6598925c5cb116a61027448d70eda6c16e",
+    "inputs": [
+      {
+        "path": "apps/a11y-road/src/app/global.css",
+        "sha256": "f2113cb464b4a0e31649c429736f0bf6db347815a9c13ec6b7798910431d75de"
+      },
+      {
+        "path": "apps/a11y-road/src/data/contrast.ts",
+        "sha256": "e13262d3f4d2a117eeb3537d2f239eb22578fa8f529b49d7c3ea36ffdcef19f2"
+      },
+      {
+        "path": "scripts/reports/contrast-report.mjs",
+        "sha256": "ccfb4c403b3cc999de8fe0ebf62357a92a5e54acd3db7f66e1bf24418a5b303c"
+      }
+    ]
+  },
+  "counts": {
+    "pass": 20,
+    "warning": 0,
+    "error": 0,
+    "unbarred": 4
+  },
+  "rows": [
+    {
+      "mode": "light",
+      "foreground": "foreground",
+      "background": "background",
+      "ratio": 17.73206385,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "muted-foreground",
+      "background": "muted",
+      "ratio": 9.27625678,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "primary-foreground",
+      "background": "primary",
+      "ratio": 5.54114952,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "destructive-foreground",
+      "background": "destructive",
+      "ratio": 6.40641362,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "sidebar-foreground",
+      "background": "sidebar-background",
+      "ratio": 13.44804554,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "sidebar-primary-foreground",
+      "background": "sidebar-primary",
+      "ratio": 16.95986918,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "sidebar-accent-foreground",
+      "background": "sidebar-accent",
+      "ratio": 16.1251486,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "input",
+      "background": "background",
+      "ratio": 4.84990216,
+      "target": 3,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "ring",
+      "background": "background",
+      "ratio": 5.54114952,
+      "target": 3,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "sidebar-ring",
+      "background": "sidebar-background",
+      "ratio": 5.30422368,
+      "target": 3,
+      "status": "pass"
+    },
+    {
+      "mode": "light",
+      "foreground": "border",
+      "background": "background",
+      "ratio": 1.56007661,
+      "target": null,
+      "status": "unbarred"
+    },
+    {
+      "mode": "light",
+      "foreground": "sidebar-border",
+      "background": "sidebar-background",
+      "ratio": 1.18453916,
+      "target": null,
+      "status": "unbarred"
+    },
+    {
+      "mode": "dark",
+      "foreground": "foreground",
+      "background": "background",
+      "ratio": 14.95934647,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "muted-foreground",
+      "background": "muted",
+      "ratio": 9.94174504,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "primary-foreground",
+      "background": "primary",
+      "ratio": 13.60535229,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "destructive-foreground",
+      "background": "destructive",
+      "ratio": 7.33504693,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "sidebar-foreground",
+      "background": "sidebar-background",
+      "ratio": 13.66644323,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "sidebar-primary-foreground",
+      "background": "sidebar-primary",
+      "ratio": 6.71327387,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "sidebar-accent-foreground",
+      "background": "sidebar-accent",
+      "ratio": 10.75050403,
+      "target": 4.5,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "input",
+      "background": "background",
+      "ratio": 6.47555741,
+      "target": 3,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "ring",
+      "background": "background",
+      "ratio": 11.07982318,
+      "target": 3,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "sidebar-ring",
+      "background": "sidebar-background",
+      "ratio": 10.13510954,
+      "target": 3,
+      "status": "pass"
+    },
+    {
+      "mode": "dark",
+      "foreground": "border",
+      "background": "background",
+      "ratio": 2.1609594,
+      "target": null,
+      "status": "unbarred"
+    },
+    {
+      "mode": "dark",
+      "foreground": "sidebar-border",
+      "background": "sidebar-background",
+      "ratio": 1.27123744,
+      "target": null,
+      "status": "unbarred"
+    }
+  ]
+}

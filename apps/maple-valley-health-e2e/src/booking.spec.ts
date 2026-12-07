@@ -91,73 +91,89 @@ for (const accessible of [true, false]) {
   });
 }
 
-test('legacy routes and the Team link open the corresponding Home section', async ({ page }) => {
-  for (const [section, routes] of [
-    [
-      'team',
-      [
-        '/team',
-        '/maple-valley-health/team',
-        '/maple-valley-health/team/add',
-        '/maple-valley-health/team/dr-chen/edit',
-      ],
+test(
+  'legacy routes and the Team link open the corresponding Home section',
+  {
+    annotation: [
+      { type: 'flow', description: 'clinic.booking' },
+      { type: 'category', description: 'a11y' },
     ],
-    ['contact', ['/contact', '/maple-valley-health/contact']],
-  ] as const) {
-    for (const route of routes) {
-      await page.goto(route);
-      await expect(page).toHaveURL(new RegExp(`/maple-valley-health#${section}$`));
-      await expect(page.locator(`#${section}`)).toBeVisible();
+  },
+  async ({ page }) => {
+    for (const [section, routes] of [
+      [
+        'team',
+        [
+          '/team',
+          '/maple-valley-health/team',
+          '/maple-valley-health/team/add',
+          '/maple-valley-health/team/dr-chen/edit',
+        ],
+      ],
+      ['contact', ['/contact', '/maple-valley-health/contact']],
+    ] as const) {
+      for (const route of routes) {
+        await page.goto(route);
+        await expect(page).toHaveURL(new RegExp(`/maple-valley-health#${section}$`));
+        await expect(page.locator(`#${section}`)).toBeVisible();
+      }
     }
-  }
-  await page.getByRole('link', { name: 'Team', exact: true }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health#team$/);
-  await expect(page.locator('#team').getByRole('link', { name: /edit|add/i })).toHaveCount(0);
-  await expect(page.locator('main form')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Open WCAG examples' }).click();
-  const highlight = page.getByRole('checkbox', { name: 'Highlight Provider directory' });
-  await expect(highlight).not.toBeChecked();
-  await highlight.check();
-  await expect(page.locator('#team')).toHaveAttribute('data-a11y-selected', '');
-});
+    await page.getByRole('link', { name: 'Team', exact: true }).click();
+    await expect(page).toHaveURL(/\/maple-valley-health#team$/);
+    await expect(page.locator('#team').getByRole('link', { name: /edit|add/i })).toHaveCount(0);
+    await expect(page.locator('main form')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Open WCAG examples' }).click();
+    const highlight = page.getByRole('checkbox', { name: 'Highlight Provider directory' });
+    await expect(highlight).not.toBeChecked();
+    await highlight.check();
+    await expect(page.locator('#team')).toHaveAttribute('data-a11y-selected', '');
+  },
+);
 
-test('example highlights stay independent and scroll to an individually enabled target', async ({
-  page,
-}) => {
-  await page.goto('/maple-valley-health');
-  await page.getByRole('button', { name: 'Open WCAG examples' }).click();
-  const panel = page.getByRole('complementary', { name: 'WCAG examples' });
-  const all = panel.getByRole('checkbox', { name: 'Highlight all examples' });
-  const hero = panel.getByRole('checkbox', { name: 'Highlight Hero image' });
-  const appointment = panel.getByRole('checkbox', { name: 'Highlight Book appointment button' });
-  const target = page.locator('[data-a11y-name="Book appointment button"]');
-  await all.check();
-  await appointment.uncheck();
-  await expect(all).toHaveJSProperty('indeterminate', true);
-  await expect(hero).toBeChecked();
-  await expect(target).not.toHaveAttribute('data-a11y-selected');
-  const card = panel.locator('#landing-cta-contrast');
-  const jump = card.getByRole('button', { name: /Jump to example/ });
-  await jump.focus();
-  await page.keyboard.press('Enter');
-  await expect(target).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(jump).toBeFocused();
-  await expect(all).toBeChecked();
-  await expect(all).toHaveJSProperty('indeterminate', false);
-  await expect(target.locator('+ [data-a11y-name-label]')).toHaveText(
-    await card.getByRole('heading').innerText(),
-  );
-  await card
-    .locator('summary')
-    .filter({ hasText: /1\.4\.3 .*Contrast/ })
-    .click();
-  await expect(card.getByRole('link', { name: /WCAG 2.2 criterion/ })).toHaveAttribute(
-    'target',
-    '_blank',
-  );
-  await expect(card.getByRole('link', { name: /Understanding/ })).toHaveAttribute(
-    'target',
-    '_blank',
-  );
-});
+test(
+  'example highlights stay independent and scroll to an individually enabled target',
+  {
+    annotation: [
+      { type: 'flow', description: 'clinic.booking' },
+      { type: 'category', description: 'a11y' },
+    ],
+  },
+  async ({ page }) => {
+    await page.goto('/maple-valley-health');
+    await page.getByRole('button', { name: 'Open WCAG examples' }).click();
+    const panel = page.getByRole('complementary', { name: 'WCAG examples' });
+    const all = panel.getByRole('checkbox', { name: 'Highlight all examples' });
+    const hero = panel.getByRole('checkbox', { name: 'Highlight Hero image' });
+    const appointment = panel.getByRole('checkbox', { name: 'Highlight Book appointment button' });
+    const target = page.locator('[data-a11y-name="Book appointment button"]');
+    await all.check();
+    await appointment.uncheck();
+    await expect(all).toHaveJSProperty('indeterminate', true);
+    await expect(hero).toBeChecked();
+    await expect(target).not.toHaveAttribute('data-a11y-selected');
+    const card = panel.locator('#landing-cta-contrast');
+    const jump = card.getByRole('button', { name: /Jump to example/ });
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(target).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(jump).toBeFocused();
+    await expect(all).toBeChecked();
+    await expect(all).toHaveJSProperty('indeterminate', false);
+    await expect(target.locator('+ [data-a11y-name-label]')).toHaveText(
+      await card.getByRole('heading').innerText(),
+    );
+    await card
+      .locator('summary')
+      .filter({ hasText: /1\.4\.3 .*Contrast/ })
+      .click();
+    await expect(card.getByRole('link', { name: /WCAG 2.2 criterion/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
+    await expect(card.getByRole('link', { name: /Understanding/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
+  },
+);

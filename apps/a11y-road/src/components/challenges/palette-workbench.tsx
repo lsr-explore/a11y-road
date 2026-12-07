@@ -2,6 +2,7 @@
 
 import { CircleCheck, CircleX, TriangleAlert } from 'lucide-react';
 import { useId, useState } from 'react';
+import { contrastRatio, hexToRgb } from '@/data/contrast';
 
 type PaletteMode = 'light' | 'dark';
 
@@ -15,17 +16,9 @@ export type Palette = Record<
   }
 >;
 
-const rgbChannels = (color: string) =>
-  [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16));
-
-const formatRgb = (color: string) => `RGB (${rgbChannels(color).join(', ')})`;
-
-const luminance = (color: string) => {
-  const [red, green, blue] = rgbChannels(color).map((channel) => {
-    const value = channel / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+const formatRgb = (color: string) => {
+  const { red, green, blue } = hexToRgb(color);
+  return `RGB (${red}, ${green}, ${blue})`;
 };
 
 const contrastStatuses = {
@@ -55,9 +48,7 @@ const ContrastSample = ({
   text: string;
   background: string;
 }) => {
-  const foreground = luminance(text);
-  const surface = luminance(background);
-  const ratio = (Math.max(foreground, surface) + 0.05) / (Math.min(foreground, surface) + 0.05);
+  const ratio = contrastRatio(hexToRgb(text), hexToRgb(background));
   const regularPasses = ratio >= 4.5;
   const largePasses = ratio >= 3;
   const status = regularPasses ? 'both' : largePasses ? 'large' : 'neither';

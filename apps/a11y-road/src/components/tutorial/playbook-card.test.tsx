@@ -7,6 +7,7 @@ import { mockPlaybookPhase } from './playbook-card.mock';
 const renderCard = () =>
   render(<PlaybookCard number={6} title="Manual Testing" phase={mockPlaybookPhase} />);
 
+// @trace flow=learning.playbook category=functionality
 describe('PlaybookCard', () => {
   it('labels the card with its numbered phase heading', () => {
     renderCard();
@@ -31,6 +32,8 @@ describe('PlaybookCard', () => {
       '/tutorial/testing',
     );
   });
+
+  // @trace category=a11y
 
   it('has no accessibility violations', async () => {
     const { container } = renderCard();
