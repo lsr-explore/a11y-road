@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import maps from '@/data/criterion-maps.json';
@@ -184,6 +185,7 @@ export const CriteriaIndex = () => {
                           <Link
                             className="break-words font-semibold text-teal-800 underline dark:text-teal-200"
                             href={`/criteria-map/${mapByCriterion.get(criterion.id)?.id}${context}#sc-${criterion.id}`}
+                            {...newTabLinkProps}
                           >
                             {criterion.title}
                           </Link>

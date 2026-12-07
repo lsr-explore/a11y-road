@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { mediaSidebarExamples } from '@/data/media-sidebar-examples';
 import { AuthoredMediaExamples } from './authored-media-examples';
 import { MotionPractice } from './motion-practice';
@@ -18,7 +19,11 @@ export default function AccessibilityPage() {
         Maple Valley Health is a fictional learning site. Use the demo controls to compare examples
         of barriers with their corrected versions.
       </p>
-      <Link href="/criteria-map" className="text-teal-800 dark:text-teal-200 underline">
+      <Link
+        href="/criteria-map"
+        {...newTabLinkProps}
+        className="text-teal-800 dark:text-teal-200 underline"
+      >
         Explore the WCAG criteria map
       </Link>
       <MotionPractice />

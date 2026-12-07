@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import maps from '@/data/criterion-maps.json';
@@ -85,7 +86,11 @@ export default async function CriterionGroupPage({
       <nav aria-label="Breadcrumb">
         <Suspense
           fallback={
-            <Link href="/criteria-map" className="text-teal-800 underline dark:text-teal-200">
+            <Link
+              href="/criteria-map"
+              {...newTabLinkProps}
+              className="text-teal-800 underline dark:text-teal-200"
+            >
               WCAG 2.2 Criteria Map
             </Link>
           }

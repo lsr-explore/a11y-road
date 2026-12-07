@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useId, useRef, useState } from 'react';
+import { isLearningResourceHref, newTabLinkProps } from './learning-resource-links';
 import { BrandHomeLink } from './brand-logo';
 import { ThemeToggle } from './theme-toggle';
 
@@ -47,6 +48,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
         >
           <ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2">
             {links.map(({ href, label }) => {
+              const opensInNewTab = pathname !== '/' && isLearningResourceHref(href);
               const current = pathname === href;
               const active =
                 current ||
@@ -60,6 +62,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 <li key={href}>
                   <Link
                     href={href}
+                    {...(opensInNewTab ? newTabLinkProps : undefined)}
                     onKeyDown={(event) => {
                       if (event.key === 'Escape' && menuButton.current?.getClientRects().length) {
                         setMenuOpen(false);

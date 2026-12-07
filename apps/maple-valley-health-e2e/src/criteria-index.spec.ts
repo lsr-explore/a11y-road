@@ -13,7 +13,10 @@ test('the map filters all cards in a guideline across the detail pages', async (
   ]);
   await expect(page.getByRole('status')).toHaveText('86 of 86 criteria');
 
-  await mapGroup.selectOption('1.4 Distinguishable');
+  await expect(async () => {
+    await mapGroup.selectOption('1.4 Distinguishable');
+    await expect(page.getByRole('status')).toHaveText('13 of 86 criteria', { timeout: 500 });
+  }).toPass({ timeout: 10_000 });
   const perceivable = page.getByRole('region', { name: 'Perceivable' });
   await expect(perceivable.getByRole('heading', { name: '1.4 Distinguishable' })).toBeVisible();
   await expect(perceivable.locator('a[href^="/criteria-map/"]')).toHaveCount(13);
@@ -34,8 +37,14 @@ test('the map filters all cards in a guideline across the detail pages', async (
 test('the map and criterion details share navigation, theme controls and copyright', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
+  const viewport = { width: 320, height: 800 };
+  await page.setViewportSize(viewport);
   await page.goto('/criteria-map');
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  await expect(async () => {
+    if ((await menu.getAttribute('aria-expanded')) === 'false') await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
+  }).toPass({ timeout: 10_000 });
   const nav = page.getByRole('navigation', { name: 'A11y Road navigation' });
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
   await expect(nav.getByRole('link', { name: 'Accessibility Playbook' })).toHaveAttribute(
@@ -58,11 +67,20 @@ test('the map and criterion details share navigation, theme controls and copyrig
   await expect(search).toHaveValue('alt text');
   await page.getByRole('combobox', { name: 'Level', exact: true }).selectOption('A');
   await expect(page.getByRole('link', { name: 'Provider portraits' })).toBeVisible();
-  await page.getByRole('link', { name: 'Non-text Content' }).click();
-  await expect(page).toHaveURL(/\/criteria-map\/p1-g11\?q=alt\+text&level=A#sc-1\.1\.1$/);
-  await expect(nav.getByRole('button', { name: 'Theme: Dark' })).toBeVisible();
-  await expect(page.getByRole('contentinfo')).toContainText('Laurie Reynolds');
-  await page.goBack();
+  const [detail] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.getByRole('link', { name: 'Non-text Content' }).click(),
+  ]);
+  await expect(detail).toHaveURL(/\/criteria-map\/p1-g11\?q=alt\+text&level=A#sc-1\.1\.1$/);
+  await detail.setViewportSize(viewport);
+  const detailMenu = detail.getByRole('button', { name: 'Menu', exact: true });
+  await expect(async () => {
+    if ((await detailMenu.getAttribute('aria-expanded')) === 'false') await detailMenu.click();
+    await expect(detailMenu).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  await expect(detail.getByRole('button', { name: 'Theme: Dark' })).toBeVisible();
+  await expect(detail.getByRole('contentinfo')).toContainText('Laurie Reynolds');
+  await detail.close();
   await expect(search).toHaveValue('alt text');
   await expect(page.getByRole('combobox', { name: 'Level', exact: true })).toHaveValue('A');
 });
