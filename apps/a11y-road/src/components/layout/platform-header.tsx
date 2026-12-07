@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useId, useRef, useState } from 'react';
 import { isLearningResourceHref, newTabLinkProps } from './learning-resource-links';
+import { aboutLinks } from './about-links';
+import { NavigationDropdown } from './navigation-dropdown';
 import { BrandHomeLink } from './brand-logo';
 import { ThemeToggle } from './theme-toggle';
 
@@ -11,8 +13,11 @@ const links = [
   { href: '/tutorial', label: 'Accessibility Playbook' },
   { href: '/criteria-map', label: 'WCAG 2.2 Criteria Map' },
   { href: '/maple-valley-health', label: 'Maple Valley Health Demo' },
-  { href: '/challenges', label: 'Challenges' },
-  { href: '/about', label: 'About' },
+];
+
+const challengeLinks = [
+  { href: '/challenges', label: 'Challenges overview' },
+  { href: '/challenges/booking', label: 'Booking challenge' },
 ];
 
 export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
@@ -20,6 +25,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
   const navigationId = useId();
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 print:hidden">
@@ -65,11 +71,11 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                     {...(opensInNewTab ? newTabLinkProps : undefined)}
                     onKeyDown={(event) => {
                       if (event.key === 'Escape' && menuButton.current?.getClientRects().length) {
-                        setMenuOpen(false);
+                        closeMenu();
                         menuButton.current.focus();
                       }
                     }}
-                    onNavigate={() => setMenuOpen(false)}
+                    onNavigate={closeMenu}
                     aria-current={current ? 'page' : undefined}
                     className={`flex min-h-11 items-center rounded-md px-2 text-sm font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 ${active ? 'text-teal-800 underline underline-offset-4 dark:text-teal-200' : 'text-gray-700 dark:text-gray-200'}`}
                   >
@@ -78,6 +84,22 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 </li>
               );
             })}
+            <li>
+              <NavigationDropdown
+                label="Challenges"
+                links={challengeLinks}
+                pathname={pathname}
+                onNavigate={closeMenu}
+              />
+            </li>
+            <li>
+              <NavigationDropdown
+                label="About"
+                links={aboutLinks}
+                pathname={pathname}
+                onNavigate={closeMenu}
+              />
+            </li>
             <li>
               <ThemeToggle />
             </li>

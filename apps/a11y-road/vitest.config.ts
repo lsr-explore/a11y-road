@@ -33,7 +33,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       thresholds: { statements: 90, branches: 90, functions: 90, lines: 90 },
-      reporter: ['text', 'html', 'lcov'],
+      reporter: ['text', 'html', 'lcov', 'json-summary'],
       reportsDirectory: '../../coverage/apps/a11y-road',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/test-setup.ts', 'src/app/layout.tsx'],

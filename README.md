@@ -6,6 +6,11 @@ A11y Road teaches accessibility across a product team’s workflow, from user re
 - [Maple Valley Health demo guide](https://a11y-road.vercel.app/maple-valley-health/getting-started)
 - [WCAG 2.2 criteria map](https://a11y-road.vercel.app/criteria-map)
 
+## Contributing
+
+See the [contributing guide](.github/CONTRIBUTING.md) to report a barrier,
+suggest a correction, or submit a pull request.
+
 ## Run locally
 
 Use the Node.js version in [.nvmrc](.nvmrc) and install pnpm 9. From the repository root, install dependencies and start the development server.
@@ -63,3 +68,9 @@ Run `pnpm check:all` before opening a pull request. Playwright end-to-end tests 
   Playwright tests to application flows. Regenerate with `pnpm traceability:report`.
 - [Token contrast report](docs/contrast-report/contrast.md) measures the shared light and
   dark theme token pairs. Regenerate with `pnpm contrast:report`.
+
+## License
+
+The project code and original A11y Road tutorial content are available under the
+[MIT License](LICENSE). Third-party material, including stock photos and embedded
+videos, remains subject to its own licensing terms.
