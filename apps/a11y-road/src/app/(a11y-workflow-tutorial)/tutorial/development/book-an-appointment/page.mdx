@@ -10,6 +10,8 @@ Use a form with a labeled date input, native selects for Provider and Appointmen
 
 ## Connect the missing-date error
 
+The same written message appears in both modes. It identifies the missing appointment date and tells the patient what to do. Compare [Error Identification and Error Suggestion in the WCAG 2.2 Criteria Map](/criteria-map/p3-g33-errors).
+
 In Accessible mode, the submit handler keeps the patient on the current step and moves focus to the date input. The input exposes `aria-invalid` and includes the visible error in its accessible description through `aria-describedby`. An existing alert region receives the error text so a screen reader can announce it as it appears.
 
 When the patient enters a date, clear the error and invalid state. Keep the other selections available so the patient can continue without redoing their work.

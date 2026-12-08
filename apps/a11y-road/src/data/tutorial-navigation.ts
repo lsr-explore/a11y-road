@@ -139,7 +139,7 @@ export const tutorialPages: TutorialPage[] = [
   // 7. Feedback & Monitoring
   {
     slug: 'monitoring-and-feedback',
-    title: 'Monitoring & Feedback',
+    title: 'Feedback & Monitoring',
     phase: 'feedback',
     children: [{ slug: 'book-an-appointment', title: 'Example: Book an appointment' }],
   },

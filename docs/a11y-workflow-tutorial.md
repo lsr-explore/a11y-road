@@ -124,7 +124,7 @@ The accessibility tree, plus quick visual checks: grayscale (Emulate vision defi
 
 ### 7. Feedback & Monitoring
 
-#### Monitoring & Feedback
+#### Feedback & Monitoring
 
 CI integration, Playwright tests on production, accessibility statements, user feedback channels, advocating for continued investment. Merges monitoring and user feedback — both are "what happens after launch."
 
