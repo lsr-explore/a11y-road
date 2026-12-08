@@ -12,11 +12,11 @@ summarizes any failures and exits with status 1 if a check failed.
 | `pnpm typecheck` | TypeScript checks across Nx projects |
 | `pnpm circular` | Import resolution and workspace package boundaries |
 | `pnpm knip` | Unused code and dependencies within the configured scope |
-| `pnpm test:all:coverage` | Vitest suites for the app and a11y-kit, with coverage |
+| `pnpm test:all:coverage` | Vitest suites for the app and both libraries, with coverage |
 
-`pnpm test` runs the app suite. `pnpm test:all` runs both suites without
-coverage. Reports are written to `coverage/apps/a11y-road/` and
-`coverage/libs/a11y-kit/`.
+`pnpm test` runs the app suite. `pnpm test:all` runs all three suites without
+coverage. Reports are written to `coverage/apps/a11y-road/`,
+`coverage/libs/a11y-kit/`, and `coverage/libs/a11y-ui/`.
 
 The pre-commit hook runs formatting, lint, and full workspace typechecking.
 Run `pnpm check:all` before opening a PR to include unit tests and the other
@@ -24,14 +24,16 @@ local checks.
 
 GitHub Actions runs the formatting, lint, type and Knip checks, builds the
 application, checks dependency rules and the bundle budget, and uploads coverage
-from both unit-test suites. CI installs dependencies with
+from all three unit-test suites. CI installs dependencies with
 `pnpm install --frozen-lockfile` and uses `pnpm audit --prod --audit-level high`
 to flag high and critical advisories in production dependencies.
 
 The Unit Tests job validates the contrast and traceability reports on pull
 requests and pushes to `main`. On pull requests, it also measures coverage at
 the target commit and fails if statement, branch, function, or line coverage
-drops in either unit-test suite. The app’s existing 90% minimums still apply.
+drops in any unit-test suite with a target-commit report. Each source file in
+a11y-kit and a11y-ui must also meet 90% in all four metrics. Storybook stories are
+excluded from coverage. The app’s existing suite-wide 90% minimums still apply.
 
 Playwright end-to-end tests are deferred in CI while the product flows are
 being finalized. Use `pnpm size` to build and check the production bundle budget locally.

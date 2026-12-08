@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 70,
+      "vitest": 80,
       "playwright": 28,
-      "all": 98
+      "all": 108
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 28
     },
     "all": {
-      "vitest": 70,
+      "vitest": 80,
       "playwright": 56,
-      "all": 126
+      "all": 136
     }
   },
   "by_flow": {
@@ -54,14 +54,14 @@
       "counts": {
         "a11y": 24,
         "data": 2,
-        "functionality": 7
+        "functionality": 17
       },
       "runners": {
-        "vitest": 25,
+        "vitest": 35,
         "playwright": 8
       },
-      "total": 33,
-      "parametrized": 0
+      "total": 43,
+      "parametrized": 1
     },
     "clinic.results": {
       "severity": "P1",
@@ -561,21 +561,21 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:198",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:208",
       "name": "prompts for a search term and reports when the generated index is unavailable",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:207",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:217",
       "name": "renders indexed results, preserves link behavior, and announces an empty search",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:238",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:248",
       "name": "shows phase acceptance criteria and references only for a known phase",
       "runner": "vitest",
       "flow": "learning.playbook",
@@ -822,6 +822,76 @@
     {
       "id": "libs/a11y-kit/src/components/a11y-demo.test.tsx:58",
       "name": "registers element with the registry",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:110",
+      "name": "requires an element registry provider",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:21",
+      "name": "restores accessible mode, then persists switching back to broken mode",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:44",
+      "name": "keeps forced broken mode without overwriting the stored preference",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:60",
+      "name": "defaults to broken mode outside a provider",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:67",
+      "name": "opens, closes, and toggles the side panel",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:79",
+      "name": "defaults to a closed side panel outside a provider",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:90",
+      "name": "tracks duplicate instance IDs and can remove individual elements or an entire ID",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/highlight.test.ts:15",
+      "name": "scrolls to and temporarily highlights a target by %s",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/highlight.test.ts:40",
+      "name": "does nothing when the selector or ref has no target",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/registry.test.ts:5",
+      "name": "resolves known issues by page and counts every registered instance",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"

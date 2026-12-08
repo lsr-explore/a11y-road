@@ -1,13 +1,10 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
-export default defineConfig(() => ({
-  root: __dirname,
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/libs/a11y-ui',
   plugins: [react()],
-  // Uncomment this if you are using workers.
-  // worker: {
-  //  plugins: [],
-  // },
   test: {
     name: '@a11y-road/a11y-ui',
     watch: false,
@@ -16,8 +13,12 @@ export default defineConfig(() => ({
     include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: './test-output/vitest/coverage',
-      provider: 'v8' as const,
+      provider: 'v8',
+      reporter: ['text', 'html', 'lcov', 'json-summary'],
+      reportsDirectory: '../../coverage/libs/a11y-ui',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/*.stories.{ts,tsx}'],
+      thresholds: { perFile: true, statements: 90, branches: 90, functions: 90, lines: 90 },
     },
   },
-}));
+});

@@ -36,7 +36,12 @@ export default defineConfig({
       reporter: ['text', 'html', 'lcov', 'json-summary'],
       reportsDirectory: '../../coverage/apps/a11y-road',
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/test-setup.ts', 'src/app/layout.tsx'],
+      exclude: [
+        'src/**/*.{test,spec}.{ts,tsx}',
+        'src/**/test-setup.ts',
+        'src/app/layout.tsx',
+        'src/**/*.stories.{ts,tsx}',
+      ],
     },
   },
 });

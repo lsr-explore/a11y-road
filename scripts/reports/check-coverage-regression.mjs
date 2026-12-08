@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const suites = ['apps/a11y-road', 'libs/a11y-kit'];
+const suites = ['apps/a11y-road', 'libs/a11y-kit', 'libs/a11y-ui'];
 const metrics = ['statements', 'branches', 'functions', 'lines'];
 
 const readSummary = (directory, suite) => {
@@ -30,8 +30,16 @@ if (!baseDirectory || !currentDirectory) {
 }
 
 for (const suite of suites) {
-  const base = readSummary(baseDirectory, suite);
   const current = readSummary(currentDirectory, suite);
+  // Older target commits have no a11y-ui suite.
+  if (
+    suite === 'libs/a11y-ui' &&
+    !existsSync(join(baseDirectory, suite, 'coverage-summary.json'))
+  ) {
+    console.log(`No base coverage for ${suite}; Vitest enforces the per-file thresholds.`);
+    continue;
+  }
+  const base = readSummary(baseDirectory, suite);
   for (const metric of metrics) {
     const before = base[metric];
     const after = current[metric];
