@@ -1,24 +1,16 @@
 import { PlaybookPhaseDetails } from '@/components/tutorial/playbook-phase-details';
 
-export const metadata = { title: "Monitoring & Feedback" };
+export const metadata = { title: "Feedback & Monitoring" };
 
-# Monitoring & Feedback
+# Feedback & Monitoring
 
 ---
 
-The redesigned Meet the Team page had been live for two weeks. The research-driven design, the semantic markup, the automated checks, and Jordan's manual testing had all paid off. Then Sana got an email.
+Two weeks after the fictional clinic launched its booking form, Sana received a report. A patient could see the missing-date message at normal zoom but lost sight of it when zoomed in.
 
-"A patient wrote in," she told the team. "She uses Dragon NaturallySpeaking — voice control. She said the filter dropdown works, but the 'Add new doctor' button doesn't respond to her voice commands because it doesn't have a visible label that matches its accessible name."
+Jordan captured the browser, zoom level, and steps. She added a narrow-viewport check to the next manual review. Marcus checked that the existing automated test still caught a regression in focus after submission.
 
-"We didn't test with voice control," Jordan said. "None of our research participants used it."
-
-"And that's why monitoring and feedback matter," Priya said. "We can't test with every assistive technology. We can't anticipate every combination of device, browser, and disability. But we can make it easy for people to tell us when something doesn't work."
-
-"We also need to catch regressions," Marcus added. "Last week someone updated the doctor card component and accidentally removed the heading markup. If our CI hadn't caught it, we'd have shipped exactly the problem our JAWS research participant described."
-
-Sana nodded. "Research got us started. Testing validated our work. But the feedback loop — that's what keeps it going."
-
-[Inspect the provider directory in the demo](/maple-valley-health/team?example=landing-provider-directory#team) or [find your role’s handoff](/tutorial#roles).
+[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [find your role’s handoff](/tutorial#roles).
 
 ---
 

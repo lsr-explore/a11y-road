@@ -31,19 +31,19 @@ const palette: Palette = {
 
 const findings = [
   {
-    element: 'Appointment time instructions',
+    element: 'Morning appointment instructions',
     method:
       'Run axe in Broken mode with vision emulation off. Inspect the low-contrast instruction in the report. Try reading it with vision emulation and check whether the instruction names the field and option.',
     fix: '“The top option” means 9:00 a.m. in the Appointment time list. Use readable contrast and tell the patient to choose 9:00 a.m. from that list.',
   },
   {
-    element: 'Required date field',
+    element: 'Appointment date (required)',
     method:
       'Leave the date blank and activate Continue by keyboard. Track where focus lands. Then return to the date field with Shift+Tab and listen for its invalid state and error description.',
     fix: 'Return focus to the date field, set its invalid state, and associate the visible error with the field.',
   },
   {
-    element: 'Missing-date message',
+    element: 'Appointment date error',
     method:
       'Listen with a screen reader when you submit. The message appears visually in Broken mode without a live announcement. Inspect the accessibility tree to check how it is exposed.',
     fix: 'Expose the message as an alert and keep it visible so patients can reread it.',

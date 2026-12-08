@@ -6,15 +6,13 @@ export const metadata = { title: "Development" };
 
 ---
 
-Priya was reviewing the first pull request for the Meet the Team rebuild. The doctor cards rendered correctly and matched Ava's designs. But the markup told a different story.
+Priya reviewed the first pull request for the booking form. The date error appeared on screen, but it had no programmatic association with the date field.
 
-"The doctor names are styled as headings but they're `<div>` tags with a large font size," Priya said. "And the delete buttons are `<span>` elements with onClick handlers."
+“Use a native date input with a label,” Marcus said. “When Continue fails, move focus back to the field and connect the visible error to it.”
 
-"The research participant using JAWS said they couldn't scan by heading," Marcus reminded the team. "If we use real `<h3>` elements, that's fixed. And the participant using a switch device struggled with the delete buttons — `<span>` elements aren't focusable, so the switch can't even reach them."
+Priya added a note to check the announcement with a screen reader once the form was ready.
 
-"Every time we use a `<div>` where we should use a `<button>`, we're creating the same barriers our users described," Priya said. "Semantic HTML isn't pedantic — it's the difference between a page that works for everyone and one that only works with a mouse."
-
-[Inspect the provider directory in the demo](/maple-valley-health/team?example=landing-provider-directory#team) or [find your role’s handoff](/tutorial#roles).
+[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [find your role’s handoff](/tutorial#roles).
 
 ---
 

@@ -29,7 +29,7 @@ export const CtaSection = () => {
                 data-a11y-name="Book appointment button"
                 className="inline-block px-8 py-3 text-lg font-semibold text-white bg-teal-700 rounded-lg hover:bg-teal-800 transition-colors"
               >
-                Book an Appointment
+                Book an appointment
               </Link>
             }
             broken={
@@ -38,7 +38,7 @@ export const CtaSection = () => {
                 data-a11y-name="Book appointment button"
                 className="inline-block px-8 py-3 text-lg font-semibold text-gray-300 dark:text-gray-600 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
               >
-                Book an Appointment
+                Book an appointment
               </Link>
             }
           />

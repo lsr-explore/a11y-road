@@ -89,7 +89,7 @@ export const tutorialPages: TutorialPage[] = [
     slug: 'user-research',
     title: 'User Research',
     phase: 'ideation',
-    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
+    children: [{ slug: 'book-an-appointment', title: 'Example: Book an appointment' }],
   },
 
   // 3. Design
@@ -97,7 +97,7 @@ export const tutorialPages: TutorialPage[] = [
     slug: 'product-and-design',
     title: 'Product & Design',
     phase: 'design',
-    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
+    children: [{ slug: 'book-an-appointment', title: 'Example: Book an appointment' }],
   },
 
   // 4. Implementation
@@ -105,7 +105,7 @@ export const tutorialPages: TutorialPage[] = [
     slug: 'development',
     title: 'Development',
     phase: 'implementation',
-    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
+    children: [{ slug: 'book-an-appointment', title: 'Example: Book an appointment' }],
   },
 
   { slug: 'time-based-media', title: 'Time-based media', phase: 'implementation' },
@@ -120,7 +120,7 @@ export const tutorialPages: TutorialPage[] = [
       { slug: 'vitest-axe', title: 'vitest-axe' },
       { slug: 'playwright-axe', title: 'Playwright + axe' },
       { slug: 'storybook-a11y', title: 'Storybook a11y Addon' },
-      { slug: 'meet-the-team', title: 'Example: Meet the Team' },
+      { slug: 'book-an-appointment', title: 'Example: Book an appointment' },
     ],
   },
 
@@ -131,7 +131,7 @@ export const tutorialPages: TutorialPage[] = [
     phase: 'manual-testing',
     children: [
       { slug: 'screen-reader-testing', title: 'Screen Reader Testing' },
-      { slug: 'meet-the-team', title: 'Example: Meet the Team' },
+      { slug: 'book-an-appointment', title: 'Example: Book an appointment' },
     ],
   },
   { slug: 'dev-tools/browser-devtools', title: 'Browser DevTools', phase: 'manual-testing' },
@@ -139,8 +139,8 @@ export const tutorialPages: TutorialPage[] = [
   // 7. Feedback & Monitoring
   {
     slug: 'monitoring-and-feedback',
-    title: 'Monitoring & Feedback',
+    title: 'Feedback & Monitoring',
     phase: 'feedback',
-    children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
+    children: [{ slug: 'book-an-appointment', title: 'Example: Book an appointment' }],
   },
 ];

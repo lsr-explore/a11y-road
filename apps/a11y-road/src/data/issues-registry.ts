@@ -376,7 +376,7 @@ export const issueDefinitions: A11yIssueDefinition[] = [
     id: 'errors-not-announced',
     title: 'Form errors not announced',
     description:
-      'Error messages must be programmatically associated with their inputs (via aria-describedby) and announced to screen readers (via role="alert"). Visual-only errors are invisible to assistive technology.',
+      'Identify the field and describe the error in text. In Accessible mode, the demo also associates the message with the field using aria-describedby and exposes it as an alert so assistive technology can announce it.',
     wcagCriteria: [{ id: '3.3.1', title: 'Error Identification', level: 'A' }],
     impactedUsers: ['Screen reader users'],
     tags: ['forms', 'errors'],
@@ -758,7 +758,7 @@ const issueInstances: A11yIssueInstance[] = [
     id: 'booking-date-error',
     issueId: 'errors-not-announced',
     pageId: 'booking',
-    label: 'Appointment date',
+    label: 'Appointment date error',
     description:
       'Choose Continue with the date blank. The message appears, but the field does not expose its invalid state or reference the error.',
     solutionDescription:

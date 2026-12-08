@@ -154,7 +154,7 @@
             "href": "/maple-valley-health/test-results#potassium-data"
           },
           {
-            "label": "Booking date field",
+            "label": "Appointment date (required)",
             "href": "/maple-valley-health/book"
           },
           {
@@ -531,14 +531,14 @@
       },
       {
         "id": "2.4.6",
-        "target": "Read the Home Team and provider headings, then inspect Booking’s visible labels. Select a date and Continue to compare the Sample contact label in both modes.",
+        "target": "Read the Home Team and provider headings, then inspect the booking form’s visible labels. Select a date and Continue to compare the Sample contact label in both modes.",
         "examples": [
           {
             "label": "Home Team section",
             "href": "/maple-valley-health/team#team"
           },
           {
-            "label": "Booking date field",
+            "label": "Appointment date (required)",
             "href": "/maple-valley-health/book"
           }
         ]
@@ -850,7 +850,7 @@
         "target": "Choose Continue with the date blank. Compare the written error, invalid field state, and error association in both modes. Repeat with the sample contact left blank after choosing a date.",
         "examples": [
           {
-            "label": "Booking date field",
+            "label": "Appointment date error",
             "href": "/maple-valley-health/book?example=booking-date-error#appointment-date-example"
           },
           {
@@ -864,7 +864,7 @@
         "target": "Inspect the date label, then select a date and Continue. Compare visible labels and required instructions for the sample contact in both modes.",
         "examples": [
           {
-            "label": "Booking date field",
+            "label": "Appointment date (required)",
             "href": "/maple-valley-health/book"
           },
           {

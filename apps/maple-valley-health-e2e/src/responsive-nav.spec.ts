@@ -293,7 +293,7 @@ test(
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/maple-valley-health');
     const navigation = page.getByRole('navigation', { name: 'Maple Valley Health' });
-    const booking = navigation.getByRole('link', { name: 'Book an Appointment', exact: true });
+    const booking = navigation.getByRole('link', { name: 'Book an appointment', exact: true });
     await expect(booking).toHaveAttribute('href', '/maple-valley-health/book');
     await booking.press('Enter');
     await expect(page).toHaveURL('/maple-valley-health/book');

@@ -107,7 +107,10 @@ export const TutorialSidebar = () => {
           if (hasSubGroups) {
             phaseContent = foundationGroups.map((group) => (
               <div key={group} className="mt-1">
-                <SidebarGroupLabel asChild className="h-6 pl-4">
+                <SidebarGroupLabel
+                  asChild
+                  className="h-auto min-h-8 pl-4 py-1 text-sm font-semibold text-sidebar-foreground"
+                >
                   <h3 id={toGroupId(group)}>{group}</h3>
                 </SidebarGroupLabel>
                 <SidebarMenu aria-labelledby={toGroupId(group)}>

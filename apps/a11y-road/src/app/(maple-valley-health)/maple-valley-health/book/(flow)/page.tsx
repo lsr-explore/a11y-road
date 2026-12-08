@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { BookingForm } from './booking-form';
 
-export const metadata = { title: 'Book an Appointment | Maple Valley Health' };
+export const metadata = { title: 'Book an appointment | Maple Valley Health' };
 
 export default async function BookingPage({
   searchParams,

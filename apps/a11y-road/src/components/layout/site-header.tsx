@@ -69,7 +69,7 @@ const MobileNavLink = ({
 const siteLinks: NavLinkItem[] = [
   { href: '/maple-valley-health', label: 'Home' },
   { href: '/maple-valley-health/team', label: 'Our Team' },
-  { href: '/maple-valley-health/book', label: 'Book an Appointment' },
+  { href: '/maple-valley-health/book', label: 'Book an appointment' },
   { href: '/maple-valley-health/check-in', label: 'Check in for a Visit' },
   { href: '/maple-valley-health/test-results', label: 'Test Results' },
 ];

@@ -17,9 +17,9 @@ Future additions:
 - Code snippets embedded in workflow pages
 - "Let's Apply Our Knowledge" companion pages using the Maple Valley Health demo app
 
-## Running Example: Meet the Team
+## Running Example: Book an appointment
 
-A Meet the Team page for Maple Valley Health listing doctors, nurses, and staff. Items can be viewed, added, edited, and deleted. A form to add/edit will be used throughout the tutorial. The information stands on its own; companion exercise pages will be separate.
+The tutorial follows Book an appointment on the Maple Valley Health demo site. The running scenario is recovering from a missing appointment date on the first booking step. The companion lessons carry that scenario through research, design, development, testing, and monitoring. Learners can compare Broken and Accessible modes on the demo site and practise with the booking challenge.
 
 ## Narrative Approach
 
@@ -61,7 +61,7 @@ Sidebar sub-groups: Basics, Standards, Business & Law.
 
 #### What Is Accessibility?
 
-Definition, key quotes (Berners-Lee, Shawn Lawton Henry), permanent/temporary/situational disabilities, mental models and misconceptions, the mobile-responsive analogy, who benefits. Introduces the Maple Valley Health team and the Meet the Team running example.
+Definition, key quotes (Berners-Lee, Shawn Lawton Henry), permanent/temporary/situational disabilities, mental models and misconceptions, the mobile-responsive analogy, who benefits. Introduces the Maple Valley Health team and the demo booking example.
 
 Mental models to address:
 
@@ -124,7 +124,7 @@ The accessibility tree, plus quick visual checks: grayscale (Emulate vision defi
 
 ### 7. Feedback & Monitoring
 
-#### Monitoring & Feedback
+#### Feedback & Monitoring
 
 CI integration, Playwright tests on production, accessibility statements, user feedback channels, advocating for continued investment. Merges monitoring and user feedback — both are "what happens after launch."
 

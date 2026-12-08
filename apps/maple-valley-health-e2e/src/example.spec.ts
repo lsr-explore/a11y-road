@@ -97,7 +97,18 @@ test(
     ],
   },
   async ({ page }) => {
+    await page.goto('/tutorial/user-research/meet-the-team');
+    await expect(page).toHaveURL(/\/tutorial\/user-research\/book-an-appointment$/);
+    await expect(
+      page.getByRole('heading', { name: 'Book an appointment: User Research' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Book an appointment on the Maple Valley Health demo site' }),
+    ).toHaveAttribute('href', '/maple-valley-health/book');
     await page.goto('/tutorial');
+    await expect(
+      page.getByRole('link', { name: 'Try Book an appointment on the demo site' }),
+    ).toHaveAttribute('href', '/maple-valley-health/book');
     await page.getByRole('link', { name: /Explore Manual Testing/ }).click();
     await expect(page).toHaveURL(/\/tutorial\/testing$/);
     await page.getByRole('link', { name: /Learn more about screen reader testing/ }).click();

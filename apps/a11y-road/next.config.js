@@ -80,6 +80,18 @@ const nextConfig = {
         destination: '/maple-valley-health/team',
         permanent: true,
       })),
+      ...[
+        'user-research',
+        'product-and-design',
+        'development',
+        'dev-tools',
+        'testing',
+        'monitoring-and-feedback',
+      ].map((phase) => ({
+        source: `/tutorial/${phase}/meet-the-team`,
+        destination: `/tutorial/${phase}/book-an-appointment`,
+        permanent: true,
+      })),
       ...['book', 'check-in'].map((route) => ({
         source: `/${route}/:path*`,
         destination: `/maple-valley-health/${route}/:path*`,

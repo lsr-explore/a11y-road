@@ -39,9 +39,9 @@ const pilotWalkthroughs: Record<
   },
   '3.3.1': {
     guidance:
-      'When validation finds an error, identify the field and describe the problem in text. In this form, associate the message with the field via aria-describedby, expose aria-invalid, and announce the new error.',
+      'When validation finds an error, identify the field and describe the problem in text. The demo also shows how accessible descriptions, invalid states, and live announcements can help a patient recover.',
     examples: {
-      'Booking date field': {
+      'Appointment date error': {
         action:
           'Leave the date blank and activate Continue in each mode. Check the field’s invalid state and accessible description, then listen for any announcement with a screen reader.',
         expected:

@@ -1,0 +1,19 @@
+export const metadata = { title: "Book an appointment: User Research" };
+
+# Book an appointment: User Research
+
+This example applies [User Research](/tutorial/user-research) to [Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book). Sana plans a fictional research study around one task: book a morning visit, then recover if the appointment date is missing.
+
+## Plan the session
+
+Recruit people who use a screen reader, a keyboard or switch device, or browser zoom. Include people who encounter barriers with multi-step forms. Ask what equipment and accommodations they need and compensate them for their time.
+
+Use a test environment and fictional details. Ask participants to choose a provider and book a morning visit. Observe the task before prompting. In a second task, ask them to leave the date blank and continue. Ask what they expect to happen, what feedback they notice, and how they would recover.
+
+## Turn observations into requirements
+
+In this fictional study, a screen reader user activates Continue and misses the visible error. A keyboard user has to navigate back to the date field. A participant using zoom loses sight of the instructions while looking for the next action.
+
+Sana writes an acceptance condition: after submitting with a blank date, the patient can identify the problem, reach the date field, and continue after entering a date. She also asks the team to check that the instructions and feedback remain readable at high zoom.
+
+[Follow the requirements into design](/tutorial/product-and-design/book-an-appointment).

@@ -1,0 +1,17 @@
+export const metadata = { title: "Book an appointment: Feedback & Monitoring" };
+
+# Book an appointment: Feedback & Monitoring
+
+This example applies [Feedback & Monitoring](/tutorial/monitoring-and-feedback) to [Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book). Sana and Jordan use the demo flow to plan how the fictional clinic would catch regressions after launch.
+
+## Guard the recovery path
+
+Keep the missing-date interaction check in CI. Exercise the public flow with a synthetic browser check that stops after submitting a blank date. Check that the visible error appears and the date field receives focus. Repeat a manual screen reader check after changes to the form, validation, or shared field components.
+
+## Turn feedback into a regression check
+
+Suppose a learner reports that the date error is visible but goes unannounced. Ask for the demo mode, browser, assistive technology, and reproduction steps. Keep personal and medical details out of the report.
+
+Reproduce in both modes. The silent error is intentional in Broken mode. If it occurs in Accessible mode, check the alert and field description, verify recovery with the reported setup, and add coverage for the behavior that regressed. Let the reporter know what changed.
+
+[Return to the playbook](/tutorial).

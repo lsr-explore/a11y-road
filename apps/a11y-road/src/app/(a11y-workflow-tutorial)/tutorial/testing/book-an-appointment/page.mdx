@@ -1,0 +1,17 @@
+export const metadata = { title: "Book an appointment: Testing" };
+
+# Book an appointment: Testing
+
+This example applies [Testing](/tutorial/testing) to [Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book). Jordan checks whether a patient can recover from a missing date using the demo form.
+
+## Compare both modes
+
+1. Set the demo to Broken mode. Use only the keyboard to reach Continue and activate it with Appointment date blank. Check where focus lands and locate the visible error.
+2. Repeat with a screen reader. Listen when you submit, then return to the date field and check whether it exposes an invalid state and describes the error.
+3. Repeat in Accessible mode with the date blank. Check that focus returns to Appointment date. Listen for the error when it appears and check that the field exposes the invalid state and error description.
+4. Enter a sample date. Verify that the error clears, your provider and time choices remain, and Continue advances to the next step.
+5. Repeat the recovery at 200% zoom and at a narrow viewport. Check whether the focused control, instructions, and visible error are easy to locate.
+
+Record the mode, browser, assistive technology, steps, expected result, and observed result. Use fictional data if you continue through the booking flow.
+
+[Follow the test results into monitoring and feedback](/tutorial/monitoring-and-feedback/book-an-appointment).

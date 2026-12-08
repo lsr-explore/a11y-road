@@ -7,33 +7,33 @@ const roles = [
   {
     id: 'product',
     label: 'Product',
-    decision: 'Define how a patient will find a provider in Meet the Team.',
+    decision: 'Define how a patient should recover from a missing appointment date.',
     artifact:
-      'Acceptance condition: a patient using heading navigation can locate any provider by name and confirm their specialty on the card.',
+      'Acceptance condition: a patient who submits without a date can identify the error, correct it, and continue.',
     handoff: 'ux',
   },
   {
     id: 'ux',
     label: 'UX',
-    decision: 'Show what the provider portrait contributes in the context of its card.',
+    decision: 'Annotate the missing-date error and where focus goes.',
     artifact:
-      'Design annotation: use the provider name as the card heading. Treat the portrait as decorative when the adjacent name and specialty convey the same information.',
+      'Design annotation: show “Choose an appointment date before continuing” beside the field and return focus to the date input.',
     handoff: 'development',
   },
   {
     id: 'development',
     label: 'Development',
-    decision: 'Implement the headings and image treatment from the design annotation.',
+    decision: 'Implement validation and make the error available to assistive technology.',
     artifact:
-      'Implementation: use a native heading for each provider name and set the redundant portrait’s alt attribute to an empty string.',
+      'Implementation: associate the visible error with the date field, mark the field invalid, and announce the new error through an alert.',
     handoff: 'testing',
   },
   {
     id: 'testing',
     label: 'Testing',
-    decision: 'Verify the provider can be located without relying on the portrait.',
+    decision: 'Check error recovery with a keyboard and screen reader.',
     artifact:
-      'Sample test record: expected the headings list to include the provider name and reading the card to announce it once. Observed the name in the headings list and heard it once on the card.',
+      'Sample test record: after submitting without a date, focus returned to Appointment date and the screen reader announced the error. Entering a date cleared the error and allowed the patient to continue.',
     handoff: 'product',
   },
 ];
@@ -58,7 +58,11 @@ const TutorialIndexPage = () => {
         <h2 id="roles" className="scroll-mt-32">
           How roles work together
         </h2>
-        <p>Follow the Meet the Team redesign from a patient need to a test result.</p>
+        <p>
+          The playbook follows Book an appointment on the Maple Valley Health demo site. Try
+          continuing without an appointment date in Broken and Accessible modes. Use fictional
+          details if you continue through the booking.
+        </p>
         <nav aria-label="Playbook roles" className="flex flex-wrap gap-x-4">
           {roles.map(({ id, label }) => (
             <Link key={id} href={`#role-${id}`}>
@@ -81,9 +85,9 @@ const TutorialIndexPage = () => {
           ))}
         </div>
         <p>
-          <Link href="/maple-valley-health/team?example=landing-provider-directory#team">
-            Inspect the provider directory
-          </Link>
+          <Link href="/maple-valley-health/book">Try Book an appointment on the demo site</Link>
+          {' or '}
+          <Link href="/challenges/booking">work through the booking challenge</Link>.
         </p>
       </section>
       <h2>Delivery phases</h2>
