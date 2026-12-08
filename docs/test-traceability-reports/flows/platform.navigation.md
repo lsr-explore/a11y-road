@@ -23,7 +23,7 @@ Shared navigation, theme, and routing
 | --- | --- | --- |
 | functionality | skips the analytics SDK in development | `apps/a11y-road/src/components/layout/app-analytics.test.tsx:15` |
 | a11y | marks the active clinic page and keeps platform resources available in mobile navigation | `apps/a11y-road/tests/clinic-navigation.test.tsx:104` |
-| functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:195` |
+| functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:199` |
 | functionality | should render successfully | `apps/a11y-road/tests/index.test.tsx:10` |
 | functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:32` |
 | a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:54` |
@@ -43,9 +43,9 @@ Shared navigation, theme, and routing
 | a11y | footer shows demo site text | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:158` |
 | a11y | menu opens and closes correctly | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:176` |
 | a11y | menu link navigates and closes sheet | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:189` |
-| a11y | header shows search and Demo link | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:218` |
-| a11y | header shows shared navigation and tutorial search | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:246` |
-| a11y | search navigates to results | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:263` |
+| a11y | header exposes search and the Demo link | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:218` |
+| a11y | header shows shared navigation and tutorial search | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:252` |
+| a11y | search navigates to results | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:269` |
 
 ---
 

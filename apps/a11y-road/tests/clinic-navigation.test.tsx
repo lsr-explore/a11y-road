@@ -170,7 +170,7 @@ it('filters and sorts the example summary with accessible sort state', () => {
 });
 
 // @trace flow=learning.playbook category=a11y
-it('expands the active lesson group and links to lesson overviews in new tabs', () => {
+it('expands the active lesson group and keeps lesson navigation in the current tab', () => {
   visit('/tutorial/testing/screen-reader-testing');
   const { container } = render(
     <PlaybookLayout>
@@ -185,10 +185,14 @@ it('expands the active lesson group and links to lesson overviews in new tabs', 
     container.querySelector('a[href="/tutorial/testing/screen-reader-testing"]'),
   ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /Expand Testing sub-pages/i }));
-  expect(container.querySelector('a[href="/tutorial/testing"]')).toHaveAttribute(
-    'target',
-    '_blank',
-  );
+  expect(container.querySelector('a[href="/tutorial/testing"]')).not.toHaveAttribute('target');
+  expect(
+    container.querySelector('a[href="/tutorial/testing/screen-reader-testing"]'),
+  ).not.toHaveAttribute('target');
+  const platformNav = screen.getByRole('navigation', { name: 'A11y Road navigation' });
+  expect(
+    within(platformNav).getByRole('link', { name: 'Accessibility Playbook' }),
+  ).not.toHaveAttribute('target');
 });
 
 // @trace flow=platform.navigation category=functionality

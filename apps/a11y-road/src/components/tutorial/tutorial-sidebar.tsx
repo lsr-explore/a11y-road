@@ -14,7 +14,6 @@ import {
   SidebarMenuSubItem,
 } from '@a11y-road/a11y-ui';
 import Link from 'next/link';
-import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
@@ -86,7 +85,6 @@ export const TutorialSidebar = () => {
                 <SidebarMenuButton asChild isActive={isPlaybookCurrent}>
                   <Link
                     href={PLAYBOOK_HREF}
-                    {...newTabLinkProps}
                     aria-current={isPlaybookCurrent ? 'page' : undefined}
                     className="font-semibold"
                   >
@@ -180,7 +178,7 @@ const TutorialNavItem = ({ page, pathname, isExpanded, onToggle }: TutorialNavIt
             <span>{page.title}</span>
           </button>
         ) : (
-          <Link href={href} {...newTabLinkProps} aria-current={isCurrent ? 'page' : undefined}>
+          <Link href={href} aria-current={isCurrent ? 'page' : undefined}>
             {page.title}
           </Link>
         )}
@@ -190,7 +188,7 @@ const TutorialNavItem = ({ page, pathname, isExpanded, onToggle }: TutorialNavIt
         <SidebarMenuSub>
           <SidebarMenuSubItem key={`${page.slug}-parent`}>
             <SidebarMenuSubButton asChild isActive={isCurrent}>
-              <Link href={href} {...newTabLinkProps} aria-current={isCurrent ? 'page' : undefined}>
+              <Link href={href} aria-current={isCurrent ? 'page' : undefined}>
                 Overview
               </Link>
             </SidebarMenuSubButton>
@@ -202,11 +200,7 @@ const TutorialNavItem = ({ page, pathname, isExpanded, onToggle }: TutorialNavIt
             return (
               <SidebarMenuSubItem key={child.slug}>
                 <SidebarMenuSubButton asChild isActive={isChildCurrent}>
-                  <Link
-                    href={childHref}
-                    {...newTabLinkProps}
-                    aria-current={isChildCurrent ? 'page' : undefined}
-                  >
+                  <Link href={childHref} aria-current={isChildCurrent ? 'page' : undefined}>
                     {child.title}
                   </Link>
                 </SidebarMenuSubButton>
@@ -239,7 +233,7 @@ const FlatPageItems = ({ page, pathname }: FlatPageItemsProps) => {
     return (
       <SidebarMenuItem key={link.href}>
         <SidebarMenuButton asChild isActive={isCurrent}>
-          <Link href={link.href} {...newTabLinkProps} aria-current={isCurrent ? 'page' : undefined}>
+          <Link href={link.href} aria-current={isCurrent ? 'page' : undefined}>
             {link.title}
           </Link>
         </SidebarMenuButton>

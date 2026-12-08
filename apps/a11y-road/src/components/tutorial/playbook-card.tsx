@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import type { PlaybookPhase } from '@/data/accessibility-playbook';
 
 interface PlaybookCardProps {
@@ -32,7 +31,6 @@ export const PlaybookCard = ({ number, title, phase }: PlaybookCardProps) => {
       <p className="mt-4">
         <Link
           href={phase.exploreHref}
-          {...newTabLinkProps}
           className="font-semibold text-indigo-700 underline dark:text-indigo-300"
         >
           Explore {title}

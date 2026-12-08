@@ -13,8 +13,8 @@ Accessibility Playbook and search
 | **Severity** | P2 |
 | **Why** | Learners need to locate and navigate accessibility guidance. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 17 |
-| **Covered** | a11y 4 · functionality 13 |
+| **Tests** | 18 |
+| **Covered** | a11y 4 · functionality 14 |
 | **Not covered** | data |
 
 ## Vitest — 17
@@ -24,7 +24,7 @@ Accessibility Playbook and search
 | functionality | labels the card with its numbered phase heading | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:12` |
 | functionality | shows the goal and first action, with the full checklist on the phase page | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:20` |
 | functionality | names the phase in the explore link | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:28` |
-| a11y | has no accessibility violations | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:38` |
+| a11y | has no accessibility violations | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:37` |
 | functionality | mock data has expected shape | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:6` |
 | functionality | normalises URLs by stripping .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:16` |
 | functionality | preserves URLs without .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:22` |
@@ -34,10 +34,16 @@ Accessibility Playbook and search
 | functionality | does not navigate with empty query | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:40` |
 | functionality | trims whitespace from query | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:48` |
 | a11y | has no accessibility violations | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:60` |
-| a11y | expands the active lesson group and links to lesson overviews in new tabs | `apps/a11y-road/tests/clinic-navigation.test.tsx:173` |
+| a11y | expands the active lesson group and keeps lesson navigation in the current tab | `apps/a11y-road/tests/clinic-navigation.test.tsx:173` |
 | functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:175` |
 | a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:184` |
 | functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:212` |
+
+## Playwright — 1
+
+| Category | Test | Location |
+| --- | --- | --- |
+| functionality | Playbook cards and lesson links navigate in the current tab | `apps/maple-valley-health-e2e/src/example.spec.ts:91` |
 
 ---
 

@@ -1,10 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  isLearningResourceHref,
-  newTabLinkProps,
-} from '@/components/layout/learning-resource-links';
+import { isCriteriaMapHref, newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface SearchResult {
@@ -124,7 +121,7 @@ export const SearchResultsList = ({ query, loadIndex = loadPagefind }: SearchRes
           >
             <Link
               href={result.url}
-              {...(isLearningResourceHref(result.url) ? newTabLinkProps : undefined)}
+              {...(isCriteriaMapHref(result.url) ? newTabLinkProps : undefined)}
               className="text-indigo-700 dark:text-indigo-300 font-medium hover:underline"
             >
               {result.title}

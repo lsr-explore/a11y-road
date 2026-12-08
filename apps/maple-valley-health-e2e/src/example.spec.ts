@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('Home leads with the booking challenge and links to learning resources', async ({ page }) => {
+test('Home introduces learning resources before the booking challenge', async ({ page }) => {
   await page.goto('/');
   await expect(
     page.getByRole('heading', { name: 'Learn web accessibility by doing', level: 1 }),
@@ -12,6 +12,17 @@ test('Home leads with the booking challenge and links to learning resources', as
 
   const navigation = page.getByRole('navigation', { name: 'A11y Road navigation' });
   const resources = page.getByRole('navigation', { name: 'Explore the learning tools' });
+  await expect(resources.getByRole('heading', { level: 3 })).toHaveText([
+    'Maple Valley Health Demo',
+    'Accessibility Playbook',
+    'WCAG 2.2 Criteria Map',
+  ]);
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText([
+    'Explore the learning tools',
+    'Find accessibility barriers in a clinic booking flow',
+    'Accessibility foundations',
+    'Accessibility is a team goal',
+  ]);
   const learningLinks = [
     { name: 'Accessibility Playbook', href: '/tutorial' },
     { name: 'WCAG 2.2 Criteria Map', href: '/criteria-map' },
@@ -41,7 +52,10 @@ test('the booking challenge compares missing-date feedback and reveals the findi
   await page.goto('/challenges');
   await page.getByRole('link', { name: 'Book an appointment' }).click();
   await expect(page).toHaveURL(/\/challenges\/booking$/);
-  const testing = page.getByRole('button', { name: 'Testing', exact: true });
+  await expect(page.getByRole('heading', { name: 'Product Brief' })).toBeVisible();
+  await expect(page.getByText(/Treat the images.*as design mockups/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Start the exercise' })).toHaveCount(0);
+  const testing = page.getByRole('button', { name: 'Manual Testing', exact: true });
   await expect(async () => {
     if ((await testing.getAttribute('aria-expanded')) === 'false') await testing.click();
     await expect(testing).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
@@ -73,3 +87,20 @@ test('the booking challenge compares missing-date feedback and reveals the findi
   await reveal.press('Enter');
   await expect(observation).toBeVisible();
 });
+
+test(
+  'Playbook cards and lesson links navigate in the current tab',
+  {
+    annotation: [
+      { type: 'flow', description: 'learning.playbook' },
+      { type: 'category', description: 'functionality' },
+    ],
+  },
+  async ({ page }) => {
+    await page.goto('/tutorial');
+    await page.getByRole('link', { name: /Explore Manual Testing/ }).click();
+    await expect(page).toHaveURL(/\/tutorial\/testing$/);
+    await page.getByRole('link', { name: /Learn more about screen reader testing/ }).click();
+    await expect(page).toHaveURL(/\/tutorial\/testing\/screen-reader-testing$/);
+  },
+);

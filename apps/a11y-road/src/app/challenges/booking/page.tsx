@@ -61,14 +61,28 @@ export default function BookingChallengePage() {
           width: 710,
           height: 487,
           alt: 'Choose a visit form with a provider selector, required date, appointment time, and Continue button.',
-          caption:
-            'Maple Valley Health’s first booking step. The practice form below uses this step.',
+          caption: 'Mockup of Maple Valley Health’s first booking step.',
         },
       ]}
       phases={{
-        requirements: {
+        foundation: {
+          description:
+            'Consider who needs to book an appointment and how they might fill in the form.',
           prompt:
-            'What should a patient be able to do with a keyboard, with a screen reader, or with the page zoomed in? Think of an observable way to check each requirement.',
+            'Look at the date field in the mockup. Imagine hearing it read aloud by a screen reader. What would you need to hear to fill it in and recover from an error?',
+          answerLabel: 'Reveal an example patient need',
+          answer: (
+            <p>
+              The patient needs to hear each field’s name, which fields are required, and what needs
+              to change if a submission fails. The same information should be easy to find visually.
+            </p>
+          ),
+        },
+        ideation: {
+          description:
+            'Turn the patient’s goals into requirements you can verify when the booking form is built.',
+          prompt:
+            'Pick one task, such as choosing an appointment time with a keyboard. Describe what the patient should be able to do and how you’d check it. Then try the same exercise for a screen reader or a zoomed-in page.',
           answerLabel: 'Reveal the booking requirements',
           answer: (
             <ul className={challengeList}>
@@ -99,8 +113,10 @@ export default function BookingChallengePage() {
           ),
         },
         design: {
+          description:
+            'Review the mockup’s color palette. Check whether patients can read instructions and button text in light and dark themes.',
           prompt:
-            'Would the proposed action colors work for both button text and a large heading? Compare Light and Dark, then change the action colors until both sizes meet WCAG AA.',
+            'Compare the button text and large heading in the Light palette below. Try a darker action background and see whether both sizes pass. Repeat in Dark.',
           activity: <PaletteWorkbench defaults={palette} />,
           answerLabel: 'Reveal the palette explanation',
           answer: (
@@ -124,9 +140,11 @@ export default function BookingChallengePage() {
             </>
           ),
         },
-        development: {
+        implementation: {
+          description:
+            'Plan how to build the booking form with clearly labeled controls, reusable components, and feedback patients can act on.',
           prompt:
-            'Which native HTML elements would you use for the booking step? What would you share in a design library? Which problems would you catch with static checks, and what would you verify by testing the rendered form and the full booking flow?',
+            'Start with the date field in the mockup. Choose an HTML element for it, then decide how to connect its label, instructions, and error message.',
           answerLabel: 'Reveal the development analysis',
           answer: (
             <ul className={challengeList}>
@@ -140,6 +158,34 @@ export default function BookingChallengePage() {
                 <strong>Library components.</strong> Reuse labeled form fields, inline feedback, and
                 primary buttons. Give them consistent spacing, visible focus, and examples for
                 required fields and error states in both themes.
+              </li>
+            </ul>
+          ),
+        },
+        'automated-testing': {
+          description:
+            'Use automated checks to find common problems in the source code and rendered booking form.',
+          prompt: (
+            <>
+              Open Manual Testing and start the practice form in Broken mode. Run a full-page scan
+              with{' '}
+              <a
+                className={challengeLink}
+                href="https://docs.deque.com/devtools-for-web/4/en/devtools-scanning/"
+              >
+                axe DevTools
+              </a>
+              . Focus on findings inside the practice form. Inspect the element reported for low
+              contrast, then try the same scan in Accessible mode.
+            </>
+          ),
+          answerLabel: 'Reveal the automated checks',
+          answer: (
+            <ul className={challengeList}>
+              <li>
+                <strong>Scan finding.</strong> Axe can flag low contrast on the appointment time
+                instructions in Broken mode. Read the instruction yourself to check whether it names
+                the field and the option.
               </li>
               <li>
                 <strong>Static checks.</strong> Run the JSX accessibility rules in the editor and
@@ -170,15 +216,13 @@ export default function BookingChallengePage() {
             </ul>
           ),
         },
-        testing: {
+        'manual-testing': {
+          description:
+            'Try booking with a keyboard, zoom, and a screen reader. Compare how each version helps patients recover from a missing date.',
           prompt:
-            'Can you recover from a missing date using only the keyboard? Try the same task in both modes before revealing the findings.',
+            'Start in Broken mode. Leave the date blank, tab to Continue, and press Enter. Notice where focus goes, then switch to Accessible mode and repeat.',
           activity: (
             <>
-              <p>
-                Start in Broken mode. Leave the date blank, tab to Continue, and press Enter. Notice
-                where focus goes. Switch to Accessible mode and repeat.
-              </p>
               <A11yModeProvider storageKey="a11y-road-booking-challenge-mode">
                 <BookingStateProvider>
                   <BookingChallenge>
@@ -203,17 +247,6 @@ export default function BookingChallengePage() {
                   <strong>Zoom.</strong> At 200%, try reading and operating the form. At 320 CSS
                   pixels wide, check whether you need to scroll sideways to reach anything. Restore
                   the default zoom for the remaining checks.
-                </li>
-                <li>
-                  <strong>Automated scan.</strong> With the form open in Broken mode, run a full
-                  page scan with{' '}
-                  <a
-                    className={challengeLink}
-                    href="https://docs.deque.com/devtools-for-web/4/en/devtools-scanning/"
-                  >
-                    axe DevTools
-                  </a>
-                  . Look for findings inside the practice form and inspect the flagged element.
                 </li>
                 <li>
                   <strong>Vision emulation.</strong> Open Chrome DevTools and choose{' '}
@@ -260,8 +293,24 @@ export default function BookingChallengePage() {
             </>
           ),
         },
+        feedback: {
+          description:
+            'Plan how to learn about booking barriers after release and verify that fixes work.',
+          prompt:
+            'Imagine a patient says they can’t get past the visit step. Write down one question you’d ask to find out what blocked them.',
+          answerLabel: 'Reveal a follow-up plan',
+          answer: (
+            <p>
+              Give patients an accessible way to report a problem. Record the step, the expected
+              outcome, and the observed behavior. Reproduce the barrier, verify the fix using the
+              same interaction, and add a regression check.
+            </p>
+          ),
+        },
         summary: {
-          prompt: 'What would you carry from this challenge into the next form you build or test?',
+          description:
+            'Review what you learned about building and testing a booking form, then choose what to try next.',
+          prompt: 'Pick one thing you’ll do on the next form you build or test.',
           activity: (
             <ul className={challengeList}>
               <li>

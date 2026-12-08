@@ -3,8 +3,8 @@
   "totals": {
     "tagged": {
       "vitest": 66,
-      "playwright": 25,
-      "all": 91
+      "playwright": 26,
+      "all": 92
     },
     "untagged": {
       "vitest": 0,
@@ -13,8 +13,8 @@
     },
     "all": {
       "vitest": 66,
-      "playwright": 53,
-      "all": 119
+      "playwright": 54,
+      "all": 120
     }
   },
   "by_flow": {
@@ -114,13 +114,13 @@
       "counts": {
         "a11y": 4,
         "data": 0,
-        "functionality": 13
+        "functionality": 14
       },
       "runners": {
         "vitest": 17,
-        "playwright": 0
+        "playwright": 1
       },
-      "total": 17,
+      "total": 18,
       "parametrized": 0
     },
     "platform.navigation": {
@@ -281,7 +281,7 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:38",
+      "id": "apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:37",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "learning.playbook",
@@ -401,27 +401,27 @@
     },
     {
       "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:173",
-      "name": "expands the active lesson group and links to lesson overviews in new tabs",
+      "name": "expands the active lesson group and keeps lesson navigation in the current tab",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:195",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:199",
       "name": "uses same-tab navigation on the landing page and handles escape from the menu",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:211",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:215",
       "name": "publishes the export bridge while its providers are mounted",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "data"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:225",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:229",
       "name": "lets learners adjust text presentation while keeping clinic hours readable",
       "runner": "vitest",
       "flow": "clinic.examples",
@@ -603,6 +603,13 @@
       "category": "a11y"
     },
     {
+      "id": "apps/maple-valley-health-e2e/src/example.spec.ts:91",
+      "name": "Playbook cards and lesson links navigate in the current tab",
+      "runner": "playwright",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
       "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:3",
       "name": "the media criteria map opens the authored video and its captions",
       "runner": "playwright",
@@ -667,20 +674,20 @@
     },
     {
       "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:218",
-      "name": "header shows search and Demo link",
+      "name": "header exposes search and the Demo link",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:246",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:252",
       "name": "header shows shared navigation and tutorial search",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:263",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:269",
       "name": "search navigates to results",
       "runner": "playwright",
       "flow": "platform.navigation",

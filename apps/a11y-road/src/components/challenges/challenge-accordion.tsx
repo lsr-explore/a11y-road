@@ -5,31 +5,43 @@ import { type ReactNode, useEffect, useState } from 'react';
 type Panel = {
   id: string;
   title: string;
+  description: string;
   content: ReactNode;
 };
 
-export const ChallengeAccordion = ({ panels }: { panels: Panel[] }) => {
-  const [openIds, setOpenIds] = useState(() => panels.slice(0, 1).map(({ id }) => id));
+type PanelGroup = {
+  id: string;
+  title?: string;
+  panels: Panel[];
+};
+
+export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
+  const [openIds, setOpenIds] = useState(() =>
+    groups
+      .flatMap(({ panels }) => panels)
+      .slice(0, 1)
+      .map(({ id }) => id),
+  );
 
   useEffect(() => {
     const openLinkedPhase = () => {
       const id = window.location.hash.slice(1);
-      if (panels.some((panel) => panel.id === id)) {
+      if (groups.some(({ panels }) => panels.some((panel) => panel.id === id))) {
         setOpenIds((current) => (current.includes(id) ? current : [...current, id]));
       }
     };
     openLinkedPhase();
     window.addEventListener('hashchange', openLinkedPhase);
     return () => window.removeEventListener('hashchange', openLinkedPhase);
-  }, [panels]);
+  }, [groups]);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-8">
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           className="rounded border border-gray-500 px-3 py-2 font-semibold"
-          onClick={() => setOpenIds(panels.map(({ id }) => id))}
+          onClick={() => setOpenIds(groups.flatMap(({ panels }) => panels.map(({ id }) => id)))}
         >
           Expand all
         </button>
@@ -41,30 +53,55 @@ export const ChallengeAccordion = ({ panels }: { panels: Panel[] }) => {
           Collapse all
         </button>
       </div>
-      {panels.map(({ id, title, content }) => {
-        const open = openIds.includes(id);
+      {groups.map(({ id: groupId, title: groupTitle, panels }) => {
+        const Heading = groupTitle ? 'h3' : 'h2';
         return (
-          <section key={id} className="rounded-xl border border-gray-400">
-            <h2 id={id} className="text-xl font-semibold">
-              <button
-                type="button"
-                className="flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left sm:px-6"
-                aria-expanded={open}
-                aria-controls={`${id}-panel`}
-                onClick={() =>
-                  setOpenIds((current) =>
-                    open ? current.filter((openId) => openId !== id) : [...current, id],
-                  )
-                }
-              >
-                {title}
-                <span aria-hidden="true">{open ? '−' : '+'}</span>
-              </button>
-            </h2>
-            <div id={`${id}-panel`} hidden={!open} className="space-y-4 px-4 pb-4 sm:px-6 sm:pb-6">
-              {content}
-            </div>
-          </section>
+          <div key={groupId} className="space-y-5">
+            {groupTitle && <h2 className="text-2xl font-semibold">{groupTitle}</h2>}
+            {panels.map(({ id, title, description, content }) => {
+              const open = openIds.includes(id);
+              return (
+                <section
+                  key={id}
+                  className={`rounded-xl border ${
+                    open ? 'border-teal-700 dark:border-teal-400' : 'border-gray-400'
+                  }`}
+                >
+                  <div className={open ? 'rounded-t-xl bg-teal-50 dark:bg-teal-950' : ''}>
+                    <Heading id={id} className="text-xl font-semibold">
+                      <button
+                        type="button"
+                        className="flex w-full items-center justify-between gap-3 rounded-t-xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-teal-700 sm:px-6 dark:focus-visible:outline-teal-300"
+                        aria-expanded={open}
+                        aria-describedby={`${id}-description`}
+                        aria-controls={`${id}-panel`}
+                        onClick={() =>
+                          setOpenIds((current) =>
+                            current.includes(id)
+                              ? current.filter((openId) => openId !== id)
+                              : [...current, id],
+                          )
+                        }
+                      >
+                        {title}
+                        <span aria-hidden="true">{open ? '−' : '+'}</span>
+                      </button>
+                    </Heading>
+                    <p id={`${id}-description`} className="px-4 pb-4 sm:px-6">
+                      {description}
+                    </p>
+                  </div>
+                  <div
+                    id={`${id}-panel`}
+                    hidden={!open}
+                    className="space-y-4 px-4 py-4 sm:px-6 sm:py-6"
+                  >
+                    {content}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
         );
       })}
     </div>

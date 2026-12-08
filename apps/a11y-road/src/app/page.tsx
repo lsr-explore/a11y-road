@@ -4,6 +4,12 @@ import Link from 'next/link';
 
 const resources = [
   {
+    href: '/maple-valley-health',
+    title: 'Maple Valley Health Demo',
+    description:
+      'Explore the fictional clinic and compare accessible and inaccessible experiences.',
+  },
+  {
     href: '/tutorial',
     title: 'Accessibility Playbook',
     description: 'Use the Playbook to plan, build, and test for accessibility.',
@@ -11,13 +17,64 @@ const resources = [
   {
     href: '/criteria-map',
     title: 'WCAG 2.2 Criteria Map',
-    description: 'Find success criteria and see how they apply to the clinic site.',
+    description:
+      'Look up Web Content Accessibility Guidelines (WCAG) criteria and see clinic examples.',
+  },
+];
+
+const foundation = [
+  {
+    href: '/tutorial/what-is-accessibility',
+    title: 'What accessibility is and who benefits',
+    description:
+      'Web accessibility means people with disabilities can use websites and apps. It also helps people dealing with temporary injuries or barriers like glare and noise.',
   },
   {
-    href: '/maple-valley-health',
-    title: 'Maple Valley Health Demo',
+    href: '/tutorial/people-and-devices',
+    title: 'How people use the web',
     description:
-      'Explore the fictional clinic and compare accessible and inaccessible experiences.',
+      'People may listen with a screen reader, enlarge content with magnification, or navigate using a keyboard, switch, or voice controls.',
+  },
+  {
+    href: '/tutorial/wcag-overview',
+    title: 'Accessibility standards',
+    description:
+      'The Web Content Accessibility Guidelines (WCAG) describe ways to make web content easier to perceive, operate, and understand across devices and assistive tools.',
+  },
+  {
+    href: '/tutorial/business-case',
+    title: 'The business case',
+    description:
+      'Removing barriers helps more people use your product and can reduce the cost of fixing problems after launch.',
+  },
+  {
+    href: '/tutorial/legal-landscape',
+    title: 'Accessibility and the law',
+    description:
+      'Learn how accessibility laws and policies can apply to digital products and where standards fit in.',
+  },
+];
+
+const roles = [
+  {
+    title: 'Product',
+    description:
+      'Plan for accessibility, include people with disabilities in research, and define requirements the team can verify.',
+  },
+  {
+    title: 'UX and design',
+    description:
+      'Design clear content, layouts, and interactions. Document how they should work with a keyboard and assistive technology.',
+  },
+  {
+    title: 'Development',
+    description:
+      'Build with accessible components and make sure controls, feedback, and keyboard interactions behave as designed.',
+  },
+  {
+    title: 'Testing',
+    description:
+      'Combine automated checks with manual tests, report barriers, and verify fixes across key tasks.',
   },
 ];
 
@@ -39,23 +96,9 @@ const HubPage = () => {
                 Learn web accessibility by doing
               </h1>
               <p className="mt-4 max-w-prose text-lg text-gray-700 dark:text-gray-300">
-                Practice accessibility with a fictional clinic, learn how it fits into each phase of
-                development, and look up WCAG 2.2 success criteria.
+                Learn how people use the web in different ways and how your team can build sites
+                that more people can use.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/challenges/booking"
-                  className="rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-700 dark:bg-teal-200 dark:text-teal-950 dark:hover:bg-teal-100"
-                >
-                  Try a challenge
-                </Link>
-                <Link
-                  href="/tutorial"
-                  className="font-semibold text-teal-800 underline dark:text-teal-200"
-                >
-                  Learn the basics
-                </Link>
-              </div>
             </div>
             <Image
               src="/landing-page-hero.jpeg"
@@ -69,9 +112,38 @@ const HubPage = () => {
           </div>
         </section>
 
+        <nav
+          aria-labelledby="home-resources"
+          className="bg-teal-50 px-4 py-10 sm:px-6 sm:pt-16 dark:bg-teal-950"
+        >
+          <div className="mx-auto max-w-6xl">
+            <h2
+              id="home-resources"
+              className="mb-6 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-100"
+            >
+              Explore the learning tools
+            </h2>
+            <ul className="grid gap-4 md:grid-cols-3">
+              {resources.map(({ href, title, description }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="block h-full rounded-xl border border-indigo-200 bg-white p-6 shadow-sm hover:border-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-700 dark:border-indigo-800 dark:bg-gray-900 dark:hover:border-indigo-300 dark:focus-visible:outline-indigo-200"
+                  >
+                    <h3 className="text-lg font-semibold text-indigo-900 underline underline-offset-4 dark:text-indigo-100">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">{description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
         <section
           aria-labelledby="home-booking"
-          className="bg-teal-50 px-4 py-10 sm:px-6 sm:py-16 dark:bg-teal-950"
+          className="bg-gray-100 px-4 py-10 sm:px-6 sm:py-16 dark:bg-gray-950"
         >
           <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 lg:gap-16">
             <div>
@@ -114,34 +186,63 @@ const HubPage = () => {
           </div>
         </section>
 
-        <nav
-          aria-labelledby="home-resources"
-          className="bg-gray-100 px-4 py-10 sm:px-6 sm:pt-16 dark:bg-gray-950"
+        <section
+          aria-labelledby="foundation"
+          className="bg-teal-50 px-4 py-10 sm:px-6 dark:bg-teal-950"
         >
-          <div className="mx-auto max-w-6xl">
-            <h2
-              id="home-resources"
-              className="mb-6 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-100"
-            >
-              Explore the learning tools
+          <div className="mx-auto max-w-6xl space-y-6">
+            <h2 id="foundation" className="text-2xl font-bold sm:text-3xl">
+              Accessibility foundations
             </h2>
-            <ul className="grid gap-4 md:grid-cols-3">
-              {resources.map(({ href, title, description }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="block h-full rounded-xl border border-indigo-200 bg-white p-6 shadow-sm hover:border-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-700 dark:border-indigo-800 dark:bg-gray-900 dark:hover:border-indigo-300 dark:focus-visible:outline-indigo-200"
-                  >
-                    <h3 className="text-lg font-semibold text-indigo-900 underline underline-offset-4 dark:text-indigo-100">
+            <p className="max-w-prose">
+              Everyone on the team should understand how people use the web, what gets in their way,
+              and how shared standards guide accessibility decisions.
+            </p>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {foundation.map(({ href, title, description }) => (
+                <li key={href} className="space-y-2">
+                  <h3 className="text-lg font-semibold">
+                    <Link href={href} className="text-teal-800 underline dark:text-teal-200">
                       {title}
-                    </h3>
-                    <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">{description}</p>
-                  </Link>
+                    </Link>
+                  </h3>
+                  <p className="max-w-prose">{description}</p>
                 </li>
               ))}
             </ul>
           </div>
-        </nav>
+        </section>
+
+        <section
+          aria-labelledby="roles"
+          className="bg-gray-100 px-4 py-10 sm:px-6 dark:bg-gray-950"
+        >
+          <div className="mx-auto max-w-6xl space-y-6">
+            <h2 id="roles" className="text-2xl font-bold sm:text-3xl">
+              Accessibility is a team goal
+            </h2>
+            <p className="max-w-prose">
+              The whole team shares the goal of delivering an inclusive experience. Each role
+              contributes from the first product decisions through release and beyond.
+            </p>
+            <dl className="grid gap-4 sm:grid-cols-2">
+              {roles.map(({ title, description }) => (
+                <div key={title}>
+                  <dt className="text-lg font-semibold">{title}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              <Link
+                href="/tutorial#roles"
+                className="font-semibold text-teal-800 underline dark:text-teal-200"
+              >
+                See how the roles work together in the Playbook
+              </Link>
+            </p>
+          </div>
+        </section>
 
         <div className="bg-gray-100 px-4 pb-10 sm:px-6 sm:pb-16 dark:bg-gray-950">
           <figure className="mx-auto max-w-3xl space-y-2 text-center">

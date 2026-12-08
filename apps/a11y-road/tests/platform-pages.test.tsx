@@ -199,7 +199,7 @@ it('renders indexed results, preserves link behavior, and announces an empty sea
     'href',
     '/tutorial/testing',
   );
-  expect(screen.getByRole('link', { name: 'Testing' })).toHaveAttribute('target', '_blank');
+  expect(screen.getByRole('link', { name: 'Testing' })).not.toHaveAttribute('target');
   expect(screen.getByRole('link', { name: 'Untitled' })).not.toHaveAttribute('target');
   view.rerender(<SearchResultsList query="missing" loadIndex={loadIndex} />);
   expect(await screen.findByText(/No results found/)).toBeVisible();
