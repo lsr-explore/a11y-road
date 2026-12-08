@@ -56,7 +56,7 @@ const TutorialIndexPage = () => {
 
       <section aria-labelledby="roles">
         <h2 id="roles" className="scroll-mt-32">
-          Find guidance for your role
+          How roles work together
         </h2>
         <p>Follow the Meet the Team redesign from a patient need to a test result.</p>
         <nav aria-label="Playbook roles" className="flex flex-wrap gap-x-4">

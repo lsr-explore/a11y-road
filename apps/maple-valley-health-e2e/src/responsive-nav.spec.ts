@@ -121,8 +121,8 @@ test.describe(
           const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
           await expect(platformNav.getByRole('link')).toHaveText([
             'Accessibility Playbook',
-            'WCAG 2.2 Criteria Map',
             'Maple Valley Health Demo',
+            'WCAG 2.2 Criteria Map',
           ]);
           const aboutToggle = platformNav.locator('summary').filter({ hasText: /^About$/ });
           await aboutToggle.click();
@@ -215,12 +215,18 @@ test.describe(
       test.describe(`at ${name} (${size.width}x${size.height})`, () => {
         test.use({ viewport: size });
 
-        test('header shows search and Demo link', async ({ page }) => {
+        test('header exposes search and the Demo link', async ({ page }) => {
           await page.goto('/tutorial');
 
           await expect(page.getByRole('link', { name: 'A11y Road' }).first()).toBeVisible();
           await expect(page.locator('#tutorial-search-input')).toBeVisible();
-          await expect(page.getByRole('link', { name: 'Maple Valley Health Demo' })).toBeVisible();
+          if (size.width < 1024) {
+            await page.getByRole('button', { name: 'Menu', exact: true }).click();
+          }
+          const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
+          await expect(
+            platformNav.getByRole('link', { name: 'Maple Valley Health Demo' }),
+          ).toBeVisible();
         });
       });
     }

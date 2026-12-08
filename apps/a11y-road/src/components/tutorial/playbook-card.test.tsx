@@ -27,10 +27,9 @@ describe('PlaybookCard', () => {
 
   it('names the phase in the explore link', () => {
     renderCard();
-    expect(screen.getByRole('link', { name: /Explore Manual Testing/ })).toHaveAttribute(
-      'href',
-      '/tutorial/testing',
-    );
+    const link = screen.getByRole('link', { name: /Explore Manual Testing/ });
+    expect(link).toHaveAttribute('href', '/tutorial/testing');
+    expect(link).not.toHaveAttribute('target');
   });
 
   // @trace category=a11y

@@ -4,5 +4,8 @@ export const newTabLinkProps = {
   'aria-description': 'Opens in a new tab',
 };
 
-export const isLearningResourceHref = (href?: string) =>
-  href !== undefined && /^\/(?:tutorial|criteria-map)(?:[/?#]|$)/.test(href);
+export const isPlaybookHref = (href?: string | null) =>
+  href != null && /^\/tutorial(?:[/?#]|$)/.test(href);
+
+export const isCriteriaMapHref = (href?: string) =>
+  href !== undefined && /^\/criteria-map(?:[/?#]|$)/.test(href);

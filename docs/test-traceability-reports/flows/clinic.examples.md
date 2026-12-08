@@ -30,8 +30,8 @@ Clinic accessibility examples and learning controls
 | a11y | deduplicates: does not add a second label when sync runs twice | `apps/a11y-road/src/components/a11y-names/a11y-names-overlay.test.tsx:149` |
 | a11y | opens a linked example, manages highlights, jumps to the target, and returns focus | `apps/a11y-road/tests/clinic-navigation.test.tsx:53` |
 | data | filters and sorts the example summary with accessible sort state | `apps/a11y-road/tests/clinic-navigation.test.tsx:146` |
-| data | publishes the export bridge while its providers are mounted | `apps/a11y-road/tests/clinic-navigation.test.tsx:211` |
-| a11y | lets learners adjust text presentation while keeping clinic hours readable | `apps/a11y-road/tests/clinic-navigation.test.tsx:225` |
+| data | publishes the export bridge while its providers are mounted | `apps/a11y-road/tests/clinic-navigation.test.tsx:215` |
+| a11y | lets learners adjust text presentation while keeping clinic hours readable | `apps/a11y-road/tests/clinic-navigation.test.tsx:229` |
 | a11y | reuses the contact email, gives the learner control of review, and dismisses keyboard help | `apps/a11y-road/tests/clinic-practice.test.tsx:27` |
 | a11y | confines the accessible character shortcut and focuses the intended appointment slot | `apps/a11y-road/tests/clinic-practice.test.tsx:70` |
 | a11y | supports accessible schedule buttons and mixed input while retaining the drag alternative | `apps/a11y-road/tests/clinic-practice.test.tsx:109` |

@@ -185,12 +185,16 @@ it('opens the linked testing section and lets learners independently toggle it',
   window.history.replaceState(null, '', '/challenges/booking#testing');
   try {
     render(<ChallengePage />);
-    const testing = button('Testing');
+    const testing = button('Manual Testing');
     expect(testing).toHaveAttribute('aria-expanded', 'true');
     fireEvent(window, new HashChangeEvent('hashchange'));
     expect(testing).toHaveAttribute('aria-expanded', 'true');
     fireEvent.click(testing);
     expect(testing).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.getByText(/Try booking with a keyboard, zoom, and a screen reader/),
+    ).toBeVisible();
+    expect(screen.getByText(/Leave the date blank, tab to Continue/)).not.toBeVisible();
     fireEvent.click(testing);
     expect(testing).toHaveAttribute('aria-expanded', 'true');
   } finally {

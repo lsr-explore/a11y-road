@@ -3,21 +3,23 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useId, useRef, useState } from 'react';
-import { isLearningResourceHref, newTabLinkProps } from './learning-resource-links';
+import { isCriteriaMapHref, isPlaybookHref, newTabLinkProps } from './learning-resource-links';
 import { aboutLinks } from './about-links';
 import { NavigationDropdown } from './navigation-dropdown';
 import { BrandHomeLink } from './brand-logo';
 import { ThemeToggle } from './theme-toggle';
 
-const links = [
-  { href: '/tutorial', label: 'Accessibility Playbook' },
-  { href: '/criteria-map', label: 'WCAG 2.2 Criteria Map' },
-  { href: '/maple-valley-health', label: 'Maple Valley Health Demo' },
-];
-
 const challengeLinks = [
   { href: '/challenges', label: 'Challenges overview' },
   { href: '/challenges/booking', label: 'Booking challenge' },
+];
+
+const links = [
+  { href: '/tutorial', label: 'Accessibility Playbook' },
+  { href: '/maple-valley-health', label: 'Maple Valley Health Demo' },
+  { label: 'Challenges', children: challengeLinks },
+  { href: '/criteria-map', label: 'WCAG 2.2 Criteria Map' },
+  { label: 'About', children: aboutLinks },
 ];
 
 export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
@@ -53,8 +55,23 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
           className={`w-full lg:block lg:w-auto ${menuOpen ? 'block' : 'hidden'}`}
         >
           <ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2">
-            {links.map(({ href, label }) => {
-              const opensInNewTab = pathname !== '/' && isLearningResourceHref(href);
+            {links.map(({ href, label, children }) => {
+              if (children) {
+                return (
+                  <li key={label}>
+                    <NavigationDropdown
+                      label={label}
+                      links={children}
+                      pathname={pathname}
+                      onNavigate={closeMenu}
+                    />
+                  </li>
+                );
+              }
+
+              const opensInNewTab =
+                pathname !== '/' &&
+                (isCriteriaMapHref(href) || (isPlaybookHref(href) && !isPlaybookHref(pathname)));
               const current = pathname === href;
               const active =
                 current ||
@@ -65,7 +82,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                     pathname?.startsWith('/book/')));
 
               return (
-                <li key={href}>
+                <li key={label}>
                   <Link
                     href={href}
                     {...(opensInNewTab ? newTabLinkProps : undefined)}
@@ -84,22 +101,6 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 </li>
               );
             })}
-            <li>
-              <NavigationDropdown
-                label="Challenges"
-                links={challengeLinks}
-                pathname={pathname}
-                onNavigate={closeMenu}
-              />
-            </li>
-            <li>
-              <NavigationDropdown
-                label="About"
-                links={aboutLinks}
-                pathname={pathname}
-                onNavigate={closeMenu}
-              />
-            </li>
             <li>
               <ThemeToggle />
             </li>

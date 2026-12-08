@@ -3,6 +3,7 @@ import About from '@/app/about/page';
 import AboutLayout from '@/app/about/layout';
 import AccessibilityStatement from '@/app/about/accessibility/page';
 import Privacy from '@/app/about/privacy/page';
+import SitemapPage from '@/app/about/sitemap/page';
 import TermsOfUse from '@/app/about/terms-of-use/page';
 import { AppFooter, DemoFooter } from '@/components/layout/app-footer';
 import ChallengeList from '@/app/challenges/page';
@@ -167,7 +168,29 @@ it('offers error recovery and keeps public catalog links discoverable', () => {
   const paths = sitemap().map(({ url }) => new URL(url).pathname);
   expect(paths).toContain('/tutorial/user-research/meet-the-team');
   expect(paths).toContain('/criteria-map/p1-g11');
+  expect(paths).toContain('/about/sitemap');
   expect(paths).not.toContain('/book');
+  window.history.replaceState(null, '', '/about/sitemap');
+  view.rerender(
+    <AboutLayout>
+      <SitemapPage />
+      <AppFooter />
+    </AboutLayout>,
+  );
+  const directory = screen.getByRole('navigation', { name: 'Sitemap' });
+  const sitemapLinks = within(directory)
+    .getAllByRole('link')
+    .map((link) => link.getAttribute('href'));
+  expect(sitemapLinks).toEqual(expect.arrayContaining(paths));
+  expect(sitemapLinks).toContain('/book');
+  const aboutSection = screen.getByRole('navigation', { name: 'About section' });
+  expect(within(aboutSection).getByRole('link', { name: 'Sitemap' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(
+    within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Sitemap' }),
+  ).toHaveAttribute('href', '/about/sitemap');
   expect(GettingStarted).toThrow();
 });
 
@@ -199,7 +222,7 @@ it('renders indexed results, preserves link behavior, and announces an empty sea
     'href',
     '/tutorial/testing',
   );
-  expect(screen.getByRole('link', { name: 'Testing' })).toHaveAttribute('target', '_blank');
+  expect(screen.getByRole('link', { name: 'Testing' })).not.toHaveAttribute('target');
   expect(screen.getByRole('link', { name: 'Untitled' })).not.toHaveAttribute('target');
   view.rerender(<SearchResultsList query="missing" loadIndex={loadIndex} />);
   expect(await screen.findByText(/No results found/)).toBeVisible();
