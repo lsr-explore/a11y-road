@@ -1,0 +1,17 @@
+export const metadata = { title: "Book an appointment: Developer Tooling" };
+
+# Book an appointment: Developer Tooling
+
+This example applies [Developer Tooling](/tutorial/dev-tools) to [Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book). Priya adds checks for the [booking form implementation](/tutorial/development/book-an-appointment).
+
+## Check the source and rendered form
+
+Use JSX accessibility lint rules to catch invalid ARIA attributes and some missing label associations. Run an axe scan in a real browser to check rendered styles. The booking challenge’s Broken mode intentionally lowers the contrast of the appointment time instruction. Scan the practice form in each mode and inspect the result.
+
+## Protect the recovery behavior
+
+Write an interaction test that submits the form in Accessible mode with a blank date. Assert that the form stays on the first step, the date field gains focus, and its accessible description includes the visible error. Enter a date and check that the error and invalid state clear. Verify that the selected provider and time are still available.
+
+Ask a person to check whether the error makes sense and listen for it with a screen reader. The automated interaction test can inspect focus and semantics in the browser. A screen reader walkthrough checks the resulting experience.
+
+[Follow the automated checks into manual testing](/tutorial/testing/book-an-appointment).

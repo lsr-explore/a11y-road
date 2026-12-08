@@ -166,7 +166,17 @@ it('offers error recovery and keeps public catalog links discoverable', () => {
   expect(screen.getByRole('heading')).toHaveTextContent(/not found/i);
   expect(robots().sitemap).toMatch(/\/sitemap\.xml$/);
   const paths = sitemap().map(({ url }) => new URL(url).pathname);
-  expect(paths).toContain('/tutorial/user-research/meet-the-team');
+  expect(paths).toEqual(
+    expect.arrayContaining([
+      '/tutorial/user-research/book-an-appointment',
+      '/tutorial/product-and-design/book-an-appointment',
+      '/tutorial/development/book-an-appointment',
+      '/tutorial/dev-tools/book-an-appointment',
+      '/tutorial/testing/book-an-appointment',
+      '/tutorial/monitoring-and-feedback/book-an-appointment',
+    ]),
+  );
+  expect(paths).not.toContain('/tutorial/user-research/meet-the-team');
   expect(paths).toContain('/criteria-map/p1-g11');
   expect(paths).toContain('/about/sitemap');
   expect(paths).not.toContain('/maple-valley-health/book');

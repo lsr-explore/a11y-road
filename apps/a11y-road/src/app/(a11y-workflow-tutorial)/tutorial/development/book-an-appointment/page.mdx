@@ -1,0 +1,19 @@
+export const metadata = { title: "Book an appointment: Development" };
+
+# Book an appointment: Development
+
+This example applies [Development](/tutorial/development) to [Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book). Marcus turns the [form annotations](/tutorial/product-and-design/book-an-appointment) into a form that supports error recovery.
+
+## Build the first booking step
+
+Use a form with a labeled date input, native selects for Provider and Appointment time, and a submit button for Continue. Mark the date input as required. The demo uses custom validation to compare two ways of presenting the same error.
+
+## Connect the missing-date error
+
+In Accessible mode, the submit handler keeps the patient on the current step and moves focus to the date input. The input exposes `aria-invalid` and includes the visible error in its accessible description through `aria-describedby`. An existing alert region receives the error text so a screen reader can announce it as it appears.
+
+When the patient enters a date, clear the error and invalid state. Keep the other selections available so the patient can continue without redoing their work.
+
+Review the native controls, label associations, error text, and focus behavior before handoff. Check the error announcement with a screen reader in the browser.
+
+[Follow the implementation into automated testing](/tutorial/dev-tools/book-an-appointment).

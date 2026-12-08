@@ -61,17 +61,15 @@ You don't need to be an expert screen reader user. Start with the basics:
 - **Images** — are informative images described? Are decorative images silent?
 - **Dynamic content** — when content changes (a toast appears, a list updates), is the change announced?
 
-## Testing the Meet the Team Page
+## Testing Book an appointment
 
-To make this concrete, here's what a screen reader test of the Meet the Team page should cover:
+Open [Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book). Use fictional details if you continue past the first step.
 
-1. **Land on the page.** Does the screen reader announce a meaningful page title?
-2. **Navigate by heading** (VO + Cmd + H on macOS, H on NVDA). Can you scan the list of doctors by name? Are the names announced as headings?
-3. **Navigate to a doctor card.** Is the specialty, contact information, and any other content announced in a logical order?
-4. **Find the edit and delete buttons.** Are they announced with clear labels like "Edit Dr. Reyes" and "Delete Dr. Reyes" — or just "Edit" and "Delete" with no context?
-5. **Delete a doctor.** What does the screen reader announce after the deletion? Is focus moved to a logical place, or does it go silent?
-6. **Use the specialty filter** (if present). Is the filter announced? When results update, is the change communicated?
-7. **Open the add/edit form.** Are all fields labeled? Are required fields indicated? If you submit with errors, are the error messages announced?
+1. Navigate by heading. Can you find Choose a visit?
+2. Move through the form. Are Provider, Appointment date, and Appointment time announced with meaningful names? Is the date announced as required?
+3. Leave the date blank and activate Continue in Broken mode. Listen for an error and note where focus lands.
+4. Repeat in Accessible mode. Check that focus returns to the date field and listen for the error. Revisit the field to check that the error remains available as its description.
+5. Enter a sample date and continue. Check that the next step’s heading is announced.
 
 ## Which Screen Readers to Test With
 

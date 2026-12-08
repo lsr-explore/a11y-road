@@ -27,23 +27,23 @@ input-files:
 
   # --- Workflow ---
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/user-research/page.mdx
-  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/user-research/meet-the-team/page.mdx
+  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/user-research/book-an-appointment/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/product-and-design/page.mdx
-  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/product-and-design/meet-the-team/page.mdx
+  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/product-and-design/book-an-appointment/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/development/page.mdx
-  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/development/meet-the-team/page.mdx
+  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/development/book-an-appointment/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/eslint-jsx-a11y/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/vitest-axe/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/browser-devtools/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/playwright-axe/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/storybook-a11y/page.mdx
-  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/meet-the-team/page.mdx
+  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/dev-tools/book-an-appointment/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/testing/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/testing/screen-reader-testing/page.mdx
-  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/testing/meet-the-team/page.mdx
+  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/testing/book-an-appointment/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/monitoring-and-feedback/page.mdx
-  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/monitoring-and-feedback/meet-the-team/page.mdx
+  - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/monitoring-and-feedback/book-an-appointment/page.mdx
   - apps/a11y-road/src/app/(a11y-workflow-tutorial)/tutorial/accessibility-playbook/page.mdx
 
 from: markdown
