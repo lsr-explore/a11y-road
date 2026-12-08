@@ -5,15 +5,15 @@ import Link from 'next/link';
 
 const resources = [
   {
+    href: '/tutorial',
+    title: 'Accessibility Playbook',
+    description: 'Use the Playbook to plan, build, and test for accessibility.',
+  },
+  {
     href: '/maple-valley-health',
     title: 'Maple Valley Health Demo',
     description:
       'Explore the fictional clinic and compare accessible and inaccessible experiences.',
-  },
-  {
-    href: '/tutorial',
-    title: 'Accessibility Playbook',
-    description: 'Use the Playbook to plan, build, and test for accessibility.',
   },
   {
     href: '/criteria-map',
@@ -178,8 +178,9 @@ const HubPage = () => {
                 Find accessibility barriers in a clinic booking flow
               </h2>
               <p className="mt-4 max-w-prose text-gray-700 dark:text-gray-300">
-                Compare Broken and Accessible modes to see how changes to the form affect the
-                booking experience.
+                Given a small product brief, walk through the development phases and identify what
+                your team can do to improve accessibility. Compare Broken and Accessible modes to
+                see how changes to the form affect the booking experience.
               </p>
               <Link
                 href="/challenges/booking"
@@ -202,7 +203,7 @@ const HubPage = () => {
                 src="/booking-visit-form.jpg"
                 width={710}
                 height={487}
-                alt="Choose a visit form with a provider selector, required date, appointment time, and Continue button."
+                alt="Booking screen mockup: Choose a visit form with a provider selector, required date, appointment time, and Continue button."
                 sizes="(min-width: 1200px) 544px, (min-width: 768px) 46vw, 100vw"
                 className="block h-auto w-full"
               />
