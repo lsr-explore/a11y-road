@@ -11,7 +11,9 @@ test(
   async ({ page }) => {
     await page.goto('/criteria-map/p1-g12-media');
     await page.getByRole('link', { name: 'Captioned clinic check-in video' }).click();
-    await expect(page).toHaveURL(/\/accessibility#prerecorded-captions$/);
+    await expect(page).toHaveURL(
+      /\/maple-valley-health\/check-in\/variations#prerecorded-captions$/,
+    );
 
     await page.getByRole('switch', { name: /accessibility mode/i }).click();
     const example = page.getByRole('region', { name: 'Prerecorded video with captions' });
@@ -43,7 +45,7 @@ test(
     ],
   },
   async ({ page }) => {
-    await page.goto('/accessibility');
+    await page.goto('/maple-valley-health/check-in/variations');
     await page.getByRole('switch', { name: /accessibility mode/i }).click();
     const captioned = page.getByRole('region', { name: 'Simulated live captions', exact: true });
     const audioOnly = page.getByRole('region', { name: 'Simulated live audio only' });
@@ -62,7 +64,7 @@ test(
 );
 
 test(
-  'the Accessibility sidebar highlights authored media examples',
+  'the Check-in Variations sidebar highlights authored media examples',
   {
     annotation: [
       { type: 'flow', description: 'clinic.examples' },
@@ -70,7 +72,7 @@ test(
     ],
   },
   async ({ page }) => {
-    await page.goto('/accessibility');
+    await page.goto('/maple-valley-health/check-in/variations');
     await page.getByRole('button', { name: 'Open WCAG examples' }).click();
     const sidebar = page.getByRole('complementary', { name: 'WCAG examples' });
     await expect(
@@ -101,7 +103,7 @@ test(
     ],
   },
   async ({ page }) => {
-    await page.goto('/accessibility');
+    await page.goto('/maple-valley-health/check-in/variations');
     const mode = page.getByRole('switch', { name: /accessibility mode/i });
     const captions = page.locator('#prerecorded-captions track');
     const describedVideo = page.locator('#audio-description video');

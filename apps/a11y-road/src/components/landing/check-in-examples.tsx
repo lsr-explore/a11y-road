@@ -7,9 +7,9 @@ export const CheckInExamples = () => {
 
   return (
     <section aria-labelledby="check-in-heading" className="mt-6 space-y-3">
-      <h3 id="check-in-heading" className="text-xl font-semibold">
+      <h2 id="check-in-heading" className="text-xl font-semibold">
         Checking in for a visit
-      </h3>
+      </h2>
       <p
         id="check-in-language"
         data-a11y-name="Spanish check-in instruction"
@@ -40,9 +40,9 @@ export const CheckInExamples = () => {
         aria-labelledby="visit-preparation-heading"
         className="scroll-mt-48 space-y-2"
       >
-        <h4 id="visit-preparation-heading" className="font-semibold">
+        <h3 id="visit-preparation-heading" className="font-semibold">
           Preparing for your visit
-        </h4>
+        </h3>
         <p>
           Upon arrival, present photographic identification to reception personnel for verification.
           Please compile a comprehensive inventory of medications you currently administer,
@@ -52,7 +52,7 @@ export const CheckInExamples = () => {
         </p>
         {isAccessible && (
           <div className="space-y-2">
-            <h5 className="font-semibold">Plain-language version</h5>
+            <h4 className="font-semibold">Plain-language version</h4>
             <ul className="list-disc space-y-1 pl-5">
               <li>Show your photo ID at the front desk when you arrive.</li>
               <li>Bring a list of all the medicines and supplements you take.</li>

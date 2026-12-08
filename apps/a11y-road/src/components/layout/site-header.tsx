@@ -8,10 +8,10 @@ import {
   SheetTrigger,
   useIsMobile,
 } from '@a11y-road/a11y-ui';
-import { Menu } from 'lucide-react';
+import { ChevronDown, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 const isNavLinkActive = (pathname: string, href: string): boolean => {
   if (href === '/maple-valley-health') return pathname === href;
@@ -33,7 +33,7 @@ const NavLink = ({ link, pathname }: { link: NavLinkItem; pathname: string }) =>
           ? 'text-teal-700 dark:text-teal-300 underline underline-offset-4'
           : 'text-gray-600 dark:text-gray-300'
       }`}
-      aria-current={isActive ? 'page' : undefined}
+      aria-current={pathname === link.href ? 'page' : undefined}
     >
       {link.label}
     </Link>
@@ -59,10 +59,81 @@ const MobileNavLink = ({
           ? 'bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 font-semibold'
           : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100'
       }`}
-      aria-current={isActive ? 'page' : undefined}
+      aria-current={pathname === link.href ? 'page' : undefined}
     >
       {link.label}
     </Link>
+  );
+};
+
+const siteLinks: NavLinkItem[] = [
+  { href: '/maple-valley-health', label: 'Home' },
+  { href: '/maple-valley-health/team', label: 'Our Team' },
+  { href: '/maple-valley-health/book', label: 'Book an Appointment' },
+  { href: '/maple-valley-health/check-in', label: 'Check in for a Visit' },
+  { href: '/maple-valley-health/test-results', label: 'Test Results' },
+];
+
+const bookingVariations: NavLinkItem[] = [
+  { href: '/maple-valley-health/book/variations/visit-time', label: 'Choose a visit time' },
+  { href: '/maple-valley-health/book/variations/details', label: 'Enter and update your details' },
+  { href: '/maple-valley-health/book/variations/navigation', label: 'Navigate the booking form' },
+];
+
+const BookingDisclosure = ({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+}) => {
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
+
+  return (
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape closes the native disclosure from its summary or links.
+    <details
+      ref={disclosure}
+      className={onNavigate ? 'relative px-3' : 'relative'}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && event.currentTarget.open) {
+          event.stopPropagation();
+          event.currentTarget.open = false;
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <summary
+        ref={trigger}
+        className="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded px-2 text-sm font-medium [&::-webkit-details-marker]:hidden"
+      >
+        {onNavigate ? 'Booking variations' : <span className="sr-only">Booking variations</span>}
+        <ChevronDown aria-hidden="true" className="size-4" />
+      </summary>
+      <ul
+        className={
+          onNavigate
+            ? 'space-y-1 border-l pl-2'
+            : 'absolute right-0 z-10 w-max max-w-64 space-y-1 rounded-md border bg-background p-2 shadow-md'
+        }
+      >
+        {bookingVariations.map((link) => (
+          <li key={link.href}>
+            <MobileNavLink
+              link={link}
+              pathname={pathname}
+              onClick={() => {
+                if (disclosure.current) disclosure.current.open = false;
+                onNavigate?.();
+              }}
+            />
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 };
 
@@ -71,15 +142,6 @@ export const SiteHeader = () => {
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeMobileMenu = () => setMobileMenuOpen(false);
-
-  // Maple Valley Health site nav links
-  const siteLinks: NavLinkItem[] = [
-    { href: '/maple-valley-health', label: 'Home' },
-    { href: '/maple-valley-health#team', label: 'Team' },
-    { href: '/book', label: 'Book an Appointment' },
-    { href: '/maple-valley-health/test-results', label: 'Test Results' },
-    { href: '/accessibility', label: 'Accessibility' },
-  ];
 
   if (isMobile) {
     return (
@@ -111,16 +173,20 @@ export const SiteHeader = () => {
                     <p className="px-3 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">
                       Maple Valley Health
                     </p>
-                    <div className="flex flex-col gap-1">
+                    <ul className="flex flex-col gap-1">
                       {siteLinks.map((link) => (
-                        <MobileNavLink
-                          key={link.href}
-                          link={link}
-                          pathname={pathname}
-                          onClick={closeMobileMenu}
-                        />
+                        <li key={link.href}>
+                          <MobileNavLink
+                            link={link}
+                            pathname={pathname}
+                            onClick={closeMobileMenu}
+                          />
+                          {link.href === '/maple-valley-health/book' && (
+                            <BookingDisclosure pathname={pathname} onNavigate={closeMobileMenu} />
+                          )}
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </nav>
                 </div>
               </SheetContent>
@@ -143,8 +209,11 @@ export const SiteHeader = () => {
         <nav aria-label="Maple Valley Health">
           <ul className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
             {siteLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.href} className="flex items-center">
                 <NavLink link={link} pathname={pathname} />
+                {link.href === '/maple-valley-health/book' && (
+                  <BookingDisclosure key={pathname} pathname={pathname} />
+                )}
               </li>
             ))}
           </ul>

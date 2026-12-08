@@ -143,7 +143,10 @@ export default async function CriterionGroupPage({
               <p>{walkthrough?.guidance ?? entry.target}</p>
               {entry.examples?.map(({ href, label }) => {
                 const example = walkthrough?.examples[label];
-                const target = label === 'Booking sample contact error' && example ? '/book' : href;
+                const target =
+                  label === 'Booking sample contact error' && example
+                    ? '/maple-valley-health/book'
+                    : href;
                 return example ? (
                   <div
                     key={href}

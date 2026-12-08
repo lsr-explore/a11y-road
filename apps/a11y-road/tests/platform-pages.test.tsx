@@ -169,7 +169,7 @@ it('offers error recovery and keeps public catalog links discoverable', () => {
   expect(paths).toContain('/tutorial/user-research/meet-the-team');
   expect(paths).toContain('/criteria-map/p1-g11');
   expect(paths).toContain('/about/sitemap');
-  expect(paths).not.toContain('/book');
+  expect(paths).not.toContain('/maple-valley-health/book');
   window.history.replaceState(null, '', '/about/sitemap');
   view.rerender(
     <AboutLayout>
@@ -182,7 +182,7 @@ it('offers error recovery and keeps public catalog links discoverable', () => {
     .getAllByRole('link')
     .map((link) => link.getAttribute('href'));
   expect(sitemapLinks).toEqual(expect.arrayContaining(paths));
-  expect(sitemapLinks).toContain('/book');
+  expect(sitemapLinks).toContain('/maple-valley-health/book');
   const aboutSection = screen.getByRole('navigation', { name: 'About section' });
   expect(within(aboutSection).getByRole('link', { name: 'Sitemap' })).toHaveAttribute(
     'aria-current',
@@ -212,7 +212,10 @@ it('renders indexed results, preserves link behavior, and announces an empty sea
   const search = vi
     .fn()
     .mockResolvedValueOnce({
-      results: [hit('lesson', '/tutorial/testing.html', 'Testing'), hit('demo', '/book.html')],
+      results: [
+        hit('lesson', '/tutorial/testing.html', 'Testing'),
+        hit('demo', '/maple-valley-health/book.html'),
+      ],
     })
     .mockResolvedValueOnce({ results: [] });
   const loadIndex = vi.fn(async () => ({ search }));

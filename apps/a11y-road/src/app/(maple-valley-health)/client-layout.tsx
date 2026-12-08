@@ -53,12 +53,6 @@ export const MapleValleyHealthClientLayout = ({
                 <SiteHeader />
               </div>
               <div className="flex flex-1 flex-col lg:flex-row">
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <main id="main-content" tabIndex={-1} className="flex-1">
-                    {children}
-                  </main>
-                  {footer}
-                </div>
                 {showDemoTools ? (
                   <Suspense fallback={null}>
                     <SidePanel />
@@ -66,6 +60,12 @@ export const MapleValleyHealthClientLayout = ({
                 ) : (
                   <A11yNamesOverlay />
                 )}
+                <div className="flex min-w-0 flex-1 flex-col lg:order-first">
+                  <main id="main-content" tabIndex={-1} className="flex-1">
+                    {children}
+                  </main>
+                  {footer}
+                </div>
               </div>
             </div>
           </SidePanelProvider>

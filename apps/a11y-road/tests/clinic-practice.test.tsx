@@ -1,9 +1,12 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import AccessibilityPage from '@/app/(maple-valley-health)/accessibility/page';
-import { FormPractice } from '@/app/(maple-valley-health)/book/(flow)/form-practice';
-import { KeyboardExamples } from '@/app/(maple-valley-health)/book/(flow)/keyboard-examples';
-import { PointerExamples } from '@/app/(maple-valley-health)/book/(flow)/pointer-examples';
-import { SchedulePractice } from '@/app/(maple-valley-health)/book/(flow)/schedule-practice';
+import CheckInVariationsPage from '@/app/(maple-valley-health)/maple-valley-health/check-in/variations/page';
+import {
+  FormPractice,
+  VisitNotesPractice,
+} from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/form-practice';
+import { KeyboardExamples } from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/keyboard-examples';
+import { PointerExamples } from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/pointer-examples';
+import { SchedulePractice } from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/schedule-practice';
 import { A11yModeProvider, useA11yMode } from '@/components/providers/a11y-mode-provider';
 
 const Mode = () => {
@@ -25,7 +28,12 @@ beforeEach(() => sessionStorage.clear());
 
 // @trace flow=clinic.examples category=a11y
 it('reuses the contact email, gives the learner control of review, and dismisses keyboard help', async () => {
-  practice(<FormPractice />);
+  practice(
+    <>
+      <FormPractice />
+      <VisitNotesPractice />
+    </>,
+  );
   fireEvent.change(screen.getByLabelText('Practice visit type'), {
     target: { value: 'Video visit' },
   });
@@ -138,7 +146,7 @@ it('supports accessible schedule buttons and mixed input while retaining the dra
 
 // @trace flow=clinic.examples category=a11y
 it('exposes the captions and an option to move the sample without animation', () => {
-  const { container } = practice(<AccessibilityPage />);
+  const { container } = practice(<CheckInVariationsPage />);
   expect(container.querySelector('#prerecorded-captions track')).toBeNull();
   toggle();
   expect(
@@ -250,7 +258,7 @@ it('compares pointer-down selection with the accessible click behavior', () => {
 
 // @trace flow=clinic.examples category=a11y
 it('opens hover help for a mouse and ignores touch hover', () => {
-  practice(<FormPractice />);
+  practice(<VisitNotesPractice />);
   toggle();
   const notes = screen.getByLabelText('Practice notes');
   const target = notes.closest('label')!.parentElement!;

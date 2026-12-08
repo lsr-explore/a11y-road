@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 test('contact fields expose their purposes and reuse the email on review', async ({ page }) => {
   await page.goto('/criteria-map/p3-g33-auth');
   await page.getByRole('link', { name: 'Contact email reuse' }).click();
-  await expect(page).toHaveURL(/\/book#practice-contact-reuse$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/details#practice-contact-reuse$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
 
   const name = page.getByRole('textbox', { name: 'Full name', exact: true });
@@ -30,7 +32,9 @@ test('contact fields expose their purposes and reuse the email on review', async
 
   await page.goto('/criteria-map/p1-g13');
   await page.getByRole('link', { name: 'Contact input purpose' }).click();
-  await expect(page).toHaveURL(/\/book#practice-contact-purpose$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/details#practice-contact-purpose$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
   await expect(page.locator('#booking-practice-contact-purpose')).toContainText(
     'autocomplete=name',
@@ -44,7 +48,7 @@ test('Accessible mode keeps the visit selection separate from review', async ({ 
       page
         .locator(`[id="sc-${criterion}"]`)
         .getByRole('link', { name: 'Practice visit context change' }),
-    ).toHaveAttribute('href', '/book#practice-visit-change');
+    ).toHaveAttribute('href', '/maple-valley-health/book/variations/details#practice-visit-change');
   }
   await page
     .locator('[id="sc-3.2.5"]')
@@ -74,7 +78,9 @@ test('notes help stays visible under the pointer and dismisses on Escape in Acce
 }) => {
   await page.goto('/criteria-map/p1-g14-responsive');
   await page.getByRole('link', { name: 'Hover and focus help' }).click();
-  await expect(page).toHaveURL(/\/book#practice-hover-help$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/navigation#practice-hover-help$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
   const notes = page.getByRole('textbox', { name: 'Practice notes' });
   const tooltip = page.getByRole('tooltip');

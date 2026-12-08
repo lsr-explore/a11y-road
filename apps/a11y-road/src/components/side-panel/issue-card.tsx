@@ -23,7 +23,6 @@ const elementTags: Record<string, string> = {
   'booking-cancel-focus': 'h2',
   'booking-date-error': 'input',
   'booking-confirmation-status': 'p',
-  'accessibility-video-title': 'iframe',
 };
 
 interface CriterionText {

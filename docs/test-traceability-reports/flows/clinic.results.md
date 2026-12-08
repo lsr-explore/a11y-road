@@ -21,7 +21,7 @@ Test results and accessible data
 
 | Category | Test | Location |
 | --- | --- | --- |
-| a11y | adds equivalent results data in accessible mode | `apps/a11y-road/tests/clinic-navigation.test.tsx:132` |
+| a11y | adds equivalent results data in accessible mode | `apps/a11y-road/tests/clinic-navigation.test.tsx:146` |
 
 ## Playwright — 2
 

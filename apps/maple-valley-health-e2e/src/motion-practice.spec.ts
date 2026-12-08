@@ -15,7 +15,7 @@ for (const example of [
   test(`${example.title} uses static timestamps in both modes`, async ({ page }) => {
     await page.goto('/criteria-map/p2-g23-motion');
     await page.getByRole('link', { name: example.title }).click();
-    await expect(page).toHaveURL(`/accessibility#${example.id}`);
+    await expect(page).toHaveURL(`/maple-valley-health/check-in/variations#${example.id}`);
     await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
 
     const exercise = page.getByRole('region', { name: example.title });
@@ -39,7 +39,9 @@ test('Accessible mode respects system and local reduced-motion choices', async (
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/criteria-map/p2-g23-motion');
   await page.getByRole('link', { name: 'Optional schedule motion' }).click();
-  await expect(page).toHaveURL(/\/accessibility#practice-interaction-motion$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/check-in\/variations#practice-interaction-motion$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
 
   const exercise = page.getByRole('region', { name: 'Animation from interaction' });

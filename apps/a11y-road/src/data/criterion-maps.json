@@ -14,7 +14,7 @@
           },
           {
             "label": "Provider portraits",
-            "href": "/maple-valley-health?example=landing-provider-directory#team"
+            "href": "/maple-valley-health/team?example=landing-provider-directory#team"
           },
           {
             "label": "Hemoglobin chart",
@@ -35,11 +35,11 @@
         "examples": [
           {
             "label": "Prerecorded audio and transcript",
-            "href": "/accessibility#prerecorded-audio"
+            "href": "/maple-valley-health/check-in/variations#prerecorded-audio"
           },
           {
             "label": "Silent video and text alternative",
-            "href": "/accessibility#prerecorded-video"
+            "href": "/maple-valley-health/check-in/variations#prerecorded-video"
           }
         ]
       },
@@ -49,7 +49,7 @@
         "examples": [
           {
             "label": "Captioned clinic check-in video",
-            "href": "/accessibility#prerecorded-captions"
+            "href": "/maple-valley-health/check-in/variations#prerecorded-captions"
           }
         ]
       },
@@ -59,11 +59,11 @@
         "examples": [
           {
             "label": "Full media alternative",
-            "href": "/accessibility#complete-media-alternative"
+            "href": "/maple-valley-health/check-in/variations#complete-media-alternative"
           },
           {
             "label": "Audio-described video",
-            "href": "/accessibility#audio-description"
+            "href": "/maple-valley-health/check-in/variations#audio-description"
           }
         ]
       },
@@ -73,7 +73,7 @@
         "examples": [
           {
             "label": "Simulated live captions",
-            "href": "/accessibility#simulated-live-captions"
+            "href": "/maple-valley-health/check-in/variations#simulated-live-captions"
           }
         ]
       },
@@ -83,7 +83,7 @@
         "examples": [
           {
             "label": "Audio-described video",
-            "href": "/accessibility#audio-description"
+            "href": "/maple-valley-health/check-in/variations#audio-description"
           }
         ]
       }
@@ -100,7 +100,7 @@
         "examples": [
           {
             "label": "Sign-language interpretation review",
-            "href": "/accessibility#MRy2-eheMGw"
+            "href": "/tutorial/time-based-media#MRy2-eheMGw"
           }
         ]
       },
@@ -110,7 +110,7 @@
         "examples": [
           {
             "label": "Extended description storyboard",
-            "href": "/accessibility#extended-description"
+            "href": "/maple-valley-health/check-in/variations#extended-description"
           }
         ]
       },
@@ -120,11 +120,11 @@
         "examples": [
           {
             "label": "Complete synchronized media alternative",
-            "href": "/accessibility#complete-media-alternative"
+            "href": "/maple-valley-health/check-in/variations#complete-media-alternative"
           },
           {
             "label": "Silent video and text alternative",
-            "href": "/accessibility#prerecorded-video"
+            "href": "/maple-valley-health/check-in/variations#prerecorded-video"
           }
         ]
       },
@@ -134,7 +134,7 @@
         "examples": [
           {
             "label": "Simulated live audio and transcript",
-            "href": "/accessibility#simulated-live-audio"
+            "href": "/maple-valley-health/check-in/variations#simulated-live-audio"
           }
         ]
       }
@@ -155,11 +155,11 @@
           },
           {
             "label": "Booking date field",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           },
           {
             "label": "Home Team section",
-            "href": "/maple-valley-health#team"
+            "href": "/maple-valley-health/team#team"
           }
         ]
       },
@@ -169,11 +169,11 @@
         "examples": [
           {
             "label": "Home Team section",
-            "href": "/maple-valley-health#team"
+            "href": "/maple-valley-health/team#team"
           },
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -183,7 +183,7 @@
         "examples": [
           {
             "label": "Morning appointment instructions",
-            "href": "/book#appointment-time-instructions"
+            "href": "/maple-valley-health/book#appointment-time-instructions"
           }
         ]
       },
@@ -193,7 +193,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -203,7 +203,7 @@
         "examples": [
           {
             "label": "Contact input purpose",
-            "href": "/book#practice-contact-purpose"
+            "href": "/maple-valley-health/book/variations/details#practice-contact-purpose"
           }
         ]
       },
@@ -248,11 +248,11 @@
         "examples": [
           {
             "label": "Home Team section",
-            "href": "/maple-valley-health#team"
+            "href": "/maple-valley-health/team#team"
           },
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -262,7 +262,7 @@
         "examples": [
           {
             "label": "Clinic hours image and text",
-            "href": "/maple-valley-health#practice-hours-text"
+            "href": "/maple-valley-health/check-in/variations#practice-hours-text"
           }
         ]
       }
@@ -279,7 +279,7 @@
         "examples": [
           {
             "label": "Clinic hours text contrast",
-            "href": "/maple-valley-health#sample-clinic-hours"
+            "href": "/maple-valley-health/check-in/variations#sample-clinic-hours"
           }
         ]
       },
@@ -289,7 +289,7 @@
         "examples": [
           {
             "label": "Speech-only check-in audio",
-            "href": "/accessibility#prerecorded-audio"
+            "href": "/maple-valley-health/check-in/variations#prerecorded-audio"
           }
         ]
       },
@@ -299,7 +299,7 @@
         "examples": [
           {
             "label": "Reading presentation",
-            "href": "/maple-valley-health#practice-reading-presentation"
+            "href": "/maple-valley-health/check-in/variations#practice-reading-presentation"
           }
         ]
       },
@@ -309,7 +309,7 @@
         "examples": [
           {
             "label": "Clinic hours image and text",
-            "href": "/maple-valley-health#practice-hours-text"
+            "href": "/maple-valley-health/check-in/variations#practice-hours-text"
           }
         ]
       }
@@ -326,11 +326,11 @@
         "examples": [
           {
             "label": "Home Team section",
-            "href": "/maple-valley-health#team"
+            "href": "/maple-valley-health/team#team"
           },
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -350,7 +350,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -360,7 +360,7 @@
         "examples": [
           {
             "label": "Hover and focus help",
-            "href": "/book#practice-hover-help"
+            "href": "/maple-valley-health/book/variations/navigation#practice-hover-help"
           }
         ]
       }
@@ -377,7 +377,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -391,7 +391,7 @@
         "examples": [
           {
             "label": "Move a practice appointment",
-            "href": "/book#practice-drag-appointment"
+            "href": "/maple-valley-health/book/variations/visit-time#practice-drag-appointment"
           }
         ]
       },
@@ -401,7 +401,7 @@
         "examples": [
           {
             "label": "Practice character shortcut",
-            "href": "/book#practice-key-shortcut"
+            "href": "/maple-valley-health/book/variations/navigation#practice-key-shortcut"
           }
         ]
       }
@@ -449,7 +449,7 @@
         "examples": [
           {
             "label": "Flash count and area at Level A",
-            "href": "/accessibility#practice-flash-threshold"
+            "href": "/maple-valley-health/check-in/variations#practice-flash-threshold"
           }
         ]
       },
@@ -459,7 +459,7 @@
         "examples": [
           {
             "label": "Flash count at Level AAA",
-            "href": "/accessibility#practice-flash-frequency"
+            "href": "/maple-valley-health/check-in/variations#practice-flash-frequency"
           }
         ]
       },
@@ -469,7 +469,7 @@
         "examples": [
           {
             "label": "Optional schedule motion",
-            "href": "/accessibility#practice-interaction-motion"
+            "href": "/maple-valley-health/check-in/variations#practice-interaction-motion"
           }
         ]
       }
@@ -494,7 +494,7 @@
           },
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -504,7 +504,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -514,7 +514,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       }
@@ -535,11 +535,11 @@
         "examples": [
           {
             "label": "Home Team section",
-            "href": "/maple-valley-health#team"
+            "href": "/maple-valley-health/team#team"
           },
           {
             "label": "Booking date field",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -549,7 +549,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -559,7 +559,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -569,7 +569,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       }
@@ -586,7 +586,7 @@
         "examples": [
           {
             "label": "Home Team section",
-            "href": "/maple-valley-health#team"
+            "href": "/maple-valley-health/team#team"
           }
         ]
       },
@@ -596,7 +596,7 @@
         "examples": [
           {
             "label": "Sticky schedule header",
-            "href": "/book#schedule-focus-visibility"
+            "href": "/maple-valley-health/book/variations/navigation#schedule-focus-visibility"
           }
         ]
       },
@@ -606,7 +606,7 @@
         "examples": [
           {
             "label": "Sticky schedule header",
-            "href": "/book#schedule-focus-visibility"
+            "href": "/maple-valley-health/book/variations/navigation#schedule-focus-visibility"
           }
         ]
       },
@@ -616,7 +616,7 @@
         "examples": [
           {
             "label": "Practice focus indicator",
-            "href": "/book#practice-focus-indicator"
+            "href": "/maple-valley-health/book/variations/navigation#practice-focus-indicator"
           }
         ]
       }
@@ -633,7 +633,7 @@
         "examples": [
           {
             "label": "Schedule swipe and button",
-            "href": "/book#practice-swipe-schedule"
+            "href": "/maple-valley-health/book/variations/visit-time#practice-swipe-schedule"
           }
         ]
       },
@@ -643,7 +643,7 @@
         "examples": [
           {
             "label": "Practice slot selection",
-            "href": "/book#practice-slot-selection"
+            "href": "/maple-valley-health/book/variations/visit-time#practice-slot-selection"
           }
         ]
       },
@@ -657,7 +657,7 @@
           },
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -678,7 +678,7 @@
         "examples": [
           {
             "label": "Enhanced-size time controls",
-            "href": "/book#enhanced-slot-targets"
+            "href": "/maple-valley-health/book/variations/visit-time#enhanced-slot-targets"
           }
         ]
       },
@@ -688,7 +688,7 @@
         "examples": [
           {
             "label": "Switch input methods while scheduling",
-            "href": "/book#practice-mixed-input"
+            "href": "/maple-valley-health/book/variations/visit-time#practice-mixed-input"
           }
         ]
       },
@@ -698,7 +698,7 @@
         "examples": [
           {
             "label": "Move a practice appointment",
-            "href": "/book#practice-drag-appointment"
+            "href": "/maple-valley-health/book/variations/visit-time#practice-drag-appointment"
           }
         ]
       },
@@ -708,7 +708,7 @@
         "examples": [
           {
             "label": "Minimum-size time controls",
-            "href": "/book#minimum-slot-targets"
+            "href": "/maple-valley-health/book/variations/visit-time#minimum-slot-targets"
           }
         ]
       }
@@ -735,7 +735,7 @@
         "examples": [
           {
             "label": "Check-in instructions in Spanish",
-            "href": "/maple-valley-health#check-in-language"
+            "href": "/maple-valley-health/check-in/variations#check-in-language"
           }
         ]
       },
@@ -745,7 +745,7 @@
         "examples": [
           {
             "label": "Ambulatory visit definition",
-            "href": "/maple-valley-health#ambulatory-visit"
+            "href": "/maple-valley-health/check-in/variations#ambulatory-visit"
           }
         ]
       },
@@ -755,7 +755,7 @@
         "examples": [
           {
             "label": "Primary care abbreviation",
-            "href": "/maple-valley-health#primary-care-abbreviation"
+            "href": "/maple-valley-health/check-in/variations#primary-care-abbreviation"
           }
         ]
       },
@@ -765,7 +765,7 @@
         "examples": [
           {
             "label": "Visit preparation reading level",
-            "href": "/maple-valley-health#visit-preparation"
+            "href": "/maple-valley-health/check-in/variations#visit-preparation"
           }
         ]
       },
@@ -775,7 +775,7 @@
         "examples": [
           {
             "label": "Pronunciation of two meanings of lead",
-            "href": "/maple-valley-health#practice-pronunciation"
+            "href": "/maple-valley-health/check-in/variations#practice-pronunciation"
           }
         ]
       }
@@ -792,7 +792,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -802,7 +802,7 @@
         "examples": [
           {
             "label": "Practice visit context change",
-            "href": "/book#practice-visit-change"
+            "href": "/maple-valley-health/book/variations/details#practice-visit-change"
           }
         ]
       },
@@ -816,7 +816,7 @@
           },
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -830,7 +830,7 @@
         "examples": [
           {
             "label": "Practice visit context change",
-            "href": "/book#practice-visit-change"
+            "href": "/maple-valley-health/book/variations/details#practice-visit-change"
           }
         ]
       },
@@ -851,11 +851,11 @@
         "examples": [
           {
             "label": "Booking date field",
-            "href": "/book?example=booking-date-error#appointment-date-example"
+            "href": "/maple-valley-health/book?example=booking-date-error#appointment-date-example"
           },
           {
             "label": "Booking sample contact error",
-            "href": "/book/contact-details"
+            "href": "/maple-valley-health/book/contact-details"
           }
         ]
       },
@@ -865,11 +865,11 @@
         "examples": [
           {
             "label": "Booking date field",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           },
           {
             "label": "Booking sample contact field",
-            "href": "/book/contact-details"
+            "href": "/maple-valley-health/book/contact-details"
           }
         ]
       },
@@ -879,7 +879,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -900,7 +900,7 @@
         "examples": [
           {
             "label": "Appointment date instructions",
-            "href": "/book#appointment-date-example"
+            "href": "/maple-valley-health/book#appointment-date-example"
           }
         ]
       },
@@ -910,7 +910,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -920,7 +920,7 @@
         "examples": [
           {
             "label": "Contact email reuse",
-            "href": "/book#practice-contact-reuse"
+            "href": "/maple-valley-health/book/variations/details#practice-contact-reuse"
           }
         ]
       },
@@ -945,7 +945,7 @@
         "examples": [
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -955,11 +955,11 @@
         "examples": [
           {
             "label": "Booking confirmation status",
-            "href": "/book/confirmation"
+            "href": "/maple-valley-health/book/confirmation"
           },
           {
             "label": "Start sample booking",
-            "href": "/book"
+            "href": "/maple-valley-health/book"
           }
         ]
       }

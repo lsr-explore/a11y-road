@@ -41,9 +41,9 @@ test.describe(
           await expect(siteNav).toBeVisible();
 
           await expect(siteNav.getByRole('link', { name: 'Home' })).toBeVisible();
-          await expect(siteNav.getByRole('link', { name: 'Team' })).toBeVisible();
+          await expect(siteNav.getByRole('link', { name: 'Our Team', exact: true })).toBeVisible();
           await expect(
-            siteNav.getByRole('link', { name: 'Accessibility', exact: true }),
+            siteNav.getByRole('link', { name: 'Check in for a Visit', exact: true }),
           ).toBeVisible();
           await expect(siteNav.getByRole('link', { name: 'Test Results' })).toBeVisible();
           await expect(siteNav.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
@@ -139,9 +139,9 @@ test.describe(
             page.getByText('Maple Valley Health', { exact: false }).first(),
           ).toBeVisible();
           await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
-          await expect(page.getByRole('link', { name: 'Team' })).toBeVisible();
+          await expect(page.getByRole('link', { name: 'Our Team', exact: true })).toBeVisible();
           await expect(
-            page.getByRole('link', { name: 'Accessibility', exact: true }),
+            page.getByRole('link', { name: 'Check in for a Visit', exact: true }),
           ).toBeVisible();
           await expect(page.getByRole('link', { name: 'Test Results' })).toBeVisible();
           await expect(page.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
@@ -192,8 +192,8 @@ test.describe(
         const menuButton = page.getByLabel('Open navigation menu');
         await menuButton.click();
 
-        await page.getByRole('link', { name: 'Team' }).click();
-        await expect(page).toHaveURL(/\/maple-valley-health#team/);
+        await page.getByRole('link', { name: 'Our Team', exact: true }).click();
+        await expect(page).toHaveURL(/\/maple-valley-health\/team$/);
       });
     });
   },
@@ -280,3 +280,68 @@ test.describe(
     });
   },
 );
+
+test(
+  'booking variations are available from the keyboard without changing the booking entry point',
+  {
+    annotation: [
+      { type: 'flow', description: 'platform.navigation' },
+      { type: 'category', description: 'a11y' },
+    ],
+  },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/maple-valley-health');
+    const navigation = page.getByRole('navigation', { name: 'Maple Valley Health' });
+    const booking = navigation.getByRole('link', { name: 'Book an Appointment', exact: true });
+    await expect(booking).toHaveAttribute('href', '/maple-valley-health/book');
+    const disclosure = navigation.locator('summary').filter({ hasText: 'Booking variations' });
+    await disclosure.press('Enter');
+    const details = navigation.getByRole('link', { name: 'Enter and update your details' });
+    await expect(details).toBeVisible();
+    await details.press('Escape');
+    await expect(disclosure).toBeFocused();
+    await expect(details).toBeHidden();
+    await disclosure.press('Enter');
+    await details.press('Enter');
+    await expect(page).toHaveURL('/maple-valley-health/book/variations/details');
+    await expect(
+      page.getByRole('heading', { name: 'Enter and update your details' }),
+    ).toBeVisible();
+  },
+);
+
+for (const width of [390, 768]) {
+  test(
+    `check-in variations and example cards are reachable at ${width}px`,
+    {
+      annotation: [
+        { type: 'flow', description: 'platform.navigation' },
+        { type: 'category', description: 'a11y' },
+      ],
+    },
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/maple-valley-health/check-in');
+      const views = page.getByRole('navigation', { name: 'Check-in pages' });
+      await expect(views.getByRole('link', { name: 'Check in' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      const variations = views.getByRole('link', { name: 'Variations' });
+      await variations.click();
+      await expect(page).toHaveURL('/maple-valley-health/check-in/variations');
+      await expect(variations).toHaveAttribute('aria-current', 'page');
+      await page.getByRole('button', { name: 'Open WCAG examples' }).click();
+      const panel = page.getByRole('complementary', { name: 'WCAG examples' });
+      await expect(panel.getByRole('button', { name: 'Close panel' })).toBeFocused();
+      await expect(
+        panel.getByRole('heading', { name: 'Check-in Variations WCAG Examples' }),
+      ).toBeInViewport();
+      await panel.getByRole('button', { name: 'Close panel' }).click();
+      await expect(page.getByRole('button', { name: 'Open WCAG examples' })).toBeFocused();
+      await page.goBack();
+      await expect(page).toHaveURL('/maple-valley-health/check-in');
+    },
+  );
+}

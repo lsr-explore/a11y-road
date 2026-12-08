@@ -5,7 +5,9 @@ test('the character shortcut runs only on the practice button in Accessible mode
 }) => {
   await page.goto('/criteria-map/p2-g21');
   await page.getByRole('link', { name: 'Practice character shortcut' }).click();
-  await expect(page).toHaveURL(/\/book#practice-key-shortcut$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/navigation#practice-key-shortcut$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
 
   const example = page.getByRole('region', { name: 'Character shortcut' });
@@ -30,7 +32,10 @@ test('both focus-obscured criteria link to a sticky header comparison', async ({
   for (const criterion of ['2.4.11', '2.4.12']) {
     await expect(
       page.locator(`[id="sc-${criterion}"]`).getByRole('link', { name: 'Sticky schedule header' }),
-    ).toHaveAttribute('href', '/book#schedule-focus-visibility');
+    ).toHaveAttribute(
+      'href',
+      '/maple-valley-health/book/variations/navigation#schedule-focus-visibility',
+    );
   }
   await page
     .locator('[id="sc-2.4.11"]')
@@ -68,7 +73,9 @@ test('both focus-obscured criteria link to a sticky header comparison', async ({
 test('the enhanced focus outline has a greater area on the same background', async ({ page }) => {
   await page.goto('/criteria-map/p2-g24-focus');
   await page.getByRole('link', { name: 'Practice focus indicator' }).click();
-  await expect(page).toHaveURL(/\/book#practice-focus-indicator$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/navigation#practice-focus-indicator$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
 
   const control = page.locator('#practice-focus-indicator summary');

@@ -18,16 +18,16 @@ Each flow links to the covering tests by name, file, and line.
 | --- | --- | --- | --- | --- | --- |
 | [`clinic.booking`](flows/clinic.booking.md) | P1 | 3 | – | 1 | 4 |
 | [`clinic.contact`](flows/clinic.contact.md) | P1 | 3 | – | 4 | 7 |
-| [`clinic.examples`](flows/clinic.examples.md) | P1 | 24 | 2 | 5 | 31 |
+| [`clinic.examples`](flows/clinic.examples.md) | P1 | 24 | 2 | 7 | 33 |
 | [`clinic.results`](flows/clinic.results.md) | P1 | 3 | – | – | 3 |
-| **clinic** | | 33 | 2 | 10 | **45** |
+| **clinic** | | 33 | 2 | 12 | **47** |
 | [`learning.booking-challenge`](flows/learning.booking-challenge.md) | P2 | 3 | – | – | 3 |
 | [`learning.criteria`](flows/learning.criteria.md) | P2 | 3 | 1 | 2 | 6 |
-| [`learning.playbook`](flows/learning.playbook.md) | P2 | 4 | – | 14 | 18 |
-| **learning** | | 10 | 1 | 16 | **27** |
-| [`platform.navigation`](flows/platform.navigation.md) | P2 | 14 | – | 6 | 20 |
-| **platform** | | 14 | – | 6 | **20** |
-| **all flows** | | **57** | **3** | **32** | **92** |
+| [`learning.playbook`](flows/learning.playbook.md) | P2 | 4 | – | 15 | 19 |
+| **learning** | | 10 | 1 | 17 | **28** |
+| [`platform.navigation`](flows/platform.navigation.md) | P2 | 17 | – | 6 | 23 |
+| **platform** | | 17 | – | 6 | **23** |
+| **all flows** | | **60** | **3** | **35** | **98** |
 
 ## Gaps
 
@@ -51,6 +51,6 @@ detail pages to inspect specific assertions and the runner reports for execution
 
 | Runner | Tagged | Untagged | Total |
 | --- | --- | --- | --- |
-| Vitest | 66 | 0 | 66 |
-| Playwright | 26 | 28 | 54 |
-| **All** | **92** | **28** | **120** |
+| Vitest | 70 | 0 | 70 |
+| Playwright | 28 | 28 | 56 |
+| **All** | **98** | **28** | **126** |

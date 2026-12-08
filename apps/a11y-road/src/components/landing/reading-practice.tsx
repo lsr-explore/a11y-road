@@ -7,7 +7,7 @@ import { useA11yMode } from '@/components/providers/a11y-mode-provider';
 const foregrounds = { Charcoal: '#172033', Navy: '#172554' };
 const backgrounds = { White: '#ffffff', Cream: '#fff8e4' };
 const article = [
-  'Your practice appointment is a chance to see how a clinic visit is planned. Write down the questions you want to ask before you leave home.',
+  'Write down the questions you want to ask before you leave home.',
   'Bring a list of the medicines and supplements you take. If getting to the clinic is difficult, call ahead to ask about other visit options.',
   'After the visit, ask what happens next and whom to contact if you have a question. Keep the instructions somewhere you can find them again.',
 ];
@@ -33,7 +33,7 @@ const PresentationPractice = () => {
       className="scroll-mt-48 space-y-3"
     >
       <h3 id="practice-reading-heading" className="font-semibold">
-        Adjust a reading sample
+        Getting ready for your visit
       </h3>
       {isAccessible && (
         <div className="flex flex-wrap items-center gap-3">
@@ -92,12 +92,9 @@ export const ReadingPractice = () => {
   const { isAccessible } = useA11yMode();
 
   return (
-    <section
-      aria-labelledby="reading-practice-heading"
-      className="mx-auto max-w-7xl space-y-7 px-4 py-8"
-    >
+    <section aria-labelledby="reading-practice-heading" className="space-y-7">
       <h2 id="reading-practice-heading" className="text-2xl font-bold">
-        Reading and presentation practice
+        Clinic notices and visit instructions
       </h2>
       <section
         id="practice-hours-text"
@@ -132,11 +129,14 @@ export const ReadingPractice = () => {
         className="scroll-mt-48 space-y-2"
       >
         <h3 id="practice-pronunciation-heading" className="font-semibold">
-          Read two practice labels aloud
+          Questions to ask at check-in
         </h3>
         <ul className="list-disc space-y-1 pl-5">
-          <li>Lead{isAccessible ? ' (rhymes with red): a metal' : ''}</li>
-          <li>Lead{isAccessible ? ' (rhymes with seed): a wire that carries a signal' : ''}</li>
+          <li>Can I ask for a lead{isAccessible ? ' (rhymes with red)' : ''} exposure test?</li>
+          <li>
+            Who should I tell if a lead{isAccessible ? ' (rhymes with seed)' : ''} from my heart
+            monitor comes loose?
+          </li>
         </ul>
       </section>
     </section>

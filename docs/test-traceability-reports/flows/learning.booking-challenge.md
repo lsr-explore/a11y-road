@@ -22,8 +22,8 @@ Booking challenge and palette
 | Category | Test | Location |
 | --- | --- | --- |
 | a11y | shows and describes the current RGB values for both color pickers | `apps/a11y-road/src/components/challenges/palette-workbench.test.tsx:20` |
-| a11y | compares broken and accessible validation in the challenge without navigating | `apps/a11y-road/tests/booking-flow.test.tsx:155` |
-| a11y | opens the linked testing section and lets learners independently toggle it | `apps/a11y-road/tests/booking-flow.test.tsx:184` |
+| a11y | compares broken and accessible validation in the challenge without navigating | `apps/a11y-road/tests/booking-flow.test.tsx:161` |
+| a11y | opens the linked testing section and lets learners independently toggle it | `apps/a11y-road/tests/booking-flow.test.tsx:190` |
 
 ---
 

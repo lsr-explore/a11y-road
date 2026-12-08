@@ -196,7 +196,7 @@ const VisitTypePractice = () => {
   );
 };
 
-const VisitNotesPractice = () => {
+export const VisitNotesPractice = () => {
   const { isAccessible } = useA11yMode();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -266,6 +266,5 @@ export const FormPractice = () => (
     </h2>
     <ContactPractice />
     <VisitTypePractice />
-    <VisitNotesPractice />
   </section>
 );

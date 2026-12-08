@@ -19,7 +19,7 @@ export default function BookingConfirmationPage() {
         {message}
       </p>
       <p>This completes the Maple Valley Health booking exercise.</p>
-      <Link href="/book" className="text-teal-800 dark:text-teal-200 underline">
+      <Link href="/maple-valley-health/book" className="text-teal-800 dark:text-teal-200 underline">
         Try another booking
       </Link>
     </section>

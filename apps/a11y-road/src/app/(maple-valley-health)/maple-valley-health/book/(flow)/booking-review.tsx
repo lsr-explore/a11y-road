@@ -40,7 +40,7 @@ export const BookingReview = () => {
         Review appointment
       </h2>
       {!booking.day ? (
-        <Link href="/book" className="underline">
+        <Link href="/maple-valley-health/book" className="underline">
           Start a sample booking
         </Link>
       ) : (
@@ -58,7 +58,7 @@ export const BookingReview = () => {
                         if (link) editLinks.current[section] = link;
                         else delete editLinks.current[section];
                       }}
-                      href={`/book/edit/${section}`}
+                      href={`/maple-valley-health/book/edit/${section}`}
                       scroll={false}
                       aria-label={isAccessible ? `Edit ${title.toLowerCase()}` : undefined}
                       className="col-start-2 row-start-1 scroll-mt-40 text-teal-800 dark:text-teal-200 underline"
@@ -71,11 +71,11 @@ export const BookingReview = () => {
             })}
           </dl>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/book/contact-details" className="underline">
+            <Link href="/maple-valley-health/book/contact-details" className="underline">
               Back
             </Link>
             <Link
-              href="/book/confirmation"
+              href="/maple-valley-health/book/confirmation"
               data-a11y-name="Confirm sample appointment"
               className="rounded bg-teal-800 px-4 py-2 font-semibold text-white"
             >

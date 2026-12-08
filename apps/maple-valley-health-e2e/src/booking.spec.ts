@@ -14,7 +14,7 @@ for (const accessible of [true, false]) {
       (mode) => sessionStorage.setItem('a11y-kit-mode', String(mode)),
       accessible,
     );
-    await page.goto('/book');
+    await page.goto('/maple-valley-health/book');
     const date = page.locator('input[type=date]');
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByText('Choose an appointment date before continuing.')).toBeVisible();
@@ -44,7 +44,7 @@ for (const accessible of [true, false]) {
     }
     await contact.selectOption({ label: 'Taylor Sample · taylor@example.test' });
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page).toHaveURL(/\/book\/review$/);
+    await expect(page).toHaveURL(/\/maple-valley-health\/book\/review$/);
     const review = page.getByRole('heading', { name: 'Review appointment' });
     const edits = page.locator('main dl');
     const original = (await edits.textContent()) ?? '';
@@ -55,12 +55,12 @@ for (const accessible of [true, false]) {
     ).not.toBeChecked();
 
     for (const [section, name] of sections) {
-      const link = page.locator(`a[href="/book/edit/${section}"]`);
+      const link = page.locator(`a[href="/maple-valley-health/book/edit/${section}"]`);
       await expect(link).toHaveAccessibleName(accessible ? name : 'Edit');
       await expect(link).toHaveText('Edit');
       await link.focus();
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(new RegExp(`/book/edit/${section}$`));
+      await expect(page).toHaveURL(new RegExp(`/maple-valley-health/book/edit/${section}$`));
       if (section === 'provider')
         await page
           .getByRole('combobox', { name: 'Provider', exact: true })
@@ -71,12 +71,12 @@ for (const accessible of [true, false]) {
       const cancel = page.getByRole('button', { name: 'Cancel' });
       await cancel.focus();
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(/\/book\/review$/);
+      await expect(page).toHaveURL(/\/maple-valley-health\/book\/review$/);
       await expect(accessible ? link : review).toBeFocused();
       await expect(edits).toHaveText(original);
     }
 
-    await page.locator('a[href="/book/edit/provider"]').click();
+    await page.locator('a[href="/maple-valley-health/book/edit/provider"]').click();
     await page.getByRole('combobox', { name: 'Provider', exact: true }).selectOption('Dr. Rivera');
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(edits.getByText('Dr. Rivera')).toBeVisible();
@@ -92,7 +92,7 @@ for (const accessible of [true, false]) {
 }
 
 test(
-  'legacy routes and the Team link open the corresponding Home section',
+  'legacy links resolve to the current clinic pages',
   {
     annotation: [
       { type: 'flow', description: 'clinic.booking' },
@@ -100,26 +100,23 @@ test(
     ],
   },
   async ({ page }) => {
-    for (const [section, routes] of [
-      [
-        'team',
-        [
-          '/team',
-          '/maple-valley-health/team',
-          '/maple-valley-health/team/add',
-          '/maple-valley-health/team/dr-chen/edit',
-        ],
-      ],
-      ['contact', ['/contact', '/maple-valley-health/contact']],
-    ] as const) {
-      for (const route of routes) {
-        await page.goto(route);
-        await expect(page).toHaveURL(new RegExp(`/maple-valley-health#${section}$`));
-        await expect(page.locator(`#${section}`)).toBeVisible();
-      }
+    for (const route of [
+      '/team',
+      '/maple-valley-health/team',
+      '/maple-valley-health/team/add',
+      '/maple-valley-health/team/dr-chen/edit',
+    ]) {
+      await page.goto(route);
+      await expect(page).toHaveURL(/\/maple-valley-health\/team$/);
+      await expect(page.locator('#team')).toBeVisible();
     }
-    await page.getByRole('link', { name: 'Team', exact: true }).click();
-    await expect(page).toHaveURL(/\/maple-valley-health#team$/);
+    for (const route of ['/contact', '/maple-valley-health/contact']) {
+      await page.goto(route);
+      await expect(page).toHaveURL(/\/maple-valley-health#contact$/);
+      await expect(page.locator('#contact')).toBeVisible();
+    }
+    await page.getByRole('link', { name: 'Our Team', exact: true }).click();
+    await expect(page).toHaveURL(/\/maple-valley-health\/team$/);
     await expect(page.locator('#team').getByRole('link', { name: /edit|add/i })).toHaveCount(0);
     await expect(page.locator('main form')).toHaveCount(0);
     await page.getByRole('button', { name: 'Open WCAG examples' }).click();
@@ -127,6 +124,19 @@ test(
     await expect(highlight).not.toBeChecked();
     await highlight.check();
     await expect(page.locator('#team')).toHaveAttribute('data-a11y-selected', '');
+
+    for (const [source, destination] of [
+      ['/book', '/maple-valley-health/book'],
+      ['/book/variations/visit-time', '/maple-valley-health/book/variations/visit-time'],
+      ['/check-in', '/maple-valley-health/check-in'],
+      [
+        '/accessibility#prerecorded-audio',
+        '/maple-valley-health/check-in/variations#prerecorded-audio',
+      ],
+    ]) {
+      await page.goto(source);
+      await expect(page).toHaveURL(destination);
+    }
   },
 );
 

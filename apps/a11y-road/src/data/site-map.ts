@@ -35,9 +35,30 @@ export const sitemapSections: SitemapSection[] = [
     noIndex: true,
     links: [
       { href: '/maple-valley-health', label: 'Demo home' },
-      { href: '/book', label: 'Book an appointment' },
+      { href: '/maple-valley-health/team', label: 'Our Team' },
+      {
+        href: '/maple-valley-health/book',
+        label: 'Book an appointment',
+        children: [
+          { href: '/maple-valley-health/book/variations/visit-time', label: 'Choose a visit time' },
+          {
+            href: '/maple-valley-health/book/variations/details',
+            label: 'Enter and update your details',
+          },
+          {
+            href: '/maple-valley-health/book/variations/navigation',
+            label: 'Navigate the booking form',
+          },
+        ],
+      },
+      {
+        href: '/maple-valley-health/check-in',
+        label: 'Check in for a visit',
+        children: [
+          { href: '/maple-valley-health/check-in/variations', label: 'Check-in variations' },
+        ],
+      },
       { href: '/maple-valley-health/test-results', label: 'Test results' },
-      { href: '/accessibility', label: 'Demo accessibility statement' },
       { href: '/maple-valley-health/a11y-summary', label: 'Accessibility summary' },
     ],
   },

@@ -6,7 +6,7 @@ test('clinic hours switch from pixels to selectable HTML without changing the wo
   await page.goto('/criteria-map/p1-g14-presentation');
   await expect(page.getByRole('link', { name: 'Clinic hours image and text' })).toHaveAttribute(
     'href',
-    '/maple-valley-health#practice-hours-text',
+    '/maple-valley-health/check-in/variations#practice-hours-text',
   );
   await page.goto('/criteria-map/p1-g14-visual');
   await page.getByRole('link', { name: 'Clinic hours image and text' }).click();
@@ -34,8 +34,10 @@ test('reading settings change colors and allow 200 percent text without overflow
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto('/criteria-map/p1-g14-presentation');
   await page.getByRole('link', { name: 'Reading presentation' }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health#practice-reading-presentation$/);
-  const example = page.getByRole('region', { name: 'Adjust a reading sample' });
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/check-in\/variations#practice-reading-presentation$/,
+  );
+  const example = page.getByRole('region', { name: 'Getting ready for your visit' });
   const text = page.locator('#practice-reading-text');
   await expect(text).toHaveCSS('text-align', 'justify');
   await expect(example.getByRole('combobox')).toHaveCount(0);
@@ -60,17 +62,22 @@ test('reading settings change colors and allow 200 percent text without overflow
 test('pronunciation aids distinguish the meanings of lead', async ({ page }) => {
   await page.goto('/criteria-map/p3-g31');
   await page.getByRole('link', { name: 'Pronunciation of two meanings of lead' }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health#practice-pronunciation$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/check-in\/variations#practice-pronunciation$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
-  const example = page.getByRole('region', { name: 'Read two practice labels aloud' });
+  const example = page.getByRole('region', { name: 'Questions to ask at check-in' });
   const card = page.locator('#landing-practice-pronunciation');
-  await expect(example.getByRole('listitem')).toHaveText(['Lead', 'Lead']);
-  await expect(card).toContainText('no pronunciation aid');
+  await expect(example.getByRole('listitem')).toHaveText([
+    'Can I ask for a lead exposure test?',
+    'Who should I tell if a lead from my heart monitor comes loose?',
+  ]);
+  await expect(card).toContainText('neither question gives a pronunciation guide');
 
   await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(example.getByRole('listitem')).toHaveText([
-    'Lead (rhymes with red): a metal',
-    'Lead (rhymes with seed): a wire that carries a signal',
+    'Can I ask for a lead (rhymes with red) exposure test?',
+    'Who should I tell if a lead (rhymes with seed) from my heart monitor comes loose?',
   ]);
   await expect(card).toContainText('rhymes with seed');
 });

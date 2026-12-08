@@ -1,6 +1,14 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import ClinicLayout from '@/app/(maple-valley-health)/layout';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import ClinicHome from '@/app/(maple-valley-health)/maple-valley-health/page';
+import CheckInLayout from '@/app/(maple-valley-health)/maple-valley-health/check-in/layout';
+import CheckInPage from '@/app/(maple-valley-health)/maple-valley-health/check-in/page';
+import VisitTime from '@/app/(maple-valley-health)/maple-valley-health/book/variations/visit-time/page';
+import BookingDetails from '@/app/(maple-valley-health)/maple-valley-health/book/variations/details/page';
+import BookingNavigation from '@/app/(maple-valley-health)/maple-valley-health/book/variations/navigation/page';
+import TimeBasedMedia from '@/app/(a11y-workflow-tutorial)/tutorial/time-based-media/page';
+import ClinicLayout from '@/app/(maple-valley-health)/layout';
+import TeamPage from '@/app/(maple-valley-health)/maple-valley-health/team/page';
+import CheckInVariationsPage from '@/app/(maple-valley-health)/maple-valley-health/check-in/variations/page';
 import Summary from '@/app/(maple-valley-health)/maple-valley-health/a11y-summary/page';
 import Results from '@/app/(maple-valley-health)/maple-valley-health/test-results/page';
 import PlaybookLayout from '@/app/(a11y-workflow-tutorial)/layout';
@@ -51,22 +59,20 @@ const visit = (path: string) => window.history.replaceState(null, '', path);
 
 // @trace flow=clinic.examples category=a11y
 it('opens a linked example, manages highlights, jumps to the target, and returns focus', () => {
-  visit('/maple-valley-health?example=landing-provider-directory');
+  visit('/maple-valley-health/team?example=landing-provider-directory');
   const scroll = vi.fn();
   const original = Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView = scroll;
   try {
-    render(
+    const view = render(
       <ClinicLayout>
-        <ClinicHome />
+        <TeamPage />
       </ClinicLayout>,
     );
     const panel = screen.getByRole('complementary', { name: 'WCAG examples' });
     const selected = within(panel).getByRole('article', { name: /Provider directory/ });
     expect(selected).toHaveFocus();
     const all = within(panel).getByRole('checkbox', { name: 'Highlight all examples' });
-    expect(all).toBePartiallyChecked();
-    fireEvent.click(all);
     expect(all).toBeChecked();
     fireEvent.click(all);
     expect(all).not.toBeChecked();
@@ -92,6 +98,11 @@ it('opens a linked example, manages highlights, jumps to the target, and returns
     expect(screen.getByRole('button', { name: /Open WCAG\s*examples/i })).toHaveFocus();
     expect(screen.queryByRole('complementary', { name: 'WCAG examples' })).not.toBeInTheDocument();
     visit('/maple-valley-health');
+    view.rerender(
+      <ClinicLayout>
+        <ClinicHome />
+      </ClinicLayout>,
+    );
     fireEvent.click(screen.getByRole('button', { name: /Open WCAG\s*examples/i }));
     expect(screen.getByRole('button', { name: 'Close panel' })).toHaveFocus();
     expect(screen.getByRole('checkbox', { name: 'Highlight all examples' })).not.toBeChecked();
@@ -123,7 +134,10 @@ it('marks the active clinic page and keeps platform resources available in mobil
     'aria-current',
     'page',
   );
-  fireEvent.click(within(clinicNav).getByRole('link', { name: 'Test Results' }));
+  const disclosure = clinicNav.querySelector('details')!;
+  disclosure.open = true;
+  fireEvent.click(within(disclosure).getByRole('link', { name: 'Choose a visit time' }));
+  expect(disclosure).not.toHaveAttribute('open');
   expect(screen.queryByRole('dialog', { name: 'Navigation' })).not.toBeInTheDocument();
   expect(screen.queryByRole('link', { name: 'Try the booking challenge' })).not.toBeInTheDocument();
 });
@@ -206,7 +220,7 @@ it('uses same-tab navigation on the landing page and handles escape from the men
   fireEvent.keyDown(playbook, { key: 'Escape' });
   expect(menu).toHaveFocus();
   expect(menu).toHaveAttribute('aria-expanded', 'false');
-  visit('/book/contact-details');
+  visit('/maple-valley-health/book/contact-details');
   view.rerender(<PlatformHeader />);
   expect(playbook).toHaveAttribute('target', '_blank');
 });
@@ -227,10 +241,10 @@ it('publishes the export bridge while its providers are mounted', () => {
 
 // @trace flow=clinic.examples category=a11y
 it('lets learners adjust text presentation while keeping clinic hours readable', () => {
-  visit('/maple-valley-health');
+  visit('/maple-valley-health/check-in/variations');
   render(
     <ClinicLayout>
-      <ClinicHome />
+      <CheckInVariationsPage />
     </ClinicLayout>,
   );
   expect(screen.getByRole('img', { name: /Sample clinic hours/ })).toBeVisible();
@@ -245,4 +259,135 @@ it('lets learners adjust text presentation while keeping clinic hours readable',
     'background-color': 'rgb(255, 248, 228)',
   });
   expect(document.getElementById('practice-reading-text')?.style.fontSize).toBe('2em');
+  fireEvent.click(screen.getByRole('button', { name: /Open WCAG\s*examples/i }));
+  const panel = screen.getByRole('complementary', { name: 'WCAG examples' });
+  expect(within(panel).getByText('Line width')).toBeInTheDocument();
+});
+
+// @trace flow=clinic.examples category=functionality
+it('gives clinic visitors separate links for the team, check-in instructions, and check-in variations', () => {
+  const view = render(
+    <ClinicLayout>
+      <ClinicHome />
+    </ClinicLayout>,
+  );
+  expect(screen.getByRole('link', { name: 'Meet our team' })).toHaveAttribute(
+    'href',
+    '/maple-valley-health/team',
+  );
+  expect(
+    within(screen.getByRole('main')).getByRole('link', { name: 'Check in for a visit' }),
+  ).toHaveAttribute('href', '/maple-valley-health/check-in');
+  expect(screen.queryByRole('heading', { name: 'Meet the Team' })).not.toBeInTheDocument();
+
+  visit('/maple-valley-health/check-in');
+  view.rerender(
+    <ClinicLayout>
+      <CheckInLayout>
+        <CheckInPage />
+      </CheckInLayout>
+    </ClinicLayout>,
+  );
+  expect(screen.getByRole('link', { name: 'Check in', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(screen.getByRole('link', { name: 'Variations' })).toHaveAttribute(
+    'href',
+    '/maple-valley-health/check-in/variations',
+  );
+  expect(screen.getByRole('heading', { name: 'What to bring' })).toBeVisible();
+  expect(
+    screen.queryByRole('heading', { name: 'Audio and video check-in directions' }),
+  ).not.toBeInTheDocument();
+});
+
+// @trace flow=clinic.examples category=functionality
+it('places each booking exercise in its task group', () => {
+  const view = render(
+    <ClinicLayout>
+      <VisitTime />
+    </ClinicLayout>,
+  );
+  expect(screen.getByRole('region', { name: 'Select a practice time' })).toBeVisible();
+  expect(screen.queryByLabelText('Practice notes')).not.toBeInTheDocument();
+
+  view.rerender(
+    <ClinicLayout>
+      <BookingDetails />
+    </ClinicLayout>,
+  );
+  expect(screen.getByLabelText('Practice visit type')).toBeVisible();
+  expect(screen.queryByRole('region', { name: 'Select a practice time' })).not.toBeInTheDocument();
+
+  view.rerender(
+    <ClinicLayout>
+      <BookingNavigation />
+    </ClinicLayout>,
+  );
+  expect(screen.getByLabelText('Practice notes')).toBeVisible();
+  expect(screen.queryByLabelText('Practice visit type')).not.toBeInTheDocument();
+});
+
+// @trace flow=learning.playbook category=functionality
+it('links to both media examples under Implementation', () => {
+  visit('/tutorial/time-based-media');
+  render(
+    <PlaybookLayout>
+      <TimeBasedMedia />
+    </PlaybookLayout>,
+  );
+  expect(screen.getByRole('link', { name: 'Time-based media', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  for (const [id, title] of [
+    ['FWvRs9nqGt0', 'Video example for exploring captions and transcripts'],
+    ['MRy2-eheMGw', 'Video example for exploring sign-language interpretation'],
+  ]) {
+    expect(screen.getByTitle(title)).toHaveAttribute(
+      'src',
+      `https://www.youtube-nocookie.com/embed/${id}`,
+    );
+    expect(screen.getByRole('link', { name: `Watch on YouTube: ${title}` })).toHaveAttribute(
+      'href',
+      `https://www.youtube.com/watch?v=${id}`,
+    );
+  }
+});
+
+// @trace flow=platform.navigation category=a11y
+it('closes the booking disclosure when focus leaves, on Escape, and after following a variation', () => {
+  visit('/maple-valley-health/book/variations/visit-time');
+  render(
+    <ClinicLayout>
+      <VisitTime />
+    </ClinicLayout>,
+  );
+  const nav = screen.getByRole('navigation', { name: 'Maple Valley Health' });
+  const disclosure = nav.querySelector('details')!;
+  const summary = disclosure.querySelector('summary')!;
+  const home = within(nav).getByRole('link', { name: 'Home', exact: true });
+  disclosure.open = true;
+  const current = within(disclosure).getByRole('link', { name: 'Choose a visit time' });
+  expect(current).toHaveAttribute('aria-current', 'page');
+  expect(within(nav).getByRole('link', { name: 'Book an Appointment' })).not.toHaveAttribute(
+    'aria-current',
+  );
+  act(() => summary.focus());
+  act(() => current.focus());
+  expect(disclosure).toHaveAttribute('open');
+  fireEvent.keyDown(current, { key: 'Tab' });
+  expect(disclosure).toHaveAttribute('open');
+  fireEvent.keyDown(current, { key: 'Escape' });
+  expect(disclosure).not.toHaveAttribute('open');
+  expect(summary).toHaveFocus();
+
+  disclosure.open = true;
+  act(() => home.focus());
+  expect(disclosure).not.toHaveAttribute('open');
+
+  disclosure.open = true;
+  fireEvent.click(current);
+  expect(disclosure).not.toHaveAttribute('open');
 });

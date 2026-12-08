@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { newTabLinkProps } from '@/components/layout/learning-resource-links';
-import { BookingForm } from '@/app/(maple-valley-health)/book/(flow)/booking-form';
-import { BookingStateProvider } from '@/app/(maple-valley-health)/book/(flow)/booking-state';
+import { BookingForm } from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/booking-form';
+import { BookingStateProvider } from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/booking-state';
 import {
   ChallengeTemplate,
   challengeLink,
@@ -330,7 +330,7 @@ export default function BookingChallengePage() {
                 .
               </li>
               <li>
-                <Link className={challengeLink} href="/book">
+                <Link className={challengeLink} href="/maple-valley-health/book">
                   Try the full booking in the demo
                 </Link>
                 . Reach the review step, edit an appointment detail, and cancel. Compare where focus
