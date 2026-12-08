@@ -81,7 +81,7 @@ const TutorialIndexPage = () => {
           ))}
         </div>
         <p>
-          <Link href="/maple-valley-health?example=landing-provider-directory#team">
+          <Link href="/maple-valley-health/team?example=landing-provider-directory#team">
             Inspect the provider directory
           </Link>
         </p>

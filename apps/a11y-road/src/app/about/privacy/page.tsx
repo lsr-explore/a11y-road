@@ -48,9 +48,9 @@ export default function PrivacyPage() {
         YouTube and GitHub
       </h2>
       <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-200">
-        The Maple Valley Health accessibility page embeds videos from YouTube. If you file a GitHub
-        issue, leave out personal or medical information and remove it from any screenshots you
-        attach.
+        The Accessibility Playbook’s time-based media page embeds videos from YouTube. If you file a
+        GitHub issue, leave out personal or medical information and remove it from any screenshots
+        you attach.
       </p>
     </>
   );

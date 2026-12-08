@@ -411,15 +411,6 @@ export const issueDefinitions: A11yIssueDefinition[] = [
     tags: ['keyboard', 'focus'],
     testingMethods: ['keyboard', 'screen-reader'],
   },
-  {
-    id: 'descriptive-frame-title',
-    title: 'Descriptive video frame title',
-    description: 'A descriptive frame title helps people identify an embedded player.',
-    wcagCriteria: [{ id: '4.1.2', title: 'Name, Role, Value', level: 'A' }],
-    impactedUsers: ['Screen reader users'],
-    tags: ['media', 'frames'],
-    testingMethods: ['screen-reader'],
-  },
 ];
 
 const issueInstances: A11yIssueInstance[] = [
@@ -446,7 +437,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-practice-hours-text',
     issueId: 'practice-hours-baked-into-image',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Clinic hours image and text',
     description:
       'Try selecting a line of the notice or changing its text size. The words are part of an image. Alternate text conveys the hours, but the visible text is still a bitmap.',
@@ -456,7 +447,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-practice-reading-presentation',
     issueId: 'practice-reading-fixed-presentation',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Reading presentation',
     description:
       'Look at the justified paragraphs and tight spacing. The sample provides no way to choose its foreground or background color.',
@@ -466,17 +457,17 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-practice-pronunciation',
     issueId: 'practice-lead-missing-pronunciation',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Pronunciation of two meanings of lead',
     description:
-      'Read the two identical labels aloud. With no pronunciation aid, it is unclear which refers to the metal and which refers to a wire.',
+      'Read the two check-in questions aloud. The word lead has a different pronunciation in each question, and neither question gives a pronunciation guide.',
     solutionDescription:
-      'Read both labels again. One rhymes with red and names the metal. The other rhymes with seed and names a wire.',
+      'Read both questions again. One rhymes with red and names the metal. The other rhymes with seed and names a wire.',
   },
   {
     id: 'accessibility-practice-flash-threshold',
     issueId: 'practice-flash-count-and-area',
-    pageId: 'accessibility',
+    pageId: 'check-in-motion',
     label: 'Flash count and area at Level A',
     description:
       'Count the four reported flashes. The combined area exceeds 0.006 steradians within a 10° visual field, so this scenario exceeds both the frequency and area limits.',
@@ -486,7 +477,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'accessibility-practice-flash-frequency',
     issueId: 'practice-small-flash-frequency',
-    pageId: 'accessibility',
+    pageId: 'check-in-motion',
     label: 'Flash count at Level AAA',
     description:
       'The area falls below the Level A area threshold. Count the four timestamps to see why the scenario still fails the Level AAA frequency limit.',
@@ -496,7 +487,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'accessibility-practice-interaction-motion',
     issueId: 'practice-motion-cannot-be-disabled',
-    pageId: 'accessibility',
+    pageId: 'check-in-motion',
     label: 'Optional schedule motion',
     description:
       'The practice card slides when Move card is activated, even with a system preference for reduced motion. Inspect its CSS transition without activating it if you prefer.',
@@ -506,7 +497,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-swipe-schedule',
     issueId: 'practice-schedule-path-only',
-    pageId: 'booking',
+    pageId: 'booking-time',
     label: 'Schedule swipe and button',
     description:
       'The calendar advances only when the pointer follows a straight leftward path. An arcing drag with the same endpoints does not work.',
@@ -516,7 +507,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-drag-appointment',
     issueId: 'practice-appointment-drag-only',
-    pageId: 'booking',
+    pageId: 'booking-time',
     label: 'Move a practice appointment',
     description:
       'Drag the sample appointment from one slot to the other. The exercise has no way to move it with a click or with the keyboard.',
@@ -526,7 +517,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-mixed-input',
     issueId: 'practice-pointer-restricts-keyboard',
-    pageId: 'booking',
+    pageId: 'booking-time',
     label: 'Switch input methods while scheduling',
     description:
       'Click Morning. Tab to Afternoon and press Enter. The button receives focus, but the previous pointer use prevents keyboard activation.',
@@ -536,7 +527,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-contact-purpose',
     issueId: 'missing-practice-contact-purpose',
-    pageId: 'booking',
+    pageId: 'booking-details',
     label: 'Contact input purpose',
     description:
       'Inspect the practice name and email fields. The labels are present, but neither field specifies an autocomplete purpose.',
@@ -546,7 +537,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-contact-reuse',
     issueId: 'practice-contact-repeated-entry',
-    pageId: 'booking',
+    pageId: 'booking-details',
     label: 'Contact email reuse',
     description:
       'Enter fictional contact details and continue. The review step asks you to type the same email address again.',
@@ -556,7 +547,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-visit-change',
     issueId: 'practice-visit-change-on-input',
-    pageId: 'booking',
+    pageId: 'booking-details',
     label: 'Practice visit context change',
     description:
       'Select a visit type. The controls are replaced by the review step and focus moves there immediately.',
@@ -566,7 +557,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-hover-help',
     issueId: 'practice-help-cannot-be-dismissed',
-    pageId: 'booking',
+    pageId: 'booking-navigation',
     label: 'Hover and focus help',
     description:
       'Hover over the practice notes field and move the pointer onto the help. It disappears. Focus the field and press Escape. The help stays visible.',
@@ -576,7 +567,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-key-shortcut',
     issueId: 'unscoped-practice-shortcut',
-    pageId: 'booking',
+    pageId: 'booking-navigation',
     label: 'Practice character shortcut',
     description: 'With focus on Provider help, press G. The unrelated practice time changes.',
     solutionDescription:
@@ -585,7 +576,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-schedule-focus-visibility',
     issueId: 'practice-focus-under-header',
-    pageId: 'booking',
+    pageId: 'booking-navigation',
     label: 'Sticky schedule header',
     description:
       'Activate Focus the 11:00 a.m. slot with the keyboard. Focus moves to the Bookmark button, which is entirely covered by the sticky schedule header.',
@@ -595,7 +586,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-focus-indicator',
     issueId: 'thin-practice-focus-outline',
-    pageId: 'booking',
+    pageId: 'booking-navigation',
     label: 'Practice focus indicator',
     description:
       'Tab to Focus indicator practice. The outline is visible, but it is only 1 CSS pixel thick and covers less than the required area.',
@@ -605,7 +596,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-minimum-slot-targets',
     issueId: 'practice-slot-below-minimum-size',
-    pageId: 'booking',
+    pageId: 'booking-time',
     label: 'Minimum-size time controls',
     description:
       'Inspect the two buttons. Each measures 18 by 18 CSS pixels, and their centers are 20 CSS pixels apart. The 24 CSS pixel diameter circles centered on the targets overlap.',
@@ -615,7 +606,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-enhanced-slot-targets',
     issueId: 'practice-slot-below-enhanced-size',
-    pageId: 'booking',
+    pageId: 'booking-time',
     label: 'Enhanced-size time controls',
     description:
       'Inspect either button. It measures 24 by 24 CSS pixels, which meets the AA size threshold and is below the AAA threshold.',
@@ -625,7 +616,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'booking-practice-slot-selection',
     issueId: 'practice-slot-activates-on-press',
-    pageId: 'booking',
+    pageId: 'booking-time',
     label: 'Practice slot selection',
     description:
       'Press and hold Select 9:00 a.m. Move the mouse outside the button, then release. The time is already selected when you press down.',
@@ -645,7 +636,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-clinic-hours-contrast',
     issueId: 'below-enhanced-text-contrast',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Clinic hours text contrast',
     description:
       'Measure the clinic-hours text against its white background. It is about 5.74:1, which meets the normal-text AA threshold and falls below the 7:1 AAA threshold.',
@@ -655,12 +646,12 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-visit-preparation',
     issueId: 'missing-plain-language-version',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Visit preparation reading level',
     description:
       'Read the preparation notice. It uses formal wording and long sentences without a simpler version.',
     solutionDescription:
-      'Read the plain-language version. The three steps cover bringing identification and a medicine list, and calling if you cannot attend.',
+      'Read the plain-language version. The three steps cover what to bring and when to call if you cannot attend.',
   },
   {
     id: 'landing-hero-img-alt',
@@ -691,7 +682,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-check-in-language',
     issueId: 'unidentified-language-change',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Spanish check-in instruction',
     description:
       'Inspect the Spanish sentence. It inherits English from the page, so a screen reader may pronounce it as English.',
@@ -701,7 +692,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-ambulatory-visit',
     issueId: 'undefined-clinical-term',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Ambulatory visit definition',
     description: 'Read the check-in text. It uses “ambulatory visit” without explaining the term.',
     solutionDescription:
@@ -710,7 +701,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-primary-care-abbreviation',
     issueId: 'unexpanded-abbreviation',
-    pageId: 'landing',
+    pageId: 'check-in',
     label: 'Primary care abbreviation',
     description: 'Read the check-in instruction. PCP appears without an explanation.',
     solutionDescription:
@@ -719,7 +710,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'landing-provider-directory',
     issueId: 'provider-directory',
-    pageId: 'landing',
+    pageId: 'team',
     label: 'Provider directory',
     description:
       'In the Home Team section, inspect a portrait’s text alternative and use a headings list to find the same provider by name.',
@@ -808,16 +799,6 @@ const issueInstances: A11yIssueInstance[] = [
     label: 'Booking status',
     description: 'The confirmation message appears without a status role.',
     solutionDescription: 'The confirmation message is announced through a live status region.',
-  },
-  {
-    id: 'accessibility-video-title',
-    issueId: 'descriptive-frame-title',
-    pageId: 'accessibility',
-    label: 'Captions example player',
-    description:
-      'The embedded player has a descriptive frame title that identifies the purpose of the video. Use the nearby YouTube link to open the example directly.',
-    solutionDescription:
-      'The embedded player has a descriptive frame title that identifies the purpose of the video.',
   },
 ];
 

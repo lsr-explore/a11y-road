@@ -36,20 +36,25 @@ Do not describe a community icon as a definitive WCAG mapping. Use “people who
 
 ## 3. Page inventory and current milestone
 
-The Home and Booking consolidation is implemented. The visual-map, print, activity, and example requirements below describe the broader roadmap. Authentication, the mock portal, timing exercises, and browser-local learning notes remain deferred.
+The clinic home, team, booking, and check-in routes are implemented. The visual-map, print, activity, and example requirements below describe the broader roadmap. Authentication, the mock portal, timing exercises, and browser-local learning notes remain deferred.
 
 | Route / page | Purpose |
 |---|---|
 | / | A11y Road landing page. Introduce the learning lab and link to the demo and criteria map. |
-| /maple-valley-health | Healthcare home with the hero, services, read-only provider directory, contact and appointment information, and footer. Preserve provider annotations with the directory. |
+| /maple-valley-health | Healthcare home with services, contact and appointment information, and links to the team and check-in pages. |
 | /maple-valley-health/test-results | Fictional lab results with a labeled chart, trend summary, and equivalent data table. |
-| /book | Start a fictional booking by selecting a provider, date, and time. Keep the date validation comparison. |
-| /book/contact-details | Select a fictional sample contact and read the appointment instructions. Compare labels, keyboard focus, and error identification and announcement. |
-| /book/review | Review provider, date and time, and sample contact details. Compare repeated Edit names and focus after Cancel. |
-| /book/edit/[section] | Edit one section on its own page. Supported sections are `provider`, `date-and-time`, and `contact-details`. |
-| /book/confirmation | Booking confirmation with asynchronously announced status and a clear summary. |
+| /maple-valley-health/book | Start a fictional booking by selecting a provider, date, and time. Keep the date validation comparison. |
+| /maple-valley-health/book/contact-details | Select a fictional sample contact and read the appointment instructions. Compare labels, keyboard focus, and error identification and announcement. |
+| /maple-valley-health/book/review | Review provider, date and time, and sample contact details. Compare repeated Edit names and focus after Cancel. |
+| /maple-valley-health/book/edit/[section] | Edit one section on its own page. Supported sections are `provider`, `date-and-time`, and `contact-details`. |
+| /maple-valley-health/book/confirmation | Booking confirmation with asynchronously announced status and a clear summary. |
 | /portal (deferred) | Planned mock sign-in and session examples for authentication, timeout, and re-authentication. Use synthetic data. |
-| /accessibility | Accessibility statement and media examples. Put the video examples in a clearly headed “Time-based media examples” section. |
+| /maple-valley-health/team | Provider directory. |
+| /maple-valley-health/book/variations/[group] | Booking examples in separate tabs for appointment time, appointment details, and form navigation. |
+| /maple-valley-health/check-in | Patient arrival instructions with language, reading, and display examples. |
+| /maple-valley-health/check-in/variations | Motion and flash variations for check-in displays. |
+| /maple-valley-health/check-in/variations/media | Audio and video variations for check-in directions. |
+| /tutorial/time-based-media | Playbook implementation guidance and embedded videos for reviewing captions, transcripts, and sign-language interpretation. |
 | /criteria-map | Searchable overview of all 86 criteria, grouped by Principle and Guideline. Include filters for level, role lens, and user need. |
 | /criteria-map/[map-id] | Data-driven visual map views. Use the same page-map template for the 20 map groups listed below. |
 | /maple-valley-health/getting-started | Guide to the Maple Valley Health examples and learning controls. |
@@ -57,11 +62,11 @@ The Home and Booking consolidation is implemented. The visual-map, print, activi
 
 ### Home and Booking behavior
 
-- The Team menu link jumps to `/maple-valley-health#team`. The directory shows provider profiles without add, edit, or delete controls. Legacy `/team` and `/maple-valley-health/team` URLs, including old add and edit URLs, redirect to this section.
+- The Our Team menu link opens `/maple-valley-health/team`, a provider directory. Legacy team URLs, including old add and edit URLs, redirect to the directory.
 - Booking is the demo’s only form. Both old Contact URLs redirect to `/maple-valley-health#contact`, which links to sample booking. Use fictional provider and contact choices throughout the flow.
 - Review shows visible **Edit** links beside Provider, Date and time, and Contact details. Accessible mode exposes the names **Edit provider**, **Edit date and time**, and **Edit contact details**. Broken mode exposes **Edit** for each link. The edit pages are reachable from review.
 - Cancel discards the edits for that section and keeps the rest of the booking. Accessible mode restores focus to the initiating link. Broken mode sends focus to the review heading. The review cards ask learners to compare names in a screen reader’s links list and test Cancel with the keyboard.
-- Keep Guide, Tutorial, Criteria Map, and Accessibility available from navigation. Keep the Broken and Accessible switch available in the demo.
+- Keep Guide, Playbook, and Criteria Map available from navigation. Keep the Broken and Accessible switch available in the demo.
 
 ### Examples panel
 
@@ -76,7 +81,7 @@ The interactive site should have one index and 20 data-driven map views. A selec
 | Map ID | Principle / Guideline | Criteria on this map | Main example page or behavior |
 |---|---|---|---|
 | p1-g11 | 1. Perceivable · 1.1 Text Alternatives | 1.1.1 | Home hero, provider portraits, meaningful and decorative icons |
-| p1-g12-media | 1. Perceivable · 1.2 Time-based Media A | 1.2.1–1.2.5 | Accessibility statement media section: prerecorded and live examples |
+| p1-g12-media | 1. Perceivable · 1.2 Time-based Media A | 1.2.1–1.2.5 | Check-in variations: prerecorded and simulated live examples |
 | p1-g12-media-plus | 1. Perceivable · 1.2 Time-based Media AAA | 1.2.6–1.2.9 | Sign-language, extended-description, full-alternative, and live-audio examples |
 | p1-g13 | 1. Perceivable · 1.3 Adaptable | 1.3.1–1.3.6 | Booking form, content structure, responsive orientation, input purpose |
 | p1-g14-visual | 1. Perceivable · 1.4 Distinguishable | 1.4.1–1.4.5 | Home, booking, and content presentation: color, audio control, contrast, resize, text images |

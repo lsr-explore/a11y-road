@@ -1,13 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import BookingLayout from '@/app/(maple-valley-health)/book/(flow)/layout';
-import BookingPage from '@/app/(maple-valley-health)/book/(flow)/page';
-import ContactDetailsPage from '@/app/(maple-valley-health)/book/(flow)/contact-details/page';
+import BookingLayout from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/layout';
+import BookingPage from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/page';
+import ContactDetailsPage from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/contact-details/page';
 import EditPage, {
   generateMetadata,
   generateStaticParams,
-} from '@/app/(maple-valley-health)/book/(flow)/edit/[section]/page';
-import ReviewPage from '@/app/(maple-valley-health)/book/(flow)/review/page';
-import ConfirmationPage from '@/app/(maple-valley-health)/book/confirmation/page';
+} from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/edit/[section]/page';
+import ReviewPage from '@/app/(maple-valley-health)/maple-valley-health/book/(flow)/review/page';
+import ConfirmationPage from '@/app/(maple-valley-health)/maple-valley-health/book/confirmation/page';
 import ChallengePage from '@/app/challenges/booking/page';
 import { A11yModeProvider, useA11yMode } from '@/components/providers/a11y-mode-provider';
 
@@ -56,7 +56,9 @@ it('validates visit and contact, preserves the booking, and restores focus after
   fireEvent.change(date, { target: { value: '2026-12-10' } });
   fireEvent.change(screen.getByLabelText('Appointment time'), { target: { value: '2:00 p.m.' } });
   fireEvent.click(button('Continue'));
-  expect(navigation.push).toHaveBeenLastCalledWith('/book/contact-details', { scroll: false });
+  expect(navigation.push).toHaveBeenLastCalledWith('/maple-valley-health/book/contact-details', {
+    scroll: false,
+  });
 
   view.rerender(
     <Booking>
@@ -69,7 +71,9 @@ it('validates visit and contact, preserves the booking, and restores focus after
   expect(contact).toHaveAccessibleDescription('Choose a sample contact before continuing.');
   fireEvent.change(contact, { target: { value: 'Taylor Sample · taylor@example.test' } });
   fireEvent.click(button('Continue'));
-  expect(navigation.push).toHaveBeenLastCalledWith('/book/review', { scroll: false });
+  expect(navigation.push).toHaveBeenLastCalledWith('/maple-valley-health/book/review', {
+    scroll: false,
+  });
 
   view.rerender(
     <Booking>
@@ -82,14 +86,16 @@ it('validates visit and contact, preserves the booking, and restores focus after
   expect(screen.getByText('Taylor Sample · taylor@example.test')).toBeVisible();
   expect(screen.getByRole('link', { name: 'Confirm sample appointment' })).toHaveAttribute(
     'href',
-    '/book/confirmation',
+    '/maple-valley-health/book/confirmation',
   );
 
   const edit = await EditPage(editRoute('provider'));
   view.rerender(<Booking>{edit}</Booking>);
   fireEvent.change(screen.getByLabelText('Provider'), { target: { value: 'Dr. Morgan' } });
   fireEvent.click(button('Cancel'));
-  expect(navigation.replace).toHaveBeenLastCalledWith('/book/review', { scroll: false });
+  expect(navigation.replace).toHaveBeenLastCalledWith('/maple-valley-health/book/review', {
+    scroll: false,
+  });
   view.rerender(
     <Booking>
       <ReviewPage />
@@ -125,7 +131,7 @@ it('handles missing bookings, invalid edit routes, and the legacy challenge link
   const view = render(<Booking>{edit}</Booking>);
   expect(screen.getByRole('link', { name: 'Start a sample booking' })).toHaveAttribute(
     'href',
-    '/book',
+    '/maple-valley-health/book',
   );
   view.rerender(
     <Booking>

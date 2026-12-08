@@ -108,6 +108,8 @@ export const tutorialPages: TutorialPage[] = [
     children: [{ slug: 'meet-the-team', title: 'Example: Meet the Team' }],
   },
 
+  { slug: 'time-based-media', title: 'Time-based media', phase: 'implementation' },
+
   // 5. Automated Testing
   {
     slug: 'dev-tools',

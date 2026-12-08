@@ -23,7 +23,6 @@ const elementTags: Record<string, string> = {
   'booking-cancel-focus': 'h2',
   'booking-date-error': 'input',
   'booking-confirmation-status': 'p',
-  'accessibility-video-title': 'iframe',
 };
 
 interface CriterionText {
@@ -118,18 +117,15 @@ export const IssueCard = ({
         {tasks[instance.id] ?? `Compare ${instance.label.toLowerCase()} in both modes.`}
       </p>
       {hasPageTarget && (
-        <>
-          <button
-            type="button"
-            ref={jumpButton}
-            aria-label={`Jump to example: ${instance.label}`}
-            onClick={jumpToExample}
-            className="min-h-8 rounded text-sm font-semibold text-teal-800 underline dark:text-teal-200"
-          >
-            Jump to example
-          </button>
-          <p className="text-xs">Press Escape while focused on the example to return here.</p>
-        </>
+        <button
+          type="button"
+          ref={jumpButton}
+          aria-label={`Jump to example: ${instance.label}`}
+          onClick={jumpToExample}
+          className="min-h-8 rounded text-sm font-semibold text-teal-800 underline dark:text-teal-200"
+        >
+          Jump to example
+        </button>
       )}
       <details className="text-sm">
         <summary className="cursor-pointer font-semibold underline">

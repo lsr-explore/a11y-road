@@ -53,11 +53,11 @@ const SwipeSchedule = () => {
       id="practice-swipe-schedule"
       data-a11y-name="Schedule swipe and button"
       aria-labelledby="practice-swipe-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="practice-swipe-heading" className="font-semibold">
+      <h4 id="practice-swipe-heading" className="font-semibold">
         Browse calendar days
-      </h3>
+      </h4>
       <p>Swipe straight left inside the schedule to advance one day.</p>
       <div
         className="touch-pan-y select-none rounded border border-slate-500 p-4"
@@ -88,11 +88,11 @@ const MoveAppointment = () => {
       id="practice-drag-appointment"
       data-a11y-name="Move a practice appointment"
       aria-labelledby="practice-drag-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="practice-drag-heading" className="font-semibold">
+      <h4 id="practice-drag-heading" className="font-semibold">
         Move an appointment
-      </h3>
+      </h4>
       <p>
         Drag the sample appointment to the other slot
         {isAccessible ? ', or use the Move button.' : '.'}
@@ -160,11 +160,11 @@ const MixedInputSchedule = () => {
       id="practice-mixed-input"
       data-a11y-name="Switch input methods while scheduling"
       aria-labelledby="practice-mixed-input-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="practice-mixed-input-heading" className="font-semibold">
+      <h4 id="practice-mixed-input-heading" className="font-semibold">
         Switch between pointer and keyboard
-      </h3>
+      </h4>
       <p>Click Morning with a pointer, then focus Afternoon and press Enter.</p>
       <div className="flex flex-wrap gap-2">
         {(['Morning', 'Afternoon'] as const).map((option) => (
@@ -200,9 +200,9 @@ const MixedInputSchedule = () => {
 
 export const SchedulePractice = () => (
   <section aria-labelledby="schedule-practice-heading" className="space-y-6 border-t pt-6">
-    <h2 id="schedule-practice-heading" className="text-xl font-semibold">
+    <h3 id="schedule-practice-heading" className="text-xl font-semibold">
       Practice using a schedule
-    </h2>
+    </h3>
     <p>These controls do not change your booking.</p>
     <SwipeSchedule />
     <MoveAppointment />

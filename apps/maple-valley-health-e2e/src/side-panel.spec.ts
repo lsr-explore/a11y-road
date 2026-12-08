@@ -9,12 +9,12 @@ test(
     ],
   },
   async ({ page }) => {
-    await page.goto('/maple-valley-health');
+    await page.goto('/maple-valley-health/check-in');
     await page.getByRole('button', { name: 'Open WCAG Examples', exact: true }).click();
 
     const panel = page.getByRole('complementary', { name: 'WCAG examples' });
     const headings = panel.getByRole('heading', { level: 3 });
-    await expect(headings.first()).toHaveText(/^1: Hero image/);
+    await expect(headings.first()).toHaveText(/^1: Reading presentation/);
 
     const all = panel.getByRole('checkbox', { name: 'Highlight all examples' });
     await expect(all).not.toBeChecked();
@@ -22,24 +22,35 @@ test(
     await all.check();
     const annotated = page.locator('main [data-a11y-name-label]').filter({ hasText: /^\d+: / });
     await expect(annotated.first()).toBeVisible();
-    const pageLabels = await annotated.allTextContents();
+    // The label for a containing section follows its nested examples in the DOM.
+    const pageLabels = await page
+      .locator('main [data-a11y-selected]')
+      .evaluateAll((targets) =>
+        targets.map((target) => target.nextElementSibling?.textContent ?? ''),
+      );
     const cardLabels = await headings.allTextContents();
     expect(pageLabels.length).toBeGreaterThan(2);
     expect(pageLabels.map((label) => label.split(' - ')[0])).toEqual(
       cardLabels.slice(0, pageLabels.length).map((label) => label.split(' - ')[0]),
     );
 
-    const hero = page.locator('main [data-a11y-name="Hero image"]');
-    const card = panel.locator('#landing-hero-img-alt');
-    await card.getByRole('checkbox', { name: 'Highlight Hero image' }).uncheck();
-    await page.locator('#check-in-heading').scrollIntoViewIfNeeded();
-    await expect(hero).not.toBeInViewport();
-    await card.getByRole('button', { name: 'Jump to example: Hero image' }).click();
-    await expect(hero).toBeInViewport();
-    await expect(card.getByRole('checkbox', { name: 'Highlight Hero image' })).toBeChecked();
-    await expect(hero).toBeFocused();
+    const instruction = page.locator('main [data-a11y-name="Spanish check-in instruction"]');
+    const card = panel.locator('#landing-check-in-language');
+    await card.getByRole('checkbox', { name: 'Highlight Spanish check-in instruction' }).uncheck();
+    await page.locator('#practice-pronunciation').scrollIntoViewIfNeeded();
+    await expect(instruction).not.toBeInViewport();
+    await card
+      .getByRole('button', { name: 'Jump to example: Spanish check-in instruction' })
+      .click();
+    await expect(instruction).toBeInViewport();
+    await expect(
+      card.getByRole('checkbox', { name: 'Highlight Spanish check-in instruction' }),
+    ).toBeChecked();
+    await expect(instruction).toBeFocused();
     await page.keyboard.press('Escape');
-    await expect(card.getByRole('button', { name: 'Jump to example: Hero image' })).toBeFocused();
+    await expect(
+      card.getByRole('button', { name: 'Jump to example: Spanish check-in instruction' }),
+    ).toBeFocused();
   },
 );
 

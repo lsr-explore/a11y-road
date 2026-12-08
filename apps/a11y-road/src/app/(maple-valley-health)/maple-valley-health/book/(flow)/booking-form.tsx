@@ -55,7 +55,10 @@ export const BookingForm = ({
       return;
     }
     setBooking(draft);
-    const next = step === 'visit' ? '/book/contact-details' : '/book/review';
+    const next =
+      step === 'visit'
+        ? '/maple-valley-health/book/contact-details'
+        : '/maple-valley-health/book/review';
     if (editing) router.replace(next, { scroll: false });
     else router.push(next, { scroll: false });
   };
@@ -71,7 +74,7 @@ export const BookingForm = ({
             : 'Choose a visit'}
       </StepHeading>
       {step !== 'visit' && !booking.day ? (
-        <Link href="/book" className="underline">
+        <Link href="/maple-valley-health/book" className="underline">
           Start a sample booking
         </Link>
       ) : (
@@ -183,7 +186,7 @@ export const BookingForm = ({
           )}
           <div className="flex flex-wrap items-center gap-4">
             {step === 'contact' && (
-              <Link href="/book" className="underline">
+              <Link href="/maple-valley-health/book" className="underline">
                 Back
               </Link>
             )}
@@ -199,7 +202,7 @@ export const BookingForm = ({
                 className="underline"
                 onClick={() => {
                   returnFocusRef.current = isAccessible ? step : null;
-                  router.replace('/book/review', { scroll: false });
+                  router.replace('/maple-valley-health/book/review', { scroll: false });
                 }}
               >
                 Cancel

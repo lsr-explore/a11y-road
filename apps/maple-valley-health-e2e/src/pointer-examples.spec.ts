@@ -5,7 +5,9 @@ test('the practice slot supports aborting a pointer press and keyboard activatio
 }) => {
   await page.goto('/criteria-map/p2-g25-pointer');
   await page.getByRole('link', { name: 'Practice slot selection' }).click();
-  await expect(page).toHaveURL(/\/book#practice-slot-selection$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/visit-time#practice-slot-selection$/,
+  );
 
   const practice = page.getByRole('region', { name: 'Select a practice time' });
   const selectTime = practice.getByRole('button', { name: 'Select 9:00 a.m.' });
@@ -56,7 +58,7 @@ for (const example of [
   test(`${example.title} compare actual clickable dimensions`, async ({ page }) => {
     await page.goto('/criteria-map/p2-g25-targets');
     await page.getByRole('link', { name: example.title }).click();
-    await expect(page).toHaveURL(`/book#${example.id}`);
+    await expect(page).toHaveURL(`/maple-valley-health/book/variations/visit-time#${example.id}`);
 
     const region = page.getByRole('region', { name: example.title });
     const earlier = region.getByRole('button', { name: 'Earlier time' });

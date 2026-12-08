@@ -75,11 +75,21 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      ...['/team/:path*', '/maple-valley-health/team/:path*'].map((source) => ({
+      ...['/team/:path*', '/maple-valley-health/team/:path+'].map((source) => ({
         source,
-        destination: '/maple-valley-health#team',
+        destination: '/maple-valley-health/team',
         permanent: true,
       })),
+      ...['book', 'check-in'].map((route) => ({
+        source: `/${route}/:path*`,
+        destination: `/maple-valley-health/${route}/:path*`,
+        permanent: true,
+      })),
+      {
+        source: '/accessibility',
+        destination: '/maple-valley-health/check-in/variations/media',
+        permanent: true,
+      },
       ...['/contact', '/maple-valley-health/contact'].map((source) => ({
         source,
         destination: '/maple-valley-health#contact',

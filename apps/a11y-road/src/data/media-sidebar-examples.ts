@@ -72,13 +72,6 @@ export const mediaSidebarExamples = {
     barrier: 'The simulated briefing delivers each update only as audio.',
     beneficiaries: ['Deaf and hard-of-hearing people'],
   },
-  'MRy2-eheMGw': {
-    label: 'Sign-language interpretation review',
-    criteriaIds: ['1.2.6'],
-    prompt:
-      'Identify the sign language used and review whether interpretation covers the spoken material. The same externally hosted video plays in both modes; its coverage has not been verified.',
-    beneficiaries: ['People who use sign language'],
-  },
 };
 
 export type MediaSidebarExampleId = keyof typeof mediaSidebarExamples;
@@ -101,7 +94,7 @@ export const mediaIssueInstances: A11yIssueInstance[] = Object.entries(mediaSide
   ([id, example]) => ({
     id: `accessibility-${id}`,
     issueId: `media-${id}`,
-    pageId: 'accessibility',
+    pageId: 'check-in-media',
     label: example.label,
     description: 'barrier' in example ? example.barrier : example.prompt,
     solutionDescription: example.prompt,

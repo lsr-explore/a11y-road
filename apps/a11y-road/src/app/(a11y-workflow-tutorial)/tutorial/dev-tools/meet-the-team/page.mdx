@@ -80,20 +80,20 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('meet the team page has no accessibility violations', async ({ page }) => {
-  await page.goto('/team');
+  await page.goto('/maple-valley-health/team');
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 });
 
 test('filtering doctors maintains accessibility', async ({ page }) => {
-  await page.goto('/team');
+  await page.goto('/maple-valley-health/team');
   await page.selectOption('#specialty-filter', 'family-medicine');
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 });
 
 test('add doctor form has no accessibility violations', async ({ page }) => {
-  await page.goto('/team');
+  await page.goto('/maple-valley-health/team');
   await page.click('button:has-text("Add new doctor")');
   const results = await new AxeBuilder({ page })
     .include('form')

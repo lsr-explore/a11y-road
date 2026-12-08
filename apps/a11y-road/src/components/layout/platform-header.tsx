@@ -73,13 +73,7 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
                 pathname !== '/' &&
                 (isCriteriaMapHref(href) || (isPlaybookHref(href) && !isPlaybookHref(pathname)));
               const current = pathname === href;
-              const active =
-                current ||
-                pathname?.startsWith(href + '/') ||
-                (href === '/maple-valley-health' &&
-                  (pathname === '/accessibility' ||
-                    pathname === '/book' ||
-                    pathname?.startsWith('/book/')));
+              const active = current || pathname?.startsWith(href + '/');
 
               return (
                 <li key={label}>

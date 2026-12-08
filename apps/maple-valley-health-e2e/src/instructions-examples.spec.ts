@@ -5,7 +5,7 @@ test('morning booking instructions name the control and time in accessible mode'
 }) => {
   await page.goto('/criteria-map/p1-g13');
   await page.getByRole('link', { name: 'Morning appointment instructions' }).click();
-  await expect(page).toHaveURL(/\/book#appointment-time-instructions$/);
+  await expect(page).toHaveURL(/\/maple-valley-health\/book#appointment-time-instructions$/);
 
   const instruction = page.locator('#appointment-time-instructions');
   await expect(instruction).toContainText('the top option');
@@ -26,7 +26,7 @@ test('the preparation notice offers a plain-language alternative in accessible m
 }) => {
   await page.goto('/criteria-map/p3-g31');
   await page.getByRole('link', { name: 'Visit preparation reading level' }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health#visit-preparation$/);
+  await expect(page).toHaveURL(/\/maple-valley-health\/check-in#visit-preparation$/);
 
   const notice = page.locator('#visit-preparation');
   const simpler = notice.getByRole('heading', { name: 'Plain-language version' });
@@ -45,7 +45,7 @@ test('the preparation notice offers a plain-language alternative in accessible m
 test('normal-size clinic hours demonstrate the enhanced contrast threshold', async ({ page }) => {
   await page.goto('/criteria-map/p1-g14-presentation');
   await page.getByRole('link', { name: 'Clinic hours text contrast' }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health#sample-clinic-hours$/);
+  await expect(page).toHaveURL(/\/maple-valley-health\/check-in#sample-clinic-hours$/);
 
   const hours = page.locator('#sample-clinic-hours');
   await expect(hours).toHaveCSS('background-color', 'rgb(255, 255, 255)');

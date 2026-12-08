@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 test('a path-based swipe has a single-pointer alternative', async ({ page }) => {
   await page.goto('/criteria-map/p2-g25-pointer');
   await page.getByRole('link', { name: 'Schedule swipe and button' }).click();
-  await expect(page).toHaveURL(/\/book#practice-swipe-schedule$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/visit-time#practice-swipe-schedule$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
   const example = page.getByRole('region', { name: 'Browse calendar days' });
   const status = example.getByRole('status');
@@ -40,7 +42,7 @@ test('an appointment can move by dragging, a click, or the keyboard', async ({ p
   await page.goto('/criteria-map/p2-g21');
   await expect(page.getByRole('link', { name: 'Move a practice appointment' })).toHaveAttribute(
     'href',
-    '/book#practice-drag-appointment',
+    '/maple-valley-health/book/variations/visit-time#practice-drag-appointment',
   );
   await page.goto('/criteria-map/p2-g25-targets');
   await page.getByRole('link', { name: 'Move a practice appointment' }).click();
@@ -67,7 +69,9 @@ test('an appointment can move by dragging, a click, or the keyboard', async ({ p
 test('Accessible mode allows a keyboard choice after pointer use', async ({ page }) => {
   await page.goto('/criteria-map/p2-g25-targets');
   await page.getByRole('link', { name: 'Switch input methods while scheduling' }).click();
-  await expect(page).toHaveURL(/\/book#practice-mixed-input$/);
+  await expect(page).toHaveURL(
+    /\/maple-valley-health\/book\/variations\/visit-time#practice-mixed-input$/,
+  );
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
 
   const example = page.getByRole('region', { name: 'Switch between pointer and keyboard' });

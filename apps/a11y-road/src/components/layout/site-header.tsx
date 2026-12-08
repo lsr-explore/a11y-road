@@ -33,7 +33,7 @@ const NavLink = ({ link, pathname }: { link: NavLinkItem; pathname: string }) =>
           ? 'text-teal-700 dark:text-teal-300 underline underline-offset-4'
           : 'text-gray-600 dark:text-gray-300'
       }`}
-      aria-current={isActive ? 'page' : undefined}
+      aria-current={pathname === link.href ? 'page' : undefined}
     >
       {link.label}
     </Link>
@@ -59,27 +59,26 @@ const MobileNavLink = ({
           ? 'bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 font-semibold'
           : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100'
       }`}
-      aria-current={isActive ? 'page' : undefined}
+      aria-current={pathname === link.href ? 'page' : undefined}
     >
       {link.label}
     </Link>
   );
 };
 
+const siteLinks: NavLinkItem[] = [
+  { href: '/maple-valley-health', label: 'Home' },
+  { href: '/maple-valley-health/team', label: 'Our Team' },
+  { href: '/maple-valley-health/book', label: 'Book an Appointment' },
+  { href: '/maple-valley-health/check-in', label: 'Check in for a Visit' },
+  { href: '/maple-valley-health/test-results', label: 'Test Results' },
+];
+
 export const SiteHeader = () => {
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeMobileMenu = () => setMobileMenuOpen(false);
-
-  // Maple Valley Health site nav links
-  const siteLinks: NavLinkItem[] = [
-    { href: '/maple-valley-health', label: 'Home' },
-    { href: '/maple-valley-health#team', label: 'Team' },
-    { href: '/book', label: 'Book an Appointment' },
-    { href: '/maple-valley-health/test-results', label: 'Test Results' },
-    { href: '/accessibility', label: 'Accessibility' },
-  ];
 
   if (isMobile) {
     return (
@@ -111,16 +110,17 @@ export const SiteHeader = () => {
                     <p className="px-3 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">
                       Maple Valley Health
                     </p>
-                    <div className="flex flex-col gap-1">
+                    <ul className="flex flex-col gap-1">
                       {siteLinks.map((link) => (
-                        <MobileNavLink
-                          key={link.href}
-                          link={link}
-                          pathname={pathname}
-                          onClick={closeMobileMenu}
-                        />
+                        <li key={link.href}>
+                          <MobileNavLink
+                            link={link}
+                            pathname={pathname}
+                            onClick={closeMobileMenu}
+                          />
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </nav>
                 </div>
               </SheetContent>
@@ -143,7 +143,7 @@ export const SiteHeader = () => {
         <nav aria-label="Maple Valley Health">
           <ul className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
             {siteLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.href} className="flex items-center">
                 <NavLink link={link} pathname={pathname} />
               </li>
             ))}
