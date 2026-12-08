@@ -35,11 +35,11 @@
         "examples": [
           {
             "label": "Prerecorded audio and transcript",
-            "href": "/maple-valley-health/check-in/variations#prerecorded-audio"
+            "href": "/maple-valley-health/check-in/variations/media#prerecorded-audio"
           },
           {
             "label": "Silent video and text alternative",
-            "href": "/maple-valley-health/check-in/variations#prerecorded-video"
+            "href": "/maple-valley-health/check-in/variations/media#prerecorded-video"
           }
         ]
       },
@@ -49,7 +49,7 @@
         "examples": [
           {
             "label": "Captioned clinic check-in video",
-            "href": "/maple-valley-health/check-in/variations#prerecorded-captions"
+            "href": "/maple-valley-health/check-in/variations/media#prerecorded-captions"
           }
         ]
       },
@@ -59,11 +59,11 @@
         "examples": [
           {
             "label": "Full media alternative",
-            "href": "/maple-valley-health/check-in/variations#complete-media-alternative"
+            "href": "/maple-valley-health/check-in/variations/media#complete-media-alternative"
           },
           {
             "label": "Audio-described video",
-            "href": "/maple-valley-health/check-in/variations#audio-description"
+            "href": "/maple-valley-health/check-in/variations/media#audio-description"
           }
         ]
       },
@@ -73,7 +73,7 @@
         "examples": [
           {
             "label": "Simulated live captions",
-            "href": "/maple-valley-health/check-in/variations#simulated-live-captions"
+            "href": "/maple-valley-health/check-in/variations/media#simulated-live-captions"
           }
         ]
       },
@@ -83,7 +83,7 @@
         "examples": [
           {
             "label": "Audio-described video",
-            "href": "/maple-valley-health/check-in/variations#audio-description"
+            "href": "/maple-valley-health/check-in/variations/media#audio-description"
           }
         ]
       }
@@ -110,7 +110,7 @@
         "examples": [
           {
             "label": "Extended description storyboard",
-            "href": "/maple-valley-health/check-in/variations#extended-description"
+            "href": "/maple-valley-health/check-in/variations/media#extended-description"
           }
         ]
       },
@@ -120,11 +120,11 @@
         "examples": [
           {
             "label": "Complete synchronized media alternative",
-            "href": "/maple-valley-health/check-in/variations#complete-media-alternative"
+            "href": "/maple-valley-health/check-in/variations/media#complete-media-alternative"
           },
           {
             "label": "Silent video and text alternative",
-            "href": "/maple-valley-health/check-in/variations#prerecorded-video"
+            "href": "/maple-valley-health/check-in/variations/media#prerecorded-video"
           }
         ]
       },
@@ -134,7 +134,7 @@
         "examples": [
           {
             "label": "Simulated live audio and transcript",
-            "href": "/maple-valley-health/check-in/variations#simulated-live-audio"
+            "href": "/maple-valley-health/check-in/variations/media#simulated-live-audio"
           }
         ]
       }
@@ -262,7 +262,7 @@
         "examples": [
           {
             "label": "Clinic hours image and text",
-            "href": "/maple-valley-health/check-in/variations#practice-hours-text"
+            "href": "/maple-valley-health/check-in#practice-hours-text"
           }
         ]
       }
@@ -279,7 +279,7 @@
         "examples": [
           {
             "label": "Clinic hours text contrast",
-            "href": "/maple-valley-health/check-in/variations#sample-clinic-hours"
+            "href": "/maple-valley-health/check-in#sample-clinic-hours"
           }
         ]
       },
@@ -289,7 +289,7 @@
         "examples": [
           {
             "label": "Speech-only check-in audio",
-            "href": "/maple-valley-health/check-in/variations#prerecorded-audio"
+            "href": "/maple-valley-health/check-in/variations/media#prerecorded-audio"
           }
         ]
       },
@@ -299,7 +299,7 @@
         "examples": [
           {
             "label": "Reading presentation",
-            "href": "/maple-valley-health/check-in/variations#practice-reading-presentation"
+            "href": "/maple-valley-health/check-in#practice-reading-presentation"
           }
         ]
       },
@@ -309,7 +309,7 @@
         "examples": [
           {
             "label": "Clinic hours image and text",
-            "href": "/maple-valley-health/check-in/variations#practice-hours-text"
+            "href": "/maple-valley-health/check-in#practice-hours-text"
           }
         ]
       }
@@ -735,7 +735,7 @@
         "examples": [
           {
             "label": "Check-in instructions in Spanish",
-            "href": "/maple-valley-health/check-in/variations#check-in-language"
+            "href": "/maple-valley-health/check-in#check-in-language"
           }
         ]
       },
@@ -745,7 +745,7 @@
         "examples": [
           {
             "label": "Ambulatory visit definition",
-            "href": "/maple-valley-health/check-in/variations#ambulatory-visit"
+            "href": "/maple-valley-health/check-in#ambulatory-visit"
           }
         ]
       },
@@ -755,7 +755,7 @@
         "examples": [
           {
             "label": "Primary care abbreviation",
-            "href": "/maple-valley-health/check-in/variations#primary-care-abbreviation"
+            "href": "/maple-valley-health/check-in#primary-care-abbreviation"
           }
         ]
       },
@@ -765,7 +765,7 @@
         "examples": [
           {
             "label": "Visit preparation reading level",
-            "href": "/maple-valley-health/check-in/variations#visit-preparation"
+            "href": "/maple-valley-health/check-in#visit-preparation"
           }
         ]
       },
@@ -775,7 +775,7 @@
         "examples": [
           {
             "label": "Pronunciation of two meanings of lead",
-            "href": "/maple-valley-health/check-in/variations#practice-pronunciation"
+            "href": "/maple-valley-health/check-in#practice-pronunciation"
           }
         ]
       }

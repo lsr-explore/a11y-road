@@ -87,7 +87,7 @@ const nextConfig = {
       })),
       {
         source: '/accessibility',
-        destination: '/maple-valley-health/check-in/variations',
+        destination: '/maple-valley-health/check-in/variations/media',
         permanent: true,
       },
       ...['/contact', '/maple-valley-health/contact'].map((source) => ({

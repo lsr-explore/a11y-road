@@ -1,3 +1,4 @@
+import { bookingViews, checkInViews } from './variation-navigation';
 import { aboutLinks } from '@/components/layout/about-links';
 import criteriaMaps from './criterion-maps.json';
 import { tutorialPages } from './tutorial-navigation';
@@ -39,24 +40,12 @@ export const sitemapSections: SitemapSection[] = [
       {
         href: '/maple-valley-health/book',
         label: 'Book an appointment',
-        children: [
-          { href: '/maple-valley-health/book/variations/visit-time', label: 'Choose a visit time' },
-          {
-            href: '/maple-valley-health/book/variations/details',
-            label: 'Enter and update your details',
-          },
-          {
-            href: '/maple-valley-health/book/variations/navigation',
-            label: 'Navigate the booking form',
-          },
-        ],
+        children: bookingViews.slice(1),
       },
       {
         href: '/maple-valley-health/check-in',
         label: 'Check in for a visit',
-        children: [
-          { href: '/maple-valley-health/check-in/variations', label: 'Check-in variations' },
-        ],
+        children: checkInViews.slice(1),
       },
       { href: '/maple-valley-health/test-results', label: 'Test results' },
       { href: '/maple-valley-health/a11y-summary', label: 'Accessibility summary' },

@@ -16,7 +16,7 @@ const FlashTimeline = ({ strict }: { strict: boolean }) => {
       id={id}
       data-a11y-name={title}
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
       <h3 id={`${id}-heading`} className="font-semibold">
         {title}
@@ -57,7 +57,7 @@ const MotionExample = () => {
       id="practice-interaction-motion"
       data-a11y-name="Optional schedule motion"
       aria-labelledby="practice-interaction-motion-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
       <h3 id="practice-interaction-motion-heading" className="font-semibold">
         Animation from interaction

@@ -1,11 +1,11 @@
 import { FormPractice } from '../../(flow)/form-practice';
 
-export const metadata = { title: 'Enter and update your details | Maple Valley Health' };
+export const metadata = { title: 'Appointment details variations | Maple Valley Health' };
 
 export default function BookingVariationPage() {
   return (
-    <section className="mx-auto max-w-2xl space-y-6 px-5 py-12">
-      <h1 className="text-3xl font-bold">Enter and update your details</h1>
+    <section className="space-y-6">
+      <h2 className="text-2xl font-bold">Appointment details variations</h2>
       <FormPractice />
     </section>
   );

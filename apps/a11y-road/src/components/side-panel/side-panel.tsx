@@ -144,6 +144,11 @@ const OpenExamplesPanel = ({
           />
           Highlight all examples
         </label>
+        {pagePositions.size > 0 && (
+          <p className="shrink-0 border-b border-gray-200 px-4 py-2 text-xs dark:border-gray-700">
+            Press Escape while focused on the example to return here.
+          </p>
+        )}
 
         <div
           role="region"

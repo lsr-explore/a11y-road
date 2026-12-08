@@ -13,8 +13,8 @@ export default function BookingConfirmationPage() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-2xl space-y-4 px-5 py-12">
-      <h1 className="text-3xl font-bold">Booking confirmation</h1>
+    <section className="space-y-4">
+      <h2 className="text-2xl font-bold">Booking confirmation</h2>
       <p role={isAccessible ? 'status' : undefined} data-a11y-name="Booking status">
         {message}
       </p>

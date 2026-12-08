@@ -94,7 +94,7 @@ export const mediaIssueInstances: A11yIssueInstance[] = Object.entries(mediaSide
   ([id, example]) => ({
     id: `accessibility-${id}`,
     issueId: `media-${id}`,
-    pageId: 'check-in',
+    pageId: 'check-in-media',
     label: example.label,
     description: 'barrier' in example ? example.barrier : example.prompt,
     solutionDescription: example.prompt,

@@ -42,11 +42,11 @@ const ShortcutExample = () => {
       id="practice-key-shortcut"
       data-a11y-name="Practice character shortcut"
       aria-labelledby="practice-shortcut-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="practice-shortcut-heading" className="font-semibold">
+      <h4 id="practice-shortcut-heading" className="font-semibold">
         Character shortcut
-      </h3>
+      </h4>
       <p>
         Press G to toggle the practice time.{' '}
         {isAccessible
@@ -102,11 +102,11 @@ const StickyHeaderExample = () => {
       id="schedule-focus-visibility"
       data-a11y-name="Sticky schedule header"
       aria-labelledby="schedule-focus-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="schedule-focus-heading" className="font-semibold">
+      <h4 id="schedule-focus-heading" className="font-semibold">
         Focus under a sticky header
-      </h3>
+      </h4>
       <button type="button" className={practiceButton} onClick={goToTime}>
         Focus the 11:00 a.m. slot
       </button>
@@ -142,20 +142,20 @@ export const KeyboardExamples = () => {
 
   return (
     <section aria-labelledby="keyboard-practice-heading" className="space-y-5 border-t pt-6">
-      <h2 id="keyboard-practice-heading" className="text-xl font-semibold">
+      <h3 id="keyboard-practice-heading" className="text-xl font-semibold">
         Practice keyboard navigation
-      </h2>
+      </h3>
       <ShortcutExample />
       <StickyHeaderExample />
       <section
         id="practice-focus-indicator"
         data-a11y-name="Practice focus indicator"
         aria-labelledby="practice-focus-heading"
-        className="scroll-mt-48 space-y-2"
+        className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
       >
-        <h3 id="practice-focus-heading" className="font-semibold">
+        <h4 id="practice-focus-heading" className="font-semibold">
           Focus indicator
-        </h3>
+        </h4>
         <div className="rounded bg-white p-4 text-slate-900">
           <details>
             <summary

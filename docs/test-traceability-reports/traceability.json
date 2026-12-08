@@ -379,78 +379,78 @@
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:115",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:120",
       "name": "marks the active clinic page and keeps platform resources available in mobile navigation",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:146",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:148",
       "name": "adds equivalent results data in accessible mode",
       "runner": "vitest",
       "flow": "clinic.results",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:160",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:162",
       "name": "filters and sorts the example summary with accessible sort state",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "data"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:187",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:189",
       "name": "expands the active lesson group and keeps lesson navigation in the current tab",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:213",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:215",
       "name": "uses same-tab navigation on the landing page and handles escape from the menu",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:229",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:231",
       "name": "publishes the export bridge while its providers are mounted",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "data"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:243",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:245",
       "name": "lets learners adjust text presentation while keeping clinic hours readable",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:268",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:270",
       "name": "gives clinic visitors separate links for the team, check-in instructions, and check-in variations",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:306",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:308",
       "name": "places each booking exercise in its task group",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:333",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:335",
       "name": "links to both media examples under Implementation",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:360",
-      "name": "closes the booking disclosure when focus leaves, on Escape, and after following a variation",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:362",
+      "name": "marks the open booking variation in the in-page links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
@@ -463,56 +463,56 @@
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:117",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:118",
       "name": "supports accessible schedule buttons and mixed input while retaining the drag alternative",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:148",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:149",
       "name": "exposes the captions and an option to move the sample without animation",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:164",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:170",
       "name": "reserves and clears the practice slot independently of the booking",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:199",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:205",
       "name": "advances only for a primary left swipe with sufficient distance and no vertical drift",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:238",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:244",
       "name": "compares pointer-down selection with the accessible click behavior",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:260",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:266",
       "name": "opens hover help for a mouse and ignores touch hover",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:30",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:31",
       "name": "reuses the contact email, gives the learner control of review, and dismisses keyboard help",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:78",
+      "id": "apps/a11y-road/tests/clinic-practice.test.tsx:79",
       "name": "confines the accessible character shortcut and focuses the intended appointment slot",
       "runner": "vitest",
       "flow": "clinic.examples",
@@ -653,7 +653,7 @@
     },
     {
       "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:66",
-      "name": "the Check-in Variations sidebar highlights authored media examples",
+      "name": "the Audio and video variations sidebar highlights authored media examples",
       "runner": "playwright",
       "flow": "clinic.examples",
       "category": "a11y"
@@ -729,8 +729,8 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:315",
-      "name": "check-in variations and example cards are reachable at ${width}px",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:326",
+      "name": "booking and check-in variation tabs are reachable at ${width}px",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
@@ -757,7 +757,7 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/side-panel.spec.ts:115",
+      "id": "apps/maple-valley-health-e2e/src/side-panel.spec.ts:120",
       "name": "the example card list can be scrolled with the keyboard",
       "runner": "playwright",
       "flow": "clinic.examples",
@@ -771,14 +771,14 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/side-panel.spec.ts:52",
+      "id": "apps/maple-valley-health-e2e/src/side-panel.spec.ts:57",
       "name": "desktop example cards scroll independently and the footer stays in the main column",
       "runner": "playwright",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/side-panel.spec.ts:94",
+      "id": "apps/maple-valley-health-e2e/src/side-panel.spec.ts:99",
       "name": "example cards have a bounded scroll area at a narrow viewport",
       "runner": "playwright",
       "flow": "clinic.examples",

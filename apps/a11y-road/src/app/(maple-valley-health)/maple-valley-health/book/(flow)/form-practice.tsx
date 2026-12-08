@@ -32,19 +32,19 @@ const ContactPractice = () => {
       aria-labelledby="practice-contact-heading"
       className="scroll-mt-48 space-y-3"
     >
-      <h3 id="practice-contact-heading" className="font-semibold">
+      <h4 id="practice-contact-heading" className="font-semibold">
         Practice contact details
-      </h3>
+      </h4>
       <p>Use fictional contact details, such as Jamie Sample and jamie@example.test.</p>
       <form onSubmit={submit} className="space-y-3">
         <section
           aria-labelledby="practice-purpose-heading"
           hidden={stage !== 'contact'}
-          className="scroll-mt-48 space-y-2"
+          className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
         >
-          <h4 id="practice-purpose-heading" className="font-semibold">
+          <h5 id="practice-purpose-heading" className="font-semibold">
             Enter contact details
-          </h4>
+          </h5>
           <label className="block">
             <span className="block">Full name</span>
             <input
@@ -75,11 +75,11 @@ const ContactPractice = () => {
           id="practice-contact-reuse"
           data-a11y-name="Contact email reuse"
           aria-labelledby="practice-reuse-heading"
-          className="scroll-mt-48 space-y-2"
+          className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
         >
-          <h4 id="practice-reuse-heading" className="font-semibold">
+          <h5 id="practice-reuse-heading" className="font-semibold">
             Review contact details
-          </h4>
+          </h5>
           {stage === 'contact' ? (
             <p>Enter contact details and continue to try this step.</p>
           ) : stage === 'confirm' ? (
@@ -141,16 +141,16 @@ const VisitTypePractice = () => {
       id="practice-visit-change"
       data-a11y-name="Practice visit context change"
       aria-labelledby="practice-visit-change-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="practice-visit-change-heading" className="font-semibold">
+      <h4 id="practice-visit-change-heading" className="font-semibold">
         Choose a practice visit type
-      </h3>
+      </h4>
       {review ? (
         <>
-          <h4 ref={heading} tabIndex={-1} className="font-semibold">
+          <h5 ref={heading} tabIndex={-1} className="font-semibold">
             Review practice visit
-          </h4>
+          </h5>
           <p>Visit type: {visitType}</p>
           <button
             type="button"
@@ -217,11 +217,11 @@ export const VisitNotesPractice = () => {
       id="practice-hover-help"
       data-a11y-name="Hover and focus help"
       aria-labelledby="practice-hover-heading"
-      className="scroll-mt-48 space-y-2"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="practice-hover-heading" className="font-semibold">
+      <h4 id="practice-hover-heading" className="font-semibold">
         Read help for practice notes
-      </h3>
+      </h4>
       <p>Hover over or tab to the notes field. Try moving onto the help or pressing Escape.</p>
       <div
         className="relative w-fit max-w-full"
@@ -261,9 +261,9 @@ export const VisitNotesPractice = () => {
 
 export const FormPractice = () => (
   <section aria-labelledby="form-practice-heading" className="space-y-6 border-t pt-6">
-    <h2 id="form-practice-heading" className="text-xl font-semibold">
+    <h3 id="form-practice-heading" className="text-xl font-semibold">
       Practice filling out a booking form
-    </h2>
+    </h3>
     <ContactPractice />
     <VisitTypePractice />
   </section>

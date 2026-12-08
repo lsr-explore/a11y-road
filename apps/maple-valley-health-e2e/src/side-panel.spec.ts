@@ -9,12 +9,12 @@ test(
     ],
   },
   async ({ page }) => {
-    await page.goto('/maple-valley-health/check-in/variations');
+    await page.goto('/maple-valley-health/check-in');
     await page.getByRole('button', { name: 'Open WCAG Examples', exact: true }).click();
 
     const panel = page.getByRole('complementary', { name: 'WCAG examples' });
     const headings = panel.getByRole('heading', { level: 3 });
-    await expect(headings.first()).toHaveText(/^1: Spanish check-in instruction/);
+    await expect(headings.first()).toHaveText(/^1: Reading presentation/);
 
     const all = panel.getByRole('checkbox', { name: 'Highlight all examples' });
     await expect(all).not.toBeChecked();
@@ -22,7 +22,12 @@ test(
     await all.check();
     const annotated = page.locator('main [data-a11y-name-label]').filter({ hasText: /^\d+: / });
     await expect(annotated.first()).toBeVisible();
-    const pageLabels = await annotated.allTextContents();
+    // The label for a containing section follows its nested examples in the DOM.
+    const pageLabels = await page
+      .locator('main [data-a11y-selected]')
+      .evaluateAll((targets) =>
+        targets.map((target) => target.nextElementSibling?.textContent ?? ''),
+      );
     const cardLabels = await headings.allTextContents();
     expect(pageLabels.length).toBeGreaterThan(2);
     expect(pageLabels.map((label) => label.split(' - ')[0])).toEqual(
@@ -32,7 +37,7 @@ test(
     const instruction = page.locator('main [data-a11y-name="Spanish check-in instruction"]');
     const card = panel.locator('#landing-check-in-language');
     await card.getByRole('checkbox', { name: 'Highlight Spanish check-in instruction' }).uncheck();
-    await page.locator('#practice-interaction-motion').scrollIntoViewIfNeeded();
+    await page.locator('#practice-pronunciation').scrollIntoViewIfNeeded();
     await expect(instruction).not.toBeInViewport();
     await card
       .getByRole('button', { name: 'Jump to example: Spanish check-in instruction' })

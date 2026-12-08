@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('unusual words map to a check-in definition and side-panel example', async ({ page }) => {
   await page.goto('/criteria-map/p3-g31');
   await page.getByRole('link', { name: 'Ambulatory visit definition' }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health\/check-in\/variations#ambulatory-visit$/);
+  await expect(page).toHaveURL(/\/maple-valley-health\/check-in#ambulatory-visit$/);
 
   const term = page.locator('#ambulatory-visit');
   await expect(term).toHaveText('This is an ambulatory visit.');

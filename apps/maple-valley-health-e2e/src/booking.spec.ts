@@ -131,7 +131,7 @@ test(
       ['/check-in', '/maple-valley-health/check-in'],
       [
         '/accessibility#prerecorded-audio',
-        '/maple-valley-health/check-in/variations#prerecorded-audio',
+        '/maple-valley-health/check-in/variations/media#prerecorded-audio',
       ],
     ]) {
       await page.goto(source);

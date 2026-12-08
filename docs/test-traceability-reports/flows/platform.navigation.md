@@ -22,9 +22,9 @@ Shared navigation, theme, and routing
 | Category | Test | Location |
 | --- | --- | --- |
 | functionality | skips the analytics SDK in development | `apps/a11y-road/src/components/layout/app-analytics.test.tsx:15` |
-| a11y | marks the active clinic page and keeps platform resources available in mobile navigation | `apps/a11y-road/tests/clinic-navigation.test.tsx:115` |
-| functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:213` |
-| a11y | closes the booking disclosure when focus leaves, on Escape, and after following a variation | `apps/a11y-road/tests/clinic-navigation.test.tsx:360` |
+| a11y | marks the active clinic page and keeps platform resources available in mobile navigation | `apps/a11y-road/tests/clinic-navigation.test.tsx:120` |
+| functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:215` |
+| a11y | marks the open booking variation in the in-page links | `apps/a11y-road/tests/clinic-navigation.test.tsx:362` |
 | functionality | should render successfully | `apps/a11y-road/tests/index.test.tsx:10` |
 | functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:33` |
 | a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:55` |
@@ -48,7 +48,7 @@ Shared navigation, theme, and routing
 | a11y | header shows shared navigation and tutorial search | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:252` |
 | a11y | search navigates to results | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:269` |
 | a11y | booking variations are available from the keyboard without changing the booking entry point | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:284` |
-| a11y | check-in variations and example cards are reachable at ${width}px | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:315` |
+| a11y | booking and check-in variation tabs are reachable at ${width}px | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:326` |
 
 ---
 

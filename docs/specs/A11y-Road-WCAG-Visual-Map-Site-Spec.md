@@ -50,9 +50,10 @@ The clinic home, team, booking, and check-in routes are implemented. The visual-
 | /maple-valley-health/book/confirmation | Booking confirmation with asynchronously announced status and a clear summary. |
 | /portal (deferred) | Planned mock sign-in and session examples for authentication, timeout, and re-authentication. Use synthetic data. |
 | /maple-valley-health/team | Provider directory. |
-| /maple-valley-health/book/variations/[group] | Booking examples grouped by visit time, details, and form navigation. |
-| /maple-valley-health/check-in | Patient arrival instructions. |
-| /maple-valley-health/check-in/variations | Alternate check-in instructions, including audio, video, and motion examples. |
+| /maple-valley-health/book/variations/[group] | Booking examples in separate tabs for appointment time, appointment details, and form navigation. |
+| /maple-valley-health/check-in | Patient arrival instructions with language, reading, and display examples. |
+| /maple-valley-health/check-in/variations | Motion and flash variations for check-in displays. |
+| /maple-valley-health/check-in/variations/media | Audio and video variations for check-in directions. |
 | /tutorial/time-based-media | Playbook implementation guidance and embedded videos for reviewing captions, transcripts, and sign-language interpretation. |
 | /criteria-map | Searchable overview of all 86 criteria, grouped by Principle and Guideline. Include filters for level, role lens, and user need. |
 | /criteria-map/[map-id] | Data-driven visual map views. Use the same page-map template for the 20 map groups listed below. |

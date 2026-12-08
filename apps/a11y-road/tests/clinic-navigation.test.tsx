@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import BookingLayout from '@/app/(maple-valley-health)/maple-valley-health/book/layout';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import ClinicHome from '@/app/(maple-valley-health)/maple-valley-health/page';
 import CheckInLayout from '@/app/(maple-valley-health)/maple-valley-health/check-in/layout';
 import CheckInPage from '@/app/(maple-valley-health)/maple-valley-health/check-in/page';
@@ -8,7 +9,6 @@ import BookingNavigation from '@/app/(maple-valley-health)/maple-valley-health/b
 import TimeBasedMedia from '@/app/(a11y-workflow-tutorial)/tutorial/time-based-media/page';
 import ClinicLayout from '@/app/(maple-valley-health)/layout';
 import TeamPage from '@/app/(maple-valley-health)/maple-valley-health/team/page';
-import CheckInVariationsPage from '@/app/(maple-valley-health)/maple-valley-health/check-in/variations/page';
 import Summary from '@/app/(maple-valley-health)/maple-valley-health/a11y-summary/page';
 import Results from '@/app/(maple-valley-health)/maple-valley-health/test-results/page';
 import PlaybookLayout from '@/app/(a11y-workflow-tutorial)/layout';
@@ -74,6 +74,11 @@ it('opens a linked example, manages highlights, jumps to the target, and returns
     expect(selected).toHaveFocus();
     const all = within(panel).getByRole('checkbox', { name: 'Highlight all examples' });
     expect(all).toBeChecked();
+    const escapeInstruction = within(panel).getByText(
+      'Press Escape while focused on the example to return here.',
+    );
+    expect(all.closest('label')?.nextElementSibling).toBe(escapeInstruction);
+    expect(within(selected).queryByText(/Press Escape while focused/)).not.toBeInTheDocument();
     fireEvent.click(all);
     expect(all).not.toBeChecked();
 
@@ -134,10 +139,7 @@ it('marks the active clinic page and keeps platform resources available in mobil
     'aria-current',
     'page',
   );
-  const disclosure = clinicNav.querySelector('details')!;
-  disclosure.open = true;
-  fireEvent.click(within(disclosure).getByRole('link', { name: 'Choose a visit time' }));
-  expect(disclosure).not.toHaveAttribute('open');
+  fireEvent.click(within(clinicNav).getByRole('link', { name: 'Test Results' }));
   expect(screen.queryByRole('dialog', { name: 'Navigation' })).not.toBeInTheDocument();
   expect(screen.queryByRole('link', { name: 'Try the booking challenge' })).not.toBeInTheDocument();
 });
@@ -241,10 +243,10 @@ it('publishes the export bridge while its providers are mounted', () => {
 
 // @trace flow=clinic.examples category=a11y
 it('lets learners adjust text presentation while keeping clinic hours readable', () => {
-  visit('/maple-valley-health/check-in/variations');
+  visit('/maple-valley-health/check-in');
   render(
     <ClinicLayout>
-      <CheckInVariationsPage />
+      <CheckInPage />
     </ClinicLayout>,
   );
   expect(screen.getByRole('img', { name: /Sample clinic hours/ })).toBeVisible();
@@ -292,13 +294,13 @@ it('gives clinic visitors separate links for the team, check-in instructions, an
     'aria-current',
     'page',
   );
-  expect(screen.getByRole('link', { name: 'Variations' })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: 'Motion and flash variations' })).toHaveAttribute(
     'href',
     '/maple-valley-health/check-in/variations',
   );
   expect(screen.getByRole('heading', { name: 'What to bring' })).toBeVisible();
   expect(
-    screen.queryByRole('heading', { name: 'Audio and video check-in directions' }),
+    screen.queryByRole('heading', { name: 'Audio and video variations' }),
   ).not.toBeInTheDocument();
 });
 
@@ -357,37 +359,23 @@ it('links to both media examples under Implementation', () => {
 });
 
 // @trace flow=platform.navigation category=a11y
-it('closes the booking disclosure when focus leaves, on Escape, and after following a variation', () => {
+it('marks the open booking variation in the in-page links', () => {
   visit('/maple-valley-health/book/variations/visit-time');
   render(
     <ClinicLayout>
-      <VisitTime />
+      <BookingLayout>
+        <VisitTime />
+      </BookingLayout>
     </ClinicLayout>,
   );
-  const nav = screen.getByRole('navigation', { name: 'Maple Valley Health' });
-  const disclosure = nav.querySelector('details')!;
-  const summary = disclosure.querySelector('summary')!;
-  const home = within(nav).getByRole('link', { name: 'Home', exact: true });
-  disclosure.open = true;
-  const current = within(disclosure).getByRole('link', { name: 'Choose a visit time' });
-  expect(current).toHaveAttribute('aria-current', 'page');
-  expect(within(nav).getByRole('link', { name: 'Book an Appointment' })).not.toHaveAttribute(
+  const views = within(screen.getByRole('navigation', { name: 'Booking pages' }));
+  expect(views.getByRole('link', { name: 'Appointment time variations' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(views.getByRole('link', { name: 'Book an appointment' })).not.toHaveAttribute(
     'aria-current',
   );
-  act(() => summary.focus());
-  act(() => current.focus());
-  expect(disclosure).toHaveAttribute('open');
-  fireEvent.keyDown(current, { key: 'Tab' });
-  expect(disclosure).toHaveAttribute('open');
-  fireEvent.keyDown(current, { key: 'Escape' });
-  expect(disclosure).not.toHaveAttribute('open');
-  expect(summary).toHaveFocus();
-
-  disclosure.open = true;
-  act(() => home.focus());
-  expect(disclosure).not.toHaveAttribute('open');
-
-  disclosure.open = true;
-  fireEvent.click(current);
-  expect(disclosure).not.toHaveAttribute('open');
+  const clinic = within(screen.getByRole('navigation', { name: 'Maple Valley Health' }));
+  expect(clinic.getAllByRole('link', { name: /book/i })).toHaveLength(1);
 });

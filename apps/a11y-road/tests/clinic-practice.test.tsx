@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import CheckInVariationsPage from '@/app/(maple-valley-health)/maple-valley-health/check-in/variations/page';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import CheckInMediaVariationsPage from '@/app/(maple-valley-health)/maple-valley-health/check-in/variations/media/page';
 import {
   FormPractice,
   VisitNotesPractice,
@@ -146,7 +147,12 @@ it('supports accessible schedule buttons and mixed input while retaining the dra
 
 // @trace flow=clinic.examples category=a11y
 it('exposes the captions and an option to move the sample without animation', () => {
-  const { container } = practice(<CheckInVariationsPage />);
+  const { container } = practice(
+    <>
+      <CheckInMediaVariationsPage />
+      <CheckInVariationsPage />
+    </>,
+  );
   expect(container.querySelector('#prerecorded-captions track')).toBeNull();
   toggle();
   expect(

@@ -1,15 +1,19 @@
 'use client';
 
-import { useA11yMode } from '../providers/a11y-mode-provider';
+import { useA11yMode } from '@/components/providers/a11y-mode-provider';
 
-export const CheckInExamples = () => {
+export const ArrivalInstructions = () => {
   const { isAccessible } = useA11yMode();
 
   return (
-    <section aria-labelledby="check-in-heading" className="mt-6 space-y-3">
-      <h2 id="check-in-heading" className="text-xl font-semibold">
-        Checking in for a visit
-      </h2>
+    <>
+      <h3 id="check-in-heading" className="text-xl font-semibold">
+        When you arrive
+      </h3>
+      <p>
+        Arrive 15 minutes before your appointment. After you check in, take a seat in the waiting
+        area.
+      </p>
       <p
         id="check-in-language"
         data-a11y-name="Spanish check-in instruction"
@@ -41,12 +45,13 @@ export const CheckInExamples = () => {
         className="scroll-mt-48 space-y-2"
       >
         <h3 id="visit-preparation-heading" className="font-semibold">
-          Preparing for your visit
+          What to bring
         </h3>
         <p>
-          Upon arrival, present photographic identification to reception personnel for verification.
-          Please compile a comprehensive inventory of medications you currently administer,
-          including nonprescription products and dietary supplements. If an unexpected circumstance
+          Upon arrival, present photographic identification to reception personnel for verification
+          and supply your insurance card if available. Please compile a comprehensive inventory of
+          medications you currently administer, including nonprescription products and dietary
+          supplements, and provide any forms requested by the clinic. If an unexpected circumstance
           prevents your attendance, notify the clinic at your earliest convenience so that staff can
           reallocate the appointment.
         </p>
@@ -54,20 +59,16 @@ export const CheckInExamples = () => {
           <div className="space-y-2">
             <h4 className="font-semibold">Plain-language version</h4>
             <ul className="list-disc space-y-1 pl-5">
-              <li>Show your photo ID at the front desk when you arrive.</li>
-              <li>Bring a list of all the medicines and supplements you take.</li>
+              <li>Bring your photo ID and insurance card, if you have one.</li>
+              <li>
+                Bring a list of the medicines and supplements you take and any forms the clinic
+                requested.
+              </li>
               <li>If you can’t come, call the clinic as soon as you can.</li>
             </ul>
           </div>
         )}
       </section>
-      <p
-        id="sample-clinic-hours"
-        data-a11y-name="Clinic hours text contrast"
-        className={`scroll-mt-48 rounded bg-white p-3 text-base ${isAccessible ? 'text-[#333333]' : 'text-[#666666]'}`}
-      >
-        Sample clinic hours: Monday to Friday, 9 a.m. to 5 p.m.
-      </p>
-    </section>
+    </>
   );
 };

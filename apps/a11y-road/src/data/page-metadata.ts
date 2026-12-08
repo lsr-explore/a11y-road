@@ -30,24 +30,30 @@ export const pages: PageMeta[] = [
   },
   { id: 'test-results', name: 'Test Results', route: '/maple-valley-health/test-results' },
   { id: 'team', name: 'Our Team', route: '/maple-valley-health/team' },
+  { id: 'check-in', name: 'Check in for a visit', route: '/maple-valley-health/check-in' },
   {
-    id: 'check-in',
-    name: 'Check-in Variations',
+    id: 'check-in-motion',
+    name: 'Motion and flash variations',
     route: '/maple-valley-health/check-in/variations',
   },
   {
+    id: 'check-in-media',
+    name: 'Audio and video variations',
+    route: '/maple-valley-health/check-in/variations/media',
+  },
+  {
     id: 'booking-time',
-    name: 'Visit Time',
+    name: 'Appointment time variations',
     route: '/maple-valley-health/book/variations/visit-time',
   },
   {
     id: 'booking-details',
-    name: 'Booking Details',
+    name: 'Appointment details variations',
     route: '/maple-valley-health/book/variations/details',
   },
   {
     id: 'booking-navigation',
-    name: 'Booking Navigation',
+    name: 'Form navigation variations',
     route: '/maple-valley-health/book/variations/navigation',
   },
 ];

@@ -6,7 +6,7 @@ test('clinic hours switch from pixels to selectable HTML without changing the wo
   await page.goto('/criteria-map/p1-g14-presentation');
   await expect(page.getByRole('link', { name: 'Clinic hours image and text' })).toHaveAttribute(
     'href',
-    '/maple-valley-health/check-in/variations#practice-hours-text',
+    '/maple-valley-health/check-in#practice-hours-text',
   );
   await page.goto('/criteria-map/p1-g14-visual');
   await page.getByRole('link', { name: 'Clinic hours image and text' }).click();
@@ -34,9 +34,7 @@ test('reading settings change colors and allow 200 percent text without overflow
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto('/criteria-map/p1-g14-presentation');
   await page.getByRole('link', { name: 'Reading presentation' }).click();
-  await expect(page).toHaveURL(
-    /\/maple-valley-health\/check-in\/variations#practice-reading-presentation$/,
-  );
+  await expect(page).toHaveURL(/\/maple-valley-health\/check-in#practice-reading-presentation$/);
   const example = page.getByRole('region', { name: 'Getting ready for your visit' });
   const text = page.locator('#practice-reading-text');
   await expect(text).toHaveCSS('text-align', 'justify');
@@ -62,9 +60,7 @@ test('reading settings change colors and allow 200 percent text without overflow
 test('pronunciation aids distinguish the meanings of lead', async ({ page }) => {
   await page.goto('/criteria-map/p3-g31');
   await page.getByRole('link', { name: 'Pronunciation of two meanings of lead' }).click();
-  await expect(page).toHaveURL(
-    /\/maple-valley-health\/check-in\/variations#practice-pronunciation$/,
-  );
+  await expect(page).toHaveURL(/\/maple-valley-health\/check-in#practice-pronunciation$/);
   await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
   const example = page.getByRole('region', { name: 'Questions to ask at check-in' });
   const card = page.locator('#landing-practice-pronunciation');

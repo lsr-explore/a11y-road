@@ -5,12 +5,10 @@ test('check-in criteria link to both demo states and their side-panel examples',
 }) => {
   await page.goto('/criteria-map/p3-g31');
   await page.getByRole('link', { name: 'Primary care abbreviation' }).click();
-  await expect(page).toHaveURL(
-    /\/maple-valley-health\/check-in\/variations#primary-care-abbreviation$/,
-  );
+  await expect(page).toHaveURL(/\/maple-valley-health\/check-in#primary-care-abbreviation$/);
   await page.goBack();
   await page.getByRole('link', { name: 'Check-in instructions in Spanish' }).click();
-  await expect(page).toHaveURL(/\/maple-valley-health\/check-in\/variations#check-in-language$/);
+  await expect(page).toHaveURL(/\/maple-valley-health\/check-in#check-in-language$/);
 
   const spanish = page.locator('#check-in-language span');
   const abbreviation = page.locator('#primary-care-abbreviation');

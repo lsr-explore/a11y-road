@@ -26,11 +26,11 @@ const TimeStepper = ({ enhanced }: { enhanced?: boolean }) => {
       id={id}
       aria-labelledby={`${id}-heading`}
       data-a11y-name={title}
-      className="space-y-2 scroll-mt-48"
+      className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id={`${id}-heading`} className="font-semibold">
+      <h4 id={`${id}-heading`} className="font-semibold">
         {title}
-      </h3>
+      </h4>
       <p role="status">Practice time: {practiceTimes[timeIndex]}</p>
       <div className="flex gap-0.5">
         <button
@@ -62,19 +62,19 @@ export const PointerExamples = () => {
 
   return (
     <section aria-labelledby="pointer-practice-heading" className="space-y-5 border-t pt-6">
-      <h2 id="pointer-practice-heading" className="text-xl font-semibold">
+      <h3 id="pointer-practice-heading" className="text-xl font-semibold">
         Practice selecting an appointment time
-      </h2>
+      </h3>
       <p>Try these controls with a pointer or keyboard. They do not change your booking.</p>
       <section
         id="practice-slot-selection"
         aria-labelledby="practice-slot-heading"
         data-a11y-name="Practice slot selection"
-        className="space-y-2 scroll-mt-48"
+        className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
       >
-        <h3 id="practice-slot-heading" className="font-semibold">
+        <h4 id="practice-slot-heading" className="font-semibold">
           Select a practice time
-        </h3>
+        </h4>
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"

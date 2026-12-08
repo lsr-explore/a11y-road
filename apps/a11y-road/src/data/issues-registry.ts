@@ -467,7 +467,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'accessibility-practice-flash-threshold',
     issueId: 'practice-flash-count-and-area',
-    pageId: 'check-in',
+    pageId: 'check-in-motion',
     label: 'Flash count and area at Level A',
     description:
       'Count the four reported flashes. The combined area exceeds 0.006 steradians within a 10° visual field, so this scenario exceeds both the frequency and area limits.',
@@ -477,7 +477,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'accessibility-practice-flash-frequency',
     issueId: 'practice-small-flash-frequency',
-    pageId: 'check-in',
+    pageId: 'check-in-motion',
     label: 'Flash count at Level AAA',
     description:
       'The area falls below the Level A area threshold. Count the four timestamps to see why the scenario still fails the Level AAA frequency limit.',
@@ -487,7 +487,7 @@ const issueInstances: A11yIssueInstance[] = [
   {
     id: 'accessibility-practice-interaction-motion',
     issueId: 'practice-motion-cannot-be-disabled',
-    pageId: 'check-in',
+    pageId: 'check-in-motion',
     label: 'Optional schedule motion',
     description:
       'The practice card slides when Move card is activated, even with a system preference for reduced motion. Inspect its CSS transition without activating it if you prefer.',
@@ -651,7 +651,7 @@ const issueInstances: A11yIssueInstance[] = [
     description:
       'Read the preparation notice. It uses formal wording and long sentences without a simpler version.',
     solutionDescription:
-      'Read the plain-language version. The three steps cover bringing identification and a medicine list, and calling if you cannot attend.',
+      'Read the plain-language version. The three steps cover what to bring and when to call if you cannot attend.',
   },
   {
     id: 'landing-hero-img-alt',

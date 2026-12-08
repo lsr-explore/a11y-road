@@ -1,18 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { type CSSProperties, useState } from 'react';
+import { type CSSProperties, type ReactNode, useState } from 'react';
 import { useA11yMode } from '@/components/providers/a11y-mode-provider';
 
 const foregrounds = { Charcoal: '#172033', Navy: '#172554' };
 const backgrounds = { White: '#ffffff', Cream: '#fff8e4' };
-const article = [
-  'Write down the questions you want to ask before you leave home.',
-  'Bring a list of the medicines and supplements you take. If getting to the clinic is difficult, call ahead to ask about other visit options.',
-  'After the visit, ask what happens next and whom to contact if you have a question. Keep the instructions somewhere you can find them again.',
-];
 
-const PresentationPractice = () => {
+const VisitInstructions = ({ children }: { children: ReactNode }) => {
   const { isAccessible } = useA11yMode();
   const [foreground, setForeground] = useState<keyof typeof foregrounds>('Charcoal');
   const [background, setBackground] = useState<keyof typeof backgrounds>('White');
@@ -30,11 +25,11 @@ const PresentationPractice = () => {
       id="practice-reading-presentation"
       data-a11y-name="Reading presentation"
       aria-labelledby="practice-reading-heading"
-      className="scroll-mt-48 space-y-3"
+      className="scroll-mt-48 space-y-3 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
     >
-      <h3 id="practice-reading-heading" className="font-semibold">
+      <h2 id="practice-reading-heading" className="text-2xl font-semibold">
         Getting ready for your visit
-      </h3>
+      </h2>
       {isAccessible && (
         <div className="flex flex-wrap items-center gap-3">
           <label className="inline-flex flex-wrap items-center gap-2">
@@ -80,31 +75,34 @@ const PresentationPractice = () => {
             : 'space-y-2 rounded border border-slate-400 bg-white p-3 text-justify leading-tight text-slate-900'
         }
       >
-        {article.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        {children}
       </div>
     </section>
   );
 };
 
-export const ReadingPractice = () => {
+export const CheckInGuide = ({ children }: { children: ReactNode }) => {
   const { isAccessible } = useA11yMode();
 
   return (
-    <section aria-labelledby="reading-practice-heading" className="space-y-7">
-      <h2 id="reading-practice-heading" className="text-2xl font-bold">
-        Clinic notices and visit instructions
-      </h2>
+    <>
+      <VisitInstructions>{children}</VisitInstructions>
       <section
         id="practice-hours-text"
         data-a11y-name="Clinic hours image and text"
         aria-labelledby="practice-hours-heading"
-        className="scroll-mt-48 space-y-2"
+        className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
       >
-        <h3 id="practice-hours-heading" className="font-semibold">
+        <h2 id="practice-hours-heading" className="text-xl font-semibold">
           Clinic hours notice
-        </h3>
+        </h2>
+        <p
+          id="sample-clinic-hours"
+          data-a11y-name="Clinic hours text contrast"
+          className={`scroll-mt-48 rounded bg-white p-3 text-base ${isAccessible ? 'text-[#333333]' : 'text-[#666666]'}`}
+        >
+          Contact the front desk during clinic hours if you need to change your appointment.
+        </p>
         {isAccessible ? (
           <div className="w-fit rounded border border-slate-500 bg-white p-3 text-slate-900">
             <p className="font-semibold">Sample clinic hours</p>
@@ -121,16 +119,15 @@ export const ReadingPractice = () => {
           />
         )}
       </section>
-      <PresentationPractice />
       <section
         id="practice-pronunciation"
         data-a11y-name="Pronunciation of two meanings of lead"
         aria-labelledby="practice-pronunciation-heading"
-        className="scroll-mt-48 space-y-2"
+        className="scroll-mt-48 space-y-2 rounded-xl border border-gray-300 p-4 dark:border-gray-600 sm:p-6"
       >
-        <h3 id="practice-pronunciation-heading" className="font-semibold">
+        <h2 id="practice-pronunciation-heading" className="text-xl font-semibold">
           Questions to ask at check-in
-        </h3>
+        </h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Can I ask for a lead{isAccessible ? ' (rhymes with red)' : ''} exposure test?</li>
           <li>
@@ -139,6 +136,6 @@ export const ReadingPractice = () => {
           </li>
         </ul>
       </section>
-    </section>
+    </>
   );
 };
