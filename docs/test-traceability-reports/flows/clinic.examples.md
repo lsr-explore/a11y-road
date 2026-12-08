@@ -13,11 +13,11 @@ Clinic accessibility examples and learning controls
 | **Severity** | P1 |
 | **Why** | Examples must reliably expose each barrier and its corrected behavior. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` · `libs/a11y-kit` |
-| **Tests** | 33 |
-| **Covered** | a11y 24 · data 2 · functionality 7 |
+| **Tests** | 43 (1 parametrized) |
+| **Covered** | a11y 24 · data 2 · functionality 17 |
 | **Not covered** | — |
 
-## Vitest — 25
+## Vitest — 35
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -46,6 +46,16 @@ Clinic accessibility examples and learning controls
 | functionality | renders children in wrapper mode | `libs/a11y-kit/src/components/a11y-demo.test.tsx:38` |
 | functionality | does not render data-a11y-id attribute | `libs/a11y-kit/src/components/a11y-demo.test.tsx:48` |
 | functionality | registers element with the registry | `libs/a11y-kit/src/components/a11y-demo.test.tsx:58` |
+| functionality | restores accessible mode, then persists switching back to broken mode | `libs/a11y-kit/src/components/providers.test.tsx:21` |
+| functionality | keeps forced broken mode without overwriting the stored preference | `libs/a11y-kit/src/components/providers.test.tsx:44` |
+| functionality | defaults to broken mode outside a provider | `libs/a11y-kit/src/components/providers.test.tsx:60` |
+| functionality | opens, closes, and toggles the side panel | `libs/a11y-kit/src/components/providers.test.tsx:67` |
+| functionality | defaults to a closed side panel outside a provider | `libs/a11y-kit/src/components/providers.test.tsx:79` |
+| functionality | tracks duplicate instance IDs and can remove individual elements or an entire ID | `libs/a11y-kit/src/components/providers.test.tsx:90` |
+| functionality | requires an element registry provider | `libs/a11y-kit/src/components/providers.test.tsx:110` |
+| functionality | scrolls to and temporarily highlights a target by %s | `libs/a11y-kit/src/highlight.test.ts:15` |
+| functionality | does nothing when the selector or ref has no target | `libs/a11y-kit/src/highlight.test.ts:40` |
+| functionality | resolves known issues by page and counts every registered instance | `libs/a11y-kit/src/registry.test.ts:5` |
 
 ## Playwright — 8
 

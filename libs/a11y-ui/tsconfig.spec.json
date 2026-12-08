@@ -3,6 +3,7 @@
   "compilerOptions": {
     "outDir": "./out-tsc/vitest",
     "types": ["vitest/globals", "vitest/importMeta", "vite/client", "node", "vitest"],
+    "lib": ["es2022", "dom", "dom.iterable"],
     "jsx": "react-jsx"
   },
   "include": [

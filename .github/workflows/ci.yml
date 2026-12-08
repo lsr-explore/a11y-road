@@ -124,6 +124,9 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm exec vitest run --coverage --coverage.reporter=json-summary --config apps/a11y-road/vitest.config.ts
           pnpm exec vitest run --coverage --coverage.reporter=json-summary --config libs/a11y-kit/vitest.config.ts
+          if node -e 'process.exit(Number(!require("./package.json").scripts["test:all:coverage"].includes("libs/a11y-ui/vite.config.mts")))'; then
+            pnpm exec vitest run --coverage --coverage.reporter=json-summary --config libs/a11y-ui/vite.config.mts
+          fi
 
       - name: Check for coverage regressions
         if: github.event_name == 'pull_request'
@@ -139,6 +142,7 @@ jobs:
           path: |
             coverage/apps/a11y-road/
             coverage/libs/a11y-kit/
+            coverage/libs/a11y-ui/
 
   e2e:
     name: E2E Tests
