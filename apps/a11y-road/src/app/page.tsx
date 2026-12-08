@@ -1,3 +1,4 @@
+import { BookOpen, Users } from 'lucide-react';
 import { PlatformHeader } from '@/components/layout/platform-header';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -24,31 +25,26 @@ const resources = [
 
 const foundation = [
   {
-    href: '/tutorial/what-is-accessibility',
     title: 'What accessibility is and who benefits',
     description:
       'Web accessibility means people with disabilities can use websites and apps. It also helps people dealing with temporary injuries or barriers like glare and noise.',
   },
   {
-    href: '/tutorial/people-and-devices',
     title: 'How people use the web',
     description:
       'People may listen with a screen reader, enlarge content with magnification, or navigate using a keyboard, switch, or voice controls.',
   },
   {
-    href: '/tutorial/wcag-overview',
     title: 'Accessibility standards',
     description:
       'The Web Content Accessibility Guidelines (WCAG) describe ways to make web content easier to perceive, operate, and understand across devices and assistive tools.',
   },
   {
-    href: '/tutorial/business-case',
     title: 'The business case',
     description:
       'Removing barriers helps more people use your product and can reduce the cost of fixing problems after launch.',
   },
   {
-    href: '/tutorial/legal-landscape',
     title: 'Accessibility and the law',
     description:
       'Learn how accessibility laws and policies can apply to digital products and where standards fit in.',
@@ -77,6 +73,34 @@ const roles = [
       'Combine automated checks with manual tests, report barriers, and verify fixes across key tasks.',
   },
 ];
+
+const TopicPanels = ({
+  topics,
+  icon: Icon,
+}: {
+  topics: typeof foundation;
+  icon: typeof BookOpen;
+}) => {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {topics.map(({ title, description }) => (
+        <li
+          key={title}
+          className="rounded-xl border border-gray-300 bg-white p-5 dark:border-white/20 dark:bg-white/5"
+        >
+          <h3 className="flex items-start gap-3 text-lg font-semibold leading-snug">
+            <Icon
+              aria-hidden="true"
+              className="mt-0.5 size-5 shrink-0 text-teal-800 dark:text-teal-200"
+            />
+            {title}
+          </h3>
+          <p className="mt-3 leading-relaxed text-gray-700 dark:text-gray-300">{description}</p>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 const HubPage = () => {
   return (
@@ -198,18 +222,23 @@ const HubPage = () => {
               Everyone on the team should understand how people use the web, what gets in their way,
               and how shared standards guide accessibility decisions.
             </p>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {foundation.map(({ href, title, description }) => (
-                <li key={href} className="space-y-2">
-                  <h3 className="text-lg font-semibold">
-                    <Link href={href} className="text-teal-800 underline dark:text-teal-200">
-                      {title}
-                    </Link>
-                  </h3>
-                  <p className="max-w-prose">{description}</p>
-                </li>
-              ))}
-            </ul>
+            <TopicPanels topics={foundation} icon={BookOpen} />
+            <p>
+              <Link
+                href="/tutorial/what-is-accessibility"
+                className="font-semibold text-teal-800 underline dark:text-teal-200"
+              >
+                Learn more about accessibility foundations in the Playbook
+              </Link>
+            </p>
+            <figure className="mx-auto max-w-3xl pt-4 text-center">
+              <blockquote className="text-xl font-semibold italic sm:text-2xl">
+                <p>“Accessibility: Essential for some, useful for all.”</p>
+              </blockquote>
+              <figcaption className="mt-2 text-sm font-medium italic text-gray-700 sm:text-base dark:text-gray-300">
+                — Shawn Lawton Henry, W3C Web Accessibility Initiative (WAI)
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -225,14 +254,7 @@ const HubPage = () => {
               The whole team shares the goal of delivering an inclusive experience. Each role
               contributes from the first product decisions through release and beyond.
             </p>
-            <dl className="grid gap-4 sm:grid-cols-2">
-              {roles.map(({ title, description }) => (
-                <div key={title}>
-                  <dt className="text-lg font-semibold">{title}</dt>
-                  <dd>{description}</dd>
-                </div>
-              ))}
-            </dl>
+            <TopicPanels topics={roles} icon={Users} />
             <p>
               <Link
                 href="/tutorial#roles"
@@ -243,17 +265,6 @@ const HubPage = () => {
             </p>
           </div>
         </section>
-
-        <div className="bg-gray-100 px-4 pb-10 sm:px-6 sm:pb-16 dark:bg-gray-950">
-          <figure className="mx-auto max-w-3xl space-y-2 text-center">
-            <blockquote className="text-xl font-semibold italic text-gray-900 sm:text-2xl dark:text-gray-100">
-              <p>“Accessibility: Essential for some, useful for all.”</p>
-            </blockquote>
-            <figcaption className="text-sm font-medium italic text-gray-700 sm:text-base dark:text-gray-300">
-              — Shawn Lawton Henry, W3C Web Accessibility Initiative (WAI)
-            </figcaption>
-          </figure>
-        </div>
       </main>
     </>
   );
