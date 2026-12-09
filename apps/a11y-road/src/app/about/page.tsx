@@ -4,7 +4,7 @@ import { projectGitHubUrl } from '@/lib/project-github';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'About the A11y Road learning project, how AI was used, and image credits.',
+  description: 'About the A11y Road learning project, how AI was used, and image and font credits.',
 };
 
 const linkClassName =
@@ -68,6 +68,16 @@ const AboutPage = () => {
           Unsplash
         </a>{' '}
         for its homepage hero and team portraits.
+      </p>
+
+      <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">Typography</h2>
+      <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-200">
+        A11y Road uses{' '}
+        <a href="https://www.brailleinstitute.org/freefont/" className={linkClassName}>
+          Atkinson Hyperlegible Next
+        </a>
+        , a typeface from Braille Institute designed to help readers with low vision distinguish
+        similar letters and numbers.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-gray-900 dark:text-gray-100">
