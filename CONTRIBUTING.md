@@ -14,14 +14,19 @@ Maple Valley Health intentionally demonstrates accessibility barriers in Broken 
 
 ## Submit a change
 
-1. Follow the [README setup instructions](../README.md#run-locally). For a substantial change, open an issue to discuss it before starting.
-2. Center your pull request on one improvement. Change only the files needed for that improvement, and split unrelated changes into separate pull requests. If you change a demo exercise, check both modes to make sure the intended comparison still works. The [accessibility issue workflow](../docs/a11y-workflow.md) explains how the examples are organized.
-3. Run `pnpm check:all` before opening the pull request. See the [quality checks guide](../docs/development/quality-checks.md) for individual checks and how to run them.
+1. Follow the [README setup instructions](README.md#run-locally). For a substantial change, open an issue to discuss it before starting.
+2. Center your pull request on one improvement. Change only the files needed for that improvement, and split unrelated changes into separate pull requests. If you change a demo exercise, check both modes to make sure the intended comparison still works. The [accessibility issue workflow](docs/a11y-workflow.md) explains how the examples are organized.
+3. Run `pnpm check:all` before opening the pull request. See the [quality checks guide](docs/development/quality-checks.md) for individual checks and how to run them.
 4. In the pull request, explain what changed, why, and how you checked it. Link any related issue. For UI changes, attach before-and-after screenshots of the same screen or state, and mention keyboard or assistive technology testing when relevant.
 
 Pull requests must maintain or improve unit test coverage. CI compares coverage against the target branch.
 
 The maintainer may close pull requests at their discretion, including changes that are out of scope, combine unrelated work, or need a smaller proposal before review.
+
+## Add a challenge
+
+Use the [challenge authoring guide](docs/development/create-a-challenge.md) to build a new exercise,
+link it from the site, and verify its learning flow.
 
 ## AI-assisted contributions
 

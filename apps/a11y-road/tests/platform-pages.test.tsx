@@ -8,6 +8,7 @@ import TermsOfUse from '@/app/about/terms-of-use/page';
 import { AppFooter, DemoFooter } from '@/components/layout/app-footer';
 import ChallengeList from '@/app/challenges/page';
 import ChallengeLayout from '@/app/challenges/layout';
+import BookingChallenge from '@/app/challenges/booking/page';
 import CriteriaLayout from '@/app/criteria-map/layout';
 import ErrorPage from '@/app/error';
 import Loading from '@/app/loading';
@@ -28,6 +29,22 @@ vi.mock('next/navigation', async (importOriginal) => ({
 }));
 
 afterEach(() => window.history.replaceState(null, '', '/'));
+
+// @trace flow=learning.booking-challenge category=functionality
+it('opens a booking challenge phase from its description while keeping the phase title as its name', () => {
+  render(<BookingChallenge />);
+  const design = screen.getByRole('button', { name: 'Design', exact: true });
+  const description = within(design).getByText(/Review the mockup/);
+  const panel = document.getElementById('design-panel');
+
+  expect(design).toHaveAccessibleDescription(description.textContent);
+  expect(design).toHaveAttribute('aria-expanded', 'false');
+  expect(panel).not.toBeVisible();
+
+  fireEvent.click(description);
+  expect(design).toHaveAttribute('aria-expanded', 'true');
+  expect(panel).toBeVisible();
+});
 
 // @trace flow=platform.navigation category=functionality
 it('serves the about and challenge pages with platform navigation', () => {

@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 82,
+      "vitest": 83,
       "playwright": 28,
-      "all": 110
+      "all": 111
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 28
     },
     "all": {
-      "vitest": 82,
+      "vitest": 83,
       "playwright": 56,
-      "all": 138
+      "all": 139
     }
   },
   "by_flow": {
@@ -84,13 +84,13 @@
       "counts": {
         "a11y": 3,
         "data": 2,
-        "functionality": 0
+        "functionality": 1
       },
       "runners": {
-        "vitest": 5,
+        "vitest": 6,
         "playwright": 0
       },
-      "total": 5,
+      "total": 6,
       "parametrized": 0
     },
     "learning.criteria": {
@@ -561,57 +561,64 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:122",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:105",
+      "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:139",
       "name": "prints one reference per content URL and omits the section on a page without links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:153",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:170",
       "name": "offers error recovery and keeps public catalog links discoverable",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:208",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:225",
       "name": "prompts for a search term and reports when the generated index is unavailable",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:217",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:234",
       "name": "renders indexed results, preserves link behavior, and announces an empty search",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:248",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:265",
       "name": "shows phase acceptance criteria and references only for a known phase",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:33",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:34",
+      "name": "opens a booking challenge phase from its description while keeping the phase title as its name",
+      "runner": "vitest",
+      "flow": "learning.booking-challenge",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:50",
       "name": "serves the about and challenge pages with platform navigation",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:55",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:72",
       "name": "identifies the current About page and exposes the topic and issue links",
-      "runner": "vitest",
-      "flow": "platform.navigation",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:88",
-      "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
