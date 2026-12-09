@@ -1,10 +1,12 @@
 'use client';
 
+import { ChevronDown } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 
 type Panel = {
   id: string;
   title: string;
+  icon: ReactNode;
   description: string;
   content: ReactNode;
 };
@@ -56,23 +58,24 @@ export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
       {groups.map(({ id: groupId, title: groupTitle, panels }) => {
         const Heading = groupTitle ? 'h3' : 'h2';
         return (
-          <div key={groupId} className="space-y-5">
+          <div key={groupId} className="space-y-4">
             {groupTitle && <h2 className="text-2xl font-semibold">{groupTitle}</h2>}
-            {panels.map(({ id, title, description, content }) => {
-              const open = openIds.includes(id);
-              return (
-                <section
-                  key={id}
-                  className={`rounded-xl border ${
-                    open ? 'border-teal-700 dark:border-teal-400' : 'border-gray-400'
-                  }`}
-                >
-                  <div className={open ? 'rounded-t-xl bg-teal-50 dark:bg-teal-950' : ''}>
-                    <Heading id={id} className="text-xl font-semibold">
+            <div className="space-y-4">
+              {panels.map(({ id, title, icon, description, content }) => {
+                const open = openIds.includes(id);
+                return (
+                  <div
+                    key={id}
+                    className={`rounded-xl border ${
+                      open ? 'border-teal-700 dark:border-teal-400' : 'border-gray-400'
+                    }`}
+                  >
+                    <Heading id={id} className="scroll-mt-24">
                       <button
                         type="button"
-                        className="flex w-full items-center justify-between gap-3 rounded-t-xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-teal-700 sm:px-6 dark:focus-visible:outline-teal-300"
+                        className="flex w-full items-start justify-between gap-3 rounded-xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-teal-700 aria-expanded:rounded-b-none aria-expanded:bg-teal-50 sm:px-5 dark:focus-visible:outline-teal-300 dark:aria-expanded:bg-teal-950"
                         aria-expanded={open}
+                        aria-labelledby={`${id}-title`}
                         aria-describedby={`${id}-description`}
                         aria-controls={`${id}-panel`}
                         onClick={() =>
@@ -83,24 +86,35 @@ export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
                           )
                         }
                       >
-                        {title}
-                        <span aria-hidden="true">{open ? '−' : '+'}</span>
+                        {icon}
+                        <span className="min-w-0 flex-1">
+                          <span id={`${id}-title`} className="block text-xl font-semibold">
+                            {title}
+                          </span>
+                          <span
+                            id={`${id}-description`}
+                            className="mt-1 block text-base font-normal"
+                          >
+                            {description}
+                          </span>
+                        </span>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`mt-1 size-5 shrink-0 ${open ? 'rotate-180' : ''}`}
+                        />
                       </button>
                     </Heading>
-                    <p id={`${id}-description`} className="px-4 pb-4 sm:px-6">
-                      {description}
-                    </p>
+                    <div
+                      id={`${id}-panel`}
+                      hidden={!open}
+                      className="space-y-4 px-4 pb-4 pt-2 sm:px-5"
+                    >
+                      {content}
+                    </div>
                   </div>
-                  <div
-                    id={`${id}-panel`}
-                    hidden={!open}
-                    className="space-y-4 px-4 py-4 sm:px-6 sm:py-6"
-                  >
-                    {content}
-                  </div>
-                </section>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         );
       })}

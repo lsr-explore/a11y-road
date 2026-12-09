@@ -1,4 +1,11 @@
-import { BookOpen, Users } from 'lucide-react';
+import {
+  ChartNoAxesColumnIncreasing,
+  Keyboard,
+  ListChecks,
+  type LucideIcon,
+  Scale,
+} from 'lucide-react';
+import { learningIconClass, phaseIcons, roleIcons } from '@/data/learning-icons';
 import { PlatformHeader } from '@/components/layout/platform-header';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -26,26 +33,31 @@ const resources = [
 const foundation = [
   {
     title: 'What accessibility is and who benefits',
+    icon: phaseIcons.foundation,
     description:
       'Web accessibility means people with disabilities can use websites and apps. It also helps people dealing with temporary injuries or barriers like glare and noise.',
   },
   {
     title: 'How people use the web',
+    icon: Keyboard,
     description:
       'People may listen with a screen reader, enlarge content with magnification, or navigate using a keyboard, switch, or voice controls.',
   },
   {
     title: 'Accessibility standards',
+    icon: ListChecks,
     description:
       'The Web Content Accessibility Guidelines (WCAG) describe ways to make web content easier to perceive, operate, and understand across devices and assistive tools.',
   },
   {
     title: 'The business case',
+    icon: ChartNoAxesColumnIncreasing,
     description:
       'Removing barriers helps more people use your product and can reduce the cost of fixing problems after launch.',
   },
   {
     title: 'Accessibility and the law',
+    icon: Scale,
     description:
       'Learn how accessibility laws and policies can apply to digital products and where standards fit in.',
   },
@@ -54,45 +66,42 @@ const foundation = [
 const roles = [
   {
     title: 'Product',
+    icon: roleIcons.product,
     description:
       'Plan for accessibility, include people with disabilities in research, and define requirements the team can verify.',
   },
   {
     title: 'UX and design',
+    icon: roleIcons.ux,
     description:
       'Design clear content, layouts, and interactions. Document how they should work with a keyboard and assistive technology.',
   },
   {
     title: 'Development',
+    icon: roleIcons.development,
     description:
       'Build with accessible components and make sure controls, feedback, and keyboard interactions behave as designed.',
   },
   {
     title: 'Testing',
+    icon: roleIcons.testing,
     description:
       'Combine automated checks with manual tests, report barriers, and verify fixes across key tasks.',
   },
 ];
 
-const TopicPanels = ({
-  topics,
-  icon: Icon,
-}: {
-  topics: typeof foundation;
-  icon: typeof BookOpen;
-}) => {
+type Topic = { title: string; description: string; icon: LucideIcon };
+
+const TopicPanels = ({ topics }: { topics: readonly Topic[] }) => {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
-      {topics.map(({ title, description }) => (
+      {topics.map(({ title, description, icon: Icon }) => (
         <li
           key={title}
-          className="rounded-xl border border-gray-300 bg-white p-5 dark:border-white/20 dark:bg-white/5"
+          className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm dark:border-white/20 dark:bg-white/5"
         >
           <h3 className="flex items-start gap-3 text-lg font-semibold leading-snug">
-            <Icon
-              aria-hidden="true"
-              className="mt-0.5 size-5 shrink-0 text-teal-800 dark:text-teal-200"
-            />
+            <Icon aria-hidden="true" className={learningIconClass} />
             {title}
           </h3>
           <p className="mt-3 leading-relaxed text-gray-700 dark:text-gray-300">{description}</p>
@@ -223,7 +232,7 @@ const HubPage = () => {
               Everyone on the team should understand how people use the web, what gets in their way,
               and how shared standards guide accessibility decisions.
             </p>
-            <TopicPanels topics={foundation} icon={BookOpen} />
+            <TopicPanels topics={foundation} />
             <p>
               <Link
                 href="/tutorial/what-is-accessibility"
@@ -255,7 +264,7 @@ const HubPage = () => {
               The whole team shares the goal of delivering an inclusive experience. Each role
               contributes from the first product decisions through release and beyond.
             </p>
-            <TopicPanels topics={roles} icon={Users} />
+            <TopicPanels topics={roles} />
             <p>
               <Link
                 href="/tutorial#roles"

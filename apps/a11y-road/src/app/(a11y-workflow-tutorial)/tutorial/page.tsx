@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PlaybookCard } from '@/components/tutorial/playbook-card';
 import { playbookPhases } from '@/data/accessibility-playbook';
+import { learningIconClass, roleIcons } from '@/data/learning-icons';
 import { tutorialPhases } from '@/data/tutorial-navigation';
 
 const roles = [
@@ -36,7 +37,7 @@ const roles = [
       'Sample test record: after submitting without a date, focus returned to Appointment date and the screen reader announced the error. Entering a date cleared the error and allowed the patient to continue.',
     handoff: 'product',
   },
-];
+] as const;
 
 export const metadata = {
   title: 'Accessibility Playbook',
@@ -71,18 +72,22 @@ const TutorialIndexPage = () => {
           ))}
         </nav>
         <div className="grid gap-x-6 sm:grid-cols-2">
-          {roles.map(({ id, label, decision, artifact, handoff }) => (
-            <section key={id} aria-labelledby={`role-${id}`}>
-              <h3 id={`role-${id}`} className="scroll-mt-32">
-                {label}
-              </h3>
-              <p>{decision}</p>
-              <p>{artifact}</p>
-              <Link href={`#role-${handoff}`}>
-                Handoff to {roles.find((role) => role.id === handoff)?.label}
-              </Link>
-            </section>
-          ))}
+          {roles.map(({ id, label, decision, artifact, handoff }) => {
+            const Icon = roleIcons[id];
+            return (
+              <section key={id} aria-labelledby={`role-${id}`}>
+                <h3 id={`role-${id}`} className="flex scroll-mt-32 items-start gap-2">
+                  <Icon aria-hidden="true" className={learningIconClass} />
+                  {label}
+                </h3>
+                <p>{decision}</p>
+                <p>{artifact}</p>
+                <Link href={`#role-${handoff}`}>
+                  Handoff to {roles.find((role) => role.id === handoff)?.label}
+                </Link>
+              </section>
+            );
+          })}
         </div>
         <p>
           <Link href="/maple-valley-health/book">Try Book an appointment on the demo site</Link>

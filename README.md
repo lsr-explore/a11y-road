@@ -8,7 +8,7 @@ A11y Road teaches accessibility across a product team’s workflow, from user re
 
 ## Contributing
 
-See the [contributing guide](.github/CONTRIBUTING.md) to report a barrier,
+See the [contributing guide](CONTRIBUTING.md) to report a barrier,
 suggest a correction, or submit a pull request.
 
 ## Run locally

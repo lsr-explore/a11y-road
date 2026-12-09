@@ -1,6 +1,6 @@
 # Working on A11y Road
 
-Follow the [contributing guide](.github/CONTRIBUTING.md) and use the Node.js
+Follow the [contributing guide](CONTRIBUTING.md) and use the Node.js
 version in [.nvmrc](.nvmrc) with pnpm 9. The [README](README.md) explains local
 setup, and the [quality checks guide](docs/development/quality-checks.md) lists
 verification commands.

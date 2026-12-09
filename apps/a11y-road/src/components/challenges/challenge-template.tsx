@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { learningIconClass, phaseIcons } from '@/data/learning-icons';
 import { type TutorialPhaseId, tutorialPhases } from '@/data/tutorial-navigation';
 import { ChallengeAccordion } from './challenge-accordion';
 
@@ -105,16 +106,20 @@ export const ChallengeTemplate = ({
             .filter(({ id }) => phaseIds.includes(id))
             .map(({ id, title, anchor }) => {
               const phase = content[id];
+              const Icon = phaseIcons[id];
               return {
                 id: anchor,
                 title,
+                icon: <Icon aria-hidden="true" className={learningIconClass} />,
                 description: phase.description,
                 content: (
                   <>
                     <p>{phase.prompt}</p>
                     {phase.activity}
-                    <details className="rounded-lg border border-gray-400 p-3">
-                      <summary className={`cursor-pointer ${challengeLink}`}>
+                    <details className="border-t border-gray-400 pt-2">
+                      <summary
+                        className={`cursor-pointer rounded-sm py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 ${challengeLink}`}
+                      >
                         {phase.answerLabel}
                       </summary>
                       <div className="mt-3 space-y-3">{phase.answer}</div>
