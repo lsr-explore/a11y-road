@@ -16,18 +16,18 @@ Each flow links to the covering tests by name, file, and line.
 
 | Flow | Sev | a11y | data | func | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [`clinic.booking`](flows/clinic.booking.md) | P1 | 3 | – | 1 | 4 |
+| [`clinic.booking`](flows/clinic.booking.md) | P1 | 5 | – | 1 | 6 |
 | [`clinic.contact`](flows/clinic.contact.md) | P1 | 3 | – | 4 | 7 |
-| [`clinic.examples`](flows/clinic.examples.md) | P1 | 24 | 2 | 17 | 43 |
-| [`clinic.results`](flows/clinic.results.md) | P1 | 3 | – | – | 3 |
-| **clinic** | | 33 | 2 | 22 | **57** |
-| [`learning.booking-challenge`](flows/learning.booking-challenge.md) | P2 | 3 | 2 | 1 | 6 |
-| [`learning.criteria`](flows/learning.criteria.md) | P2 | 5 | 1 | 2 | 8 |
-| [`learning.playbook`](flows/learning.playbook.md) | P2 | 5 | – | 20 | 25 |
-| **learning** | | 13 | 3 | 23 | **39** |
-| [`platform.navigation`](flows/platform.navigation.md) | P2 | 17 | – | 6 | 23 |
-| **platform** | | 17 | – | 6 | **23** |
-| **all flows** | | **63** | **5** | **51** | **119** |
+| [`clinic.examples`](flows/clinic.examples.md) | P1 | 27 | 2 | 17 | 46 |
+| [`clinic.results`](flows/clinic.results.md) | P1 | 4 | – | – | 4 |
+| **clinic** | | 39 | 2 | 22 | **63** |
+| [`learning.booking-challenge`](flows/learning.booking-challenge.md) | P2 | 5 | 2 | 1 | 8 |
+| [`learning.criteria`](flows/learning.criteria.md) | P2 | 6 | 1 | 2 | 9 |
+| [`learning.playbook`](flows/learning.playbook.md) | P2 | 7 | – | 20 | 27 |
+| **learning** | | 18 | 3 | 23 | **44** |
+| [`platform.navigation`](flows/platform.navigation.md) | P2 | 19 | – | 6 | 25 |
+| **platform** | | 19 | – | 6 | **25** |
+| **all flows** | | **76** | **5** | **51** | **132** |
 
 ## Gaps
 
@@ -40,7 +40,7 @@ untagged count and can be lowered as tests gain annotations.
 
 | Package | Untagged tests |
 | --- | --- |
-| `apps/maple-valley-health-e2e` | 28 |
+| `apps/maple-valley-health-e2e` | 25 |
 
 ## Reading the counts
 
@@ -52,5 +52,5 @@ detail pages to inspect specific assertions and the runner reports for execution
 | Runner | Tagged | Untagged | Total |
 | --- | --- | --- | --- |
 | Vitest | 90 | 0 | 90 |
-| Playwright | 29 | 28 | 57 |
-| **All** | **119** | **28** | **147** |
+| Playwright | 42 | 25 | 67 |
+| **All** | **132** | **25** | **157** |

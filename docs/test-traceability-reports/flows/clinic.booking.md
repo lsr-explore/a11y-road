@@ -13,8 +13,8 @@ Maple Valley Health booking
 | **Severity** | P1 |
 | **Why** | Patients must be able to choose, edit, and confirm a visit. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 4 |
-| **Covered** | a11y 3 · functionality 1 |
+| **Tests** | 6 |
+| **Covered** | a11y 5 · functionality 1 |
 | **Not covered** | data |
 
 ## Vitest — 2
@@ -24,10 +24,12 @@ Maple Valley Health booking
 | a11y | validates visit and contact, preserves the booking, and restores focus after cancelling an edit | `apps/a11y-road/tests/booking-flow.test.tsx:46` |
 | functionality | handles missing bookings, invalid edit routes, and the legacy challenge link | `apps/a11y-road/tests/booking-flow.test.tsx:129` |
 
-## Playwright — 2
+## Playwright — 4
 
 | Category | Test | Location |
 | --- | --- | --- |
+| a11y | /maple-valley-health/book has no axe violations in Accessible mode | `apps/maple-valley-health-e2e/src/a11y.spec.ts:122` |
+| a11y | booking contact step has no axe violations in Accessible mode | `apps/maple-valley-health-e2e/src/a11y.spec.ts:144` |
 | a11y | legacy links resolve to the current clinic pages | `apps/maple-valley-health-e2e/src/booking.spec.ts:94` |
 | a11y | example highlights stay independent and scroll to an individually enabled target | `apps/maple-valley-health-e2e/src/booking.spec.ts:143` |
 

@@ -13,8 +13,8 @@ test('Home introduces learning resources before the booking challenge', async ({
   const navigation = page.getByRole('navigation', { name: 'A11y Road navigation' });
   const resources = page.getByRole('navigation', { name: 'Explore the learning tools' });
   await expect(resources.getByRole('heading', { level: 3 })).toHaveText([
-    'Maple Valley Health Demo',
     'Accessibility Playbook',
+    'Maple Valley Health Demo',
     'WCAG 2.2 Criteria Map',
   ]);
   await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText([

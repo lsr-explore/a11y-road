@@ -6,6 +6,14 @@ A11y Road teaches accessibility across a product team’s workflow, from user re
 - [Maple Valley Health demo guide](https://a11y-road.vercel.app/maple-valley-health/getting-started)
 - [WCAG 2.2 criteria map](https://a11y-road.vercel.app/criteria-map)
 
+## Try the booking challenge
+
+Open the [live booking challenge](https://a11y-road.vercel.app/challenges/booking) and expand **Manual Testing**. Start in Broken mode and press **Continue** without choosing a date. Switch to Accessible mode and repeat. Both modes display an error. Accessible mode moves focus to the date field and associates the error with it so assistive technology can convey what needs fixing.
+
+![The fictional clinic’s visit form with a provider selector, a required date field, and a Continue button.](apps/a11y-road/public/booking-visit-form.jpg)
+
+I chose to carry one booking task through the Playbook, the clinic demo, and the challenge. Keeping the task the same makes it easier to see how a requirement changes design, implementation, and testing. The [Playwright comparison](apps/maple-valley-health-e2e/src/example.spec.ts) checks where focus lands and whether the field exposes the error in each mode. I directed the project and reviewed AI-assisted work. The [About page](https://a11y-road.vercel.app/about) describes where I used AI.
+
 ## Contributing
 
 See the [contributing guide](CONTRIBUTING.md) to report a barrier,
@@ -35,7 +43,7 @@ docker compose -f docker-compose.dev.yml up --build
 | Command | Purpose |
 | --- | --- |
 | `pnpm check:all` | Run all local quality checks and report failures at the end |
-| `pnpm test:all` | Run the app and a11y-kit unit tests |
+| `pnpm test:all` | Run the app and both libraries’ unit tests |
 | `pnpm build` | Build the site and generate the Pagefind search index |
 | `pnpm size` | Build the site and check the bundle budget |
 | `pnpm wcag:generate` | Rebuild the criteria index from the local W3C snapshot |
@@ -43,7 +51,7 @@ docker compose -f docker-compose.dev.yml up --build
 
 Development search uses the most recent Pagefind index. Run `pnpm build` before testing search locally. To regenerate the index from an existing build, run `pnpm search:index`.
 
-Run `pnpm check:all` before opening a pull request. Playwright end-to-end tests remain deferred in CI. See [quality checks](docs/development/quality-checks.md) for the local and CI check lists.
+Run `pnpm check:all` before opening a pull request. CI also builds the production site and runs Playwright in Chromium, including axe scans of the primary routes. See [quality checks](docs/development/quality-checks.md) for local commands and CI coverage.
 
 ## Repository structure
 
@@ -60,7 +68,7 @@ Run `pnpm check:all` before opening a pull request. Playwright end-to-end tests 
 - See the [tutorial outline](docs/a11y-workflow-tutorial.md) for the teaching structure and the [accessibility issue workflow](docs/a11y-workflow.md) to add demo examples.
 - Follow the [demo data map](docs/development/data-map.md) to trace example data or refresh the WCAG snapshot.
 - See [PDF export](docs/development/generate-pdf.md) for setup and output details.
-- Find accepted [architecture decisions](docs/decision-records/) and the [engineering review](docs/engineering-review.md) in the repository docs.
+- Find accepted [architecture decisions](docs/decision-records/) and the [historical November 2026 engineering review](docs/engineering-review.md) in the repository docs. The review preserves the original findings and records later fixes in its roadmap.
 
 ## Generated reports
 

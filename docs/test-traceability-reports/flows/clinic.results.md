@@ -13,8 +13,8 @@ Test results and accessible data
 | **Severity** | P1 |
 | **Why** | Patients need equivalent ways to access their results. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 3 |
-| **Covered** | a11y 3 |
+| **Tests** | 4 |
+| **Covered** | a11y 4 |
 | **Not covered** | data · functionality |
 
 ## Vitest — 1
@@ -23,10 +23,11 @@ Test results and accessible data
 | --- | --- | --- |
 | a11y | adds equivalent results data in accessible mode | `apps/a11y-road/tests/clinic-navigation.test.tsx:148` |
 
-## Playwright — 2
+## Playwright — 3
 
 | Category | Test | Location |
 | --- | --- | --- |
+| a11y | /maple-valley-health/test-results has no axe violations in Accessible mode | `apps/maple-valley-health-e2e/src/a11y.spec.ts:133` |
 | a11y | the chart is visual only in Broken mode and has an equivalent table in Accessible mode | `apps/maple-valley-health-e2e/src/test-results.spec.ts:4` |
 | a11y | the visual results grid becomes a semantic table with associated headers | `apps/maple-valley-health-e2e/src/test-results.spec.ts:41` |
 
