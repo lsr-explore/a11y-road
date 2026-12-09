@@ -145,8 +145,7 @@ jobs:
             coverage/libs/a11y-ui/
 
   e2e:
-    name: E2E Tests
-    if: false # Deferred while the product flows are being finalized
+    name: Production E2E Tests (Chromium)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -168,6 +167,9 @@ jobs:
 
       - name: Install Playwright browsers
         run: pnpm playwright install --with-deps chromium
+
+      - name: Build the production site and search index
+        run: pnpm build
 
       - name: Run Playwright tests
         run: pnpm playwright test --config apps/maple-valley-health-e2e/playwright.config.ts --project chromium

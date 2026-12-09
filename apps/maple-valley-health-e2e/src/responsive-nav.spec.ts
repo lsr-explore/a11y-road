@@ -276,6 +276,7 @@ test.describe(
         await searchInput.press('Enter');
 
         await expect(page).toHaveURL(/\/tutorial\/search\?q=wcag/);
+        await expect(page.getByText(/\d+ results? for wcag/i)).toBeVisible();
       });
     });
   },

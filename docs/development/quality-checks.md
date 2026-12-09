@@ -35,5 +35,17 @@ drops in any unit-test suite with a target-commit report. Each source file in
 a11y-kit and a11y-ui must also meet 90% in all four metrics. Storybook stories are
 excluded from coverage. The app’s existing suite-wide 90% minimums still apply.
 
-Playwright end-to-end tests are deferred in CI while the product flows are
-being finalized. Use `pnpm size` to build and check the production bundle budget locally.
+CI runs the Chromium Playwright suite against a production build, including
+axe scans of the main learning routes and the clinic in Accessible mode.
+The clinic home also has a Broken mode check that verifies the intentional
+barriers remain detectable. To run the same suite locally:
+
+```sh
+pnpm exec playwright install chromium
+pnpm build
+pnpm exec playwright test --config apps/maple-valley-health-e2e/playwright.config.ts --project chromium
+```
+
+Playwright starts the production server on port 3100. Set `BASE_URL` to
+target an existing deployment or local server. Use `pnpm size` to check the
+production bundle budget locally.

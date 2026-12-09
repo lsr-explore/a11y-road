@@ -13,8 +13,8 @@ WCAG Criteria Map
 | **Severity** | P2 |
 | **Why** | Criteria and their clinic examples must remain searchable and linked. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 8 |
-| **Covered** | a11y 5 · data 1 · functionality 2 |
+| **Tests** | 9 |
+| **Covered** | a11y 6 · data 1 · functionality 2 |
 | **Not covered** | — |
 
 ## Vitest — 5
@@ -27,10 +27,11 @@ WCAG Criteria Map
 | a11y | publishes individual criteria, linked examples, and a return link with search filters | `apps/a11y-road/tests/criteria-map.test.tsx:87` |
 | data | publishes grouped criteria and rejects unknown map pages | `apps/a11y-road/tests/criteria-map.test.tsx:103` |
 
-## Playwright — 3
+## Playwright — 4
 
 | Category | Test | Location |
 | --- | --- | --- |
+| a11y | /criteria-map has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:67` |
 | a11y | the map filters cards by principle and guideline | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:3` |
 | a11y | the map and criterion details share navigation, theme controls and copyright | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:55` |
 | a11y | demo cards open the matching expanded criterion in a new tab | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:151` |

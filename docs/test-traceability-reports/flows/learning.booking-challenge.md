@@ -13,8 +13,8 @@ Booking challenge and palette
 | **Severity** | P2 |
 | **Why** | Learners need accurate contrast feedback and a reproducible comparison. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 6 |
-| **Covered** | a11y 3 · data 2 · functionality 1 |
+| **Tests** | 8 |
+| **Covered** | a11y 5 · data 2 · functionality 1 |
 | **Not covered** | — |
 
 ## Vitest — 6
@@ -26,7 +26,14 @@ Booking challenge and palette
 | data | wraps hue and converts saturated colors to the expected channels | `apps/a11y-road/src/lib/contrast.test.ts:12` |
 | a11y | compares broken and accessible validation in the challenge without navigating | `apps/a11y-road/tests/booking-flow.test.tsx:161` |
 | a11y | opens the linked testing section and lets learners independently toggle it | `apps/a11y-road/tests/booking-flow.test.tsx:190` |
-| functionality | opens a booking challenge phase from its description while keeping the phase title as its name | `apps/a11y-road/tests/platform-pages.test.tsx:34` |
+| functionality | opens a booking challenge phase and announces its separate description | `apps/a11y-road/tests/platform-pages.test.tsx:34` |
+
+## Playwright — 2
+
+| Category | Test | Location |
+| --- | --- | --- |
+| a11y | /challenges has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:78` |
+| a11y | /challenges/booking has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:89` |
 
 ---
 

@@ -75,7 +75,6 @@ export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
                         type="button"
                         className="flex w-full items-start justify-between gap-3 rounded-xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-teal-700 aria-expanded:rounded-b-none aria-expanded:bg-teal-50 sm:px-5 dark:focus-visible:outline-teal-300 dark:aria-expanded:bg-teal-950"
                         aria-expanded={open}
-                        aria-labelledby={`${id}-title`}
                         aria-describedby={`${id}-description`}
                         aria-controls={`${id}-panel`}
                         onClick={() =>
@@ -87,23 +86,16 @@ export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
                         }
                       >
                         {icon}
-                        <span className="min-w-0 flex-1">
-                          <span id={`${id}-title`} className="block text-xl font-semibold">
-                            {title}
-                          </span>
-                          <span
-                            id={`${id}-description`}
-                            className="mt-1 block text-base font-normal"
-                          >
-                            {description}
-                          </span>
-                        </span>
+                        <span className="min-w-0 flex-1 text-xl font-semibold">{title}</span>
                         <ChevronDown
                           aria-hidden="true"
                           className={`mt-1 size-5 shrink-0 ${open ? 'rotate-180' : ''}`}
                         />
                       </button>
                     </Heading>
+                    <p id={`${id}-description`} className="px-4 pb-3 sm:px-5">
+                      {description}
+                    </p>
                     <div
                       id={`${id}-panel`}
                       hidden={!open}

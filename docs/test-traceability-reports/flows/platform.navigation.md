@@ -13,8 +13,8 @@ Shared navigation, theme, and routing
 | **Severity** | P2 |
 | **Why** | Learning resources and demo controls must remain discoverable. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 23 |
-| **Covered** | a11y 17 · functionality 6 |
+| **Tests** | 25 |
+| **Covered** | a11y 19 · functionality 6 |
 | **Not covered** | data |
 
 ## Vitest — 10
@@ -26,16 +26,18 @@ Shared navigation, theme, and routing
 | functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:215` |
 | a11y | marks the open booking variation in the in-page links | `apps/a11y-road/tests/clinic-navigation.test.tsx:365` |
 | functionality | should render successfully | `apps/a11y-road/tests/index.test.tsx:10` |
-| functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:50` |
-| a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:72` |
-| a11y | keeps focus within a dropdown until Escape or desktop blur dismisses it | `apps/a11y-road/tests/platform-pages.test.tsx:105` |
-| functionality | prints one reference per content URL and omits the section on a page without links | `apps/a11y-road/tests/platform-pages.test.tsx:139` |
-| functionality | offers error recovery and keeps public catalog links discoverable | `apps/a11y-road/tests/platform-pages.test.tsx:170` |
+| functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:51` |
+| a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:73` |
+| a11y | keeps focus within a dropdown until Escape or desktop blur dismisses it | `apps/a11y-road/tests/platform-pages.test.tsx:106` |
+| functionality | prints one reference per content URL and omits the section on a page without links | `apps/a11y-road/tests/platform-pages.test.tsx:140` |
+| functionality | offers error recovery and keeps public catalog links discoverable | `apps/a11y-road/tests/platform-pages.test.tsx:171` |
 
-## Playwright — 13
+## Playwright — 15
 
 | Category | Test | Location |
 | --- | --- | --- |
+| a11y | / has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:23` |
+| a11y | /about has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:34` |
 | a11y | both nav bars are visible with all links | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:33` |
 | a11y | A11y Road link points to hub | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:74` |
 | a11y | footer shows demo site text | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:82` |
@@ -47,8 +49,8 @@ Shared navigation, theme, and routing
 | a11y | header exposes search and the Demo link | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:218` |
 | a11y | header shows shared navigation and tutorial search | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:252` |
 | a11y | search navigates to results | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:269` |
-| a11y | booking variations are available from the keyboard without changing the booking entry point | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:284` |
-| a11y | booking and check-in variation tabs are reachable at ${width}px | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:326` |
+| a11y | booking variations are available from the keyboard without changing the booking entry point | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:285` |
+| a11y | booking and check-in variation tabs are reachable at ${width}px | `apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:327` |
 
 ---
 

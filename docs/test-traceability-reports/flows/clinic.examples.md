@@ -13,8 +13,8 @@ Clinic accessibility examples and learning controls
 | **Severity** | P1 |
 | **Why** | Examples must reliably expose each barrier and its corrected behavior. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` · `libs/a11y-kit` |
-| **Tests** | 43 (1 parametrized) |
-| **Covered** | a11y 24 · data 2 · functionality 17 |
+| **Tests** | 46 (1 parametrized) |
+| **Covered** | a11y 27 · data 2 · functionality 17 |
 | **Not covered** | — |
 
 ## Vitest — 35
@@ -57,10 +57,13 @@ Clinic accessibility examples and learning controls
 | functionality | does nothing when the selector or ref has no target | `libs/a11y-kit/src/highlight.test.ts:40` |
 | functionality | resolves known issues by page and counts every registered instance | `libs/a11y-kit/src/registry.test.ts:5` |
 
-## Playwright — 8
+## Playwright — 11
 
 | Category | Test | Location |
 | --- | --- | --- |
+| a11y | /maple-valley-health/getting-started has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:100` |
+| a11y | /maple-valley-health has no axe violations in Accessible mode | `apps/maple-valley-health-e2e/src/a11y.spec.ts:111` |
+| a11y | clinic home retains intentional axe violations in Broken mode | `apps/maple-valley-health-e2e/src/a11y.spec.ts:163` |
 | a11y | the media criteria map opens the authored video and its captions | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:4` |
 | a11y | scripted captions and live audio alternatives follow the selected update | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:46` |
 | a11y | the Audio and video variations sidebar highlights authored media examples | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:73` |

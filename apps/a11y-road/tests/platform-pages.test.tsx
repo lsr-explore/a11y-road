@@ -31,17 +31,18 @@ vi.mock('next/navigation', async (importOriginal) => ({
 afterEach(() => window.history.replaceState(null, '', '/'));
 
 // @trace flow=learning.booking-challenge category=functionality
-it('opens a booking challenge phase from its description while keeping the phase title as its name', () => {
+it('opens a booking challenge phase and announces its separate description', () => {
   render(<BookingChallenge />);
   const design = screen.getByRole('button', { name: 'Design', exact: true });
-  const description = within(design).getByText(/Review the mockup/);
+  const description = screen.getByText(/Review the mockup/);
   const panel = document.getElementById('design-panel');
 
+  expect(design).not.toContainElement(description);
   expect(design).toHaveAccessibleDescription(description.textContent);
   expect(design).toHaveAttribute('aria-expanded', 'false');
   expect(panel).not.toBeVisible();
 
-  fireEvent.click(description);
+  fireEvent.click(design);
   expect(design).toHaveAttribute('aria-expanded', 'true');
   expect(panel).toBeVisible();
 });

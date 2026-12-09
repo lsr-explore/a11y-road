@@ -13,8 +13,8 @@ Accessibility Playbook and search
 | **Severity** | P2 |
 | **Why** | Learners need to locate and navigate accessibility guidance. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 25 |
-| **Covered** | a11y 5 · functionality 20 |
+| **Tests** | 27 |
+| **Covered** | a11y 7 · functionality 20 |
 | **Not covered** | data |
 
 ## Vitest — 24
@@ -42,14 +42,16 @@ Accessibility Playbook and search
 | a11y | has no accessibility violations | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:60` |
 | a11y | expands the active lesson group and keeps lesson navigation in the current tab | `apps/a11y-road/tests/clinic-navigation.test.tsx:189` |
 | functionality | links to both media examples under Implementation | `apps/a11y-road/tests/clinic-navigation.test.tsx:338` |
-| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:225` |
-| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:234` |
-| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:265` |
+| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:226` |
+| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:235` |
+| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:266` |
 
-## Playwright — 1
+## Playwright — 3
 
 | Category | Test | Location |
 | --- | --- | --- |
+| a11y | /tutorial has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:45` |
+| a11y | /tutorial/what-is-accessibility has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:56` |
 | functionality | Playbook cards and lesson links navigate in the current tab | `apps/maple-valley-health-e2e/src/example.spec.ts:91` |
 
 ---

@@ -3,18 +3,18 @@
   "totals": {
     "tagged": {
       "vitest": 90,
-      "playwright": 29,
-      "all": 119
+      "playwright": 42,
+      "all": 132
     },
     "untagged": {
       "vitest": 0,
-      "playwright": 28,
-      "all": 28
+      "playwright": 25,
+      "all": 25
     },
     "all": {
       "vitest": 90,
-      "playwright": 57,
-      "all": 147
+      "playwright": 67,
+      "all": 157
     }
   },
   "by_flow": {
@@ -22,15 +22,15 @@
       "severity": "P1",
       "title": "Maple Valley Health booking",
       "counts": {
-        "a11y": 3,
+        "a11y": 5,
         "data": 0,
         "functionality": 1
       },
       "runners": {
         "vitest": 2,
-        "playwright": 2
+        "playwright": 4
       },
-      "total": 4,
+      "total": 6,
       "parametrized": 0
     },
     "clinic.contact": {
@@ -52,90 +52,90 @@
       "severity": "P1",
       "title": "Clinic accessibility examples and learning controls",
       "counts": {
-        "a11y": 24,
+        "a11y": 27,
         "data": 2,
         "functionality": 17
       },
       "runners": {
         "vitest": 35,
-        "playwright": 8
+        "playwright": 11
       },
-      "total": 43,
+      "total": 46,
       "parametrized": 1
     },
     "clinic.results": {
       "severity": "P1",
       "title": "Test results and accessible data",
       "counts": {
-        "a11y": 3,
+        "a11y": 4,
         "data": 0,
         "functionality": 0
       },
       "runners": {
         "vitest": 1,
-        "playwright": 2
+        "playwright": 3
       },
-      "total": 3,
+      "total": 4,
       "parametrized": 0
     },
     "learning.booking-challenge": {
       "severity": "P2",
       "title": "Booking challenge and palette",
       "counts": {
-        "a11y": 3,
+        "a11y": 5,
         "data": 2,
         "functionality": 1
       },
       "runners": {
         "vitest": 6,
-        "playwright": 0
+        "playwright": 2
       },
-      "total": 6,
+      "total": 8,
       "parametrized": 0
     },
     "learning.criteria": {
       "severity": "P2",
       "title": "WCAG Criteria Map",
       "counts": {
-        "a11y": 5,
+        "a11y": 6,
         "data": 1,
         "functionality": 2
       },
       "runners": {
         "vitest": 5,
-        "playwright": 3
+        "playwright": 4
       },
-      "total": 8,
+      "total": 9,
       "parametrized": 0
     },
     "learning.playbook": {
       "severity": "P2",
       "title": "Accessibility Playbook and search",
       "counts": {
-        "a11y": 5,
+        "a11y": 7,
         "data": 0,
         "functionality": 20
       },
       "runners": {
         "vitest": 24,
-        "playwright": 1
+        "playwright": 3
       },
-      "total": 25,
+      "total": 27,
       "parametrized": 0
     },
     "platform.navigation": {
       "severity": "P2",
       "title": "Shared navigation, theme, and routing",
       "counts": {
-        "a11y": 17,
+        "a11y": 19,
         "data": 0,
         "functionality": 6
       },
       "runners": {
         "vitest": 10,
-        "playwright": 13
+        "playwright": 15
       },
-      "total": 23,
+      "total": 25,
       "parametrized": 0
     }
   },
@@ -610,42 +610,42 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:105",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:106",
       "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:139",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:140",
       "name": "prints one reference per content URL and omits the section on a page without links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:170",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:171",
       "name": "offers error recovery and keeps public catalog links discoverable",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:225",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:226",
       "name": "prompts for a search term and reports when the generated index is unavailable",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:234",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:235",
       "name": "renders indexed results, preserves link behavior, and announces an empty search",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:265",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:266",
       "name": "shows phase acceptance criteria and references only for a known phase",
       "runner": "vitest",
       "flow": "learning.playbook",
@@ -653,23 +653,114 @@
     },
     {
       "id": "apps/a11y-road/tests/platform-pages.test.tsx:34",
-      "name": "opens a booking challenge phase from its description while keeping the phase title as its name",
+      "name": "opens a booking challenge phase and announces its separate description",
       "runner": "vitest",
       "flow": "learning.booking-challenge",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:50",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:51",
       "name": "serves the about and challenge pages with platform navigation",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:72",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:73",
       "name": "identifies the current About page and exposes the topic and issue links",
       "runner": "vitest",
       "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:100",
+      "name": "/maple-valley-health/getting-started has no axe violations",
+      "runner": "playwright",
+      "flow": "clinic.examples",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:111",
+      "name": "/maple-valley-health has no axe violations in Accessible mode",
+      "runner": "playwright",
+      "flow": "clinic.examples",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:122",
+      "name": "/maple-valley-health/book has no axe violations in Accessible mode",
+      "runner": "playwright",
+      "flow": "clinic.booking",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:133",
+      "name": "/maple-valley-health/test-results has no axe violations in Accessible mode",
+      "runner": "playwright",
+      "flow": "clinic.results",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:144",
+      "name": "booking contact step has no axe violations in Accessible mode",
+      "runner": "playwright",
+      "flow": "clinic.booking",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:163",
+      "name": "clinic home retains intentional axe violations in Broken mode",
+      "runner": "playwright",
+      "flow": "clinic.examples",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:23",
+      "name": "/ has no axe violations",
+      "runner": "playwright",
+      "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:34",
+      "name": "/about has no axe violations",
+      "runner": "playwright",
+      "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:45",
+      "name": "/tutorial has no axe violations",
+      "runner": "playwright",
+      "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:56",
+      "name": "/tutorial/what-is-accessibility has no axe violations",
+      "runner": "playwright",
+      "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:67",
+      "name": "/criteria-map has no axe violations",
+      "runner": "playwright",
+      "flow": "learning.criteria",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:78",
+      "name": "/challenges has no axe violations",
+      "runner": "playwright",
+      "flow": "learning.booking-challenge",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:89",
+      "name": "/challenges/booking has no axe violations",
+      "runner": "playwright",
+      "flow": "learning.booking-challenge",
       "category": "a11y"
     },
     {
@@ -799,14 +890,14 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:284",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:285",
       "name": "booking variations are available from the keyboard without changing the booking entry point",
       "runner": "playwright",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:326",
+      "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:327",
       "name": "booking and check-in variation tabs are reachable at ${width}px",
       "runner": "playwright",
       "flow": "platform.navigation",
@@ -979,6 +1070,6 @@
     "missingExpected": []
   },
   "untagged": {
-    "apps/maple-valley-health-e2e": 28
+    "apps/maple-valley-health-e2e": 25
   }
 }
