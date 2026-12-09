@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Deaf and Hard of Hearing Users" };
 
 # Deaf and Hard of Hearing Users
@@ -17,3 +19,38 @@ For web applications, this primarily affects audio and video content. But it als
 **Quick check:** *Can someone use this without hearing the audio?*
 
 [&larr; Back to People & Assistive Devices](/tutorial/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="A booking video includes a spoken instruction and a meaningful alert sound. What should its captions convey?"
+  choices={[
+    "The instruction and the meaningful alert sound.",
+    "The instruction alone.",
+    "A short summary of the video title.",
+  ]}
+  correctChoice={0}
+  explanation="Captions convey speech and other meaningful audio needed to understand the video."
+/>
+
+<KnowledgeCheck
+  question="The clinic posts an audio-only message about holiday hours. What lets patients access its full content without hearing it?"
+  choices={[
+    "A title that says Holiday hours.",
+    "A visible audio player with a progress bar.",
+    "A text transcript of the message.",
+  ]}
+  correctChoice={2}
+  explanation="A transcript provides the spoken information in a form patients can read."
+/>
+
+<KnowledgeCheck
+  question="The appointment page plays a chime when a request is confirmed. What should accompany the chime?"
+  choices={[
+    "A visible confirmation that says what happened.",
+    "A louder version that plays twice.",
+    "A play button so patients can repeat the sound.",
+  ]}
+  correctChoice={0}
+  explanation="A visible confirmation lets patients know their request succeeded even when they cannot hear the chime."
+/>

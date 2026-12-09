@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Color Vision Differences" };
 
 # Color Vision Differences
@@ -19,3 +21,38 @@ Color blindness affects roughly 8% of men and 0.5% of women of Northern European
 {/*IMAGE: Side-by-side comparison of a form with error states — one using only red text, the other using red text + an error icon + descriptive message. Shows what "don't rely on color alone" looks like in practice.*/}
 
 [&larr; Back to People & Assistive Devices](/tutorial/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="A field turns red when the patient leaves it blank. What should the team add?"
+  choices={[
+    "A second shade of red.",
+    "A text message identifying the field and explaining what to enter.",
+    "A red border around the whole form.",
+  ]}
+  correctChoice={1}
+  explanation="An error message conveys meaning even when the user cannot distinguish the colors."
+/>
+
+<KnowledgeCheck
+  question="A chart uses colored lines for in-person and virtual visits. What makes the series easiest to distinguish without color?"
+  choices={[
+    "Direct labels and different line patterns.",
+    "A larger legend with the same colored swatches.",
+    "A wider range of colors for individual data points.",
+  ]}
+  correctChoice={0}
+  explanation="Direct labels and patterns give readers ways to identify each series without relying on hue."
+/>
+
+<KnowledgeCheck
+  question="What question does viewing a required-field indicator in grayscale help you answer?"
+  choices={[
+    "Whether the form works with keyboard navigation.",
+    "Whether the indicator’s meaning survives without color.",
+    "Whether assistive technology announces the field as required.",
+  ]}
+  correctChoice={1}
+  explanation="Grayscale helps reveal whether another visible cue, such as text or a symbol, carries the meaning."
+/>

@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Cognitive and Neurological Differences" };
 
 # Cognitive and Neurological Differences
@@ -18,3 +20,38 @@ This is one of the broadest and most under-served categories. It includes a wide
 **Quick check:** *If someone is confused, does the interface help them recover?*
 
 [&larr; Back to People & Assistive Devices](/tutorial/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="Which message best helps a patient recover from a missing appointment date?"
+  choices={[
+    "Something went wrong.",
+    "Invalid request. Code 400.",
+    "Choose an appointment date to continue.",
+  ]}
+  correctChoice={2}
+  explanation="A clear message identifies the missing information and gives the patient a next step."
+/>
+
+<KnowledgeCheck
+  question="Patients book visits across several pages. Which design reduces the effort of learning where to go next?"
+  choices={[
+    "Place the next-step control wherever space is available.",
+    "Use consistent control names and placement across steps.",
+    "Use a different color for the next-step control on each page.",
+  ]}
+  correctChoice={1}
+  explanation="Consistent labels and placement help users predict how to move forward."
+/>
+
+<KnowledgeCheck
+  question="A patient needs more time to read the instructions. Which behavior supports them while preserving a session timeout?"
+  choices={[
+    "Offer a shorter session for first-time visitors.",
+    "Show a timeout message only after clearing the form.",
+    "Warn them before time expires and offer a way to extend the session.",
+  ]}
+  correctChoice={2}
+  explanation="A warning with an extension gives the patient time to finish without unexpectedly losing progress."
+/>

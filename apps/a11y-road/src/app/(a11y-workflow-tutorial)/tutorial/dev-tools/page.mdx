@@ -132,6 +132,16 @@ Automated accessibility testing catches roughly 30–50% of WCAG issues. The rem
 
 This is why automated tooling and [manual testing](/tutorial/testing) are both essential. The tools catch what they can, freeing human testers to focus on what requires judgment.
 
+## Using AI in this phase
+
+Use AI to draft a regression test for a known failure and identify what the assertions cover.
+
+**Try this prompt**
+
+> Draft a Playwright test that submits the booking form with no date, checks for the error, then fills in the date and continues. Explain what these assertions cover.
+
+Confirm the test fails when the intended behavior is broken and passes when it works. Verify screen reader announcements separately with a screen reader.
+
 ## Key Takeaways
 
 - Accessibility tools operate at different layers — static analysis, rendered components, full pages, and manual inspection. Each catches different issues.

@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Keyboard-Only Users" };
 
 # Keyboard-Only Users
@@ -20,3 +22,38 @@ Not everyone can use a mouse or trackpad. Some people navigate entirely with a k
 {/*IMAGE: Photo or illustration of a switch device or sip-and-puff device in use — most developers have never seen one, and it makes the "keyboard-only" category feel more concrete.*/}
 
 [&larr; Back to People & Assistive Devices](/tutorial/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="A keyboard user can Tab to Continue. What else should you verify?"
+  choices={[
+    "They can activate it and see where focus moves after it runs.",
+    "It is the first stop on every page.",
+    "The mouse pointer changes when they reach it.",
+  ]}
+  correctChoice={0}
+  explanation="Keyboard access includes activation and predictable focus throughout the interaction."
+/>
+
+<KnowledgeCheck
+  question="A patient tabs into a slot picker and cannot get back to the rest of the form. What should you investigate?"
+  choices={[
+    "Whether the picker has enough spacing.",
+    "Whether the picker traps keyboard focus.",
+    "Whether the labels fit on one line.",
+  ]}
+  correctChoice={1}
+  explanation="A keyboard user needs a way to leave a component and resume the task."
+/>
+
+<KnowledgeCheck
+  question="Patients can change their preferred visit order by dragging items. What gives keyboard users the same ability?"
+  choices={[
+    "An instruction explaining where to drag the item.",
+    "A larger handle on each item.",
+    "Keyboard-operable controls to move items up or down.",
+  ]}
+  correctChoice={2}
+  explanation="Move controls let users change the order through keyboard activation."
+/>

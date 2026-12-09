@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Low Vision Users" };
 
 # Low Vision Users
@@ -21,3 +23,38 @@ Low vision is not the same as blindness. People with low vision have some usable
 This is Dr. Reyes's experience. Her vision is declining, and she's discovering accessibility problems on her own clinic's website — not because nobody cared, but because nobody tested at 200% zoom.
 
 [&larr; Back to People & Assistive Devices](/tutorial/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="What should you check after enlarging the booking page?"
+  choices={[
+    "Whether the same number of columns is visible.",
+    "Whether every text block still has the same line breaks.",
+    "Whether the content and controls remain readable and usable.",
+  ]}
+  correctChoice={2}
+  explanation="The layout can change to keep content and controls available as magnification increases."
+/>
+
+<KnowledgeCheck
+  question="In a high-contrast mode, all appointment slots look alike. What should you check?"
+  choices={[
+    "Whether the selected slot still has a visible indicator when colors are overridden.",
+    "Whether the slots use the clinic’s original colors.",
+    "Whether users can switch back to the default theme.",
+  ]}
+  correctChoice={0}
+  explanation="The current selection needs to remain distinguishable when the system overrides page colors."
+/>
+
+<KnowledgeCheck
+  question="At high zoom, each line of appointment instructions requires panning left and right. What change would help?"
+  choices={[
+    "Make the instructions smaller when the viewport narrows.",
+    "Let the text wrap within the available width.",
+    "Move the instructions to a fixed-width panel.",
+  ]}
+  correctChoice={1}
+  explanation="Reflow lets readers follow the instructions without panning back and forth for each line."
+/>

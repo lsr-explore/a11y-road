@@ -1,6 +1,9 @@
 'use client';
 
+import { useRef } from 'react';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@a11y-road/a11y-ui';
+
+import { TutorialPageContents } from './tutorial-page-contents';
 
 interface TutorialLayoutShellProps {
   sidebar: React.ReactNode;
@@ -9,6 +12,8 @@ interface TutorialLayoutShellProps {
 }
 
 export const TutorialLayoutShell = ({ sidebar, header, children }: TutorialLayoutShellProps) => {
+  const articleRef = useRef<HTMLElement>(null);
+
   return (
     <>
       {header}
@@ -18,9 +23,11 @@ export const TutorialLayoutShell = ({ sidebar, header, children }: TutorialLayou
           <div className="md:hidden px-4 pt-2">
             <SidebarTrigger />
           </div>
-          <div className="flex-1 px-4 py-8 max-w-4xl mx-auto w-full">
+          <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 xl:grid xl:max-w-7xl xl:grid-cols-[minmax(0,56rem)_auto] xl:justify-center xl:gap-8">
+            <TutorialPageContents articleRef={articleRef} />
             <article
-              className="prose prose-gray dark:prose-invert max-w-none [overflow-wrap:anywhere]"
+              ref={articleRef}
+              className="prose prose-gray dark:prose-invert min-w-0 max-w-none [overflow-wrap:anywhere] xl:col-start-1 xl:row-start-1 [&_h2]:scroll-mt-32 [&_h3]:scroll-mt-32"
               data-pagefind-body
             >
               {children}

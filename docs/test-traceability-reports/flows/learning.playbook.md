@@ -13,14 +13,17 @@ Accessibility Playbook and search
 | **Severity** | P2 |
 | **Why** | Learners need to locate and navigate accessibility guidance. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 19 |
-| **Covered** | a11y 4 · functionality 15 |
+| **Tests** | 25 |
+| **Covered** | a11y 5 · functionality 20 |
 | **Not covered** | data |
 
-## Vitest — 18
+## Vitest — 24
 
 | Category | Test | Location |
 | --- | --- | --- |
+| functionality | requires an answer and updates feedback when the learner retries | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:15` |
+| functionality | keeps questions independent | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:33` |
+| a11y | has no axe violations | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:49` |
 | functionality | labels the card with its numbered phase heading | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:12` |
 | functionality | shows the goal and first action, with the full checklist on the phase page | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:20` |
 | functionality | names the phase in the explore link | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:28` |
@@ -28,6 +31,9 @@ Accessibility Playbook and search
 | functionality | mock data has expected shape | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:6` |
 | functionality | normalises URLs by stripping .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:16` |
 | functionality | preserves URLs without .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:22` |
+| functionality | links to headings in order and preserves existing anchors | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:22` |
+| functionality | refreshes the contents when a new lesson replaces the article | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:46` |
+| functionality | scrolls to a heading when opened using its fragment URL | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:72` |
 | functionality | renders search input and button | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:17` |
 | functionality | renders a search landmark | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:24` |
 | functionality | navigates to search page on submit | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:30` |

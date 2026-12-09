@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Understanding WCAG" };
 
 # Understanding WCAG
@@ -171,3 +173,38 @@ The quick checks are how you think about accessibility day-to-day. WCAG is how y
 - W3C — ARIA Authoring Practices Guide (APG): https://www.w3.org/WAI/ARIA/apg/
 - Intopia — WCAG 2.2 Map: https://intopia.digital/wp-content/uploads/2023/12/Intopia-WCAG-2.2-Map-Landscape-version.pdf
 - W3C — ARIA in HTML: https://www.w3.org/TR/html-aria/
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="An appointment dialog opens, but the keyboard cannot reach its controls. Which POUR principle most directly applies?"
+  choices={[
+    "Perceivable",
+    "Operable",
+    "Understandable",
+  ]}
+  correctChoice={1}
+  explanation="Operable covers whether users can interact with controls, including by keyboard."
+/>
+
+<KnowledgeCheck
+  question="Which success criteria must a page satisfy to meet WCAG Level AA?"
+  choices={[
+    "Level AA criteria only",
+    "Level A and AAA criteria",
+    "Level A and AA criteria",
+  ]}
+  correctChoice={2}
+  explanation="Each conformance level includes the requirements of the levels below it."
+/>
+
+<KnowledgeCheck
+  question="A criterion includes exceptions. What should you do before deciding whether it applies to a booking control?"
+  choices={[
+    "Use only the criterion title to judge the control.",
+    "Assume an exception applies if the control comes from a component library.",
+    "Read the full criterion and compare its conditions and exceptions with the actual interaction.",
+  ]}
+  correctChoice={2}
+  explanation="The full criterion states the conditions you need to check. Its title is only a summary."
+/>

@@ -177,6 +177,16 @@ Good document structure helps everyone, but it's essential for screen reader use
 - **Language attribute** — always set `<html lang="en">` (or the appropriate language code)
 - **Page titles** — unique, descriptive `<title>` elements help users identify which tab or window they're in
 
+## Using AI in this phase
+
+Use AI to review a small, shareable form snippet and propose a patch for one interaction.
+
+**Try this prompt**
+
+> Suggest a change that makes the missing-date error discoverable with a keyboard and screen reader. Start with native HTML and explain any ARIA you add.
+
+Review the rendered markup and try the failed submission with a keyboard and screen reader. Confirm that the error is discoverable and that you can correct the date and continue.
+
 ## Key Takeaways
 
 - Use semantic HTML elements before reaching for ARIA. Native elements provide built-in accessibility that custom implementations must recreate manually.
