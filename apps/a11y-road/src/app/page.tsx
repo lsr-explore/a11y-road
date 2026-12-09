@@ -10,6 +10,14 @@ import { PlatformHeader } from '@/components/layout/platform-header';
 import Image from 'next/image';
 import Link from 'next/link';
 
+const heroImageProps = {
+  width: 1376,
+  height: 768,
+  alt: 'An illustrated road connects the Playbook, a side-by-side comparison of broken and accessible booking forms, the booking challenge, and the WCAG map.',
+  sizes: '(min-width: 1200px) 668px, (min-width: 1024px) 56vw, calc(100vw - 3rem)',
+  fetchPriority: 'high',
+} as const;
+
 const resources = [
   {
     href: '/tutorial',
@@ -134,13 +142,14 @@ const HubPage = () => {
               </p>
             </div>
             <Image
+              {...heroImageProps}
+              src="/landing-page-hero-light.webp"
+              className="block h-auto w-full rounded-xl dark:hidden"
+            />
+            <Image
+              {...heroImageProps}
               src="/landing-page-hero.jpeg"
-              width={1376}
-              height={768}
-              alt="An illustrated road connects the Playbook, a side-by-side comparison of broken and accessible booking forms, the booking challenge, and the WCAG map."
-              sizes="(min-width: 1200px) 668px, (min-width: 1024px) 56vw, calc(100vw - 3rem)"
-              fetchPriority="high"
-              className="block h-auto w-full rounded-xl"
+              className="hidden h-auto w-full rounded-xl dark:block"
             />
           </div>
         </section>
