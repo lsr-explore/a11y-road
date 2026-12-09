@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "People & Assistive Devices" };
 
 # People & Assistive Devices
@@ -101,9 +103,44 @@ If you can answer "yes" to all six, you're covering a large portion of WCAG with
 
 ## Resources
 
-- W3C — How People with Disabilities Use the Web: https://www.w3.org/WAI/people-use-web/
-- W3C — Web Accessibility Perspectives (videos): https://www.w3.org/WAI/perspective-videos/
-- W3C — Diverse Abilities and Barriers: https://www.w3.org/WAI/people-use-web/abilities-barriers/
-- WebAIM — Screen Reader User Survey: https://webaim.org/projects/screenreadersurvey10/
-- Deque — Screen Reader Keyboard Shortcuts and Gestures: https://dequeuniversity.com/screenreaders/
-- Microsoft — Inclusive Design: https://inclusive.microsoft.design/
+- [W3C — How People with Disabilities Use the Web](https://www.w3.org/WAI/people-use-web/) — Learn how people with disabilities navigate the web and where they encounter barriers.
+- [W3C — Web Accessibility Perspectives (videos)](https://www.w3.org/WAI/perspective-videos/) — Short videos showing how accessibility features help people in everyday situations.
+- [W3C — Diverse Abilities and Barriers](https://www.w3.org/WAI/people-use-web/abilities-barriers/) — Examples of how different abilities and conditions affect web use.
+- [WebAIM — Screen Reader User Survey](https://webaim.org/projects/screenreadersurvey10/) — Survey results on the screen readers, browsers, and navigation techniques respondents use.
+- [Deque — Screen Reader Keyboard Shortcuts and Gestures](https://dequeuniversity.com/screenreaders/) — Look up common keyboard shortcuts and gestures for desktop and mobile screen readers.
+- [Microsoft — Inclusive Design](https://inclusive.microsoft.design/) — Methods and practical activities for recognizing exclusion and designing with people who experience it.
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="Which research plan gives your team the best chance of finding different barriers in the booking flow?"
+  choices={[
+    "Run the flow at several viewport sizes.",
+    "Have one screen reader user test every interaction.",
+    "Include people who use different access methods and observe how they complete the same task.",
+  ]}
+  correctChoice={2}
+  explanation="Different access methods can reveal different barriers in the same task."
+/>
+
+<KnowledgeCheck
+  question="The clinic is choosing a calendar control. When should the team first try it with the input methods patients use?"
+  choices={[
+    "While comparing calendar options.",
+    "When the final visual design is approved.",
+    "After the booking flow is released.",
+  ]}
+  correctChoice={0}
+  explanation="Trying the control early gives the team time to choose one that works with the input methods patients rely on."
+/>
+
+<KnowledgeCheck
+  question="A patient uses keyboard navigation on a laptop and magnification on a phone. What should the team take from that?"
+  choices={[
+    "Each person should be assigned one access method for testing.",
+    "The mobile and desktop flows need entirely different requirements.",
+    "People may use multiple access methods depending on the task and device.",
+  ]}
+  correctChoice={2}
+  explanation="Test combinations of access methods where they matter to the task, since real users often use more than one."
+/>

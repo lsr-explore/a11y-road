@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Try It Yourself" };
 
 # Try It Yourself
@@ -139,3 +141,38 @@ Every friction point you noticed is something a designer could consider in a moc
 - Alt text is a judgment call that depends on context. The same image may need different descriptions in different places.
 - Brief hands-on experience builds more intuition than hours of reading specifications.
 - The barriers you notice in five minutes are the same ones your users face every day.
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="At higher zoom, you can read the booking instructions but the Continue button is clipped. What should you record?"
+  choices={[
+    "A barrier, because the task becomes harder or impossible to complete at that zoom level.",
+    "A pass, because the instructions are readable.",
+    "A browser preference, because zoom changes the viewport.",
+  ]}
+  correctChoice={0}
+  explanation="Zoom testing checks whether both content and controls stay usable."
+/>
+
+<KnowledgeCheck
+  question="You can activate every control with a keyboard, but you often lose track of which control is focused. What should you check first?"
+  choices={[
+    "The text labels on the controls.",
+    "Whether each control has a visible focus indicator.",
+    "Whether the page has a descriptive title.",
+  ]}
+  correctChoice={1}
+  explanation="A visible focus indicator tells keyboard users where their next action will take effect."
+/>
+
+<KnowledgeCheck
+  question="Two appointment buttons use icons that you cannot distinguish without guessing. What should the team try?"
+  choices={[
+    "Use more detailed versions of the same icons.",
+    "Give each control a clear text label that describes its purpose.",
+    "Move the icons to opposite sides of the page.",
+  ]}
+  correctChoice={1}
+  explanation="Clear labels explain what each control does and give people a way to distinguish their choices."
+/>

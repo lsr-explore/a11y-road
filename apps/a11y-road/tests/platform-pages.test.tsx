@@ -266,5 +266,12 @@ it('shows phase acceptance criteria and references only for a known phase', () =
   const view = render(<PlaybookPhaseDetails phaseId="missing" />);
   expect(view.container).toBeEmptyDOMElement();
   view.rerender(<PlaybookPhaseDetails phaseId="manual-testing" />);
-  expect(screen.getByText('Phase checklist and references')).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Phase checklist and references' })).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Acceptance criteria', level: 3 })).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Workflow', level: 3 })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'WAVE Help' })).toHaveAttribute(
+    'href',
+    'https://wave.webaim.org/help',
+  );
+  expect(screen.getByText(/Learn how to interpret WAVE findings/)).toBeVisible();
 });

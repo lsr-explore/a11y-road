@@ -12,7 +12,7 @@ The automated checks passed on the booking form. Jordan opened it with VoiceOver
 
 Sana pointed to the acceptance condition from research. The patient needed to understand the error and be able to continue after correcting it.
 
-[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [find your role’s handoff](/tutorial#roles).
+[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [see how the team works together](/tutorial#roles).
 
 ---
 
@@ -110,6 +110,16 @@ You don't need to test everything every time. Build a routine that's sustainable
 - Browser extension audit of new or changed pages
 - Mobile spot-check of primary flows
 
+## Using AI in this phase
+
+Use AI to turn a short description of the booking flow into a draft manual test script.
+
+**Try this prompt**
+
+> Write a keyboard and screen reader test script for submitting the booking form without a date. Include what to observe when discovering the error, correcting it, and continuing. Use [W3C WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) and [W3C WAI-ARIA](https://www.w3.org/TR/wai-aria/) as sources where they apply. Cite the specific criteria or ARIA guidance behind your recommendations.
+
+Run the script yourself and record what focus moves to, what gets announced, and whether the task can be completed. Base the result on those observations.
+
 ## Key Takeaways
 
 - Automated tools catch ~30–50% of issues. Manual testing catches the rest — especially experiential problems that require human judgment.
@@ -120,11 +130,11 @@ You don't need to test everything every time. Build a routine that's sustainable
 
 ## Resources
 
-- WebAIM — Screen Reader User Survey: https://webaim.org/projects/screenreadersurvey10/
-- Deque — axe DevTools Extension: https://www.deque.com/axe/devtools/
-- WebAIM — WAVE: https://wave.webaim.org/
-- NV Access — NVDA Screen Reader: https://www.nvaccess.org/
-- Apple — VoiceOver User Guide: https://support.apple.com/guide/voiceover/welcome/mac
-- Section 508 — ANDI: https://www.ssa.gov/accessibility/andi/help/install.html
+- [WebAIM — Screen Reader User Survey](https://webaim.org/projects/screenreadersurvey10/) — Survey results on the screen readers, browsers, and navigation techniques respondents use.
+- [Deque — axe DevTools Extension](https://www.deque.com/axe/devtools/) — Browser extension for scanning rendered pages for common accessibility issues.
+- [WebAIM — WAVE](https://wave.webaim.org/) — Visual evaluation tool that highlights accessibility findings on a web page.
+- [NV Access — NVDA Screen Reader](https://www.nvaccess.org/) — Download NVDA and find learning resources for the Windows screen reader.
+- [Apple — VoiceOver User Guide](https://support.apple.com/guide/voiceover/welcome/mac) — Learn VoiceOver commands and navigation on macOS.
+- [Section 508 — ANDI](https://www.ssa.gov/accessibility/andi/help/install.html) — Install ANDI to inspect accessibility information on a web page.
 
 <PlaybookPhaseDetails phaseId="manual-testing" />

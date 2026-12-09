@@ -5,6 +5,9 @@ version in [.nvmrc](.nvmrc) with pnpm 9. The [README](README.md) explains local
 setup, and the [quality checks guide](docs/development/quality-checks.md) lists
 verification commands.
 
+Read [ACCESSIBILITY.md](ACCESSIBILITY.md) before changing UI or an accessibility
+example.
+
 - Keep changes focused on one improvement. Update only the files needed to deliver it.
 - Preserve the intentional accessibility barriers in the Maple Valley Health demo.
   When changing an example, verify both Broken and Accessible modes.

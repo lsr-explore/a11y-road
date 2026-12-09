@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "The Business Case for Accessibility" };
 
 # The Business Case for Accessibility
@@ -105,8 +107,43 @@ If you need to advocate for accessibility investment, here are practical approac
 
 ## Resources
 
-- W3C — The Business Case for Digital Accessibility: https://www.w3.org/WAI/business-case/
-- World Health Organization — Disability and Health: https://www.who.int/news-room/fact-sheets/detail/disability-and-health
-- Microsoft — Inclusive Design: https://inclusive.microsoft.design/
-- Forrester Research — The Billion Dollar Impact of Accessible Design: https://www.forrester.com/report/the-billion-dollar-impact-of-accessible-design/
-- Return on Disability — Annual Report: https://www.rod-group.com/
+- [W3C — The Business Case for Digital Accessibility](https://www.w3.org/WAI/business-case/) — Connect accessibility work to innovation, market reach, brand, and risk.
+- [World Health Organization — Disability and Health](https://www.who.int/news-room/fact-sheets/detail/disability-and-health) — Global disability data and an overview of barriers to health equity.
+- [Microsoft — Inclusive Design](https://inclusive.microsoft.design/) — Methods and practical activities for recognizing exclusion and designing with people who experience it.
+- [Forrester Research — The Billion Dollar Impact of Accessible Design](https://www.forrester.com/report/the-billion-dollar-impact-of-accessible-design/) — Research on how accessible design can affect business outcomes.
+- [Return on Disability — Annual Report](https://www.rod-group.com/) — Research on disability as a market and the economic case for inclusion.
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="Which evidence makes the most concrete case for prioritizing an accessibility fix?"
+  choices={[
+    "A count of guidelines the team has read.",
+    "An example of a patient blocked from booking and what the team could change to restore access.",
+    "A count of accessibility tools installed by the team.",
+  ]}
+  correctChoice={1}
+  explanation="A blocked task connects the work to a user outcome your team can verify."
+/>
+
+<KnowledgeCheck
+  question="The team is about to rebuild the appointment form. Which proposal makes it easiest to account for accessibility work?"
+  choices={[
+    "Review the finished form and estimate fixes after release.",
+    "Add accessibility requirements to the design and include the checks in the build estimate.",
+    "Budget for one automated scan once the old form is retired.",
+  ]}
+  correctChoice={1}
+  explanation="Planning the requirements and checks up front lets the team address them alongside the redesign."
+/>
+
+<KnowledgeCheck
+  question="The team adds captions to a patient instruction video. Which outcome illustrates broader reach?"
+  choices={[
+    "People can follow the instructions in a noisy clinic as well as when they cannot hear the audio.",
+    "The video requires less bandwidth because captions are present.",
+    "The video is easier to find solely because it has a new thumbnail.",
+  ]}
+  correctChoice={0}
+  explanation="Captions make the instructions available in more situations, increasing the number of people who can use them."
+/>

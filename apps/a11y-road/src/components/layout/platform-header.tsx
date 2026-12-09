@@ -22,7 +22,13 @@ const links = [
   { label: 'About', children: aboutLinks },
 ];
 
-export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
+export const PlatformHeader = ({
+  home = false,
+  contentWidth = 'contained',
+}: {
+  home?: boolean;
+  contentWidth?: 'contained' | 'full';
+}) => {
   const pathname = usePathname();
   const navigationId = useId();
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -31,7 +37,9 @@ export const PlatformHeader = ({ home = false }: { home?: boolean }) => {
 
   return (
     <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 print:hidden">
-      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+      <div
+        className={`mx-auto flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 ${contentWidth === 'contained' ? 'max-w-7xl' : ''}`}
+      >
         {home ? (
           <h1>
             <BrandHomeLink />

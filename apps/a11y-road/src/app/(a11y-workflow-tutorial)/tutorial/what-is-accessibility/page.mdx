@@ -1,3 +1,4 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
 import { PlaybookPhaseDetails } from '@/components/tutorial/playbook-phase-details';
 
 export const metadata = { title: "What Is Web Accessibility?" };
@@ -112,10 +113,45 @@ We'll return to this team and this page throughout the tutorial. Each section wi
 
 ## Resources
 
-- W3C — Introduction to Web Accessibility: https://www.w3.org/WAI/fundamentals/accessibility-intro/
-- WHO — Disability and Health Fact Sheet: https://www.who.int/news-room/fact-sheets/detail/disability-and-health
-- CDC — Disability Impacts All of Us: https://www.cdc.gov/disability-and-health/articles-documents/disability-impacts-all-of-us.html
-- WebAIM — The WebAIM Million (annual accessibility analysis): https://webaim.org/projects/million/
-- Microsoft — Inclusive Design: https://inclusive.microsoft.design/
+- [W3C — Introduction to Web Accessibility](https://www.w3.org/WAI/fundamentals/accessibility-intro/) — An introduction to web accessibility, who it benefits, and how to get started.
+- [WHO — Disability and Health Fact Sheet](https://www.who.int/news-room/fact-sheets/detail/disability-and-health) — Global disability data and an overview of barriers to health equity.
+- [CDC — Disability Impacts All of Us](https://www.cdc.gov/disability-and-health/articles-documents/disability-impacts-all-of-us.html) — U.S. disability prevalence data with age and disability-type breakdowns.
+- [WebAIM — The WebAIM Million (annual accessibility analysis)](https://webaim.org/projects/million/) — Annual automated analysis of common accessibility issues on one million home pages.
+- [Microsoft — Inclusive Design](https://inclusive.microsoft.design/) — Methods and practical activities for recognizing exclusion and designing with people who experience it.
 
 <PlaybookPhaseDetails phaseId="foundation" />
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="A patient cannot tell why the booking form stopped after they pressed Continue. Which change helps them recover?"
+  choices={[
+    "Add a note about the error to a help page.",
+    "Make the error available to assistive technology and explain what the patient needs to fix.",
+    "Make the Continue button more prominent.",
+  ]}
+  correctChoice={1}
+  explanation="The patient needs to discover the error and know how to fix it without leaving the task."
+/>
+
+<KnowledgeCheck
+  question="A patient relies on captions to watch a video in a noisy waiting room. What kind of barrier is this?"
+  choices={[
+    "Situational",
+    "Temporary",
+    "Permanent",
+  ]}
+  correctChoice={0}
+  explanation="The noisy environment creates the barrier. The same captions also help people who are deaf or hard of hearing."
+/>
+
+<KnowledgeCheck
+  question="Your analytics show few abandoned bookings. What can you conclude about whether the form is accessible?"
+  choices={[
+    "Most patients using assistive technology can finish booking.",
+    "The numbers alone cannot tell you who was blocked or why.",
+    "Accessibility can wait until the abandonment rate rises.",
+  ]}
+  correctChoice={1}
+  explanation="Analytics may miss people who avoid the service, give up before tracking starts, or ask someone else to book."
+/>

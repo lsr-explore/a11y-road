@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "WCAG by Example" };
 
 # WCAG by Example
@@ -1049,7 +1051,42 @@ And remember: the standard is the floor. The quick checks, the examples, and the
 
 ## Resources
 
-- W3C — Web Content Accessibility Guidelines (WCAG) 2.2: https://www.w3.org/TR/WCAG22/
-- W3C — How to Meet WCAG (Quick Reference): https://www.w3.org/WAI/WCAG22/quickref/
-- W3C — What's New in WCAG 2.2: https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
-- Intopia — WCAG 2.2 Map (CC BY-SA 4.0): https://intopia.digital/wp-content/uploads/2023/12/Intopia-WCAG-2.2-Map-Landscape-version.pdf
+- [W3C — Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) — The W3C standard with success criteria and conformance requirements for Levels A, AA, and AAA.
+- [W3C — How to Meet WCAG (Quick Reference)](https://www.w3.org/WAI/WCAG22/quickref/) — Filter WCAG criteria by conformance level and find relevant techniques.
+- [W3C — What's New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) — Review the criteria added in WCAG 2.2 and examples of the barriers they address.
+- [Intopia — WCAG 2.2 Map (CC BY-SA 4.0)](https://intopia.digital/wp-content/uploads/2023/12/Intopia-WCAG-2.2-Map-Landscape-version.pdf) — Printable visual map that groups WCAG 2.2 criteria by principle and level.
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="A checker reports no missing form labels. What should you do next?"
+  choices={[
+    "Verify that the labels make sense and that people can complete the form.",
+    "Mark every form-related criterion as passed.",
+    "Add more labels until the checker reports a higher score.",
+  ]}
+  correctChoice={0}
+  explanation="A rule can detect certain missing labels. You still need to check whether the labels and interactions work in context."
+/>
+
+<KnowledgeCheck
+  question="A patient can open the appointment calendar with a keyboard but cannot leave it. Where should you start in the criteria table?"
+  choices={[
+    "Keyboard Accessible under Operable.",
+    "Readable under Understandable.",
+    "Text Alternatives under Perceivable.",
+  ]}
+  correctChoice={0}
+  explanation="Being unable to move focus away is a keyboard trap. The keyboard-accessible guidelines cover that interaction."
+/>
+
+<KnowledgeCheck
+  question="The booking page needs a text alternative for an image. What should guide the wording?"
+  choices={[
+    "The file name used to publish the image.",
+    "The information or function the image provides on this page.",
+    "A detailed inventory of every visible object.",
+  ]}
+  correctChoice={1}
+  explanation="The purpose of the image in context determines what a useful alternative should convey."
+/>

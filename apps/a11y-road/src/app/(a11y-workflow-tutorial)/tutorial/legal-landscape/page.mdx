@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "The Legal Landscape" };
 
 # The Legal Landscape
@@ -145,8 +147,43 @@ The Workflow section of this tutorial covers how to build these practices into y
 
 ## Resources
 
-- W3C — Web Accessibility Laws and Policies: https://www.w3.org/WAI/policies/
-- ADA.gov — 2024 Web Accessibility Rule: https://www.ada.gov/resources/2024-03-08-web-rule/
-- European Commission — European Accessibility Act: https://ec.europa.eu/social/main.jsp?catId=1202
-- W3C — WCAG 2.2 ISO Standard Announcement: https://www.w3.org/WAI/news/2025-10-21/wcag22-iso/
-- Section508.gov — IT Accessibility Laws and Policies: https://www.section508.gov/manage/laws-and-policies/
+- [W3C — Web Accessibility Laws and Policies](https://www.w3.org/WAI/policies/) — Find accessibility laws and policies by country or region.
+- [ADA.gov — 2024 Web Accessibility Rule](https://www.ada.gov/resources/2024-03-08-web-rule/) — Overview of the U.S. Title II web and mobile app accessibility rule for state and local governments.
+- [European Commission — European Accessibility Act](https://ec.europa.eu/social/main.jsp?catId=1202) — European Commission overview of the products and services covered by the European Accessibility Act.
+- [W3C — WCAG 2.2 ISO Standard Announcement](https://www.w3.org/WAI/news/2025-10-21/wcag22-iso/) — W3C announcement of the publication of WCAG 2.2 as an international standard.
+- [Section508.gov — IT Accessibility Laws and Policies](https://www.section508.gov/manage/laws-and-policies/) — Find the laws and policies governing U.S. federal information and communication technology accessibility.
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="Your team ships a service in a new market. How should it determine which accessibility obligations apply?"
+  choices={[
+    "Identify the rules that apply to the organization and service, then check their scope and referenced standards.",
+    "Apply the same obligations the team used for its last project.",
+    "Choose a WCAG level based on which fixes are easiest to ship.",
+  ]}
+  correctChoice={0}
+  explanation="Requirements can depend on the jurisdiction, organization, and service. Determine which rules apply before choosing what to verify."
+/>
+
+<KnowledgeCheck
+  question="The team uses WCAG to check the appointment flow. What can it directly assess with that work?"
+  choices={[
+    "Which jurisdiction has authority over the clinic.",
+    "Whether every legal obligation has been met.",
+    "Whether the content meets the success criteria at the level being evaluated.",
+  ]}
+  correctChoice={2}
+  explanation="WCAG sets testable technical criteria. Determining which legal obligations apply is a separate step."
+/>
+
+<KnowledgeCheck
+  question="The team meets its chosen WCAG target, but patients still report trouble booking. What should it do?"
+  choices={[
+    "Investigate the reported task barrier and fix it if confirmed.",
+    "Reopen the issue only if the next automated scan fails.",
+    "Refer patients to the conformance statement.",
+  ]}
+  correctChoice={0}
+  explanation="Patient reports provide evidence about whether people can complete the task, even after a conformance review."
+/>

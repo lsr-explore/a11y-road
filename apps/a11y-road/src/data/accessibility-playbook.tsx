@@ -4,6 +4,7 @@ import type { TutorialPhaseId } from './tutorial-navigation';
 export interface PlaybookReference {
   label: string;
   href: string;
+  description: string;
 }
 
 export interface PlaybookPhase {
@@ -39,19 +40,30 @@ export const playbookPhases: PlaybookPhase[] = [
       {
         label: 'W3C: Introduction to Web Accessibility',
         href: 'https://www.w3.org/WAI/fundamentals/accessibility-intro/',
+        description:
+          'An introduction to web accessibility, who it benefits, and how to get started.',
       },
-      { label: 'WCAG 2.2 Quick Reference', href: 'https://www.w3.org/WAI/WCAG22/quickref/' },
+      {
+        label: 'WCAG 2.2 Quick Reference',
+        href: 'https://www.w3.org/WAI/WCAG22/quickref/',
+        description: 'Filter WCAG criteria by conformance level and find relevant techniques.',
+      },
       {
         label: 'W3C: Business Case for Digital Accessibility',
         href: 'https://www.w3.org/WAI/business-case/',
+        description: 'Connect accessibility work to innovation, market reach, brand, and risk.',
       },
       {
         label: 'U.S. Department of Justice: ADA Title II web rule guide',
         href: 'https://www.ada.gov/resources/small-entity-compliance-guide/',
+        description:
+          'Practical guidance for U.S. state and local governments covered by the Title II web and mobile app rule.',
       },
       {
         label: 'U.S. Access Board: Revised Section 508 Standards',
         href: 'https://www.access-board.gov/ict/',
+        description:
+          'Find the Revised Section 508 Standards and related federal accessibility guidance.',
       },
     ],
     exploreHref: '/tutorial/what-is-accessibility',
@@ -78,15 +90,22 @@ export const playbookPhases: PlaybookPhase[] = [
       {
         label: 'W3C: Involving Users in Web Accessibility',
         href: 'https://www.w3.org/WAI/planning/involving-users/',
+        description:
+          'Guidance for involving people with disabilities in design and evaluation throughout a project.',
       },
-      { label: 'Microsoft Inclusive Design Toolkit', href: 'https://inclusive.microsoft.design/' },
+      {
+        label: 'Microsoft Inclusive Design Toolkit',
+        href: 'https://inclusive.microsoft.design/',
+        description:
+          'Methods and practical activities for recognizing exclusion and designing with people who experience it.',
+      },
     ],
     exploreHref: '/tutorial/user-research',
   },
   {
     id: 'design',
     tagline: 'UX and software design',
-    goal: "Make the accessible path the default in the design, and hand developers explicit guidance so they aren't guessing.",
+    goal: 'Design, development, and testing agree on accessible interactions and document how they should work.',
     criteria: [
       <>
         Check for at least <strong>4.5:1</strong> contrast for regular text and <strong>3:1</strong>{' '}
@@ -98,7 +117,7 @@ export const playbookPhases: PlaybookPhase[] = [
         a <em>visible</em> label.
       </>,
       'Keyboard interaction is designed: focus order, focus destination on modal open/close and delete, a visible focus indicator.',
-      'Handoff annotates heading levels, reading order, link-vs-button, focus management, and alt text.',
+      'Design annotations record the agreed heading levels, reading order, link and button semantics, focus behavior, and alt text.',
     ],
     workflow: [
       'Design keyboard-first; specify behavior for modals, menus, tabs, date pickers, and carousels.',
@@ -106,21 +125,39 @@ export const playbookPhases: PlaybookPhase[] = [
       "Build accessibility into the design system — document each component's keyboard behavior and test with AT before adding it.",
     ],
     references: [
-      { label: 'ARIA Authoring Practices Guide (APG)', href: 'https://www.w3.org/WAI/ARIA/apg/' },
+      {
+        label: 'ARIA Authoring Practices Guide (APG)',
+        href: 'https://www.w3.org/WAI/ARIA/apg/',
+        description:
+          'Patterns and examples for accessible widgets, including keyboard behavior and ARIA semantics.',
+      },
       {
         label: 'W3C: Contrast Minimum',
         href: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html',
+        description: 'Check the minimum contrast requirements and exceptions for text.',
       },
       {
         label: 'W3C: Non-text Contrast',
         href: 'https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html',
+        description:
+          'Check contrast requirements for meaningful graphics and visible parts of controls.',
       },
       {
         label: 'W3C: Target Size Minimum',
         href: 'https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html',
+        description: 'Review minimum pointer target size, spacing, and exceptions.',
       },
-      { label: 'WebAIM Contrast Checker', href: 'https://webaim.org/resources/contrastchecker/' },
-      { label: 'The A11y Project Checklist', href: 'https://www.a11yproject.com/checklist/' },
+      {
+        label: 'WebAIM Contrast Checker',
+        href: 'https://webaim.org/resources/contrastchecker/',
+        description:
+          'Calculate a foreground and background color pair’s contrast ratio and compare it with WCAG thresholds.',
+      },
+      {
+        label: 'The A11y Project Checklist',
+        href: 'https://www.a11yproject.com/checklist/',
+        description: 'Review common accessibility checks for content, design, and interactions.',
+      },
     ],
     exploreHref: '/tutorial/product-and-design',
   },
@@ -147,11 +184,21 @@ export const playbookPhases: PlaybookPhase[] = [
       </>,
     ],
     references: [
-      { label: 'ARIA Authoring Practices Guide (APG)', href: 'https://www.w3.org/WAI/ARIA/apg/' },
-      { label: 'WebAIM: Keyboard Accessibility', href: 'https://webaim.org/techniques/keyboard/' },
+      {
+        label: 'ARIA Authoring Practices Guide (APG)',
+        href: 'https://www.w3.org/WAI/ARIA/apg/',
+        description:
+          'Patterns and examples for accessible widgets, including keyboard behavior and ARIA semantics.',
+      },
+      {
+        label: 'WebAIM: Keyboard Accessibility',
+        href: 'https://webaim.org/techniques/keyboard/',
+        description: 'Review keyboard interaction, focus order, and common barriers.',
+      },
       {
         label: 'MDN: ARIA',
         href: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA',
+        description: 'Look up ARIA roles, states, and properties with practical examples.',
       },
     ],
     exploreHref: '/tutorial/development',
@@ -175,20 +222,34 @@ export const playbookPhases: PlaybookPhase[] = [
       {
         label: 'W3C: Selecting Web Accessibility Evaluation Tools',
         href: 'https://www.w3.org/WAI/test-evaluate/tools/selecting/',
+        description: 'Compare evaluation tools based on what you need to test and how you work.',
       },
       {
         label: 'eslint-plugin-jsx-a11y',
         href: 'https://github.com/jsx-eslint/eslint-plugin-jsx-a11y',
+        description:
+          'Lint rules that catch common accessibility problems in JSX before the code runs.',
       },
-      { label: 'Deque axe-core', href: 'https://github.com/dequelabs/axe-core' },
-      { label: 'vitest-axe', href: 'https://github.com/chaance/vitest-axe' },
+      {
+        label: 'Deque axe-core',
+        href: 'https://github.com/dequelabs/axe-core',
+        description: 'Automated accessibility rules you can run against rendered web content.',
+      },
+      {
+        label: 'vitest-axe',
+        href: 'https://github.com/chaance/vitest-axe',
+        description: 'Matchers for running axe checks in Vitest component tests.',
+      },
       {
         label: 'Playwright Accessibility Testing',
         href: 'https://playwright.dev/docs/accessibility-testing',
+        description:
+          'Examples of running axe scans against a page or component state in Playwright.',
       },
       {
         label: 'Storybook a11y Addon',
         href: 'https://storybook.js.org/addons/@storybook/addon-a11y',
+        description: 'Run accessibility checks against individual component stories.',
       },
     ],
     exploreHref: '/tutorial/dev-tools',
@@ -246,20 +307,38 @@ export const playbookPhases: PlaybookPhase[] = [
       </>,
     ],
     references: [
-      { label: 'WebAIM: Keyboard Accessibility', href: 'https://webaim.org/techniques/keyboard/' },
+      {
+        label: 'WebAIM: Keyboard Accessibility',
+        href: 'https://webaim.org/techniques/keyboard/',
+        description: 'Review keyboard interaction, focus order, and common barriers.',
+      },
       {
         label: 'WebAIM Screen Reader User Survey',
         href: 'https://webaim.org/projects/screenreadersurvey10/',
+        description:
+          'Survey results on the screen readers, browsers, and navigation techniques respondents use.',
       },
-      { label: 'WAVE Help', href: 'https://wave.webaim.org/help' },
+      {
+        label: 'WAVE Help',
+        href: 'https://wave.webaim.org/help',
+        description:
+          'Learn how to interpret WAVE findings and inspect page structure and reading order.',
+      },
       {
         label: 'Addy Osmani: Emulate vision deficiencies in DevTools',
         href: 'https://addyosmani.com/blog/emulate-vision-deficiencies-devtools',
+        description: 'Walk through simulating color vision differences in Chrome DevTools.',
       },
-      { label: 'W3C: Reflow', href: 'https://www.w3.org/WAI/WCAG22/Understanding/reflow.html' },
+      {
+        label: 'W3C: Reflow',
+        href: 'https://www.w3.org/WAI/WCAG22/Understanding/reflow.html',
+        description:
+          'Learn when content needs to fit a narrow viewport without two-dimensional scrolling.',
+      },
       {
         label: 'W3C: Use of Color',
         href: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
+        description: 'Learn when information conveyed by color needs another visible cue.',
       },
     ],
     exploreHref: '/tutorial/testing',
@@ -283,8 +362,14 @@ export const playbookPhases: PlaybookPhase[] = [
       {
         label: 'W3C: Developing an Accessibility Statement',
         href: 'https://www.w3.org/WAI/planning/statements/',
+        description:
+          'Guidance for writing an accessibility statement that explains the site’s status and how to report barriers.',
       },
-      { label: 'Lighthouse CI', href: 'https://github.com/GoogleChrome/lighthouse-ci' },
+      {
+        label: 'Lighthouse CI',
+        href: 'https://github.com/GoogleChrome/lighthouse-ci',
+        description: 'Run and track Lighthouse checks in continuous integration.',
+      },
     ],
     exploreHref: '/tutorial/monitoring-and-feedback',
   },

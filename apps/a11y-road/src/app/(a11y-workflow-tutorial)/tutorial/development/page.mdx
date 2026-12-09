@@ -12,7 +12,7 @@ Priya reviewed the first pull request for the booking form. The date error appea
 
 Priya added a note to check the announcement with a screen reader once the form was ready.
 
-[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [find your role’s handoff](/tutorial#roles).
+[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [see how the team works together](/tutorial#roles).
 
 ---
 
@@ -177,6 +177,28 @@ Good document structure helps everyone, but it's essential for screen reader use
 - **Language attribute** — always set `<html lang="en">` (or the appropriate language code)
 - **Page titles** — unique, descriptive `<title>` elements help users identify which tab or window they're in
 
+## Using AI in this phase
+
+Use AI to review a small, shareable form snippet and propose a patch for one interaction.
+
+**Try this prompt**
+
+> Suggest a change that makes the missing-date error discoverable with a keyboard and screen reader. Start with native HTML and explain any ARIA you add. Use [W3C WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) and [W3C WAI-ARIA](https://www.w3.org/TR/wai-aria/) as sources where they apply. Cite the specific criteria or ARIA guidance behind your recommendations.
+
+Review the rendered markup and try the failed submission with a keyboard and screen reader. Confirm that the error is discoverable and that you can correct the date and continue.
+
+### Document the project's accessibility practices
+
+Consider creating an `ACCESSIBILITY.md` in your repository and linking to it from `AGENTS.md`. Ask coding agents to read it before changing UI. Record the conformance target, approved component patterns, how to run automated checks, and what to verify with a keyboard and screen reader. Include links to the standards and the component library documentation your project relies on.
+
+### Find skills for your tech stack
+
+Search for agent skills that match your framework and UI libraries. Review a skill's instructions and sources before enabling it, and check its recommendations against your project requirements and the relevant W3C guidance.
+
+- [Intopia Web Accessibility Skill](https://github.com/Intopia/intopia-web-accessibility-skill/) — Guidance for coding agents that build and review accessible web interfaces.
+- [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) — A UI review skill that covers accessibility and interaction design.
+- [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) — Implementation and performance guidance for React and Next.js projects.
+
 ## Key Takeaways
 
 - Use semantic HTML elements before reaching for ARIA. Native elements provide built-in accessibility that custom implementations must recreate manually.
@@ -188,11 +210,11 @@ Good document structure helps everyone, but it's essential for screen reader use
 
 ## Resources
 
-- W3C — ARIA Authoring Practices Guide (APG): https://www.w3.org/WAI/ARIA/apg/
-- MDN — ARIA: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA
-- WebAIM — Semantic Structure: https://webaim.org/techniques/semanticstructure/
-- WebAIM — Keyboard Accessibility: https://webaim.org/techniques/keyboard/
-- Deque — ARIA Examples: https://dequeuniversity.com/library/
-- Scott O'Hara — Accessible Component Patterns: https://www.scottohara.me/
+- [W3C — ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/) — Patterns and examples for accessible widgets, including keyboard behavior and ARIA semantics.
+- [MDN — ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) — Look up ARIA roles, states, and properties with practical examples.
+- [WebAIM — Semantic Structure](https://webaim.org/techniques/semanticstructure/) — Use headings, lists, and other semantic elements to communicate page structure.
+- [WebAIM — Keyboard Accessibility](https://webaim.org/techniques/keyboard/) — Review keyboard interaction, focus order, and common barriers.
+- [Deque — ARIA Examples](https://dequeuniversity.com/library/) — Explore code examples for accessible components and content patterns.
+- [Scott O'Hara — Accessible Component Patterns](https://www.scottohara.me/) — Articles and examples on accessible HTML and custom component behavior.
 
 <PlaybookPhaseDetails phaseId="implementation" />

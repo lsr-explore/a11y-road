@@ -1,3 +1,5 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
 export const metadata = { title: "Screen Reader Users" };
 
 # Screen Reader Users
@@ -20,3 +22,38 @@ Some people cannot see the screen at all. Others have enough vision to navigate 
 {/*IMAGE: Screenshot of VoiceOver rotor menu showing a heading list — demonstrates how screen reader users navigate by structure, not visual scanning.*/}
 
 [&larr; Back to People & Assistive Devices](/tutorial/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="What makes a booking page easier to navigate by heading with a screen reader?"
+  choices={[
+    "Using larger text for every section title.",
+    "Using headings that describe each section and reflect the page hierarchy.",
+    "Adding the same heading above each group of fields.",
+  ]}
+  correctChoice={1}
+  explanation="Semantic headings let users jump to sections and understand how the page is organized."
+/>
+
+<KnowledgeCheck
+  question="A screen reader lists three links as Learn more. How could you make the links easier to use?"
+  choices={[
+    "Give each link a distinct name that identifies its destination.",
+    "Place all three links in the same paragraph.",
+    "Keep the text and give each link a different color.",
+  ]}
+  correctChoice={0}
+  explanation="Descriptive link names help users choose a destination even when the links are presented without surrounding text."
+/>
+
+<KnowledgeCheck
+  question="An appointment confirmation appears while focus stays on the submit button. What should you test with a screen reader?"
+  choices={[
+    "Whether the button announces a different color.",
+    "Whether the confirmation is announced without making the patient search for it.",
+    "Whether the confirmation visually starts on a new line.",
+  ]}
+  correctChoice={1}
+  explanation="When focus stays in place, a programmatically exposed status can announce the result without requiring extra navigation."
+/>
