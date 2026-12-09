@@ -2,78 +2,94 @@
 // Port of Art Loupe's token matrix, source fingerprint, and read-only check workflow.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contrastRatio } from '../../apps/a11y-road/src/data/contrast.ts';
+import { contrastRatio, hslToRgb } from '../../apps/a11y-road/src/lib/contrast.ts';
+import config from './contrast.config.mjs';
 
-const root = new URL('../../', import.meta.url);
-const stylesheet = 'apps/a11y-road/src/app/global.css';
-const generator = 'scripts/reports/contrast-report.mjs';
-const outDir = 'docs/contrast-report';
-const path = (file) => fileURLToPath(new URL(file, root));
-const read = (file) => readFileSync(path(file), 'utf8');
+const configPath = fileURLToPath(import.meta.resolve('./contrast.config.mjs'));
+const helperPath = fileURLToPath(import.meta.resolve('../../apps/a11y-road/src/lib/contrast.ts'));
+const configDir = dirname(configPath);
+const read = (file) => readFileSync(file, 'utf8');
+const displayPath = (file) => relative(configDir, file).split(sep).join('/');
 const digest = (value) => createHash('sha256').update(value).digest('hex');
-const inputs = [stylesheet, 'apps/a11y-road/src/data/contrast.ts', generator].map((file) => ({
-  path: file,
-  sha256: digest(read(file)),
-}));
-const fingerprint = digest(inputs.map(({ path, sha256 }) => path + ':' + sha256).join('\n'));
-const css = read(stylesheet);
-const jsonPath = `${outDir}/contrast.json`;
-const markdownPath = `${outDir}/contrast.md`;
-const warningMargin = 0.25;
 
-// Tokens use the HSL channel syntax consumed by the app's Tailwind configuration.
-const toRgb = (value) => {
-  const match = /^([\d.]+)\s+([\d.]+)%\s+([\d.]+)%$/.exec(value);
-  if (!match) throw new Error(`Unsupported HSL token: ${value}`);
-  const [, hue, saturation, lightness] = match.map(Number);
-  const light = lightness / 100;
-  const amplitude = (saturation / 100) * Math.min(light, 1 - light);
-  const channel = (offset) => {
-    const segment = (offset + hue / 30) % 12;
-    return (light - amplitude * Math.max(-1, Math.min(segment - 3, 9 - segment, 1))) * 255;
-  };
-  return { red: channel(0), green: channel(8), blue: channel(4) };
+const main = (args) => {
+  const stylesheet = resolvePath(configDir, config.stylesheet);
+  const outDir = resolvePath(configDir, config.outputDir);
+  const rows = measureThemes(stylesheet, config);
+  const provenance = fingerprintInputs(stylesheet);
+  const report = buildReports(config.title, rows, provenance, outDir);
+
+  if (args.includes('--check')) {
+    process.exitCode = checkReports(report, rows, args.includes('--strict'));
+  } else {
+    writeReports(outDir, report.files);
+  }
+  console.log(`contrast: ${report.summary}`);
 };
 
-const readTokens = (selector) => {
-  const block = css.match(selector)?.[1];
-  if (!block) throw new Error(`Missing theme token block: ${selector}`);
-  return Object.fromEntries(
-    [...block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [
+const fingerprintInputs = (stylesheet) => {
+  const inputs = [stylesheet, configPath, helperPath, import.meta.filename].map((file) => ({
+    path: displayPath(file),
+    sha256: digest(readFileSync(file)),
+  }));
+  return {
+    generated_by: displayPath(import.meta.filename),
+    inputs_fingerprint: digest(inputs.map(({ path, sha256 }) => path + ':' + sha256).join('\n')),
+    inputs,
+  };
+};
+
+const readTokens = (css, stylesheet, theme, selector) => {
+  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const block = css.match(new RegExp(`(?:^|[{}])\\s*${escapedSelector}\\s*\\{([^}]+)\\}`))?.[1];
+  if (!block) {
+    throw new Error(
+      `Theme "${theme}" has no token block matching "${selector}" in ${displayPath(stylesheet)}.`,
+    );
+  }
+  return new Map(
+    [...block.matchAll(/--([\w-]+)\s*:\s*([^;]+)(?:;|$)/g)].map(([, name, value]) => [
       name,
       value.trim(),
     ]),
   );
 };
 
-const modes = {
-  light: readTokens(/:root\s*\{([^}]+)\}/),
-  dark: readTokens(/:root\.dark\s*\{([^}]+)\}/),
+const parseHslToken = (name, value) => {
+  const match =
+    /^(-?(?:\d+(?:\.\d+)?|\.\d+))\s+((?:\d+(?:\.\d+)?|\.\d+))%\s+((?:\d+(?:\.\d+)?|\.\d+))%$/.exec(
+      value,
+    );
+  if (!match) throw new Error(`Unsupported HSL token --${name}: ${value}`);
+  const [, hue, saturation, lightness] = match.map(Number);
+  if (!Number.isFinite(hue) || saturation > 100 || lightness > 100) {
+    throw new Error(`Out-of-range HSL token --${name}: ${value}`);
+  }
+  return hslToRgb(hue, saturation, lightness);
 };
 
-// Only pair tokens intended to appear together. Decorative dividers have no WCAG target.
-const pairs = [
-  ['foreground', 'background', 4.5],
-  ['muted-foreground', 'muted', 4.5],
-  ['primary-foreground', 'primary', 4.5],
-  ['destructive-foreground', 'destructive', 4.5],
-  ['sidebar-foreground', 'sidebar-background', 4.5],
-  ['sidebar-primary-foreground', 'sidebar-primary', 4.5],
-  ['sidebar-accent-foreground', 'sidebar-accent', 4.5],
-  ['input', 'background', 3],
-  ['ring', 'background', 3],
-  ['sidebar-ring', 'sidebar-background', 3],
-  ['border', 'background', null],
-  ['sidebar-border', 'sidebar-background', null],
-];
-
-const resolve = (tokens, name, seen = new Set()) => {
+const resolveToken = (tokens, name, seen = new Set()) => {
   if (seen.has(name)) throw new Error(`Circular token alias: --${name}`);
-  const value = tokens[name];
+  const value = tokens.get(name);
   if (!value) throw new Error(`Missing color token: --${name}`);
   const alias = /^var\(--([\w-]+)\)$/.exec(value);
-  return alias ? resolve(tokens, alias[1], new Set([...seen, name])) : toRgb(value);
+  return alias
+    ? resolveToken(tokens, alias[1], new Set([...seen, name]))
+    : parseHslToken(name, value);
+};
+
+const measurePair = (mode, tokens, foreground, background, target) => {
+  const pair = `${mode} --${foreground} on --${background}`;
+  if (target !== null && (!Number.isFinite(target) || target < 1 || target > 21)) {
+    throw new Error(`${pair}: expected a minimum ratio between 1 and 21 or null, got ${target}.`);
+  }
+  try {
+    return [resolveToken(tokens, foreground), resolveToken(tokens, background)];
+  } catch (error) {
+    throw new Error(`${pair}: ${error.message}`);
+  }
 };
 
 const describeColor = ({ red, green, blue }) => {
@@ -88,87 +104,118 @@ const describeColor = ({ red, green, blue }) => {
 
 const formatColor = ({ hex, rgb }) => `\`${hex}\` / \`rgb(${Object.values(rgb).join(', ')})\``;
 
-const rows = Object.entries(modes).flatMap(([mode, tokens]) =>
-  pairs.map(([foreground, background, target]) => {
-    const foregroundRgb = resolve(tokens, foreground);
-    const backgroundRgb = resolve(tokens, background);
-    const ratio = contrastRatio(foregroundRgb, backgroundRgb);
-    const status =
-      target === null
-        ? 'unbarred'
-        : ratio < target
-          ? 'error'
-          : ratio < target + warningMargin
-            ? 'warning'
-            : 'pass';
-    return {
-      mode,
-      foreground,
-      foregroundColor: describeColor(foregroundRgb),
-      background,
-      backgroundColor: describeColor(backgroundRgb),
-      ratio,
-      target,
-      status,
-    };
-  }),
-);
-const counts = Object.fromEntries(
-  ['pass', 'warning', 'error', 'unbarred'].map((status) => [
-    status,
-    rows.filter((row) => row.status === status).length,
-  ]),
-);
-const provenance = { generated_by: generator, inputs_fingerprint: fingerprint, inputs };
-const summary = `${counts.pass} pass, ${counts.warning} warning, ${counts.error} error, ${counts.unbarred} unbarred`;
-const markdown = [
-  '# A11y Road token contrast',
-  '',
-  'Generated by `pnpm contrast:report` from the shared light and dark theme tokens.',
-  '',
-  summary + '.',
-  '',
-  `Inputs fingerprint: \`${fingerprint}\`.`,
-  '',
-  'Unbarred means the report records the ratio without a minimum WCAG contrast target for that',
-  'decorative pairing. The result does not count as a pass or failure.',
-  '',
-  'Hex and RGB values show the nearest 8-bit sRGB colors. The ratios use the original, unrounded',
-  'values derived from the theme tokens.',
-  '',
-  '| Mode | Foreground | Foreground color | Background | Background color | Ratio | Target | Result |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- |',
-  ...rows.map(
-    ({ mode, foreground, foregroundColor, background, backgroundColor, ratio, target, status }) =>
-      `| ${mode} | \`--${foreground}\` | ${formatColor(foregroundColor)} | \`--${background}\` | ${formatColor(backgroundColor)} | ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1 | ${target === null ? '—' : target + ':1'} | ${status} |`,
-  ),
-  '',
-  'The matrix measures configured token pairs. Rendered layouts, custom example colors,',
-  'and visual states outside these pairs require browser checks.',
-  '',
-].join('\n');
-const reportedRows = rows.map((row) => ({ ...row, ratio: Number(row.ratio.toFixed(8)) }));
-const json = JSON.stringify({ provenance, counts, rows: reportedRows }, null, 2) + '\n';
+const measureThemes = (stylesheet, { themes, pairs, warningMargin }) => {
+  if (!Number.isFinite(warningMargin) || warningMargin < 0) {
+    throw new Error('warningMargin must be a nonnegative number.');
+  }
+  const css = read(stylesheet).replace(/\/\*[\s\S]*?\*\//g, '');
+  return Object.entries(themes).flatMap(([mode, selector]) => {
+    const tokens = readTokens(css, stylesheet, mode, selector);
+    return pairs.map(([foreground, background, target]) => {
+      const [foregroundRgb, backgroundRgb] = measurePair(
+        mode,
+        tokens,
+        foreground,
+        background,
+        target,
+      );
+      const ratio = contrastRatio(foregroundRgb, backgroundRgb);
+      const status =
+        target === null
+          ? 'unbarred'
+          : ratio < target
+            ? 'error'
+            : ratio < target + warningMargin
+              ? 'warning'
+              : 'pass';
+      return {
+        mode,
+        foreground,
+        foregroundColor: describeColor(foregroundRgb),
+        background,
+        backgroundColor: describeColor(backgroundRgb),
+        ratio,
+        target,
+        status,
+      };
+    });
+  });
+};
 
-if (process.argv.includes('--check')) {
+const buildReports = (title, rows, provenance, outDir) => {
+  const counts = Object.fromEntries(
+    ['pass', 'warning', 'error', 'unbarred'].map((status) => [
+      status,
+      rows.filter((row) => row.status === status).length,
+    ]),
+  );
+  const summary = `${counts.pass} pass, ${counts.warning} warning, ${counts.error} error, ${counts.unbarred} unbarred`;
+  const reportedRows = rows.map((row) => ({ ...row, ratio: Number(row.ratio.toFixed(8)) }));
+  return {
+    counts,
+    summary,
+    files: [
+      [
+        join(outDir, 'contrast.json'),
+        JSON.stringify({ provenance, counts, rows: reportedRows }, null, 2) + '\n',
+      ],
+      [
+        join(outDir, 'contrast.md'),
+        renderMarkdown(title, rows, summary, provenance.inputs_fingerprint),
+      ],
+    ],
+  };
+};
+
+const renderMarkdown = (title, rows, summary, fingerprint) =>
+  [
+    `# ${title}`,
+    '',
+    'Generated by `pnpm contrast:report` from the configured theme tokens.',
+    '',
+    summary + '.',
+    '',
+    `Inputs fingerprint: \`${fingerprint}\`.`,
+    '',
+    'Unbarred means the report records the ratio without a minimum WCAG contrast target for that',
+    'decorative pairing. The result does not count as a pass or failure.',
+    '',
+    'Hex and RGB values show the nearest 8-bit sRGB colors. The ratios use the original, unrounded',
+    'values derived from the theme tokens.',
+    '',
+    '| Mode | Foreground | Foreground color | Background | Background color | Ratio | Target | Result |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...rows.map(
+      ({ mode, foreground, foregroundColor, background, backgroundColor, ratio, target, status }) =>
+        `| ${mode} | \`--${foreground}\` | ${formatColor(foregroundColor)} | \`--${background}\` | ${formatColor(backgroundColor)} | ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1 | ${target === null ? '—' : target + ':1'} | ${status} |`,
+    ),
+    '',
+    'The matrix measures configured token pairs. Rendered layouts, custom example colors,',
+    'and visual states outside these pairs require browser checks.',
+    '',
+  ].join('\n');
+
+const checkReports = ({ counts, files }, rows, strict) => {
   for (const row of rows.filter(({ status }) => status === 'error' || status === 'warning')) {
     console.log(
       `${row.status}: ${row.mode} --${row.foreground} on --${row.background} (${row.ratio.toFixed(4)}:1, target ${row.target}:1)`,
     );
   }
-  for (const [file, contents] of [
-    [jsonPath, json],
-    [markdownPath, markdown],
-  ]) {
-    if (!existsSync(path(file)) || read(file) !== contents) {
-      console.warn(`${file} is missing or stale. Run pnpm contrast:report.`);
-      process.exitCode = 1;
+  let stale = false;
+  for (const [file, contents] of files) {
+    if (!existsSync(file) || read(file) !== contents) {
+      console.warn(`${displayPath(file)} is missing or stale. Run pnpm contrast:report.`);
+      stale = true;
     }
   }
-  if (counts.error || (process.argv.includes('--strict') && counts.warning)) process.exitCode = 1;
-} else {
-  mkdirSync(path(outDir), { recursive: true });
-  writeFileSync(path(jsonPath), json);
-  writeFileSync(path(markdownPath), markdown);
-}
-console.log(`contrast: ${summary}`);
+  return stale || counts.error > 0 || (strict && counts.warning > 0) ? 1 : 0;
+};
+
+const writeReports = (outDir, files) => {
+  mkdirSync(outDir, { recursive: true });
+  for (const [file, contents] of files) {
+    writeFileSync(file, contents);
+  }
+};
+
+main(process.argv.slice(2));

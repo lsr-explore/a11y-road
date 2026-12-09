@@ -6,6 +6,18 @@ export const hexToRgb = (color: string): Rgb => ({
   blue: Number.parseInt(color.slice(5, 7), 16),
 });
 
+/** Convert HSL degrees and percentages to sRGB channels without rounding. */
+export const hslToRgb = (hue: number, saturation: number, lightness: number): Rgb => {
+  const hueSegment = (((hue % 360) + 360) % 360) / 30;
+  const light = lightness / 100;
+  const amplitude = (saturation / 100) * Math.min(light, 1 - light);
+  const channel = (offset: number) => {
+    const segment = (offset + hueSegment) % 12;
+    return (light - amplitude * Math.max(-1, Math.min(segment - 3, 9 - segment, 1))) * 255;
+  };
+  return { red: channel(0), green: channel(8), blue: channel(4) };
+};
+
 /** WCAG 2.x relative luminance from an 8-bit sRGB triplet. */
 const relativeLuminance = ({ red, green, blue }: Rgb): number => {
   const linearise = (channel: number) => {

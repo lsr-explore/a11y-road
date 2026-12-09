@@ -2,7 +2,7 @@
 
 import { CircleCheck, CircleX, TriangleAlert } from 'lucide-react';
 import { useId, useState } from 'react';
-import { contrastRatio, hexToRgb } from '@/data/contrast';
+import { contrastRatio, hexToRgb } from '@/lib/contrast';
 
 type PaletteMode = 'light' | 'dark';
 

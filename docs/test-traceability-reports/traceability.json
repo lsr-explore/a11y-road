@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 80,
+      "vitest": 82,
       "playwright": 28,
-      "all": 108
+      "all": 110
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 28
     },
     "all": {
-      "vitest": 80,
+      "vitest": 82,
       "playwright": 56,
-      "all": 136
+      "all": 138
     }
   },
   "by_flow": {
@@ -83,14 +83,14 @@
       "title": "Booking challenge and palette",
       "counts": {
         "a11y": 3,
-        "data": 0,
+        "data": 2,
         "functionality": 0
       },
       "runners": {
-        "vitest": 3,
+        "vitest": 5,
         "playwright": 0
       },
-      "total": 3,
+      "total": 5,
       "parametrized": 0
     },
     "learning.criteria": {
@@ -349,6 +349,20 @@
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/src/lib/contrast.test.ts:12",
+      "name": "wraps hue and converts saturated colors to the expected channels",
+      "runner": "vitest",
+      "flow": "learning.booking-challenge",
+      "category": "data"
+    },
+    {
+      "id": "apps/a11y-road/src/lib/contrast.test.ts:5",
+      "name": "retains fractional channel values when measuring a near-threshold color",
+      "runner": "vitest",
+      "flow": "learning.booking-challenge",
+      "category": "data"
     },
     {
       "id": "apps/a11y-road/tests/booking-flow.test.tsx:129",
