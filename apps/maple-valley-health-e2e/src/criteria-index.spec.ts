@@ -11,6 +11,12 @@ test(
   async ({ page }) => {
     await page.goto('/criteria-map');
     const mapGroup = page.getByRole('combobox', { name: 'Principle or guideline' });
+    await expect(mapGroup.locator('hr + option')).toHaveText([
+      '1. Perceivable (all guidelines)',
+      '2. Operable (all guidelines)',
+      '3. Understandable (all guidelines)',
+      '4. Robust (all guidelines)',
+    ]);
     await expect(mapGroup.getByRole('option')).toHaveCount(18);
     await expect(page.getByRole('status')).toHaveText('86 of 86 criteria');
     await expect(async () => {

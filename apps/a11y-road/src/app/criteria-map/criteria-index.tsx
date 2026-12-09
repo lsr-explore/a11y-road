@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import maps from '@/data/criterion-maps.json';
 import criteria from '@/data/wcag-criteria.json';
 import quickReference from '@/data/wcag-quick-reference.json';
@@ -126,16 +126,19 @@ export const CriteriaIndex = () => {
             className={fieldStyle}
           >
             <option value="">All principles and guidelines</option>
-            {[...guidelinesByPrinciple].flatMap(([principle, guidelines], index) => [
-              <option key={principle} value={principle}>
-                {index + 1}. {principle} (all guidelines)
-              </option>,
-              ...[...guidelines].map((guideline) => (
-                <option key={guideline} value={guideline}>
-                  {guideline}
+            {[...guidelinesByPrinciple].map(([principle, guidelines], index) => (
+              <Fragment key={principle}>
+                <hr />
+                <option value={principle}>
+                  {index + 1}. {principle} (all guidelines)
                 </option>
-              )),
-            ])}
+                {[...guidelines].map((guideline) => (
+                  <option key={guideline} value={guideline}>
+                    {guideline}
+                  </option>
+                ))}
+              </Fragment>
+            ))}
           </select>
         </div>
         <button

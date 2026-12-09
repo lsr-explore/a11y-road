@@ -32,8 +32,8 @@ WCAG Criteria Map
 | Category | Test | Location |
 | --- | --- | --- |
 | a11y | the map filters cards by principle and guideline | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:3` |
-| a11y | the map and criterion details share navigation, theme controls and copyright | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:49` |
-| a11y | demo cards open the matching expanded criterion in a new tab | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:145` |
+| a11y | the map and criterion details share navigation, theme controls and copyright | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:55` |
+| a11y | demo cards open the matching expanded criterion in a new tab | `apps/maple-valley-health-e2e/src/criteria-index.spec.ts:151` |
 
 ---
 

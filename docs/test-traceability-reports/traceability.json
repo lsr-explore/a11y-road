@@ -687,7 +687,7 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:145",
+      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:151",
       "name": "demo cards open the matching expanded criterion in a new tab",
       "runner": "playwright",
       "flow": "learning.criteria",
@@ -701,7 +701,7 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:49",
+      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:55",
       "name": "the map and criterion details share navigation, theme controls and copyright",
       "runner": "playwright",
       "flow": "learning.criteria",
