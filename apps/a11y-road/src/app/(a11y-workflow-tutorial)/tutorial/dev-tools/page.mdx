@@ -10,7 +10,7 @@ Jordan had been testing the booking form by keyboard, including what happens whe
 
 Priya suggested using lint and axe to catch structural issues and certain contrast failures, and an interaction test to verify where focus lands after submission. Jordan kept the screen reader walkthrough to hear the feedback as a patient would.
 
-[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [find your role’s handoff](/tutorial#roles).
+[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [see how the team works together](/tutorial#roles).
 
 ---
 
@@ -138,7 +138,7 @@ Use AI to draft a regression test for a known failure and identify what the asse
 
 **Try this prompt**
 
-> Draft a Playwright test that submits the booking form with no date, checks for the error, then fills in the date and continues. Explain what these assertions cover.
+> Draft a Playwright test that submits the booking form with no date, checks for the error, then fills in the date and continues. Explain what these assertions cover. Use [W3C WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) and [W3C WAI-ARIA](https://www.w3.org/TR/wai-aria/) as sources where they apply. Cite the specific criteria or ARIA guidance behind your recommendations.
 
 Confirm the test fails when the intended behavior is broken and passes when it works. Verify screen reader announcements separately with a screen reader.
 
@@ -152,10 +152,10 @@ Confirm the test fails when the intended behavior is broken and passes when it w
 
 ## Resources
 
-- Deque — axe-core: https://github.com/dequelabs/axe-core
-- eslint-plugin-jsx-a11y: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y
-- vitest-axe: https://github.com/chaance/vitest-axe
-- Playwright Accessibility Testing: https://playwright.dev/docs/accessibility-testing
-- Storybook a11y Addon: https://storybook.js.org/addons/@storybook/addon-a11y
+- [Deque — axe-core](https://github.com/dequelabs/axe-core) — Automated accessibility rules you can run against rendered web content.
+- [eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y) — Lint rules that catch common accessibility problems in JSX before the code runs.
+- [vitest-axe](https://github.com/chaance/vitest-axe) — Matchers for running axe checks in Vitest component tests.
+- [Playwright Accessibility Testing](https://playwright.dev/docs/accessibility-testing) — Examples of running axe scans against a page or component state in Playwright.
+- [Storybook a11y Addon](https://storybook.js.org/addons/@storybook/addon-a11y) — Run accessibility checks against individual component stories.
 
 <PlaybookPhaseDetails phaseId="automated-testing" />

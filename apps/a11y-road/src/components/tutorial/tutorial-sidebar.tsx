@@ -76,7 +76,7 @@ export const TutorialSidebar = () => {
   const isPlaybookCurrent = pathname === PLAYBOOK_HREF;
 
   return (
-    <Sidebar aria-label="Tutorial navigation">
+    <Sidebar aria-label="Tutorial navigation" className="print:hidden">
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>

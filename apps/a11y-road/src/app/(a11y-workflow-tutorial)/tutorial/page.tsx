@@ -8,34 +8,34 @@ const roles = [
   {
     id: 'product',
     label: 'Product',
-    decision: 'Define how a patient should recover from a missing appointment date.',
+    collaboration:
+      'Product, UX, and testing agree on what successful recovery looks like for a patient who misses the appointment date.',
     artifact:
       'Acceptance condition: a patient who submits without a date can identify the error, correct it, and continue.',
-    handoff: 'ux',
   },
   {
     id: 'ux',
     label: 'UX',
-    decision: 'Annotate the missing-date error and where focus goes.',
+    collaboration:
+      'UX and development walk through the error state together. Testing helps identify what a keyboard or screen reader user needs to discover.',
     artifact:
       'Design annotation: show “Choose an appointment date before continuing” beside the field and return focus to the date input.',
-    handoff: 'development',
   },
   {
     id: 'development',
     label: 'Development',
-    decision: 'Implement validation and make the error available to assistive technology.',
+    collaboration:
+      'Development pairs with UX and testing to try the recovery flow in the browser and refine how the error is presented.',
     artifact:
       'Implementation: associate the visible error with the date field, mark the field invalid, and announce the new error through an alert.',
-    handoff: 'testing',
   },
   {
     id: 'testing',
     label: 'Testing',
-    decision: 'Check error recovery with a keyboard and screen reader.',
+    collaboration:
+      'Testing, development, and product review the keyboard and screen reader results together and use what they find to agree on any changes and what to retest.',
     artifact:
       'Sample test record: after submitting without a date, focus returned to Appointment date and the screen reader announced the error. Entering a date cleared the error and allowed the patient to continue.',
-    handoff: 'product',
   },
 ] as const;
 
@@ -55,10 +55,44 @@ const TutorialIndexPage = () => {
         automated checks with manual testing and research with people with disabilities.
       </p>
 
+      <h2>How the Playbook is organized</h2>
+      <p>
+        Start with Foundation. It covers disability and assistive technology, how to read WCAG, and
+        the business and legal context. Use the hands-on exercises and knowledge checks to practice
+        what you learn.
+      </p>
+      <p>
+        The next six phases follow the work from user research and design through implementation,
+        automated testing, manual testing, and feedback and monitoring. Each phase has a main
+        lesson, a Maple Valley Health booking example, and a checklist with acceptance criteria, a
+        suggested workflow, and references. Read in order or jump to the phase you are working on.
+      </p>
+
+      <h2>How to use AI</h2>
+      <p>
+        Always ground AI-assisted accessibility work in reliable sources. Give the tool the relevant
+        project context and point it to <a href="https://www.w3.org/TR/WCAG22/">W3C WCAG 2.2</a> for
+        Level A and AA success criteria and{' '}
+        <a href="https://www.w3.org/TR/wai-aria/">W3C WAI-ARIA</a> for roles, states, and properties
+        when they apply. Ask for links to the specific criteria or guidance behind each
+        recommendation, and verify those citations yourself.
+      </p>
+      <p>
+        Each phase after Foundation includes an example prompt and a way to check the result. Use AI
+        to draft or review work, then validate the output against the cited sources and check the
+        actual experience with the relevant research or testing methods.
+      </p>
+
       <section aria-labelledby="roles">
         <h2 id="roles" className="scroll-mt-32">
           How roles work together
         </h2>
+        <p>
+          The team shares one goal. A patient who misses the appointment date can find the error,
+          fix it, and continue. Product, UX, development, and testing refine the same flow together.
+          Their acceptance criteria, design annotations, implementation, and test findings help the
+          team decide what to improve next.
+        </p>
         <p>
           The playbook follows Book an appointment on the Maple Valley Health demo site. Try
           continuing without an appointment date in Broken and Accessible modes. Use fictional
@@ -72,7 +106,7 @@ const TutorialIndexPage = () => {
           ))}
         </nav>
         <div className="grid gap-x-6 sm:grid-cols-2">
-          {roles.map(({ id, label, decision, artifact, handoff }) => {
+          {roles.map(({ id, label, collaboration, artifact }) => {
             const Icon = roleIcons[id];
             return (
               <section key={id} aria-labelledby={`role-${id}`}>
@@ -80,11 +114,8 @@ const TutorialIndexPage = () => {
                   <Icon aria-hidden="true" className={learningIconClass} />
                   {label}
                 </h3>
-                <p>{decision}</p>
+                <p>{collaboration}</p>
                 <p>{artifact}</p>
-                <Link href={`#role-${handoff}`}>
-                  Handoff to {roles.find((role) => role.id === handoff)?.label}
-                </Link>
               </section>
             );
           })}

@@ -5,28 +5,31 @@ export const PlaybookPhaseDetails = ({ phaseId }: { phaseId: string }) => {
   if (!phase) return null;
 
   return (
-    <details>
-      <summary className="cursor-pointer font-semibold">Phase checklist and references</summary>
-      <h2>Acceptance criteria</h2>
+    <section aria-labelledby={`${phase.id}-checklist`}>
+      <h2 id={`${phase.id}-checklist`}>Phase checklist and references</h2>
+      <p>
+        Use these criteria to check the work for this phase and the workflow to plan how to do it.
+      </p>
+      <h3>Acceptance criteria</h3>
       <ul>
         {phase.criteria.map((criterion, index) => (
           <li key={index}>{criterion}</li>
         ))}
       </ul>
-      <h2>Workflow</h2>
+      <h3>Workflow</h3>
       <ol>
         {phase.workflow.map((step, index) => (
           <li key={index}>{step}</li>
         ))}
       </ol>
-      <h2>References</h2>
+      <h3>References</h3>
       <ul>
-        {phase.references.map(({ href, label }) => (
+        {phase.references.map(({ href, label, description }) => (
           <li key={href}>
-            <a href={href}>{label}</a>
+            <a href={href}>{label}</a> — {description}
           </li>
         ))}
       </ul>
-    </details>
+    </section>
   );
 };

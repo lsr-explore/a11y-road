@@ -1,11 +1,11 @@
 {
   "provenance": {
     "generated_by": "contrast-report.mjs",
-    "inputs_fingerprint": "477eb85abdc46f69f8fd3f38b028434d67bf683946b6f3042f7e88e8178232c8",
+    "inputs_fingerprint": "af683de20f165457570d14fe6d7b59aac18eadce831cacfc51b13532ca5cf6df",
     "inputs": [
       {
         "path": "../../apps/a11y-road/src/app/global.css",
-        "sha256": "f2113cb464b4a0e31649c429736f0bf6db347815a9c13ec6b7798910431d75de"
+        "sha256": "ee6c03726a3d1a3bd117374696537008cfc6bc533a3c48fe41c2107143f95d97"
       },
       {
         "path": "contrast.config.mjs",
