@@ -1,19 +1,23 @@
 {
   "provenance": {
-    "generated_by": "scripts/reports/contrast-report.mjs",
-    "inputs_fingerprint": "5c42a5d915c68ab7595921bc38c36aeb6c6d839807cde47a6c825f9973e5db60",
+    "generated_by": "contrast-report.mjs",
+    "inputs_fingerprint": "477eb85abdc46f69f8fd3f38b028434d67bf683946b6f3042f7e88e8178232c8",
     "inputs": [
       {
-        "path": "apps/a11y-road/src/app/global.css",
+        "path": "../../apps/a11y-road/src/app/global.css",
         "sha256": "f2113cb464b4a0e31649c429736f0bf6db347815a9c13ec6b7798910431d75de"
       },
       {
-        "path": "apps/a11y-road/src/data/contrast.ts",
-        "sha256": "e13262d3f4d2a117eeb3537d2f239eb22578fa8f529b49d7c3ea36ffdcef19f2"
+        "path": "contrast.config.mjs",
+        "sha256": "24b414350928a8d0530deeb9b10687e7c8ab9b63f382e041cd494376d7df88fe"
       },
       {
-        "path": "scripts/reports/contrast-report.mjs",
-        "sha256": "ddeb57c46aa9382a54eadb1a01e7349a82b954326300ac15e8865736ac656471"
+        "path": "../../apps/a11y-road/src/lib/contrast.ts",
+        "sha256": "650c5cebd5ba8338b8d9ba6bcb2118e214651010a44c627b8c6d71c6fcf984ed"
+      },
+      {
+        "path": "contrast-report.mjs",
+        "sha256": "cddc8558d6f734adf137e107951088da379fda587803a32a73163ce5fb65e4b4"
       }
     ]
   },

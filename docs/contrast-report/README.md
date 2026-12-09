@@ -2,8 +2,12 @@
 
 Run `pnpm contrast:report` to regenerate [contrast.md](contrast.md) and
 [contrast.json](contrast.json) from the light and dark theme tokens. The generator
-records a SHA-256 fingerprint of the stylesheet, contrast calculation, and pairing
-matrix. The booking palette and report share the same contrast calculation.
+records a SHA-256 fingerprint of the stylesheet, config, generator, and shared
+contrast helper. The booking palette and report share the same contrast calculation.
+
+Edit [contrast.config.mjs](../../scripts/reports/contrast.config.mjs) to change the
+stylesheet, theme selectors, token pairs, minimum ratios, or warning margin. File
+paths in the config and input paths in the report are relative to the config file.
 
 `pnpm contrast:check` measures the pairs without writing files. It fails if any pair
 falls below its target or the generated files are stale. `pnpm contrast:check:strict`
