@@ -173,17 +173,8 @@ test(
     await expect(target.locator('+ [data-a11y-name-label]')).toHaveText(
       await card.getByRole('heading').innerText(),
     );
-    await card
-      .locator('summary')
-      .filter({ hasText: /1\.4\.3 .*Contrast/ })
-      .click();
-    await expect(card.getByRole('link', { name: /WCAG 2.2 criterion/ })).toHaveAttribute(
-      'target',
-      '_blank',
-    );
-    await expect(card.getByRole('link', { name: /Understanding/ })).toHaveAttribute(
-      'target',
-      '_blank',
-    );
+    const criterion = card.getByRole('link', { name: /1\.4\.3 Contrast/ });
+    await expect(criterion).toHaveAttribute('href', '/criteria-map?criterion=1.4.3#sc-1.4.3');
+    await expect(criterion).toHaveAttribute('target', '_blank');
   },
 );

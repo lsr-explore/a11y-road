@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openExample, openExamplesPanel } from './open-example';
 
 test(
   'the chart is visual only in Broken mode and has an equivalent table in Accessible mode',
@@ -8,10 +9,10 @@ test(
       { type: 'category', description: 'a11y' },
     ],
   },
-  async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto('/criteria-map/p1-g11');
-    await page.getByRole('link', { name: 'Try hemoglobin chart' }).click();
+  async ({ page: map }) => {
+    await map.setViewportSize({ width: 320, height: 800 });
+    await map.goto('/criteria-map/p1-g11');
+    const page = await openExample(map.getByRole('link', { name: 'Try hemoglobin chart' }));
     await expect(page).toHaveURL(
       /\/maple-valley-health\/test-results\?example=test-results-hemoglobin-chart#hemoglobin$/,
     );
@@ -45,11 +46,11 @@ test(
       { type: 'category', description: 'a11y' },
     ],
   },
-  async ({ page }) => {
-    await page.goto('/criteria-map/p1-g13');
-    await page.getByRole('link', { name: 'Potassium results table' }).click();
+  async ({ page: map }) => {
+    await map.goto('/criteria-map/p1-g13');
+    const page = await openExample(map.getByRole('link', { name: 'Potassium results table' }));
     await expect(page).toHaveURL(/\/maple-valley-health\/test-results#potassium-data$/);
-    await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+    await openExamplesPanel(page);
 
     const panel = page.getByRole('complementary', { name: 'WCAG examples' });
     await expect(panel.getByRole('heading', { name: 'Test Results WCAG Examples' })).toBeVisible();

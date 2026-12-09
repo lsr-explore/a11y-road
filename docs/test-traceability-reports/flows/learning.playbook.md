@@ -41,7 +41,7 @@ Accessibility Playbook and search
 | functionality | trims whitespace from query | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:48` |
 | a11y | has no accessibility violations | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:60` |
 | a11y | expands the active lesson group and keeps lesson navigation in the current tab | `apps/a11y-road/tests/clinic-navigation.test.tsx:189` |
-| functionality | links to both media examples under Implementation | `apps/a11y-road/tests/clinic-navigation.test.tsx:335` |
+| functionality | links to both media examples under Implementation | `apps/a11y-road/tests/clinic-navigation.test.tsx:338` |
 | functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:225` |
 | a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:234` |
 | functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:265` |

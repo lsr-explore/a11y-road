@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openExample, openExamplesPanel } from './open-example';
 
 for (const example of [
   {
@@ -12,11 +13,11 @@ for (const example of [
     broken: 'Level AAA frequency limit',
   },
 ]) {
-  test(`${example.title} uses static timestamps in both modes`, async ({ page }) => {
-    await page.goto('/criteria-map/p2-g23-motion');
-    await page.getByRole('link', { name: example.title }).click();
+  test(`${example.title} uses static timestamps in both modes`, async ({ page: map }) => {
+    await map.goto('/criteria-map/p2-g23-motion');
+    const page = await openExample(map.getByRole('link', { name: example.title }));
     await expect(page).toHaveURL(`/maple-valley-health/check-in/variations#${example.id}`);
-    await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+    await openExamplesPanel(page);
 
     const exercise = page.getByRole('region', { name: example.title });
     const card = page.locator(`#accessibility-${example.id}`);
@@ -35,14 +36,14 @@ for (const example of [
   });
 }
 
-test('Accessible mode respects system and local reduced-motion choices', async ({ page }) => {
+test('Accessible mode respects system and local reduced-motion choices', async ({ page: map }) => {
+  await map.goto('/criteria-map/p2-g23-motion');
+  const page = await openExample(map.getByRole('link', { name: 'Optional schedule motion' }));
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/criteria-map/p2-g23-motion');
-  await page.getByRole('link', { name: 'Optional schedule motion' }).click();
   await expect(page).toHaveURL(
     /\/maple-valley-health\/check-in\/variations#practice-interaction-motion$/,
   );
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(page);
 
   const exercise = page.getByRole('region', { name: 'Animation from interaction' });
   const card = page.locator('#accessibility-practice-interaction-motion');

@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test';
+import { openExample, openExamplesPanel } from './open-example';
 
-test('unusual words map to a check-in definition and side-panel example', async ({ page }) => {
-  await page.goto('/criteria-map/p3-g31');
-  await page.getByRole('link', { name: 'Ambulatory visit definition' }).click();
+test('unusual words map to a check-in definition and side-panel example', async ({ page: map }) => {
+  await map.goto('/criteria-map/p3-g31');
+  const page = await openExample(map.getByRole('link', { name: 'Ambulatory visit definition' }));
   await expect(page).toHaveURL(/\/maple-valley-health\/check-in#ambulatory-visit$/);
 
   const term = page.locator('#ambulatory-visit');
   await expect(term).toHaveText('This is an ambulatory visit.');
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(page);
   const example = page.locator('#landing-ambulatory-visit');
   await expect(example).toContainText('without explaining the term');
 
@@ -17,16 +18,16 @@ test('unusual words map to a check-in definition and side-panel example', async 
 });
 
 test('booking date help is available before entry and stays associated when validation fails', async ({
-  page,
+  page: map,
 }) => {
-  await page.goto('/criteria-map/p3-g33-auth');
-  await page.getByRole('link', { name: 'Appointment date instructions' }).click();
+  await map.goto('/criteria-map/p3-g33-auth');
+  const page = await openExample(map.getByRole('link', { name: 'Appointment date instructions' }));
   await expect(page).toHaveURL(/\/maple-valley-health\/book#appointment-date-example$/);
 
   const date = page.getByLabel('Appointment date (required)');
   const help = page.locator('#appointment-date-help');
   await expect(help).toHaveCount(0);
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(page);
   const example = page.locator('#booking-date-help');
   await expect(example).toContainText('no contextual help');
 
