@@ -32,8 +32,8 @@ Clinic accessibility examples and learning controls
 | data | filters and sorts the example summary with accessible sort state | `apps/a11y-road/tests/clinic-navigation.test.tsx:162` |
 | data | publishes the export bridge while its providers are mounted | `apps/a11y-road/tests/clinic-navigation.test.tsx:231` |
 | a11y | lets learners adjust text presentation while keeping clinic hours readable | `apps/a11y-road/tests/clinic-navigation.test.tsx:245` |
-| functionality | gives clinic visitors separate links for the team, check-in instructions, and check-in variations | `apps/a11y-road/tests/clinic-navigation.test.tsx:270` |
-| functionality | places each booking exercise in its task group | `apps/a11y-road/tests/clinic-navigation.test.tsx:308` |
+| functionality | gives clinic visitors separate links for the team, check-in instructions, and check-in variations | `apps/a11y-road/tests/clinic-navigation.test.tsx:273` |
+| functionality | places each booking exercise in its task group | `apps/a11y-road/tests/clinic-navigation.test.tsx:311` |
 | a11y | reuses the contact email, gives the learner control of review, and dismisses keyboard help | `apps/a11y-road/tests/clinic-practice.test.tsx:31` |
 | a11y | confines the accessible character shortcut and focuses the intended appointment slot | `apps/a11y-road/tests/clinic-practice.test.tsx:79` |
 | a11y | supports accessible schedule buttons and mixed input while retaining the drag alternative | `apps/a11y-road/tests/clinic-practice.test.tsx:118` |
@@ -61,10 +61,10 @@ Clinic accessibility examples and learning controls
 
 | Category | Test | Location |
 | --- | --- | --- |
-| a11y | the media criteria map opens the authored video and its captions | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:3` |
-| a11y | scripted captions and live audio alternatives follow the selected update | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:39` |
-| a11y | the Audio and video variations sidebar highlights authored media examples | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:66` |
-| a11y | the demo toggle switches between media barriers and corrected alternatives | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:97` |
+| a11y | the media criteria map opens the authored video and its captions | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:4` |
+| a11y | scripted captions and live audio alternatives follow the selected update | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:46` |
+| a11y | the Audio and video variations sidebar highlights authored media examples | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:73` |
+| a11y | the demo toggle switches between media barriers and corrected alternatives | `apps/maple-valley-health-e2e/src/media-examples.spec.ts:104` |
 | a11y | example numbers follow DOM order and cards scroll to their targets | `apps/maple-valley-health-e2e/src/side-panel.spec.ts:3` |
 | a11y | desktop example cards scroll independently and the footer stays in the main column | `apps/maple-valley-health-e2e/src/side-panel.spec.ts:57` |
 | a11y | example cards have a bounded scroll area at a narrow viewport | `apps/maple-valley-health-e2e/src/side-panel.spec.ts:99` |

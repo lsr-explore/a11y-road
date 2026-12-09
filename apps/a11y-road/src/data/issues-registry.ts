@@ -658,8 +658,9 @@ const issueInstances: A11yIssueInstance[] = [
     issueId: 'missing-alt-text',
     pageId: 'landing',
     label: 'Hero image',
-    description: 'The hero image has no alt attribute, making it invisible to screen reader users.',
-    solutionDescription: 'Add descriptive alt text to the hero image.',
+    description: 'The photo has no text alternative that describes the scene.',
+    solutionDescription:
+      'The photo’s text alternative describes a doctor consulting with a patient.',
   },
   {
     id: 'landing-cta-contrast',
@@ -760,9 +761,9 @@ const issueInstances: A11yIssueInstance[] = [
     pageId: 'booking',
     label: 'Appointment date error',
     description:
-      'Choose Continue with the date blank. The message appears, but the field does not expose its invalid state or reference the error.',
+      'The written error asks for an appointment date. Focus stays on Continue, and the date field has no programmatic link to the message.',
     solutionDescription:
-      'Choose Continue with the date blank. The date field exposes its invalid state and references the written error. The error is also announced.',
+      'The written error asks for an appointment date. Focus returns to the date field, which is marked invalid and linked to the message. The error is also exposed as an alert.',
   },
   {
     id: 'booking-edit-names',

@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 89,
-      "playwright": 28,
-      "all": 117
+      "vitest": 90,
+      "playwright": 29,
+      "all": 119
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 28
     },
     "all": {
-      "vitest": 89,
-      "playwright": 56,
-      "all": 145
+      "vitest": 90,
+      "playwright": 57,
+      "all": 147
     }
   },
   "by_flow": {
@@ -97,15 +97,15 @@
       "severity": "P2",
       "title": "WCAG Criteria Map",
       "counts": {
-        "a11y": 3,
+        "a11y": 5,
         "data": 1,
         "functionality": 2
       },
       "runners": {
-        "vitest": 4,
-        "playwright": 2
+        "vitest": 5,
+        "playwright": 3
       },
-      "total": 6,
+      "total": 8,
       "parametrized": 0
     },
     "learning.playbook": {
@@ -484,28 +484,28 @@
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:270",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:273",
       "name": "gives clinic visitors separate links for the team, check-in instructions, and check-in variations",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:308",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:311",
       "name": "places each booking exercise in its task group",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:335",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:338",
       "name": "links to both media examples under Implementation",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:362",
+      "id": "apps/a11y-road/tests/clinic-navigation.test.tsx:365",
       "name": "marks the open booking variation in the in-page links",
       "runner": "vitest",
       "flow": "platform.navigation",
@@ -575,25 +575,32 @@
       "category": "a11y"
     },
     {
+      "id": "apps/a11y-road/tests/criteria-map.test.tsx:103",
+      "name": "publishes grouped criteria and rejects unknown map pages",
+      "runner": "vitest",
+      "flow": "learning.criteria",
+      "category": "data"
+    },
+    {
       "id": "apps/a11y-road/tests/criteria-map.test.tsx:18",
-      "name": "filters by everyday terms, carries context into the detail link, and clears empty results",
+      "name": "filters by everyday terms, provides expandable guidance, and clears empty results",
       "runner": "vitest",
       "flow": "learning.criteria",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/criteria-map.test.tsx:52",
-      "name": "publishes individual criteria, linked examples, and a return link with search filters",
+      "id": "apps/a11y-road/tests/criteria-map.test.tsx:73",
+      "name": "opens and focuses the criterion selected in a shared map link",
       "runner": "vitest",
       "flow": "learning.criteria",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/criteria-map.test.tsx:64",
-      "name": "publishes grouped criteria and rejects unknown map pages",
+      "id": "apps/a11y-road/tests/criteria-map.test.tsx:87",
+      "name": "publishes individual criteria, linked examples, and a return link with search filters",
       "runner": "vitest",
       "flow": "learning.criteria",
-      "category": "data"
+      "category": "a11y"
     },
     {
       "id": "apps/a11y-road/tests/index.test.tsx:10",
@@ -680,14 +687,21 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:3",
-      "name": "the map filters all cards in a guideline across the detail pages",
+      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:145",
+      "name": "demo cards open the matching expanded criterion in a new tab",
       "runner": "playwright",
       "flow": "learning.criteria",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:50",
+      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:3",
+      "name": "the map filters cards by principle and guideline",
+      "runner": "playwright",
+      "flow": "learning.criteria",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/criteria-index.spec.ts:49",
       "name": "the map and criterion details share navigation, theme controls and copyright",
       "runner": "playwright",
       "flow": "learning.criteria",
@@ -701,29 +715,29 @@
       "category": "functionality"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:3",
+      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:104",
+      "name": "the demo toggle switches between media barriers and corrected alternatives",
+      "runner": "playwright",
+      "flow": "clinic.examples",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:4",
       "name": "the media criteria map opens the authored video and its captions",
       "runner": "playwright",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:39",
+      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:46",
       "name": "scripted captions and live audio alternatives follow the selected update",
       "runner": "playwright",
       "flow": "clinic.examples",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:66",
+      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:73",
       "name": "the Audio and video variations sidebar highlights authored media examples",
-      "runner": "playwright",
-      "flow": "clinic.examples",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/maple-valley-health-e2e/src/media-examples.spec.ts:97",
-      "name": "the demo toggle switches between media barriers and corrected alternatives",
       "runner": "playwright",
       "flow": "clinic.examples",
       "category": "a11y"
@@ -848,14 +862,14 @@
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/test-results.spec.ts:3",
+      "id": "apps/maple-valley-health-e2e/src/test-results.spec.ts:4",
       "name": "the chart is visual only in Broken mode and has an equivalent table in Accessible mode",
       "runner": "playwright",
       "flow": "clinic.results",
       "category": "a11y"
     },
     {
-      "id": "apps/maple-valley-health-e2e/src/test-results.spec.ts:40",
+      "id": "apps/maple-valley-health-e2e/src/test-results.spec.ts:41",
       "name": "the visual results grid becomes a semantic table with associated headers",
       "runner": "playwright",
       "flow": "clinic.results",

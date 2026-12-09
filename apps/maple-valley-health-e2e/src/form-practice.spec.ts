@@ -1,60 +1,63 @@
 import { expect, test } from '@playwright/test';
+import { openExample, openExamplesPanel } from './open-example';
 
-test('contact fields expose their purposes and reuse the email on review', async ({ page }) => {
-  await page.goto('/criteria-map/p3-g33-auth');
-  await page.getByRole('link', { name: 'Contact email reuse' }).click();
-  await expect(page).toHaveURL(
+test('contact fields expose their purposes and reuse the email on review', async ({
+  page: map,
+}) => {
+  await map.goto('/criteria-map/p3-g33-auth');
+  const reuse = await openExample(map.getByRole('link', { name: 'Contact email reuse' }));
+  await expect(reuse).toHaveURL(
     /\/maple-valley-health\/book\/variations\/details#practice-contact-reuse$/,
   );
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(reuse);
 
-  const name = page.getByRole('textbox', { name: 'Full name', exact: true });
-  const email = page.getByRole('textbox', { name: 'Email address', exact: true });
-  const card = page.locator('#booking-practice-contact-reuse');
+  const name = reuse.getByRole('textbox', { name: 'Full name', exact: true });
+  const email = reuse.getByRole('textbox', { name: 'Email address', exact: true });
+  const card = reuse.locator('#booking-practice-contact-reuse');
   expect(await name.getAttribute('autocomplete')).toBeNull();
   expect(await email.getAttribute('autocomplete')).toBeNull();
   await name.fill('Jamie Sample');
   await email.fill('jamie@example.test');
-  await page.getByRole('button', { name: 'Review practice email' }).click();
+  await reuse.getByRole('button', { name: 'Review practice email' }).click();
 
-  const confirmation = page.getByRole('textbox', { name: 'Confirmation email address' });
+  const confirmation = reuse.getByRole('textbox', { name: 'Confirmation email address' });
   await expect(confirmation).toHaveValue('');
   await expect(card).toContainText('type the same email address again');
 
-  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
+  await reuse.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(confirmation).toHaveValue('jamie@example.test');
   await expect(card).toContainText('reuses the email');
   await confirmation.fill('jamie-review@example.test');
-  await page.getByRole('button', { name: 'Confirm practice contact' }).click();
-  await page.getByRole('button', { name: 'Review practice contact again' }).click();
+  await reuse.getByRole('button', { name: 'Confirm practice contact' }).click();
+  await reuse.getByRole('button', { name: 'Review practice contact again' }).click();
   await expect(name).toHaveAttribute('autocomplete', 'name');
   await expect(email).toHaveAttribute('autocomplete', 'email');
 
-  await page.goto('/criteria-map/p1-g13');
-  await page.getByRole('link', { name: 'Contact input purpose' }).click();
+  await map.goto('/criteria-map/p1-g13');
+  const page = await openExample(map.getByRole('link', { name: 'Contact input purpose' }));
   await expect(page).toHaveURL(
     /\/maple-valley-health\/book\/variations\/details#practice-contact-purpose$/,
   );
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(page);
+  await page.getByRole('switch', { name: 'Accessibility mode', checked: false }).click();
   await expect(page.locator('#booking-practice-contact-purpose')).toContainText(
     'autocomplete=name',
   );
 });
 
-test('Accessible mode keeps the visit selection separate from review', async ({ page }) => {
-  await page.goto('/criteria-map/p3-g32');
+test('Accessible mode keeps the visit selection separate from review', async ({ page: map }) => {
+  await map.goto('/criteria-map/p3-g32');
   for (const criterion of ['3.2.2', '3.2.5']) {
     await expect(
-      page
+      map
         .locator(`[id="sc-${criterion}"]`)
         .getByRole('link', { name: 'Practice visit context change' }),
     ).toHaveAttribute('href', '/maple-valley-health/book/variations/details#practice-visit-change');
   }
-  await page
-    .locator('[id="sc-3.2.5"]')
-    .getByRole('link', { name: 'Practice visit context change' })
-    .click();
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  const page = await openExample(
+    map.locator('[id="sc-3.2.5"]').getByRole('link', { name: 'Practice visit context change' }),
+  );
+  await openExamplesPanel(page);
   const type = page.getByRole('combobox', { name: 'Practice visit type' });
   const review = page.getByRole('heading', { name: 'Review practice visit' });
   const card = page.locator('#booking-practice-visit-change');
@@ -74,14 +77,14 @@ test('Accessible mode keeps the visit selection separate from review', async ({ 
 });
 
 test('notes help stays visible under the pointer and dismisses on Escape in Accessible mode', async ({
-  page,
+  page: map,
 }) => {
-  await page.goto('/criteria-map/p1-g14-responsive');
-  await page.getByRole('link', { name: 'Hover and focus help' }).click();
+  await map.goto('/criteria-map/p1-g14-responsive');
+  const page = await openExample(map.getByRole('link', { name: 'Hover and focus help' }));
   await expect(page).toHaveURL(
     /\/maple-valley-health\/book\/variations\/navigation#practice-hover-help$/,
   );
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(page);
   const notes = page.getByRole('textbox', { name: 'Practice notes' });
   const tooltip = page.getByRole('tooltip');
   const card = page.locator('#booking-practice-hover-help');

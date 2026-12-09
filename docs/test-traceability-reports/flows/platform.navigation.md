@@ -24,7 +24,7 @@ Shared navigation, theme, and routing
 | functionality | skips the analytics SDK in development | `apps/a11y-road/src/components/layout/app-analytics.test.tsx:15` |
 | a11y | marks the active clinic page and keeps platform resources available in mobile navigation | `apps/a11y-road/tests/clinic-navigation.test.tsx:120` |
 | functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:215` |
-| a11y | marks the open booking variation in the in-page links | `apps/a11y-road/tests/clinic-navigation.test.tsx:362` |
+| a11y | marks the open booking variation in the in-page links | `apps/a11y-road/tests/clinic-navigation.test.tsx:365` |
 | functionality | should render successfully | `apps/a11y-road/tests/index.test.tsx:10` |
 | functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:50` |
 | a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:72` |

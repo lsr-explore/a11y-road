@@ -4,9 +4,7 @@ import { type ResolvedInstance, useElementRegistry } from '@a11y-road/a11y-kit';
 import Link from 'next/link';
 import { newTabLinkProps } from '@/components/layout/learning-resource-links';
 import { useRef } from 'react';
-import maps from '@/data/criterion-maps.json';
 import criteria from '@/data/wcag-criteria.json';
-import criterionTexts from '@/data/wcag-example-text.json';
 import { useA11yMode } from '../providers/a11y-mode-provider';
 import { formatExampleTitle } from '../providers/a11y-names-provider';
 
@@ -25,26 +23,14 @@ const elementTags: Record<string, string> = {
   'booking-confirmation-status': 'p',
 };
 
-interface CriterionText {
-  anchor: string;
-  text: string;
-  exceptions?: { handle: string; text: string }[];
-  notes?: { handle: string; text: string }[];
-}
-
-// Excerpts from the W3C snapshot in src/data/sources/wcag2-2.json.
-const textById: Record<string, CriterionText> = criterionTexts;
 const criteriaById = new Map(criteria.map((criterion) => [criterion.id, criterion]));
-
-const mapIdByCriterion = new Map(
-  maps.flatMap((map) => map.criteria.map(({ id }) => [id, map.id] as const)),
-);
 
 const tasks: Record<string, string> = {
   'landing-hero-img-alt': 'Inspect the image’s text alternative in both modes.',
   'landing-provider-directory':
     'Check whether a provider portrait adds information beyond the visible name.',
-  'booking-date-error': 'Leave the date blank and activate Continue.',
+  'booking-date-error':
+    'Leave the date blank and choose Continue. Compare what happens in both modes.',
   'test-results-hemoglobin-chart':
     'Find the trend summary and look up a value for a specific date.',
 };
@@ -161,82 +147,22 @@ export const IssueCard = ({
           Highlight
         </label>
       )}
-      {definition.wcagCriteria.map((criterion) => {
-        const metadata = criteriaById.get(criterion.id);
-        const text = textById[criterion.id];
-        return (
-          <details
-            key={criterion.id}
-            className="border-t border-gray-200 dark:border-gray-700 pt-3 text-sm"
+      {definition.wcagCriteria.map((criterion) => (
+        <p
+          key={criterion.id}
+          className="border-t border-gray-200 pt-3 text-sm dark:border-gray-700"
+        >
+          <Link
+            href={`/criteria-map?criterion=${criterion.id}#sc-${criterion.id}`}
+            target={newTabLinkProps.target}
+            rel={newTabLinkProps.rel}
+            className="inline-block min-h-6 text-teal-800 underline dark:text-teal-200"
           >
-            <summary className="cursor-pointer font-semibold text-teal-800 dark:text-teal-200">
-              {criterion.id} {metadata?.title ?? criterion.title} (Level{' '}
-              {metadata?.level ?? criterion.level})
-            </summary>
-            <div className="mt-3 space-y-3 text-gray-700 dark:text-gray-200">
-              {metadata && (
-                <p>
-                  {metadata.principle} · {metadata.guideline}
-                </p>
-              )}
-              {mapIdByCriterion.has(criterion.id) && (
-                <Link
-                  href={`/criteria-map/${mapIdByCriterion.get(criterion.id)}#sc-${criterion.id}`}
-                  {...newTabLinkProps}
-                  className="underline"
-                >
-                  Read criterion guidance for {criterion.id}
-                </Link>
-              )}
-              {text && (
-                <>
-                  <p>{text.text}</p>
-                  {text.exceptions && (
-                    <dl className="space-y-2">
-                      {text.exceptions.map(({ handle, text: exception }) => (
-                        <div key={handle}>
-                          <dt className="font-semibold">{handle}</dt>
-                          <dd>{exception}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                  {text.notes?.map(({ handle, text: note }) => (
-                    <p key={handle}>
-                      <strong>{handle}</strong> {note}
-                    </p>
-                  ))}
-                </>
-              )}
-              <a
-                className="text-teal-800 dark:text-teal-200 underline"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={
-                  text
-                    ? `https://www.w3.org/TR/WCAG22/#${text.anchor}`
-                    : 'https://www.w3.org/TR/WCAG22/'
-                }
-              >
-                WCAG 2.2 criterion {criterion.id} (W3C, opens in a new tab)
-              </a>
-              {text && (
-                <p>
-                  <a
-                    className="text-teal-800 dark:text-teal-200 underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={`https://www.w3.org/WAI/WCAG22/Understanding/${text.anchor}`}
-                  >
-                    Understanding {criterion.id} {metadata?.title ?? criterion.title} (W3C, opens in
-                    a new tab)
-                  </a>
-                </p>
-              )}
-            </div>
-          </details>
-        );
-      })}
+            {criterion.id} {criteriaById.get(criterion.id)?.title ?? criterion.title} (opens in a
+            new tab)
+          </Link>
+        </p>
+      ))}
     </article>
   );
 };

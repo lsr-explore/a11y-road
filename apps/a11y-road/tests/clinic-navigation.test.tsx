@@ -263,7 +263,10 @@ it('lets learners adjust text presentation while keeping clinic hours readable',
   expect(document.getElementById('practice-reading-text')?.style.fontSize).toBe('2em');
   fireEvent.click(screen.getByRole('button', { name: /Open WCAG\s*examples/i }));
   const panel = screen.getByRole('complementary', { name: 'WCAG examples' });
-  expect(within(panel).getByText('Line width')).toBeInTheDocument();
+  expect(within(panel).getByRole('link', { name: /1\.4\.8 Visual Presentation/ })).toHaveAttribute(
+    'href',
+    '/criteria-map?criterion=1.4.8#sc-1.4.8',
+  );
 });
 
 // @trace flow=clinic.examples category=functionality

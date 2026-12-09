@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test(
-  'the map filters all cards in a guideline across the detail pages',
+  'the map filters cards by principle and guideline',
   {
     annotation: [
       { type: 'flow', description: 'learning.criteria' },
@@ -10,16 +10,15 @@ test(
   },
   async ({ page }) => {
     await page.goto('/criteria-map');
-    const mapGroup = page.getByRole('combobox', { name: 'Guideline' });
-    await expect(mapGroup.locator('optgroup')).toHaveCount(4);
-    await expect(mapGroup.getByRole('option')).toHaveCount(14);
-    await expect(mapGroup.locator('optgroup[label="Perceivable"] option')).toHaveText([
-      '1.1 Text Alternatives',
-      '1.2 Time-based Media',
-      '1.3 Adaptable',
-      '1.4 Distinguishable',
-    ]);
+    const mapGroup = page.getByRole('combobox', { name: 'Principle or guideline' });
+    await expect(mapGroup.getByRole('option')).toHaveCount(18);
     await expect(page.getByRole('status')).toHaveText('86 of 86 criteria');
+    await expect(async () => {
+      await mapGroup.selectOption({ label: '4. Robust (all guidelines)' });
+      await expect(page.getByRole('status')).toHaveText('2 of 86 criteria', { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(page.getByRole('region', { name: 'Robust' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Perceivable' })).toHaveCount(0);
 
     await expect(async () => {
       await mapGroup.selectOption('1.4 Distinguishable');
@@ -27,11 +26,11 @@ test(
     }).toPass({ timeout: 10_000 });
     const perceivable = page.getByRole('region', { name: 'Perceivable' });
     await expect(perceivable.getByRole('heading', { name: '1.4 Distinguishable' })).toBeVisible();
-    await expect(perceivable.locator('a[href^="/criteria-map/"]')).toHaveCount(13);
+    await expect(perceivable.locator('details')).toHaveCount(13);
     await expect(page.getByRole('region', { name: 'Operable' })).toHaveCount(0);
-    await expect(perceivable.getByRole('link', { name: 'Audio Control' })).toBeVisible();
+    await expect(perceivable.getByRole('heading', { name: 'Audio Control' })).toBeVisible();
     await expect(
-      perceivable.getByRole('link', { name: 'Content on Hover or Focus' }),
+      perceivable.getByRole('heading', { name: 'Content on Hover or Focus' }),
     ).toBeVisible();
 
     await page.getByRole('combobox', { name: 'Level', exact: true }).selectOption('AA');
@@ -114,22 +113,100 @@ test(
     await search.pressSequentially('alt text');
     await expect(search).toHaveValue('alt text');
     await page.getByRole('combobox', { name: 'Level', exact: true }).selectOption('A');
-    await expect(page.getByRole('link', { name: 'Provider portraits' })).toBeVisible();
-    const [detail] = await Promise.all([
+    const disclosure = page.getByLabel('Guidance and examples for Non-text Content', {
+      exact: true,
+    });
+    await disclosure.press('Enter');
+    await expect(disclosure.locator('..')).toHaveAttribute('open', '');
+    await expect(page.getByRole('link', { name: /Try provider portraits/i })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
+    const [example] = await Promise.all([
       page.waitForEvent('popup'),
-      page.getByRole('link', { name: 'Non-text Content' }).click(),
+      page.getByRole('link', { name: /Try hemoglobin chart/i }).press('Enter'),
     ]);
-    await expect(detail).toHaveURL(/\/criteria-map\/p1-g11\?q=alt\+text&level=A#sc-1\.1\.1$/);
-    await detail.setViewportSize(viewport);
-    const detailMenu = detail.getByRole('button', { name: 'Menu', exact: true });
-    await expect(async () => {
-      if ((await detailMenu.getAttribute('aria-expanded')) === 'false') await detailMenu.click();
-      await expect(detailMenu).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
-    }).toPass({ timeout: 10_000 });
-    await expect(detail.getByRole('button', { name: 'Theme: Dark' })).toBeVisible();
-    await expect(detail.getByRole('contentinfo')).toContainText('Laurie Reynolds');
-    await detail.close();
+    await expect(example).toHaveURL(
+      /test-results\?example=test-results-hemoglobin-chart#hemoglobin$/,
+    );
+    await example.close();
+    await disclosure.press('Space');
+    await expect(disclosure.locator('..')).not.toHaveAttribute('open');
+
     await expect(search).toHaveValue('alt text');
     await expect(page.getByRole('combobox', { name: 'Level', exact: true })).toHaveValue('A');
+
+    await page.goto('/criteria-map/p1-g11?q=alt+text&level=A#sc-1.1.1');
+    await expect(page.getByRole('heading', { name: /1.1.1 Non-text Content/ })).toBeVisible();
+    await expect(page.getByRole('contentinfo')).toContainText('Laurie Reynolds');
+  },
+);
+
+test(
+  'demo cards open the matching expanded criterion in a new tab',
+  {
+    annotation: [
+      { type: 'flow', description: 'learning.criteria' },
+      { type: 'category', description: 'a11y' },
+    ],
+  },
+  async ({ page }) => {
+    for (const example of [
+      {
+        path: '/maple-valley-health',
+        id: 'landing-hero-img-alt',
+        criterion: '1.1.1',
+        title: 'Non-text Content',
+        anchor: 'non-text-content',
+        broken: /photo has no text alternative/,
+        accessible: /doctor consulting with a patient/,
+      },
+      {
+        path: '/maple-valley-health/book',
+        id: 'booking-date-error',
+        criterion: '3.3.1',
+        title: 'Error Identification',
+        anchor: 'error-identification',
+        broken: /Focus stays on Continue/,
+        accessible: /Focus returns to the date field/,
+      },
+    ]) {
+      await page.goto(example.path);
+      await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+      const card = page.locator(`#${example.id}`);
+      await card.getByText('Reveal what changes and who benefits').click();
+      await expect(card.getByText(example.broken)).toBeVisible();
+      const mode = page.getByRole('switch', { name: 'Accessibility mode' });
+      await mode.click();
+      await expect(card.getByText(example.accessible)).toBeVisible();
+      await mode.click();
+
+      const [map] = await Promise.all([
+        page.waitForEvent('popup'),
+        card
+          .getByRole('link', { name: `${example.criterion} ${example.title} (opens in a new tab)` })
+          .press('Enter'),
+      ]);
+      await expect(map).toHaveURL(
+        new URL(`/criteria-map?criterion=${example.criterion}#sc-${example.criterion}`, page.url())
+          .href,
+      );
+      const heading = map.getByRole('heading', { name: example.title, exact: true });
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport();
+      const reference = map.getByRole('link', {
+        name: `Understanding ${example.criterion} (opens in a new tab)`,
+      });
+      await expect(reference).toBeVisible();
+      await expect(reference).toHaveAttribute(
+        'href',
+        `https://www.w3.org/WAI/WCAG22/Understanding/${example.anchor}`,
+      );
+      await map
+        .getByLabel(`Guidance and examples for ${example.title}`, { exact: true })
+        .press('Space');
+      await expect(reference).toBeHidden();
+      await map.close();
+    }
   },
 );

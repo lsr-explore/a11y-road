@@ -27,8 +27,8 @@ Test results and accessible data
 
 | Category | Test | Location |
 | --- | --- | --- |
-| a11y | the chart is visual only in Broken mode and has an equivalent table in Accessible mode | `apps/maple-valley-health-e2e/src/test-results.spec.ts:3` |
-| a11y | the visual results grid becomes a semantic table with associated headers | `apps/maple-valley-health-e2e/src/test-results.spec.ts:40` |
+| a11y | the chart is visual only in Broken mode and has an equivalent table in Accessible mode | `apps/maple-valley-health-e2e/src/test-results.spec.ts:4` |
+| a11y | the visual results grid becomes a semantic table with associated headers | `apps/maple-valley-health-e2e/src/test-results.spec.ts:41` |
 
 ---
 

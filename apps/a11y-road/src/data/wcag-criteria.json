@@ -1,6 +1,7 @@
 [
   {
     "id": "1.1.1",
+    "anchor": "non-text-content",
     "title": "Non-text Content",
     "summary": "Provide an equivalent text alternative for non-text content, with specific provisions for controls, media, tests, sensory experiences, CAPTCHA, and decorative content.",
     "level": "A",
@@ -10,6 +11,7 @@
   },
   {
     "id": "1.2.1",
+    "anchor": "audio-only-and-video-only-prerecorded",
     "title": "Audio-only and Video-only (Prerecorded)",
     "summary": "Provide an equivalent alternative for prerecorded audio-only or video-only media, with audio also an option for video-only content.",
     "level": "A",
@@ -19,6 +21,7 @@
   },
   {
     "id": "1.2.2",
+    "anchor": "captions-prerecorded",
     "title": "Captions (Prerecorded)",
     "summary": "Caption prerecorded audio in synchronized media, except when the media is a clearly labeled alternative to text.",
     "level": "A",
@@ -28,6 +31,7 @@
   },
   {
     "id": "1.2.3",
+    "anchor": "audio-description-or-media-alternative-prerecorded",
     "title": "Audio Description or Media Alternative (Prerecorded)",
     "summary": "Provide audio description or a time-based media alternative for prerecorded video in synchronized media, except when the media is a clearly labeled alternative to text.",
     "level": "A",
@@ -37,6 +41,7 @@
   },
   {
     "id": "1.2.4",
+    "anchor": "captions-live",
     "title": "Captions (Live)",
     "summary": "Caption live audio in synchronized media.",
     "level": "AA",
@@ -46,6 +51,7 @@
   },
   {
     "id": "1.2.5",
+    "anchor": "audio-description-prerecorded",
     "title": "Audio Description (Prerecorded)",
     "summary": "Provide audio description for prerecorded video in synchronized media.",
     "level": "AA",
@@ -55,6 +61,7 @@
   },
   {
     "id": "1.2.6",
+    "anchor": "sign-language-prerecorded",
     "title": "Sign Language (Prerecorded)",
     "summary": "Provide sign language interpretation for prerecorded audio in synchronized media.",
     "level": "AAA",
@@ -64,6 +71,7 @@
   },
   {
     "id": "1.2.7",
+    "anchor": "extended-audio-description-prerecorded",
     "title": "Extended Audio Description (Prerecorded)",
     "summary": "Provide extended audio description when pauses in the existing audio are too short to describe the essential visuals.",
     "level": "AAA",
@@ -73,6 +81,7 @@
   },
   {
     "id": "1.2.8",
+    "anchor": "media-alternative-prerecorded",
     "title": "Media Alternative (Prerecorded)",
     "summary": "Provide a time-based media alternative for prerecorded synchronized media and prerecorded video-only media.",
     "level": "AAA",
@@ -82,6 +91,7 @@
   },
   {
     "id": "1.2.9",
+    "anchor": "audio-only-live",
     "title": "Audio-only (Live)",
     "summary": "Provide a time-based media alternative that conveys information equivalent to live audio-only content.",
     "level": "AAA",
@@ -91,6 +101,7 @@
   },
   {
     "id": "1.3.1",
+    "anchor": "info-and-relationships",
     "title": "Info and Relationships",
     "summary": "Make information, structure, and relationships conveyed through presentation available to software or in text.",
     "level": "A",
@@ -100,6 +111,7 @@
   },
   {
     "id": "1.3.2",
+    "anchor": "meaningful-sequence",
     "title": "Meaningful Sequence",
     "summary": "When reading order affects meaning, make a correct reading sequence available to software.",
     "level": "A",
@@ -109,6 +121,7 @@
   },
   {
     "id": "1.3.3",
+    "anchor": "sensory-characteristics",
     "title": "Sensory Characteristics",
     "summary": "Give instructions that can be understood without relying solely on shape, color, size, visual location, orientation, or sound.",
     "level": "A",
@@ -118,6 +131,7 @@
   },
   {
     "id": "1.3.4",
+    "anchor": "orientation",
     "title": "Orientation",
     "summary": "Allow users to view and operate content in either display orientation unless one orientation is essential.",
     "level": "AA",
@@ -127,6 +141,7 @@
   },
   {
     "id": "1.3.5",
+    "anchor": "identify-input-purpose",
     "title": "Identify Input Purpose",
     "summary": "Expose the purpose of fields that collect specified information about the user when the technology supports identifying input purposes.",
     "level": "AA",
@@ -136,6 +151,7 @@
   },
   {
     "id": "1.3.6",
+    "anchor": "identify-purpose",
     "title": "Identify Purpose",
     "summary": "Make the purpose of interface components, icons, and regions programmatically determinable in markup.",
     "level": "AAA",
@@ -145,6 +161,7 @@
   },
   {
     "id": "1.4.1",
+    "anchor": "use-of-color",
     "title": "Use of Color",
     "summary": "Use an additional visual cue wherever color conveys information, signals an action, prompts a response, or distinguishes an element.",
     "level": "A",
@@ -154,6 +171,7 @@
   },
   {
     "id": "1.4.2",
+    "anchor": "audio-control",
     "title": "Audio Control",
     "summary": "Give users a way to pause or stop audio that plays automatically for more than three seconds, or to control its volume independently of the system volume.",
     "level": "A",
@@ -163,6 +181,7 @@
   },
   {
     "id": "1.4.3",
+    "anchor": "contrast-minimum",
     "title": "Contrast (Minimum)",
     "summary": "Provide at least 4.5:1 contrast for text and images of text, or 3:1 for large text, subject to the criterion’s exceptions.",
     "level": "AA",
@@ -172,6 +191,7 @@
   },
   {
     "id": "1.4.4",
+    "anchor": "resize-text",
     "title": "Resize Text",
     "summary": "Allow text to resize to 200% without assistive technology while preserving content and functionality, with exceptions for captions and images of text.",
     "level": "AA",
@@ -181,6 +201,7 @@
   },
   {
     "id": "1.4.5",
+    "anchor": "images-of-text",
     "title": "Images of Text",
     "summary": "Use text to convey information when the technology can achieve the presentation, except when an image of text is customizable or essential.",
     "level": "AA",
@@ -190,6 +211,7 @@
   },
   {
     "id": "1.4.6",
+    "anchor": "contrast-enhanced",
     "title": "Contrast (Enhanced)",
     "summary": "Provide at least 7:1 contrast for text and images of text, or 4.5:1 for large text, subject to the criterion’s exceptions.",
     "level": "AAA",
@@ -199,6 +221,7 @@
   },
   {
     "id": "1.4.7",
+    "anchor": "low-or-no-background-audio",
     "title": "Low or No Background Audio",
     "summary": "For speech-focused prerecorded audio-only content, omit background sounds, let users turn them off, or keep them at least 20 dB below the speech, subject to exceptions.",
     "level": "AAA",
@@ -208,6 +231,7 @@
   },
   {
     "id": "1.4.8",
+    "anchor": "visual-presentation",
     "title": "Visual Presentation",
     "summary": "Let users adjust text colors and resize blocks of text, and provide options for line width, alignment, and spacing.",
     "level": "AAA",
@@ -217,6 +241,7 @@
   },
   {
     "id": "1.4.9",
+    "anchor": "images-of-text-no-exception",
     "title": "Images of Text (No Exception)",
     "summary": "Use images of text only for decoration or when the particular presentation is essential.",
     "level": "AAA",
@@ -226,6 +251,7 @@
   },
   {
     "id": "1.4.10",
+    "anchor": "reflow",
     "title": "Reflow",
     "summary": "Preserve information and functionality without two-dimensional scrolling at the specified narrow width or short height, except where a two-dimensional layout is necessary.",
     "level": "AA",
@@ -235,6 +261,7 @@
   },
   {
     "id": "1.4.11",
+    "anchor": "non-text-contrast",
     "title": "Non-text Contrast",
     "summary": "Provide at least 3:1 contrast against adjacent colors for visual information needed to identify controls, their states, and meaningful graphics, subject to exceptions.",
     "level": "AA",
@@ -244,6 +271,7 @@
   },
   {
     "id": "1.4.12",
+    "anchor": "text-spacing",
     "title": "Text Spacing",
     "summary": "Preserve content and functionality when users apply the specified line, paragraph, letter, and word spacing.",
     "level": "AA",
@@ -253,6 +281,7 @@
   },
   {
     "id": "1.4.13",
+    "anchor": "content-on-hover-or-focus",
     "title": "Content on Hover or Focus",
     "summary": "Make additional content triggered by hover or focus dismissible, hoverable, and persistent as specified.",
     "level": "AA",
@@ -262,6 +291,7 @@
   },
   {
     "id": "2.1.1",
+    "anchor": "keyboard",
     "title": "Keyboard",
     "summary": "Make all functionality operable through a keyboard interface without timed keystrokes, except where the path of the movement is essential to the input.",
     "level": "A",
@@ -271,6 +301,7 @@
   },
   {
     "id": "2.1.2",
+    "anchor": "no-keyboard-trap",
     "title": "No Keyboard Trap",
     "summary": "Let users move keyboard focus away using the keyboard alone, and explain any exit method that requires more than standard navigation keys.",
     "level": "A",
@@ -280,6 +311,7 @@
   },
   {
     "id": "2.1.3",
+    "anchor": "keyboard-no-exception",
     "title": "Keyboard (No Exception)",
     "summary": "Make all functionality operable through a keyboard interface without requiring timed keystrokes.",
     "level": "AAA",
@@ -289,6 +321,7 @@
   },
   {
     "id": "2.1.4",
+    "anchor": "character-key-shortcuts",
     "title": "Character Key Shortcuts",
     "summary": "For shortcuts made solely of character keys, let users turn them off or remap them, or activate them only when the relevant component has focus.",
     "level": "A",
@@ -298,6 +331,7 @@
   },
   {
     "id": "2.2.1",
+    "anchor": "timing-adjustable",
     "title": "Timing Adjustable",
     "summary": "Let users turn off, adjust, or extend content-imposed time limits, subject to the criterion’s exceptions.",
     "level": "A",
@@ -307,6 +341,7 @@
   },
   {
     "id": "2.2.2",
+    "anchor": "pause-stop-hide",
     "title": "Pause, Stop, Hide",
     "summary": "Let users pause, stop, or hide qualifying moving content and pause, stop, hide, or control the frequency of qualifying auto-updating content.",
     "level": "A",
@@ -316,6 +351,7 @@
   },
   {
     "id": "2.2.3",
+    "anchor": "no-timing",
     "title": "No Timing",
     "summary": "Make timing inessential to the activity, except for non-interactive synchronized media and real-time events.",
     "level": "AAA",
@@ -325,6 +361,7 @@
   },
   {
     "id": "2.2.4",
+    "anchor": "interruptions",
     "title": "Interruptions",
     "summary": "Let users postpone or suppress interruptions unless they involve an emergency.",
     "level": "AAA",
@@ -334,6 +371,7 @@
   },
   {
     "id": "2.2.5",
+    "anchor": "re-authenticating",
     "title": "Re-authenticating",
     "summary": "Let users resume an activity after an authenticated session expires without losing their data when they sign in again.",
     "level": "AAA",
@@ -343,6 +381,7 @@
   },
   {
     "id": "2.2.6",
+    "anchor": "timeouts",
     "title": "Timeouts",
     "summary": "Warn users how long they can be inactive before losing data unless the data is preserved for more than 20 hours.",
     "level": "AAA",
@@ -352,6 +391,7 @@
   },
   {
     "id": "2.3.1",
+    "anchor": "three-flashes-or-below-threshold",
     "title": "Three Flashes or Below Threshold",
     "summary": "Avoid flashes more than three times in any one second unless they stay below the general flash and red flash thresholds.",
     "level": "A",
@@ -361,6 +401,7 @@
   },
   {
     "id": "2.3.2",
+    "anchor": "three-flashes",
     "title": "Three Flashes",
     "summary": "Keep flashing to no more than three times in any one second.",
     "level": "AAA",
@@ -370,6 +411,7 @@
   },
   {
     "id": "2.3.3",
+    "anchor": "animation-from-interactions",
     "title": "Animation from Interactions",
     "summary": "Let users disable motion animation triggered by interaction unless it is essential to the functionality or information.",
     "level": "AAA",
@@ -379,6 +421,7 @@
   },
   {
     "id": "2.4.1",
+    "anchor": "bypass-blocks",
     "title": "Bypass Blocks",
     "summary": "Provide a way to skip blocks of content that repeat across multiple pages.",
     "level": "A",
@@ -388,6 +431,7 @@
   },
   {
     "id": "2.4.2",
+    "anchor": "page-titled",
     "title": "Page Titled",
     "summary": "Give each page a title that describes its topic or purpose.",
     "level": "A",
@@ -397,6 +441,7 @@
   },
   {
     "id": "2.4.3",
+    "anchor": "focus-order",
     "title": "Focus Order",
     "summary": "When sequential navigation affects meaning or operation, order focusable components so both are preserved.",
     "level": "A",
@@ -406,6 +451,7 @@
   },
   {
     "id": "2.4.4",
+    "anchor": "link-purpose-in-context",
     "title": "Link Purpose (In Context)",
     "summary": "Make a link’s purpose clear from its text or its programmatically associated context, except where the purpose would be ambiguous to users generally.",
     "level": "A",
@@ -415,6 +461,7 @@
   },
   {
     "id": "2.4.5",
+    "anchor": "multiple-ways",
     "title": "Multiple Ways",
     "summary": "Offer more than one way to find a page within a set unless the page is a step in or result of a process.",
     "level": "AA",
@@ -424,6 +471,7 @@
   },
   {
     "id": "2.4.6",
+    "anchor": "headings-and-labels",
     "title": "Headings and Labels",
     "summary": "Use headings and labels that describe their topic or purpose.",
     "level": "AA",
@@ -433,6 +481,7 @@
   },
   {
     "id": "2.4.7",
+    "anchor": "focus-visible",
     "title": "Focus Visible",
     "summary": "Provide a visible keyboard focus indicator in at least one mode of operation for keyboard-operable interfaces.",
     "level": "AA",
@@ -442,6 +491,7 @@
   },
   {
     "id": "2.4.8",
+    "anchor": "location",
     "title": "Location",
     "summary": "Provide information about the current page’s location within its set of pages.",
     "level": "AAA",
@@ -451,6 +501,7 @@
   },
   {
     "id": "2.4.9",
+    "anchor": "link-purpose-link-only",
     "title": "Link Purpose (Link Only)",
     "summary": "Give users a way to identify each link’s purpose from its text alone, except where the purpose would be ambiguous to users generally.",
     "level": "AAA",
@@ -460,6 +511,7 @@
   },
   {
     "id": "2.4.10",
+    "anchor": "section-headings",
     "title": "Section Headings",
     "summary": "Organize written content into sections using headings.",
     "level": "AAA",
@@ -469,6 +521,7 @@
   },
   {
     "id": "2.4.11",
+    "anchor": "focus-not-obscured-minimum",
     "title": "Focus Not Obscured (Minimum)",
     "summary": "Keep a focused component from being completely hidden by author-created content when it receives keyboard focus.",
     "level": "AA",
@@ -478,6 +531,7 @@
   },
   {
     "id": "2.4.12",
+    "anchor": "focus-not-obscured-enhanced",
     "title": "Focus Not Obscured (Enhanced)",
     "summary": "Keep every part of a focused component visible when it receives keyboard focus.",
     "level": "AAA",
@@ -487,6 +541,7 @@
   },
   {
     "id": "2.4.13",
+    "anchor": "focus-appearance",
     "title": "Focus Appearance",
     "summary": "Use a keyboard focus indicator that meets the specified minimum area and 3:1 contrast change, subject to user-agent exceptions.",
     "level": "AAA",
@@ -496,6 +551,7 @@
   },
   {
     "id": "2.5.1",
+    "anchor": "pointer-gestures",
     "title": "Pointer Gestures",
     "summary": "Provide a single-pointer alternative without a path-based gesture for functions that use multipoint or path-based gestures, unless the gesture is essential.",
     "level": "A",
@@ -505,6 +561,7 @@
   },
   {
     "id": "2.5.2",
+    "anchor": "pointer-cancellation",
     "title": "Pointer Cancellation",
     "summary": "For single-pointer actions, avoid activating on the down-event or provide a way to abort, undo, or reverse the action, unless down-event activation is essential.",
     "level": "A",
@@ -514,6 +571,7 @@
   },
   {
     "id": "2.5.3",
+    "anchor": "label-in-name",
     "title": "Label in Name",
     "summary": "Include the visible label text in the accessible name of a component when the label contains text or an image of text.",
     "level": "A",
@@ -523,6 +581,7 @@
   },
   {
     "id": "2.5.4",
+    "anchor": "motion-actuation",
     "title": "Motion Actuation",
     "summary": "Provide interface controls for functions triggered by device or user motion and let users disable the motion response, subject to exceptions.",
     "level": "A",
@@ -532,6 +591,7 @@
   },
   {
     "id": "2.5.5",
+    "anchor": "target-size-enhanced",
     "title": "Target Size (Enhanced)",
     "summary": "Make pointer targets at least 44 by 44 CSS pixels unless an exception applies.",
     "level": "AAA",
@@ -541,6 +601,7 @@
   },
   {
     "id": "2.5.6",
+    "anchor": "concurrent-input-mechanisms",
     "title": "Concurrent Input Mechanisms",
     "summary": "Allow users to switch among input methods available on their platform, subject to essential, security, and user-setting exceptions.",
     "level": "AAA",
@@ -550,6 +611,7 @@
   },
   {
     "id": "2.5.7",
+    "anchor": "dragging-movements",
     "title": "Dragging Movements",
     "summary": "Provide a single-pointer way to perform dragging actions without dragging unless dragging is essential or controlled by the user agent without author modification.",
     "level": "AA",
@@ -559,6 +621,7 @@
   },
   {
     "id": "2.5.8",
+    "anchor": "target-size-minimum",
     "title": "Target Size (Minimum)",
     "summary": "Make pointer targets at least 24 by 24 CSS pixels or meet a spacing, equivalent control, inline, user-agent, or essential exception.",
     "level": "AA",
@@ -568,6 +631,7 @@
   },
   {
     "id": "3.1.1",
+    "anchor": "language-of-page",
     "title": "Language of Page",
     "summary": "Make the default human language of each page programmatically determinable.",
     "level": "A",
@@ -577,6 +641,7 @@
   },
   {
     "id": "3.1.2",
+    "anchor": "language-of-parts",
     "title": "Language of Parts",
     "summary": "Expose the language of passages or phrases that differ from the page language, with exceptions such as proper names and technical terms.",
     "level": "AA",
@@ -586,6 +651,7 @@
   },
   {
     "id": "3.1.3",
+    "anchor": "unusual-words",
     "title": "Unusual Words",
     "summary": "Provide a way to identify definitions for words or phrases used in an unusual or restricted sense, including idioms and jargon.",
     "level": "AAA",
@@ -595,6 +661,7 @@
   },
   {
     "id": "3.1.4",
+    "anchor": "abbreviations",
     "title": "Abbreviations",
     "summary": "Provide a way to find the expanded form or meaning of abbreviations.",
     "level": "AAA",
@@ -604,6 +671,7 @@
   },
   {
     "id": "3.1.5",
+    "anchor": "reading-level",
     "title": "Reading Level",
     "summary": "Provide supplemental content or an easier version when text requires reading ability beyond lower secondary education after removing proper names and titles.",
     "level": "AAA",
@@ -613,6 +681,7 @@
   },
   {
     "id": "3.1.6",
+    "anchor": "pronunciation",
     "title": "Pronunciation",
     "summary": "Provide the pronunciation of words whose meaning in context would otherwise be ambiguous.",
     "level": "AAA",
@@ -622,6 +691,7 @@
   },
   {
     "id": "3.2.1",
+    "anchor": "on-focus",
     "title": "On Focus",
     "summary": "Keep the context stable when a component receives focus.",
     "level": "A",
@@ -631,6 +701,7 @@
   },
   {
     "id": "3.2.2",
+    "anchor": "on-input",
     "title": "On Input",
     "summary": "Keep the context stable when a user changes a control’s setting unless they were told beforehand what would happen.",
     "level": "A",
@@ -640,6 +711,7 @@
   },
   {
     "id": "3.2.3",
+    "anchor": "consistent-navigation",
     "title": "Consistent Navigation",
     "summary": "Keep repeated navigation mechanisms in the same relative order across pages unless the user changes that order.",
     "level": "AA",
@@ -649,6 +721,7 @@
   },
   {
     "id": "3.2.4",
+    "anchor": "consistent-identification",
     "title": "Consistent Identification",
     "summary": "Identify components with the same functionality consistently across a set of pages.",
     "level": "AA",
@@ -658,6 +731,7 @@
   },
   {
     "id": "3.2.5",
+    "anchor": "change-on-request",
     "title": "Change on Request",
     "summary": "Make context changes occur only on user request, or let users turn those changes off.",
     "level": "AAA",
@@ -667,6 +741,7 @@
   },
   {
     "id": "3.2.6",
+    "anchor": "consistent-help",
     "title": "Consistent Help",
     "summary": "Keep repeated help mechanisms in the same relative order across pages unless the user initiates a change.",
     "level": "A",
@@ -676,6 +751,7 @@
   },
   {
     "id": "3.3.1",
+    "anchor": "error-identification",
     "title": "Error Identification",
     "summary": "When an input error is detected automatically, identify the affected item and describe the error in text.",
     "level": "A",
@@ -685,6 +761,7 @@
   },
   {
     "id": "3.3.2",
+    "anchor": "labels-or-instructions",
     "title": "Labels or Instructions",
     "summary": "Provide labels or instructions when users need to enter information.",
     "level": "A",
@@ -694,6 +771,7 @@
   },
   {
     "id": "3.3.3",
+    "anchor": "error-suggestion",
     "title": "Error Suggestion",
     "summary": "Suggest corrections for automatically detected input errors when known, unless doing so would compromise security or the purpose of the content.",
     "level": "AA",
@@ -703,6 +781,7 @@
   },
   {
     "id": "3.3.4",
+    "anchor": "error-prevention-legal-financial-data",
     "title": "Error Prevention (Legal, Financial, Data)",
     "summary": "For specified consequential submissions, allow reversal, check inputs and let users correct them, or let users review and confirm before finalizing.",
     "level": "AA",
@@ -712,6 +791,7 @@
   },
   {
     "id": "3.3.5",
+    "anchor": "help",
     "title": "Help",
     "summary": "Provide help tailored to the current context.",
     "level": "AAA",
@@ -721,6 +801,7 @@
   },
   {
     "id": "3.3.6",
+    "anchor": "error-prevention-all",
     "title": "Error Prevention (All)",
     "summary": "For pages that require users to submit information, allow reversal, check inputs and let users correct them, or let users review and confirm before finalizing.",
     "level": "AAA",
@@ -730,6 +811,7 @@
   },
   {
     "id": "3.3.7",
+    "anchor": "redundant-entry",
     "title": "Redundant Entry",
     "summary": "Auto-populate previously entered or supplied information or let users select it when it is required again in the same process, subject to exceptions.",
     "level": "A",
@@ -739,6 +821,7 @@
   },
   {
     "id": "3.3.8",
+    "anchor": "accessible-authentication-minimum",
     "title": "Accessible Authentication (Minimum)",
     "summary": "Avoid requiring a cognitive function test during authentication unless an alternative method, an assistance mechanism, object recognition, or identification of personal content is available.",
     "level": "AA",
@@ -748,6 +831,7 @@
   },
   {
     "id": "3.3.9",
+    "anchor": "accessible-authentication-enhanced",
     "title": "Accessible Authentication (Enhanced)",
     "summary": "Avoid requiring a cognitive function test during authentication unless an alternative method or an assistance mechanism is available.",
     "level": "AAA",
@@ -757,6 +841,7 @@
   },
   {
     "id": "4.1.2",
+    "anchor": "name-role-value",
     "title": "Name, Role, Value",
     "summary": "Expose each control’s name and role, allow user-settable states and values to be set programmatically, and make changes available to assistive technology.",
     "level": "A",
@@ -766,6 +851,7 @@
   },
   {
     "id": "4.1.3",
+    "anchor": "status-messages",
     "title": "Status Messages",
     "summary": "Expose status messages through roles or properties so assistive technologies can present them without moving focus.",
     "level": "AA",

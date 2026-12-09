@@ -6,7 +6,7 @@
     "criteria": [
       {
         "id": "1.1.1",
-        "target": "Inspect provider portrait text alternatives in the Home Team section and compare them with the hero image in both demo modes. Compare the results chart in both demo modes. In Accessible mode, find the chart, listen to its trend summary, and use the equivalent data table below the chart.",
+        "target": "Compare text alternatives for the home hero, provider portraits, and Hemoglobin chart in both demo modes.",
         "examples": [
           {
             "label": "Home hero",
@@ -27,7 +27,7 @@
   {
     "id": "p1-g12-media",
     "title": "1. Perceivable · 1.2 Time-based Media A/AA",
-    "example": "Accessibility statement media section: prerecorded and live examples",
+    "example": "Clinic check-in media: prerecorded and simulated live examples",
     "criteria": [
       {
         "id": "1.2.1",
@@ -209,7 +209,7 @@
       },
       {
         "id": "1.3.6",
-        "target": "Programmatically identifiable purposes for common interface components, such as navigation, search, and appointment actions."
+        "target": "Inspect navigation, search, and other controls in the accessibility tree. Check whether the purpose of each relevant control, icon, and region can be determined from its markup."
       }
     ]
   },
@@ -230,7 +230,7 @@
       },
       {
         "id": "1.4.2",
-        "target": "Media example with audio that starts automatically and a visible, keyboard-operable way to stop or control it."
+        "target": "If audio starts automatically and plays for more than three seconds, find a way to pause or stop it, or adjust its volume independently of the system volume."
       },
       {
         "id": "1.4.3",
@@ -383,11 +383,11 @@
       },
       {
         "id": "2.1.2",
-        "target": "Booking dialog or date picker that returns focus and allows keyboard exit."
+        "target": "Use the keyboard to enter and leave an interactive control. Check that standard navigation keys work or that the interface explains how to exit."
       },
       {
         "id": "2.1.3",
-        "target": "Compare dragging the appointment with using the Move button by keyboard, click, or tap.",
+        "target": "Use only the keyboard to move the appointment to another time. Check whether every action in the practice control works without timed keystrokes.",
         "examples": [
           {
             "label": "Move a practice appointment",
@@ -414,27 +414,27 @@
     "criteria": [
       {
         "id": "2.2.1",
-        "target": "Appointment hold countdown with an accessible way to turn off, adjust, or extend the time limit when applicable."
+        "target": "Find any time limit imposed by the content. Check whether users can turn it off, adjust it, or extend it when the criterion requires one of those options."
       },
       {
         "id": "2.2.2",
-        "target": "Auto-advancing provider/testimonial carousel with pause/stop/hide controls."
+        "target": "Check whether users can pause, stop, or hide qualifying moving content, and control qualifying automatic updates."
       },
       {
         "id": "2.2.3",
-        "target": "Booking task in which a time limit is not essential; compare a timed broken state with an untimed or adjustable accessible state."
+        "target": "Check whether the user can complete the activity without a time limit. Consider the exceptions for real-time events and non-interactive synchronized media."
       },
       {
         "id": "2.2.4",
-        "target": "Portal notification that can be postponed or suppressed except where interruption is essential."
+        "target": "Trigger a non-emergency interruption and check whether the user can postpone or suppress it."
       },
       {
         "id": "2.2.5",
-        "target": "Mock portal session expiry that preserves user-entered booking information after re-authentication."
+        "target": "Enter sample information, let the authenticated session expire, and sign in again. Check whether the activity resumes with the data intact."
       },
       {
         "id": "2.2.6",
-        "target": "Portal timeout warning and data-preservation behavior for inactivity that could cause data loss."
+        "target": "Check whether the interface warns users how long they can be inactive before they lose data. Check how long their data is preserved."
       }
     ]
   },
@@ -482,7 +482,13 @@
     "criteria": [
       {
         "id": "2.4.1",
-        "target": "Skip link bypassing repeated navigation and moving focus to main content."
+        "target": "Tab from the top of the page and activate Skip to main content. Check whether focus moves past the repeated navigation.",
+        "examples": [
+          {
+            "label": "Maple Valley Health home",
+            "href": "/maple-valley-health"
+          }
+        ]
       },
       {
         "id": "2.4.2",
@@ -527,7 +533,7 @@
     "criteria": [
       {
         "id": "2.4.5",
-        "target": "Navigation, search, and site map or directory as multiple ways to find provider and service pages."
+        "target": "Try finding the same page through two routes, such as navigation and search. Exclude pages that are steps in or results of a process."
       },
       {
         "id": "2.4.6",
@@ -663,7 +669,7 @@
       },
       {
         "id": "2.5.4",
-        "target": "Optional device-motion shortcut with an equivalent visible control and a way to disable motion actuation."
+        "target": "Find a function triggered by device or user motion. Check for an interface control that does the same thing and a way to disable the motion response where required."
       }
     ]
   },
@@ -721,7 +727,7 @@
     "criteria": [
       {
         "id": "3.1.1",
-        "target": "Correct default language on each page.",
+        "target": "Inspect the lang attribute on the home page’s HTML element. Check that it matches the page’s main language.",
         "examples": [
           {
             "label": "Maple Valley Health home",
@@ -798,7 +804,7 @@
       },
       {
         "id": "3.2.2",
-        "target": "Compare what happens when you select a visit type, then request the review step explicitly.",
+        "target": "Select a practice visit type and check whether changing that setting unexpectedly advances to review.",
         "examples": [
           {
             "label": "Practice visit context change",
@@ -822,11 +828,11 @@
       },
       {
         "id": "3.2.4",
-        "target": "Same icon and label identify the same provider/contact actions throughout the site."
+        "target": "Find controls that perform the same action on different pages. Check whether their labels and other identifying cues are consistent."
       },
       {
         "id": "3.2.5",
-        "target": "Compare what happens when you select a visit type, then request the review step explicitly.",
+        "target": "Check whether review opens only after you request it. Compare the visit-type selection and the separate review action in both modes.",
         "examples": [
           {
             "label": "Practice visit context change",
@@ -836,7 +842,7 @@
       },
       {
         "id": "3.2.6",
-        "target": "Help/contact route appears in a consistent relative location across pages."
+        "target": "Find a help option that repeats across pages and check its order relative to other content on those pages."
       }
     ]
   },
@@ -847,7 +853,7 @@
     "criteria": [
       {
         "id": "3.3.1",
-        "target": "Choose Continue with the date blank. Compare the written error, invalid field state, and error association in both modes. Repeat with the sample contact left blank after choosing a date.",
+        "target": "Choose Continue with the date blank. Compare the written error, invalid field state, and error association in both modes. To test the contact error, choose a date, continue, and clear the preselected contact before submitting.",
         "examples": [
           {
             "label": "Appointment date error",
@@ -855,7 +861,7 @@
           },
           {
             "label": "Booking sample contact error",
-            "href": "/maple-valley-health/book/contact-details"
+            "href": "/maple-valley-health/book"
           }
         ]
       },
@@ -864,18 +870,14 @@
         "target": "Inspect the date label, then select a date and Continue. Compare visible labels and required instructions for the sample contact in both modes.",
         "examples": [
           {
-            "label": "Appointment date (required)",
+            "label": "Start sample booking",
             "href": "/maple-valley-health/book"
-          },
-          {
-            "label": "Booking sample contact field",
-            "href": "/maple-valley-health/book/contact-details"
           }
         ]
       },
       {
         "id": "3.3.3",
-        "target": "Leave the date or sample contact blank and submit. Check whether the written error tells you what to supply to continue.",
+        "target": "Submit with the date blank, or clear the preselected contact on the next step and submit. Check whether the written error tells you what to supply to continue.",
         "examples": [
           {
             "label": "Start sample booking",
@@ -885,7 +887,7 @@
       },
       {
         "id": "3.3.4",
-        "target": "Mock portal update to stored profile data, with a way to reverse, check, or confirm the change before it is finalized."
+        "target": "Before submitting a consequential change, check whether users can reverse it, correct detected errors, or review and confirm the information."
       }
     ]
   },
@@ -926,11 +928,11 @@
       },
       {
         "id": "3.3.8",
-        "target": "Mock sign-in supports password managers and paste; no prohibited cognitive-function test."
+        "target": "Try signing in with a password manager or pasted credentials. If a step requires a cognitive function test, check for an alternative, an assistive mechanism, or another applicable exception."
       },
       {
         "id": "3.3.9",
-        "target": "Enhanced mock sign-in example with authentication alternatives that avoid cognitive-function tests."
+        "target": "Check each authentication step for a cognitive function test. If there is one, look for an alternative or a mechanism that helps users complete it."
       }
     ]
   },
@@ -953,10 +955,6 @@
         "id": "4.1.3",
         "target": "Complete the booking and confirm with a screen reader running. In each demo mode, check whether the confirmation status is announced as it appears without moving focus to the status text.",
         "examples": [
-          {
-            "label": "Booking confirmation status",
-            "href": "/maple-valley-health/book/confirmation"
-          },
           {
             "label": "Start sample booking",
             "href": "/maple-valley-health/book"

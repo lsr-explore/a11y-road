@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openExample, openExamplesPanel } from './open-example';
 
 test(
   'the media criteria map opens the authored video and its captions',
@@ -8,14 +9,20 @@ test(
       { type: 'category', description: 'a11y' },
     ],
   },
-  async ({ page }) => {
-    await page.goto('/criteria-map/p1-g12-media');
-    await page.getByRole('link', { name: 'Captioned clinic check-in video' }).click();
+  async ({ page: map }) => {
+    await map.goto('/criteria-map/p1-g12-media');
+    const page = await openExample(
+      map.getByRole('link', { name: 'Captioned clinic check-in video' }),
+    );
     await expect(page).toHaveURL(
       /\/maple-valley-health\/check-in\/variations\/media#prerecorded-captions$/,
     );
 
-    await page.getByRole('switch', { name: /accessibility mode/i }).click();
+    const mode = page.getByRole('switch', { name: /accessibility mode/i });
+    await expect(async () => {
+      if (!(await mode.isChecked())) await mode.click();
+      await expect(mode).toBeChecked({ timeout: 500 });
+    }).toPass({ timeout: 10_000 });
     const example = page.getByRole('region', { name: 'Prerecorded video with captions' });
     const video = example.locator('video');
     await expect
@@ -73,7 +80,7 @@ test(
   },
   async ({ page }) => {
     await page.goto('/maple-valley-health/check-in/variations/media');
-    await page.getByRole('button', { name: 'Open WCAG examples' }).click();
+    await openExamplesPanel(page);
     const sidebar = page.getByRole('complementary', { name: 'WCAG examples' });
     await expect(
       sidebar.getByRole('heading', { name: /Prerecorded video with captions/ }),
@@ -120,7 +127,7 @@ test(
     await expect(describedVideo).toHaveAttribute('src', /\/captioned\.mp4$/);
     for (const alternative of alternatives) await expect(alternative).toBeHidden();
 
-    await page.getByRole('button', { name: 'Open WCAG examples' }).click();
+    await openExamplesPanel(page);
     const sidebar = page.getByRole('complementary', { name: 'WCAG examples' });
     await sidebar
       .getByRole('article', { name: /Prerecorded video with captions/ })

@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
+import { openExample, openExamplesPanel } from './open-example';
 
-test('a path-based swipe has a single-pointer alternative', async ({ page }) => {
-  await page.goto('/criteria-map/p2-g25-pointer');
-  await page.getByRole('link', { name: 'Schedule swipe and button' }).click();
+test('a path-based swipe has a single-pointer alternative', async ({ page: map }) => {
+  await map.goto('/criteria-map/p2-g25-pointer');
+  const page = await openExample(map.getByRole('link', { name: 'Schedule swipe and button' }));
   await expect(page).toHaveURL(
     /\/maple-valley-health\/book\/variations\/visit-time#practice-swipe-schedule$/,
   );
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(page);
   const example = page.getByRole('region', { name: 'Browse calendar days' });
   const status = example.getByRole('status');
   const next = example.getByRole('button', { name: 'Next practice day' });
@@ -38,15 +39,15 @@ test('a path-based swipe has a single-pointer alternative', async ({ page }) => 
   await expect(status).toHaveText('Practice day: Wednesday');
 });
 
-test('an appointment can move by dragging, a click, or the keyboard', async ({ page }) => {
-  await page.goto('/criteria-map/p2-g21');
-  await expect(page.getByRole('link', { name: 'Move a practice appointment' })).toHaveAttribute(
+test('an appointment can move by dragging, a click, or the keyboard', async ({ page: map }) => {
+  await map.goto('/criteria-map/p2-g21');
+  await expect(map.getByRole('link', { name: 'Move a practice appointment' })).toHaveAttribute(
     'href',
     '/maple-valley-health/book/variations/visit-time#practice-drag-appointment',
   );
-  await page.goto('/criteria-map/p2-g25-targets');
-  await page.getByRole('link', { name: 'Move a practice appointment' }).click();
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await map.goto('/criteria-map/p2-g25-targets');
+  const page = await openExample(map.getByRole('link', { name: 'Move a practice appointment' }));
+  await openExamplesPanel(page);
 
   const example = page.getByRole('region', { name: 'Move an appointment' });
   const status = example.getByRole('status');
@@ -66,13 +67,15 @@ test('an appointment can move by dragging, a click, or the keyboard', async ({ p
   await expect(status).toHaveText('Sample appointment: 11:00 a.m.');
 });
 
-test('Accessible mode allows a keyboard choice after pointer use', async ({ page }) => {
-  await page.goto('/criteria-map/p2-g25-targets');
-  await page.getByRole('link', { name: 'Switch input methods while scheduling' }).click();
+test('Accessible mode allows a keyboard choice after pointer use', async ({ page: map }) => {
+  await map.goto('/criteria-map/p2-g25-targets');
+  const page = await openExample(
+    map.getByRole('link', { name: 'Switch input methods while scheduling' }),
+  );
   await expect(page).toHaveURL(
     /\/maple-valley-health\/book\/variations\/visit-time#practice-mixed-input$/,
   );
-  await page.getByRole('button', { name: 'Open WCAG Examples' }).click();
+  await openExamplesPanel(page);
 
   const example = page.getByRole('region', { name: 'Switch between pointer and keyboard' });
   const status = example.getByRole('status');
