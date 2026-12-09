@@ -115,7 +115,7 @@ const HubPage = () => {
             <div>
               <h1
                 id="home-title"
-                className="text-4xl font-bold tracking-tight text-balance text-gray-900 sm:text-5xl dark:text-gray-100"
+                className="text-4xl font-semibold text-balance text-gray-900 sm:text-5xl dark:text-gray-100"
               >
                 Learn web accessibility by doing
               </h1>
