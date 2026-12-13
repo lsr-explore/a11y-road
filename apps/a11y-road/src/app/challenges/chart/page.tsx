@@ -154,7 +154,7 @@ export default function ChartChallengePage() {
         'manual-testing': {
           description: 'Try finding the trend and exact values using different ways to read.',
           prompt:
-            'Reveal the worked example in Implementation. Find the May value using screen reader table navigation, then try reading the chart in grayscale and at 200% zoom.',
+            'Reveal the worked example in Implementation. Find the May value using screen reader table navigation, then try reading the chart in grayscale. Check text at 200% zoom and reflow at 400% from a 1280 CSS pixel viewport, or at 320 CSS pixels wide.',
           answerLabel: 'Reveal what to check manually',
           answer: (
             <p>

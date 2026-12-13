@@ -91,8 +91,9 @@ export default function BookingChallengePage() {
               </li>
               <li>
                 <strong>Readable layout.</strong> Keep text legible and the form usable at 200% zoom
-                and at 320 CSS pixels wide (<CriterionInfo id="1.4.3" />,{' '}
-                <CriterionInfo id="1.4.4" />, <CriterionInfo id="1.4.10" />
+                and check reflow at 400% zoom from a 1280 CSS pixel viewport (or at 320 CSS pixels
+                wide) (<CriterionInfo id="1.4.3" />, <CriterionInfo id="1.4.4" />,{' '}
+                <CriterionInfo id="1.4.10" />
                 ). Check both themes and operate the form at each size.
               </li>
             </ul>
@@ -230,9 +231,9 @@ export default function BookingChallengePage() {
               </p>
               <ol className="ml-5 list-decimal space-y-2">
                 <li>
-                  <strong>Zoom.</strong> At 200%, try reading and operating the form. At 320 CSS
-                  pixels wide, check whether you need to scroll sideways to reach anything. Restore
-                  the default zoom for the remaining checks.
+                  <strong>Zoom.</strong> At 200%, try reading and operating the form. At 400% from a
+                  1280 CSS pixel viewport, or at a 320 CSS pixel viewport, repeat the task and check
+                  for sideways scrolling. Restore the default zoom for the remaining checks.
                 </li>
                 <li>
                   <strong>Vision emulation.</strong> Open Chrome DevTools and choose{' '}

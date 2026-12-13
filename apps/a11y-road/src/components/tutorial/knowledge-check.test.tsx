@@ -8,6 +8,7 @@ const question = {
   choices: ['A specific error message', 'A different page title'],
   correctChoice: 0,
   explanation: 'The message explains what to fix.',
+  hint: 'Think about what someone needs to know before they retry.',
 };
 
 // @trace flow=learning.playbook category=functionality
@@ -22,12 +23,18 @@ describe('KnowledgeCheck', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: question.choices[1] }));
     fireEvent.click(button);
-    expect(status).toHaveTextContent('Try again.');
+    expect(status).toHaveTextContent(`Try again. Hint: ${question.hint}`);
+    expect(status).not.toHaveTextContent(question.explanation);
+    expect(status.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(status.querySelector('svg')).toHaveClass('text-red-700');
 
     fireEvent.click(screen.getByRole('radio', { name: question.choices[0] }));
     expect(status).toBeEmptyDOMElement();
     fireEvent.click(button);
     expect(status).toHaveTextContent('Correct. The message explains what to fix.');
+    expect(status).not.toHaveTextContent(question.hint);
+    expect(status.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(status.querySelector('svg')).toHaveClass('text-green-700');
   });
 
   it('keeps questions independent', () => {
@@ -48,6 +55,8 @@ describe('KnowledgeCheck', () => {
   // @trace category=a11y
   it('has no axe violations', async () => {
     const { container } = render(<KnowledgeCheck {...question} />);
+    fireEvent.click(screen.getByRole('radio', { name: question.choices[1] }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check answer' }));
     expect(await axe(container)).toHaveNoViolations();
   });
 });

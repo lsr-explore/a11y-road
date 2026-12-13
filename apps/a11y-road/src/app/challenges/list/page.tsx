@@ -111,7 +111,7 @@ export default function ListChallengePage() {
         'manual-testing': {
           description: 'Check that readers can navigate the lists and follow the steps.',
           prompt:
-            'Open Implementation and reveal its example. Find both groups with a screen reader’s heading and list navigation. At high zoom, check that the markers still line up with their items.',
+            'Open Implementation and reveal its example. Find both groups with a screen reader’s heading and list navigation. At 200% zoom, check that text stays readable. At 400% from a 1280 CSS pixel viewport, or at 320 CSS pixels wide, check that wrapped text stays with its marker.',
           answerLabel: 'Reveal what to check manually',
           answer: (
             <p>

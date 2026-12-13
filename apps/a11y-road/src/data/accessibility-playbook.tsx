@@ -276,7 +276,7 @@ export const playbookPhases: PlaybookPhase[] = [
     criteria: [
       'Keyboard: every control reachable and operable, visible focus, logical order, focus returns after a modal or delete.',
       'Screen reader: the primary flow makes sense unseen.',
-      'Zoom: text resizes to 200% without loss of content; layout reflows to a single column at 400% with no horizontal scrolling.',
+      'Text resizes to 200% without loss of content or functionality. At 320 CSS pixels wide (400% zoom from a 1280 CSS pixel viewport), the layout reflows without page-level horizontal scrolling.',
       'Information is not conveyed by color alone — the page still works in grayscale.',
     ],
     workflow: [

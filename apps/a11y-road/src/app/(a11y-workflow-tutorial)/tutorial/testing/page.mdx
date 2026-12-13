@@ -70,12 +70,8 @@ These tools are excellent for spot-checking during development and code review. 
 
 ## Zoom and Reflow Testing
 
-Test at 200% and 400% browser zoom:
-
-- Does content reflow into a single column without horizontal scrolling?
-- Is all text still readable?
-- Do interactive elements remain usable?
-- Does any content overlap or get hidden?
+- **200% for text resizing.** Check that enlarged text remains readable and that labels and controls stay visible and usable.
+- **400% for reflow.** Start with a 1280 CSS pixel wide viewport at default zoom, then zoom to 400%. You can also check reflow at a viewport width of 320 CSS pixels. Repeat the primary task and check that content wraps without clipping or page-level horizontal scrolling. Content that needs two dimensions, such as a wide data table, can scroll within its own region.
 
 This takes less than a minute per page and catches issues that affect a large population of users.
 
@@ -100,7 +96,7 @@ You don't need to test everything every time. Build a routine that's sustainable
 **Every feature:**
 
 - Screen reader test the primary user flow
-- Zoom test at 200%
+- Check text resizing at 200% and reflow at 400% from a 1280 CSS pixel viewport, or at 320 CSS pixels wide
 - Check contrast on any new visual elements
 
 **Every release:**
