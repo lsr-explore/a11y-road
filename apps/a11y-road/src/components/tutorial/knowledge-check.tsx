@@ -1,6 +1,6 @@
 'use client';
 
-import { CircleCheck, CircleX } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useId, useState } from 'react';
 
 interface KnowledgeCheckProps {
@@ -21,7 +21,7 @@ export const KnowledgeCheck = ({
   const name = useId();
   const [result, setResult] = useState<'correct' | 'incorrect' | null>(null);
 
-  const ResultIcon = result === 'correct' ? CircleCheck : CircleX;
+  const ResultIcon = result === 'correct' ? Check : X;
 
   return (
     <form
@@ -60,10 +60,11 @@ export const KnowledgeCheck = ({
           <p className="mt-3 flex items-start gap-2">
             <ResultIcon
               aria-hidden="true"
+              strokeWidth={3}
               className={
                 result === 'correct'
-                  ? 'mt-0.5 size-5 shrink-0 text-green-700 dark:text-green-300'
-                  : 'mt-0.5 size-5 shrink-0 text-red-700 dark:text-red-300'
+                  ? 'size-6 shrink-0 text-green-700 dark:text-green-300'
+                  : 'size-6 shrink-0 text-red-700 dark:text-red-300'
               }
             />
             <span>
