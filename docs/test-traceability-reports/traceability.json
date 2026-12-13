@@ -260,21 +260,21 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:15",
+      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:16",
       "name": "requires an answer and updates feedback when the learner retries",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:33",
+      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:40",
       "name": "keeps questions independent",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:49",
+      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:56",
       "name": "has no axe violations",
       "runner": "vitest",
       "flow": "learning.playbook",
@@ -610,63 +610,70 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:113",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:102",
+      "name": "places the Playbook link and native lists inside the worked answer",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:122",
       "name": "provides the chart trend and uses table headers to identify each exact value",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:130",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:139",
       "name": "serves the about and challenge pages with platform navigation",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:160",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:169",
       "name": "identifies the current About page and exposes the topic and issue links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:193",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:202",
       "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:227",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:236",
       "name": "prints one reference per content URL and omits the section on a page without links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:258",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:267",
       "name": "offers error recovery and keeps public catalog links discoverable",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:313",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:322",
       "name": "prompts for a search term and reports when the generated index is unavailable",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:322",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:331",
       "name": "renders indexed results, preserves link behavior, and announces an empty search",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:353",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:362",
       "name": "shows phase acceptance criteria and references only for a known phase",
       "runner": "vitest",
       "flow": "learning.playbook",
@@ -687,18 +694,11 @@
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:75",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:84",
       "name": "collects phase references and lesson resources on a Foundation page with credits",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:93",
-      "name": "places the Playbook link and native lists inside the worked answer",
-      "runner": "vitest",
-      "flow": "learning.playbook",
-      "category": "a11y"
     },
     {
       "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:100",

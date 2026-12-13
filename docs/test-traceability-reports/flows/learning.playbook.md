@@ -21,9 +21,9 @@ Accessibility Playbook and search
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | requires an answer and updates feedback when the learner retries | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:15` |
-| functionality | keeps questions independent | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:33` |
-| a11y | has no axe violations | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:49` |
+| functionality | requires an answer and updates feedback when the learner retries | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:16` |
+| functionality | keeps questions independent | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:40` |
+| a11y | has no axe violations | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:56` |
 | functionality | labels the card with its numbered phase heading | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:12` |
 | functionality | shows the goal and first action, with the full checklist on the phase page | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:20` |
 | functionality | names the phase in the explore link | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:28` |
@@ -43,12 +43,12 @@ Accessibility Playbook and search
 | a11y | expands the active lesson group and keeps lesson navigation in the current tab | `apps/a11y-road/tests/clinic-navigation.test.tsx:189` |
 | functionality | links to both media examples under Implementation | `apps/a11y-road/tests/clinic-navigation.test.tsx:338` |
 | a11y | offers contrast practice and deployed axe guidance in every challenge | `apps/a11y-road/tests/platform-pages.test.tsx:55` |
-| functionality | collects phase references and lesson resources on a Foundation page with credits | `apps/a11y-road/tests/platform-pages.test.tsx:75` |
-| a11y | places the Playbook link and native lists inside the worked answer | `apps/a11y-road/tests/platform-pages.test.tsx:93` |
-| a11y | provides the chart trend and uses table headers to identify each exact value | `apps/a11y-road/tests/platform-pages.test.tsx:113` |
-| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:313` |
-| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:322` |
-| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:353` |
+| functionality | collects phase references and lesson resources on a Foundation page with credits | `apps/a11y-road/tests/platform-pages.test.tsx:84` |
+| a11y | places the Playbook link and native lists inside the worked answer | `apps/a11y-road/tests/platform-pages.test.tsx:102` |
+| a11y | provides the chart trend and uses table headers to identify each exact value | `apps/a11y-road/tests/platform-pages.test.tsx:122` |
+| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:322` |
+| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:331` |
+| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:362` |
 
 ## Playwright — 3
 

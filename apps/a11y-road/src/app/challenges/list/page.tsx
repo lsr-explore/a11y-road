@@ -1,4 +1,5 @@
 import { ContrastPractice } from '@/components/challenges/contrast-practice';
+import type { Palette } from '@/components/challenges/palette-workbench';
 import { ChallengeTemplate, challengeList } from '@/components/challenges/challenge-template';
 import { CriterionInfo } from '@/components/challenges/criterion-info';
 
@@ -6,6 +7,21 @@ export const metadata = {
   title: 'Prepare for a clinic visit',
   description:
     'Practice organizing a visit checklist and step-by-step instructions with semantic lists.',
+};
+
+const palette: Palette = {
+  light: {
+    text: '#231942',
+    background: '#faf5ff',
+    actionText: '#8b5cb5',
+    actionBackground: '#f3e8ff',
+  },
+  dark: {
+    text: '#f5ecff',
+    background: '#251632',
+    actionText: '#dac4ff',
+    actionBackground: '#4c1d72',
+  },
 };
 
 export default function ListChallengePage() {
@@ -52,7 +68,7 @@ export default function ListChallengePage() {
           description: 'Choose markers and headings that communicate what each group is for.',
           prompt: 'Which group needs numbers? Where would you put the condition about insurance?',
           activity: (
-            <ContrastPractice>
+            <ContrastPractice palette={palette}>
               Use the editable sample to try a color pair for checklist text on a tinted background.
               Adjust the pair until regular text passes in both Light and Dark.
             </ContrastPractice>

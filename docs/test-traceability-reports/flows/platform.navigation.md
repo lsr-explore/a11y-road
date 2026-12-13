@@ -26,11 +26,11 @@ Shared navigation, theme, and routing
 | functionality | uses same-tab navigation on the landing page and handles escape from the menu | `apps/a11y-road/tests/clinic-navigation.test.tsx:215` |
 | a11y | marks the open booking variation in the in-page links | `apps/a11y-road/tests/clinic-navigation.test.tsx:365` |
 | functionality | should render successfully | `apps/a11y-road/tests/index.test.tsx:10` |
-| functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:130` |
-| a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:160` |
-| a11y | keeps focus within a dropdown until Escape or desktop blur dismisses it | `apps/a11y-road/tests/platform-pages.test.tsx:193` |
-| functionality | prints one reference per content URL and omits the section on a page without links | `apps/a11y-road/tests/platform-pages.test.tsx:227` |
-| functionality | offers error recovery and keeps public catalog links discoverable | `apps/a11y-road/tests/platform-pages.test.tsx:258` |
+| functionality | serves the about and challenge pages with platform navigation | `apps/a11y-road/tests/platform-pages.test.tsx:139` |
+| a11y | identifies the current About page and exposes the topic and issue links | `apps/a11y-road/tests/platform-pages.test.tsx:169` |
+| a11y | keeps focus within a dropdown until Escape or desktop blur dismisses it | `apps/a11y-road/tests/platform-pages.test.tsx:202` |
+| functionality | prints one reference per content URL and omits the section on a page without links | `apps/a11y-road/tests/platform-pages.test.tsx:236` |
+| functionality | offers error recovery and keeps public catalog links discoverable | `apps/a11y-road/tests/platform-pages.test.tsx:267` |
 
 ## Playwright — 15
 

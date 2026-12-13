@@ -1,4 +1,5 @@
 import { ContrastPractice } from '@/components/challenges/contrast-practice';
+import type { Palette } from '@/components/challenges/palette-workbench';
 import { ChallengeTemplate } from '@/components/challenges/challenge-template';
 import { CriterionInfo } from '@/components/challenges/criterion-info';
 
@@ -16,6 +17,21 @@ const waitTimes = [
 
 const takeaway =
   'Average wait time fell each month, from 24 minutes in April to 12 minutes in June.';
+
+const palette: Palette = {
+  light: {
+    text: '#10243a',
+    background: '#f0f9ff',
+    actionText: '#3275aa',
+    actionBackground: '#e0f2fe',
+  },
+  dark: {
+    text: '#e0f2fe',
+    background: '#0c2038',
+    actionText: '#6a97bd',
+    actionBackground: '#183957',
+  },
+};
 
 export default function ChartChallengePage() {
   return (
@@ -66,7 +82,7 @@ export default function ChartChallengePage() {
           prompt:
             'What labels would you put on the chart, and what sentence would you place beside it? Try reading your report in grayscale.',
           activity: (
-            <ContrastPractice>
+            <ContrastPractice palette={palette}>
               Use the editable sample to try a color pair for the chart labels. Compare the two text
               sizes and adjust the pair until regular labels pass in both Light and Dark.
             </ContrastPractice>

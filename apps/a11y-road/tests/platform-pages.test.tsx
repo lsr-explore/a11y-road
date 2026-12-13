@@ -53,11 +53,18 @@ it('opens a booking challenge phase and announces its separate description', () 
 
 // @trace flow=learning.playbook category=a11y
 it('offers contrast practice and deployed axe guidance in every challenge', () => {
+  const lightBackgrounds = new Set();
+  const darkBackgrounds = new Set();
   for (const Challenge of [BookingChallenge, ListChallenge, ChartChallenge]) {
     const view = render(<Challenge />);
     fireEvent.click(screen.getByRole('button', { name: 'Design', exact: true }));
-    expect(screen.getByLabelText('Preview mode')).toBeVisible();
-    expect(screen.getByLabelText('Edit background color')).toBeVisible();
+    const preview = screen.getByLabelText('Preview mode');
+    const background = screen.getByLabelText<HTMLInputElement>('Edit background color');
+    expect(preview).toBeVisible();
+    expect(background).toBeVisible();
+    lightBackgrounds.add(background.value);
+    fireEvent.change(preview, { target: { value: 'dark' } });
+    darkBackgrounds.add(background.value);
 
     const feedback = screen.getByRole('button', { name: 'Feedback & Monitoring' });
     fireEvent.click(feedback);
@@ -69,6 +76,8 @@ it('offers contrast practice and deployed axe guidance in every challenge', () =
     expect(guidance).toHaveTextContent('staging or production');
     view.unmount();
   }
+  expect(lightBackgrounds.size).toBe(3);
+  expect(darkBackgrounds.size).toBe(3);
 });
 
 // @trace flow=learning.playbook category=functionality

@@ -8,12 +8,26 @@ import {
   challengeList,
 } from '@/components/challenges/challenge-template';
 import { CriterionInfo } from '@/components/challenges/criterion-info';
-import { clinicPalette } from '@/components/challenges/contrast-practice';
-import { PaletteWorkbench } from '@/components/challenges/palette-workbench';
+import { PaletteWorkbench, type Palette } from '@/components/challenges/palette-workbench';
 import { A11yModeProvider } from '@/components/providers/a11y-mode-provider';
 import { BookingChallenge } from './booking-challenge';
 
 export const metadata = { title: 'Book an appointment' };
+
+const clinicPalette: Palette = {
+  light: {
+    text: '#111827',
+    background: '#ffffff',
+    actionText: '#ffffff',
+    actionBackground: '#0d9488',
+  },
+  dark: {
+    text: '#f3f4f6',
+    background: '#111827',
+    actionText: '#ccfbf1',
+    actionBackground: '#134e4a',
+  },
+};
 
 const findings = [
   {
