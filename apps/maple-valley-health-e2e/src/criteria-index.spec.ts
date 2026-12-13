@@ -100,7 +100,7 @@ test(
     );
     await expect(nav.getByRole('link', { name: 'Accessibility Playbook' })).toHaveAttribute(
       'href',
-      '/tutorial',
+      '/playbook',
     );
     await expect(nav.getByRole('link', { name: 'Maple Valley Health Demo' })).toHaveAttribute(
       'href',

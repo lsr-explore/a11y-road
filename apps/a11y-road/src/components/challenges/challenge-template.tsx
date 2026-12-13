@@ -52,7 +52,7 @@ const phases = [
     id: 'summary',
     title: 'Summary',
     anchor: 'summary',
-    playbookHref: '/tutorial',
+    playbookHref: '/playbook',
     playbookLabel: 'Accessibility Playbook overview',
   } as const,
 ];

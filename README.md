@@ -2,7 +2,7 @@
 
 A11y Road teaches accessibility across a product team’s workflow, from user research through monitoring. The Maple Valley Health demo lets learners compare accessible and intentionally broken implementations, then explore the related Web Content Accessibility Guidelines (WCAG) 2.2 criteria.
 
-- [Accessibility workflow tutorial](https://a11y-road.vercel.app/tutorial)
+- [Accessibility Playbook](https://a11y-road.vercel.app/playbook)
 - [Maple Valley Health demo](https://a11y-road.vercel.app/maple-valley-health) (starts in Broken mode in a fresh session)
 - [WCAG 2.2 criteria map](https://a11y-road.vercel.app/criteria-map)
 
@@ -59,7 +59,7 @@ Run `pnpm check:all` before opening a pull request. CI also builds the productio
 
 | Path | Contents |
 | --- | --- |
-| `apps/a11y-road` | Next.js app, MDX tutorial, Maple Valley Health demo, and criteria map |
+| `apps/a11y-road` | Next.js app, MDX Playbook, Maple Valley Health demo, and criteria map |
 | `apps/maple-valley-health-e2e` | Playwright tests for the demo |
 | `libs/a11y-kit` | Shared accessibility example components, providers, and issue registry |
 | `libs/a11y-ui` | Shared UI components |

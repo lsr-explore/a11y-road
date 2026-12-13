@@ -5,7 +5,7 @@ export const newTabLinkProps = {
 };
 
 export const isPlaybookHref = (href?: string | null) =>
-  href != null && /^\/tutorial(?:[/?#]|$)/.test(href);
+  href != null && /^\/playbook(?:[/?#]|$)/.test(href);
 
 export const isCriteriaMapHref = (href?: string) =>
   href !== undefined && /^\/criteria-map(?:[/?#]|$)/.test(href);

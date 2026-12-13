@@ -61,3 +61,13 @@ The build, bundle budget, dependency audit and browser suite run separately from
 3. Record the deployment URL, commit, browser, assistive technology, results and any gaps. For a regression that blocks learning, restore the last working deployment and repeat the failed task before sharing the link.
 
 CI checks changes on pull requests and pushes to main. It cannot detect a later outage on an unchanged deployment. Recheck the public links before a presentation.
+
+## Verify access without JavaScript
+
+After a production build, run the script-free Chromium checks from the repository root.
+
+```sh
+pnpm exec playwright test --config apps/maple-valley-health-e2e/playwright.config.ts --project chromium no-javascript
+```
+
+Check visible content after a full page load. A successful response can still leave a lesson hidden behind a streaming loading screen. Keep loading boundaries local to features that need them. Verify that old `/tutorial` bookmarks redirect to `/playbook` and that search results use the new URLs.

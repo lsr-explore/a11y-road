@@ -1,0 +1,60 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
+export const metadata = { title: "Cognitive and Neurological Differences" };
+
+# Cognitive and Neurological Differences
+
+This is one of the broadest and most under-served categories. It includes a wide range of conditions that affect how people process information, maintain attention, remember steps, and recover from confusion.
+
+**Who:** People with ADHD, dyslexia, autism spectrum conditions, traumatic brain injury, memory impairments, anxiety disorders, and learning disabilities. Also people who are fatigued, stressed, or multitasking — which is almost everyone at some point.
+
+**What they use:**
+
+- **Reading aids** — tools that highlight the current line of text, or read content aloud
+- **Simplified interfaces** — reader modes in browsers, distraction-free settings
+- **Password managers and autofill** — reduce memory burden
+- **Consistent, predictable interfaces** — the most important "assistive technology" for this group is just good design
+
+**What they rely on:** Consistent navigation across pages. Clear labels and instructions on forms. Error messages that explain what went wrong *and what to do about it*. Enough time to complete tasks (no aggressive timeouts). Predictable behavior — clicking the same kind of element should do the same kind of thing across the site.
+
+**Quick check:** *If someone is confused, does the interface help them recover?*
+
+[&larr; Back to People & Assistive Devices](/playbook/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="Which message best helps a patient recover from a missing appointment date?"
+  choices={[
+    "Something went wrong.",
+    "Invalid request. Code 400.",
+    "Choose an appointment date to continue.",
+  ]}
+  correctChoice={2}
+  hint="Can the patient tell which field needs attention and what to do next?"
+  explanation="A clear message identifies the missing information and gives the patient a next step."
+/>
+
+<KnowledgeCheck
+  question="Patients book visits across several pages. Which design reduces the effort of learning where to go next?"
+  choices={[
+    "Place the next-step control wherever space is available.",
+    "Use consistent control names and placement across steps.",
+    "Use a different color for the next-step control on each page.",
+  ]}
+  correctChoice={1}
+  hint="Think about what patients can carry forward from one step to the next."
+  explanation="Consistent labels and placement help users predict how to move forward."
+/>
+
+<KnowledgeCheck
+  question="A patient needs more time to read the instructions. Which behavior supports them while preserving a session timeout?"
+  choices={[
+    "Offer a shorter session for first-time visitors.",
+    "Show a timeout message only after clearing the form.",
+    "Warn them before time expires and offer a way to extend the session.",
+  ]}
+  correctChoice={2}
+  hint="Consider what would let the patient act before the session expires."
+  explanation="A warning with an extension gives the patient time to finish without unexpectedly losing progress."
+/>

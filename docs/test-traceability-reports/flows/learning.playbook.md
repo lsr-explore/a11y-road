@@ -13,8 +13,8 @@ Accessibility Playbook and search
 | **Severity** | P2 |
 | **Why** | Learners need to locate and navigate accessibility guidance. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 33 |
-| **Covered** | a11y 12 · functionality 21 |
+| **Tests** | 34 |
+| **Covered** | a11y 12 · functionality 22 |
 | **Not covered** | data |
 
 ## Vitest — 30
@@ -43,22 +43,23 @@ Accessibility Playbook and search
 | a11y | has no accessibility violations | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:60` |
 | a11y | expands the active lesson group and keeps lesson navigation in the current tab | `apps/a11y-road/tests/clinic-navigation.test.tsx:189` |
 | functionality | links to both media examples under Implementation | `apps/a11y-road/tests/clinic-navigation.test.tsx:338` |
-| a11y | offers contrast practice and deployed axe guidance in every challenge | `apps/a11y-road/tests/platform-pages.test.tsx:56` |
-| functionality | collects phase references and lesson resources on a Foundation page with credits | `apps/a11y-road/tests/platform-pages.test.tsx:85` |
-| a11y | shows the booking review mockup and reveals a description list linked to the Playbook | `apps/a11y-road/tests/platform-pages.test.tsx:103` |
-| a11y | shows exactly three named provider cards in the team screen mockup | `apps/a11y-road/tests/platform-pages.test.tsx:130` |
-| a11y | provides the chart trend and uses table headers to identify each exact value | `apps/a11y-road/tests/platform-pages.test.tsx:141` |
-| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:348` |
-| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:357` |
-| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:388` |
+| a11y | offers contrast practice and deployed axe guidance in every challenge | `apps/a11y-road/tests/platform-pages.test.tsx:55` |
+| functionality | collects phase references and lesson resources on a Foundation page with credits | `apps/a11y-road/tests/platform-pages.test.tsx:84` |
+| a11y | shows the booking review mockup and reveals a description list linked to the Playbook | `apps/a11y-road/tests/platform-pages.test.tsx:102` |
+| a11y | shows exactly three named provider cards in the team screen mockup | `apps/a11y-road/tests/platform-pages.test.tsx:129` |
+| a11y | provides the chart trend and uses table headers to identify each exact value | `apps/a11y-road/tests/platform-pages.test.tsx:140` |
+| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:345` |
+| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:354` |
+| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:385` |
 
-## Playwright — 3
+## Playwright — 4
 
 | Category | Test | Location |
 | --- | --- | --- |
-| a11y | /tutorial has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:45` |
-| a11y | /tutorial/what-is-accessibility has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:56` |
+| a11y | /playbook has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:45` |
+| a11y | /playbook/what-is-accessibility has no axe violations | `apps/maple-valley-health-e2e/src/a11y.spec.ts:56` |
 | functionality | Playbook cards and lesson links navigate in the current tab | `apps/maple-valley-health-e2e/src/example.spec.ts:91` |
+| functionality | old tutorial links permanently redirect to the Playbook without scripts | `apps/maple-valley-health-e2e/src/no-javascript.spec.ts:75` |
 
 ---
 

@@ -8,7 +8,7 @@ export const BookingChallenge = ({ children }: { children: ReactNode }) => {
   const [started, setStarted] = useState(false);
 
   return (
-    <div className="space-y-4">
+    <div className="requires-js space-y-4">
       <p role="status">
         {started
           ? `Current mode: ${isAccessible ? 'Accessible' : 'Broken'}.`

@@ -43,25 +43,25 @@ test(
 );
 
 test(
-  '/tutorial has no axe violations',
+  '/playbook has no axe violations',
   {
     annotation: [
       { type: 'flow', description: 'learning.playbook' },
       { type: 'category', description: 'a11y' },
     ],
   },
-  ({ page }) => checkRoute(page, '/tutorial'),
+  ({ page }) => checkRoute(page, '/playbook'),
 );
 
 test(
-  '/tutorial/what-is-accessibility has no axe violations',
+  '/playbook/what-is-accessibility has no axe violations',
   {
     annotation: [
       { type: 'flow', description: 'learning.playbook' },
       { type: 'category', description: 'a11y' },
     ],
   },
-  ({ page }) => checkRoute(page, '/tutorial/what-is-accessibility'),
+  ({ page }) => checkRoute(page, '/playbook/what-is-accessibility'),
 );
 
 test(

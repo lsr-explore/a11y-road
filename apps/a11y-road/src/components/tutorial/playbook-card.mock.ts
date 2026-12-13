@@ -18,5 +18,5 @@ export const mockPlaybookPhase: PlaybookPhase = {
       description: 'Learn how content should fit at narrow widths.',
     },
   ],
-  exploreHref: '/tutorial/testing',
+  exploreHref: '/playbook/testing',
 };

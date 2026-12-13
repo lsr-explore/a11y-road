@@ -23,7 +23,7 @@ import {
   tutorialPhases,
 } from '@/data/tutorial-navigation';
 
-const PLAYBOOK_HREF = '/tutorial';
+const PLAYBOOK_HREF = '/playbook';
 
 const toGroupId = (group: string) =>
   `tutorial-nav-${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -36,7 +36,7 @@ export const TutorialSidebar = () => {
   useEffect(() => {
     for (const page of tutorialPages) {
       if (!page.children) continue;
-      const href = `/tutorial/${page.slug}`;
+      const href = `/playbook/${page.slug}`;
       const isOnParentOrChild =
         pathname === href || page.children.some((child) => pathname === `${href}/${child.slug}`);
       if (isOnParentOrChild) {
@@ -152,7 +152,7 @@ interface TutorialNavItemProps {
 }
 
 const TutorialNavItem = ({ page, pathname, isExpanded, onToggle }: TutorialNavItemProps) => {
-  const href = `/tutorial/${page.slug}`;
+  const href = `/playbook/${page.slug}`;
   const isCurrent = pathname === href;
   const isChildActive =
     page.children?.some((child) => pathname === `${href}/${child.slug}`) ?? false;
@@ -222,7 +222,7 @@ interface FlatPageItemsProps {
 }
 
 const FlatPageItems = ({ page, pathname }: FlatPageItemsProps) => {
-  const href = `/tutorial/${page.slug}`;
+  const href = `/playbook/${page.slug}`;
   const links = [
     { href, title: page.title },
     ...(page.children ?? []).map((child) => ({

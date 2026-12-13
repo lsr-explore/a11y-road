@@ -18,9 +18,9 @@ export const TutorialLayoutShell = ({ sidebar, header, children }: TutorialLayou
     <>
       {header}
       <SidebarProvider>
-        {sidebar}
+        <div className="requires-js contents">{sidebar}</div>
         <SidebarInset className="min-w-0 print:block" id="main-content" tabIndex={-1}>
-          <div className="md:hidden px-4 pt-2 print:hidden">
+          <div className="requires-js md:hidden px-4 pt-2 print:hidden">
             <SidebarTrigger />
           </div>
           <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 xl:grid xl:max-w-7xl xl:grid-cols-[minmax(0,56rem)_auto] xl:justify-center xl:gap-8 print:block print:max-w-none print:p-0">

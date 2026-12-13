@@ -133,7 +133,7 @@ export const PaletteWorkbench = ({ defaults }: { defaults: Palette }) => {
   const colorHintId = useId();
 
   return (
-    <div className="space-y-4">
+    <div className="requires-js space-y-4">
       <div className="flex flex-wrap items-center gap-4">
         <label className="flex items-center gap-2">
           Preview mode

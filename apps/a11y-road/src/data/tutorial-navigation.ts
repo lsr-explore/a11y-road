@@ -16,7 +16,7 @@ export interface TutorialSubPage {
 
 export interface TutorialPage {
   /**
-   * Path under /tutorial. Usually a single segment; may contain a slash when a
+   * Path under /playbook. Usually a single segment; may contain a slash when a
    * page is shown in a different phase than its URL suggests (until the URL refactor).
    */
   slug: string;
