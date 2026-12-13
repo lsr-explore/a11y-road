@@ -17,6 +17,12 @@ export const playbookResourceGroups: ResourceGroup[] = [
     title: 'Accessibility fundamentals and disability',
     resources: [
       {
+        label: 'Accessibility Tip of the Week',
+        href: 'https://accessiblecommunity.org/tips/',
+        creator: 'Accessible Community',
+        description: 'Get a practical accessibility tip each week by email or RSS.',
+      },
+      {
         label: 'Accessibility, Usability, and Inclusion',
         href: 'https://www.w3.org/WAI/fundamentals/accessibility-usability-inclusion/',
         description:
@@ -75,6 +81,20 @@ export const playbookResourceGroups: ResourceGroup[] = [
     id: 'standards',
     title: 'Standards and WCAG guidance',
     resources: [
+      {
+        label: 'ARIA Role Conformance Matrices',
+        href: 'https://whatsock.com/training/matrices/',
+        creator: 'Bryan Garaventa (WhatSock)',
+        description:
+          'Look up ARIA role relationships and required or optional attributes, with links to the ARIA specification.',
+      },
+      {
+        label: 'Daily A11y',
+        href: 'https://daily-a11y.com/',
+        creator: 'ChickenCamp',
+        description:
+          'Study one WCAG 2.2 success criterion each day with a plain-language explanation, a code example, and a short quiz.',
+      },
       {
         label: 'ARIA in HTML',
         href: 'https://www.w3.org/TR/html-aria/',
@@ -448,6 +468,20 @@ export const playbookResourceGroups: ResourceGroup[] = [
     title: 'Manual testing and assistive technology',
     resources: [
       {
+        label: 'JavaScript Bookmarklets for Accessibility Testing',
+        href: 'https://pauljadam.com/bookmarklets/',
+        creator: 'Paul J. Adam',
+        description:
+          'Inspect headings, forms, tables, ARIA, and other accessibility features on the page using browser bookmarklets.',
+      },
+      {
+        label: 'Ta11y',
+        href: 'https://www.ta11y.org/en/',
+        creator: 'Accessible Community and volunteers',
+        description:
+          'Use step-by-step evaluations and learning guides for websites, social media, events, facilities, and organizational practices.',
+      },
+      {
         label: 'Emulate vision deficiencies in DevTools',
         href: 'https://addyosmani.com/blog/emulate-vision-deficiencies-devtools',
         description: 'Walk through simulating color vision differences in Chrome DevTools.',
@@ -510,6 +544,13 @@ export const playbookResourceGroups: ResourceGroup[] = [
     id: 'monitoring',
     title: 'Feedback and monitoring',
     resources: [
+      {
+        label: 'Open Source Accessibility Framework',
+        href: 'https://github.com/open-source-accessibility/Open-Source-Accessibility-Framework',
+        creator: 'GitHub and open source contributors',
+        description:
+          'Adopt accessibility practices in open source projects through phased actions for documentation, workflows, testing, and community participation.',
+      },
       {
         label: 'Lighthouse CI',
         href: 'https://github.com/GoogleChrome/lighthouse-ci',
