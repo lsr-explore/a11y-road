@@ -1,0 +1,62 @@
+import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
+
+export const metadata = { title: "Keyboard-Only Users" };
+
+# Keyboard-Only Users
+
+Not everyone can use a mouse or trackpad. Some people navigate entirely with a keyboard — Tab to move between elements, Enter or Space to activate them, arrow keys to move within components, and Escape to dismiss.
+
+**Who:** People with motor impairments (cerebral palsy, muscular dystrophy, repetitive strain injuries, paralysis), power users who prefer the keyboard, and all screen reader users (since screen readers are keyboard-driven).
+
+**What they use:**
+
+- **Standard keyboard** — Tab, Shift+Tab, Enter, Space, arrow keys, Escape
+- **Switch devices** — one or two buttons that cycle through focusable elements (used by people with severe motor impairments)
+- **Sip-and-puff devices** — controlled by breath, mapped to keyboard actions
+- **Head-tracking and eye-tracking systems** — translate movement into cursor or keyboard input
+
+**What they rely on:** Every interactive element reachable by keyboard. Visible focus indicators showing where they are. A logical tab order that matches the visual layout. No keyboard traps — if you can Tab into something, you must be able to Tab out. Alternatives to drag-and-drop and hover interactions.
+
+**Quick check:** *Can I complete the entire task with Tab, Enter, and arrow keys?*
+
+{/*IMAGE: Photo or illustration of a switch device or sip-and-puff device in use — most developers have never seen one, and it makes the "keyboard-only" category feel more concrete.*/}
+
+[&larr; Back to People & Assistive Devices](/playbook/people-and-devices)
+
+## Check your knowledge
+
+<KnowledgeCheck
+  question="A keyboard user can Tab to Continue. What else should you verify?"
+  choices={[
+    "They can activate it and see where focus moves after it runs.",
+    "It is the first stop on every page.",
+    "The mouse pointer changes when they reach it.",
+  ]}
+  correctChoice={0}
+  hint="After focus reaches the button, try completing the action and tracking where focus goes."
+  explanation="Keyboard access includes activation and predictable focus throughout the interaction."
+/>
+
+<KnowledgeCheck
+  question="A patient tabs into a slot picker and cannot get back to the rest of the form. What should you investigate?"
+  choices={[
+    "Whether the picker has enough spacing.",
+    "Whether the picker traps keyboard focus.",
+    "Whether the labels fit on one line.",
+  ]}
+  correctChoice={1}
+  hint="Focus on the path from inside the picker back to the form."
+  explanation="A keyboard user needs a way to leave a component and resume the task."
+/>
+
+<KnowledgeCheck
+  question="Patients can change their preferred visit order by dragging items. What gives keyboard users the same ability?"
+  choices={[
+    "An instruction explaining where to drag the item.",
+    "A larger handle on each item.",
+    "Keyboard-operable controls to move items up or down.",
+  ]}
+  correctChoice={2}
+  hint="Consider how someone can reorder an item using discrete actions from the keyboard."
+  explanation="Move controls let users change the order through keyboard activation."
+/>

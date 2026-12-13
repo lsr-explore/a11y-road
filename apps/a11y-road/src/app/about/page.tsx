@@ -18,7 +18,7 @@ const AboutPage = () => {
       <p className="mt-4 text-gray-700 dark:text-gray-200 leading-relaxed">
         A11y Road is an open learning project that teaches web accessibility through hands-on
         examples. Start with the{' '}
-        <Link href="/tutorial" className={linkClassName}>
+        <Link href="/playbook" className={linkClassName}>
           Accessibility Playbook
         </Link>{' '}
         or explore the{' '}

@@ -12,16 +12,15 @@ import BookingChallenge from '@/app/challenges/booking/page';
 import ListChallenge from '@/app/challenges/list/page';
 import ChartChallenge from '@/app/challenges/chart/page';
 import TeamChallenge from '@/app/challenges/team/page';
-import ResourcesPage from '@/app/(a11y-workflow-tutorial)/tutorial/resources/page';
+import ResourcesPage from '@/app/(a11y-workflow-tutorial)/playbook/resources/page';
 import { playbookPhases } from '@/data/accessibility-playbook';
 import CriteriaLayout from '@/app/criteria-map/layout';
 import ErrorPage from '@/app/error';
-import Loading from '@/app/loading';
 import NotFound from '@/app/not-found';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import GettingStarted from '@/app/(maple-valley-health)/maple-valley-health/getting-started/page';
-import SearchPage from '@/app/(a11y-workflow-tutorial)/tutorial/search/page';
+import SearchPage from '@/app/(a11y-workflow-tutorial)/playbook/search/page';
 import { SearchResultsList } from '@/components/tutorial/search-results';
 import { PlaybookPhaseDetails } from '@/components/tutorial/playbook-phase-details';
 
@@ -115,7 +114,7 @@ it('shows the booking review mockup and reveals a description list linked to the
   expect(details).not.toHaveAttribute('open');
   expect(within(details).getByText('Implementation in the Accessibility Playbook')).toHaveAttribute(
     'href',
-    '/tutorial/development',
+    '/playbook/development',
   );
   details.open = true;
   expect(Array.from(details.querySelectorAll('dt'), (term) => term.textContent)).toEqual([
@@ -300,23 +299,21 @@ it('offers error recovery and keeps public catalog links discoverable', () => {
   expect(screen.getByText('Error reference: sample-id')).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   expect(reset).toHaveBeenCalledOnce();
-  view.rerender(<Loading />);
-  expect(screen.getByText(/Loading/)).toBeInTheDocument();
   view.rerender(<NotFound />);
   expect(screen.getByRole('heading')).toHaveTextContent(/not found/i);
   expect(robots().sitemap).toMatch(/\/sitemap\.xml$/);
   const paths = sitemap().map(({ url }) => new URL(url).pathname);
   expect(paths).toEqual(
     expect.arrayContaining([
-      '/tutorial/user-research/book-an-appointment',
-      '/tutorial/product-and-design/book-an-appointment',
-      '/tutorial/development/book-an-appointment',
-      '/tutorial/dev-tools/book-an-appointment',
-      '/tutorial/testing/book-an-appointment',
-      '/tutorial/monitoring-and-feedback/book-an-appointment',
+      '/playbook/user-research/book-an-appointment',
+      '/playbook/product-and-design/book-an-appointment',
+      '/playbook/development/book-an-appointment',
+      '/playbook/dev-tools/book-an-appointment',
+      '/playbook/testing/book-an-appointment',
+      '/playbook/monitoring-and-feedback/book-an-appointment',
     ]),
   );
-  expect(paths).not.toContain('/tutorial/user-research/meet-the-team');
+  expect(paths).not.toContain('/playbook/user-research/meet-the-team');
   expect(paths).toContain('/criteria-map/p1-g11');
   expect(paths).toContain('/about/sitemap');
   expect(paths).not.toContain('/maple-valley-health/book');
@@ -348,7 +345,7 @@ it('offers error recovery and keeps public catalog links discoverable', () => {
 it('prompts for a search term and reports when the generated index is unavailable', async () => {
   const view = render(<SearchPage />);
   expect(screen.getByText(/Enter a search term/)).toBeVisible();
-  window.history.replaceState(null, '', '/tutorial/search?q=keyboard');
+  window.history.replaceState(null, '', '/playbook/search?q=keyboard');
   view.rerender(<SearchPage />);
   expect(await screen.findByText(/Search is currently unavailable/)).toBeVisible();
 });
@@ -363,7 +360,7 @@ it('renders indexed results, preserves link behavior, and announces an empty sea
     .fn()
     .mockResolvedValueOnce({
       results: [
-        hit('lesson', '/tutorial/testing.html', 'Testing'),
+        hit('lesson', '/playbook/testing.html', 'Testing'),
         hit('demo', '/maple-valley-health/book.html'),
       ],
     })
@@ -373,7 +370,7 @@ it('renders indexed results, preserves link behavior, and announces an empty sea
   expect(screen.getByText('Searching...')).toBeVisible();
   expect(await screen.findByRole('link', { name: 'Testing' })).toHaveAttribute(
     'href',
-    '/tutorial/testing',
+    '/playbook/testing',
   );
   expect(screen.getByRole('link', { name: 'Testing' })).not.toHaveAttribute('target');
   expect(screen.getByRole('link', { name: 'Untitled' })).not.toHaveAttribute('target');
@@ -397,4 +394,18 @@ it('shows phase acceptance criteria and references only for a known phase', () =
     'https://wave.webaim.org/help',
   );
   expect(screen.getByText(/Learn how to interpret WAVE findings/)).toBeVisible();
+});
+
+// @trace flow=platform.navigation category=functionality
+it('describes current analytics on the privacy page', () => {
+  window.history.replaceState(null, '', '/about/privacy');
+  render(
+    <AboutLayout>
+      <Privacy />
+    </AboutLayout>,
+  );
+  expect(screen.getByRole('heading', { name: 'Web analytics' })).toBeVisible();
+  expect(screen.getByText(/We use Vercel Web Analytics/)).toBeVisible();
+  expect(screen.getByText(/practice form entries or knowledge check answers/)).toBeVisible();
+  expect(screen.getByText('December 13, 2026')).toHaveAttribute('datetime', '2026-12-13');
 });

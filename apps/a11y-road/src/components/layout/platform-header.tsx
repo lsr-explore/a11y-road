@@ -11,7 +11,7 @@ import { BrandHomeLink } from './brand-logo';
 import { ThemeToggle } from './theme-toggle';
 
 const links = [
-  { href: '/tutorial', label: 'Accessibility Playbook' },
+  { href: '/playbook', label: 'Accessibility Playbook' },
   { href: '/maple-valley-health', label: 'Maple Valley Health Demo' },
   { label: 'Challenges', children: challengeLinks },
   { href: '/criteria-map', label: 'WCAG 2.2 Criteria Map' },
@@ -32,7 +32,7 @@ export const PlatformHeader = ({
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 print:hidden">
+    <header className="requires-js border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 print:hidden">
       <div
         className={`mx-auto flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 ${contentWidth === 'contained' ? 'max-w-7xl' : ''}`}
       >

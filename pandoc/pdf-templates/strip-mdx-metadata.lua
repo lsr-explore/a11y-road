@@ -4,3 +4,9 @@ function Para(paragraph)
     return {}
   end
 end
+
+-- Latin Modern lacks the Playbook's WCAG 2.2 marker. Keep the legend and rows consistent.
+function Str(text)
+  text.text = text.text:gsub("✱", "*")
+  return text
+end

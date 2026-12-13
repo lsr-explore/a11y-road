@@ -25,7 +25,7 @@ export const CriterionInfoDialog = ({ criterion }: { criterion: Criterion }) => 
         type="button"
         aria-label={`About WCAG ${id} ${title}`}
         aria-haspopup="dialog"
-        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-teal-800 hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-teal-200"
+        className="requires-js inline-flex h-8 w-8 items-center justify-center rounded-full text-teal-800 hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-teal-200"
         onClick={() => dialog.current?.showModal()}
       >
         <Info aria-hidden="true" className="h-5 w-5" />

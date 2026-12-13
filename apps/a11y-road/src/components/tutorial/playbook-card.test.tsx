@@ -28,7 +28,7 @@ describe('PlaybookCard', () => {
   it('names the phase in the explore link', () => {
     renderCard();
     const link = screen.getByRole('link', { name: /Explore Manual Testing/ });
-    expect(link).toHaveAttribute('href', '/tutorial/testing');
+    expect(link).toHaveAttribute('href', '/playbook/testing');
     expect(link).not.toHaveAttribute('target');
   });
 

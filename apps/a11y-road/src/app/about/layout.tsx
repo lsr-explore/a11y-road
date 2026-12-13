@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AboutNavigation } from './about-navigation';
+import { AboutLastUpdated, AboutNavigation } from './about-navigation';
 import { PrintPageButton } from './print-page-button';
 import { PrintReferences } from './print-references';
 import { PlatformHeader } from '@/components/layout/platform-header';
@@ -19,7 +19,7 @@ export default function AboutLayout({ children }: { children: ReactNode }) {
         <AboutNavigation />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-gray-600 dark:text-gray-300">
-            Last updated <time dateTime="2026-12-07">December 7, 2026</time>
+            Last updated <AboutLastUpdated />
           </p>
           <PrintPageButton />
         </div>

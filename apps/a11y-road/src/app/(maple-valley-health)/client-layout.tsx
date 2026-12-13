@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Suspense, type ReactNode, useLayoutEffect, useRef } from 'react';
 import { A11yNamesOverlay } from '@/components/a11y-names/a11y-names-overlay';
 import { DemoBanner } from '@/components/layout/demo-banner';
@@ -47,7 +48,7 @@ export const MapleValleyHealthClientLayout = ({
         <A11yNamesProvider>
           <SidePanelProvider>
             <div ref={layoutRef} className="flex min-h-dvh flex-1 flex-col">
-              <div ref={headerRef} className="relative z-30 lg:sticky lg:top-0">
+              <div ref={headerRef} className="requires-js relative z-30 lg:sticky lg:top-0">
                 {showDemoTools && <DemoBanner />}
                 <PlatformHeader />
                 <SiteHeader />
@@ -62,7 +63,41 @@ export const MapleValleyHealthClientLayout = ({
                 )}
                 <div className="flex min-w-0 flex-1 flex-col lg:order-first">
                   <main id="main-content" tabIndex={-1} className="flex-1">
-                    {children}
+                    <noscript>
+                      <article className="mx-auto max-w-3xl space-y-4 px-5 py-10">
+                        <h1 className="text-3xl font-bold">Maple Valley Health demo</h1>
+                        <p>
+                          The fictional clinic uses JavaScript to switch between Broken and
+                          Accessible modes. You can still compare the two experiences here.
+                        </p>
+                        <h2 className="text-xl font-semibold">
+                          What happens when a patient leaves the date blank?
+                        </h2>
+                        <p>
+                          Both versions show “Choose an appointment date before continuing.” In
+                          Broken mode, focus stays on Continue and the date field has no connection
+                          to the message.
+                        </p>
+                        <p>
+                          In Accessible mode, focus moves to the date field. The field is marked
+                          invalid and its accessible description includes the error.
+                        </p>
+                        <p>
+                          <Link
+                            className="text-teal-800 underline"
+                            href="/challenges/booking#testing"
+                          >
+                            Read the booking exercise and worked answer
+                          </Link>
+                        </p>
+                        <p>
+                          <Link className="text-teal-800 underline" href="/challenges">
+                            Explore all challenges
+                          </Link>
+                        </p>
+                      </article>
+                    </noscript>
+                    <div className="requires-js contents">{children}</div>
                   </main>
                   {footer}
                 </div>

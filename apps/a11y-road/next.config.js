@@ -89,9 +89,14 @@ const nextConfig = {
         'monitoring-and-feedback',
       ].map((phase) => ({
         source: `/tutorial/${phase}/meet-the-team`,
-        destination: `/tutorial/${phase}/book-an-appointment`,
+        destination: `/playbook/${phase}/book-an-appointment`,
         permanent: true,
       })),
+      {
+        source: '/tutorial/:path*',
+        destination: '/playbook/:path*',
+        permanent: true,
+      },
       ...['book', 'check-in'].map((route) => ({
         source: `/${route}/:path*`,
         destination: `/maple-valley-health/${route}/:path*`,

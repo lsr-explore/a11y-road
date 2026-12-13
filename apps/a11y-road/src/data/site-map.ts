@@ -21,12 +21,12 @@ export const sitemapSections: SitemapSection[] = [
   {
     title: 'Accessibility Playbook',
     links: [
-      { href: '/tutorial', label: 'Playbook overview' },
+      { href: '/playbook', label: 'Playbook overview' },
       ...tutorialPages.map(({ slug, title, children }) => ({
-        href: `/tutorial/${slug}`,
+        href: `/playbook/${slug}`,
         label: title,
         children: children?.map((child) => ({
-          href: `/tutorial/${slug}/${child.slug}`,
+          href: `/playbook/${slug}/${child.slug}`,
           label: child.title,
         })),
       })),

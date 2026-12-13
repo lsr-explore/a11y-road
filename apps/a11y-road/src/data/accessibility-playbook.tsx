@@ -19,13 +19,13 @@ export interface PlaybookPhase {
 }
 
 export const playbookPhaseHrefs: Record<TutorialPhaseId, string> = {
-  foundation: '/tutorial/what-is-accessibility',
-  ideation: '/tutorial/user-research',
-  design: '/tutorial/product-and-design',
-  implementation: '/tutorial/development',
-  'automated-testing': '/tutorial/dev-tools',
-  'manual-testing': '/tutorial/testing',
-  feedback: '/tutorial/monitoring-and-feedback',
+  foundation: '/playbook/what-is-accessibility',
+  ideation: '/playbook/user-research',
+  design: '/playbook/product-and-design',
+  implementation: '/playbook/development',
+  'automated-testing': '/playbook/dev-tools',
+  'manual-testing': '/playbook/testing',
+  feedback: '/playbook/monitoring-and-feedback',
 };
 
 export const playbookPhases: PlaybookPhase[] = [

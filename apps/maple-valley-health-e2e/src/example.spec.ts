@@ -24,7 +24,7 @@ test('Home introduces learning resources before the booking challenge', async ({
     'Accessibility is a team goal',
   ]);
   const learningLinks = [
-    { name: 'Accessibility Playbook', href: '/tutorial' },
+    { name: 'Accessibility Playbook', href: '/playbook' },
     { name: 'WCAG 2.2 Criteria Map', href: '/criteria-map' },
   ];
   for (const { name, href } of learningLinks) {
@@ -98,23 +98,23 @@ test(
   },
   async ({ page }) => {
     await page.goto('/tutorial/user-research/meet-the-team');
-    await expect(page).toHaveURL(/\/tutorial\/user-research\/book-an-appointment$/);
+    await expect(page).toHaveURL(/\/playbook\/user-research\/book-an-appointment$/);
     await expect(
       page.getByRole('heading', { name: 'Book an appointment: User Research' }),
     ).toBeVisible();
     await expect(
       page.getByRole('link', { name: 'Book an appointment on the Maple Valley Health demo site' }),
     ).toHaveAttribute('href', '/maple-valley-health/book');
-    await page.goto('/tutorial');
+    await page.goto('/playbook');
     await expect(
       page.getByRole('link', { name: 'Try Book an appointment on the demo site' }),
     ).toHaveAttribute('href', '/maple-valley-health/book');
     await page.getByRole('link', { name: /Explore Manual Testing/ }).click();
-    await expect(page).toHaveURL(/\/tutorial\/testing$/);
+    await expect(page).toHaveURL(/\/playbook\/testing$/);
     const scene = page.getByRole('region', { name: 'Team scenario' });
     await expect(scene.getByRole('heading', { level: 2, name: 'Team scenario' })).toBeVisible();
     await expect(scene).toContainText('Jordan');
     await page.getByRole('link', { name: /Learn more about screen reader testing/ }).click();
-    await expect(page).toHaveURL(/\/tutorial\/testing\/screen-reader-testing$/);
+    await expect(page).toHaveURL(/\/playbook\/testing\/screen-reader-testing$/);
   },
 );

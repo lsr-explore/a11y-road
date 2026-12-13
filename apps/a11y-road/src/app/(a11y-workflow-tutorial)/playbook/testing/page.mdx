@@ -1,0 +1,137 @@
+import { TeamScenario } from '@/components/tutorial/team-scenario';
+import { PlaybookPhaseDetails } from '@/components/tutorial/playbook-phase-details';
+
+export const metadata = { title: "Testing" };
+
+# Testing
+
+<TeamScenario>
+
+The automated checks passed on the booking form. Jordan opened it with VoiceOver, left the appointment date blank, and activated Continue.
+
+“The error was visible, but I didn’t hear it,” she told Priya. “I’m going to record what focus did and what VoiceOver announced, then repeat the same steps with the fix.”
+
+Sana pointed to the acceptance condition from research. The patient needed to understand the error and be able to continue after correcting it.
+
+[Try Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book) or [see how the team works together](/playbook#roles).
+
+</TeamScenario>
+
+## Why Manual Testing Matters
+
+Automated tools catch structural issues — missing labels, invalid ARIA, insufficient contrast. But they can't evaluate the user experience. Manual testing answers questions that tools can't:
+
+- Does the keyboard navigation flow make sense?
+- Do screen reader announcements provide enough context?
+- Is the reading order logical?
+- Can someone actually complete this task, not just reach all the elements?
+
+Manual accessibility testing isn't a separate discipline from usability testing. It's usability testing performed with assistive technologies.
+
+## Keyboard Testing
+
+The simplest and most impactful manual test: put your mouse aside and try to complete a task using only the keyboard.
+
+**What to test:**
+
+- Can you reach every interactive element with Tab?
+- Is the focus indicator visible at all times?
+- Does the Tab order follow the visual layout?
+- Can you activate buttons with Enter or Space?
+- Can you navigate within components (tabs, menus, date pickers) with arrow keys?
+- Can you dismiss modals and dropdowns with Escape?
+- Is focus returned to a logical place after closing a modal or deleting an item?
+
+**When to test:**
+
+- Every new interactive component
+- Any change to page layout or navigation
+- Complex workflows (forms, wizards, checkout flows)
+
+You practiced this in [Try It Yourself](/playbook/try-it-yourself). The same approach applies to every feature your team builds.
+
+## [Screen Reader Testing](/playbook/testing/screen-reader-testing)
+
+Screen reader testing reveals whether your content makes sense when you can't see it. It's the most direct way to understand the experience of a large portion of your users — and the most common type of manual testing that teams skip because it feels unfamiliar.
+
+The [Screen Reader Testing](/playbook/testing/screen-reader-testing) page covers how to get started with VoiceOver, NVDA, and TalkBack — including how to turn them off (learn this first), what to listen for, and a walkthrough of testing the demo booking form.
+
+[Learn more about screen reader testing &rarr;](/playbook/testing/screen-reader-testing)
+
+## Browser Extensions
+
+Browser extensions provide quick, visual accessibility audits without leaving the browser:
+
+- **axe DevTools** (Deque) — runs axe-core against the current page, highlights issues with clear explanations and fix suggestions
+- **WAVE** (WebAIM) — overlays icons on the page showing errors, alerts, and structural elements. Good for visual learners.
+- **ANDI** (Section 508) — focuses on what the accessibility tree sees. Shows the accessible name and role of each element.
+- **Lighthouse** (built into Chrome) runs a set of automated accessibility checks. A high score can still leave WCAG 2.2 gaps, including barriers that require keyboard or screen reader testing. [How Lighthouse calculates its accessibility score](https://developer.chrome.com/docs/lighthouse/accessibility/scoring).
+
+These tools are excellent for spot-checking during development and code review. They complement but don't replace keyboard and screen reader testing.
+
+## Zoom and Reflow Testing
+
+- **200% for text resizing.** Check that enlarged text remains readable and that labels and controls stay visible and usable.
+- **400% for reflow.** Start with a 1280 CSS pixel wide viewport at default zoom, then zoom to 400%. You can also check reflow at a viewport width of 320 CSS pixels. Repeat the primary task and check that content wraps without clipping or page-level horizontal scrolling. Content that needs two dimensions, such as a wide data table, can scroll within its own region.
+
+This takes less than a minute per page and catches issues that affect a large population of users.
+
+## Mobile Testing
+
+Mobile accessibility testing adds touch interaction and smaller screens to the picture:
+
+- **VoiceOver on iOS** — swipe to navigate, double-tap to activate. Test key flows.
+- **TalkBack on Android** — similar gesture model to iOS VoiceOver.
+- **Touch target sizes** — are buttons and links large enough to tap accurately?
+- **Orientation** — does the site work in both portrait and landscape?
+
+## Building a Testing Routine
+
+You don't need to test everything every time. Build a routine that's sustainable:
+
+**Every pull request:**
+
+- Keyboard-test any new or modified interactive element
+- Run automated checks (covered in [Developer Tooling](/playbook/dev-tools))
+
+**Every feature:**
+
+- Screen reader test the primary user flow
+- Check text resizing at 200% and reflow at 400% from a 1280 CSS pixel viewport, or at 320 CSS pixels wide
+- Check contrast on any new visual elements
+
+**Every release:**
+
+- Full keyboard walkthrough of critical paths
+- Screen reader test of key pages
+- Browser extension audit of new or changed pages
+- Mobile spot-check of primary flows
+
+## Using AI in this phase
+
+Use AI to turn a short description of the booking flow into a draft manual test script.
+
+**Try this prompt**
+
+> Write a keyboard and screen reader test script for submitting the booking form without a date. Include what to observe when discovering the error, correcting it, and continuing. Use [W3C WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) and [W3C WAI-ARIA](https://www.w3.org/TR/wai-aria/) as sources where they apply. Cite the specific criteria or ARIA guidance behind your recommendations.
+
+Run the script yourself and record what focus moves to, what gets announced, and whether the task can be completed. Base the result on those observations.
+
+## Key Takeaways
+
+- Automated tools catch ~30–50% of issues. Manual testing catches the rest — especially experiential problems that require human judgment.
+- Keyboard testing is the highest-impact manual test. It takes minutes and reveals focus, navigation, and interaction issues.
+- You don't need to be a screen reader expert to test with one. Start with VoiceOver (macOS) or NVDA (Windows) and learn the basic navigation commands.
+- Browser extensions (axe DevTools, WAVE, ANDI) provide quick visual audits during development.
+- Build a sustainable testing routine: automated checks on every PR, keyboard and screen reader testing on every feature, comprehensive audits on every release.
+
+## Resources
+
+- [WebAIM — Screen Reader User Survey](https://webaim.org/projects/screenreadersurvey10/) — Survey results on the screen readers, browsers, and navigation techniques respondents use.
+- [Deque — axe DevTools Extension](https://www.deque.com/axe/devtools/) — Browser extension for scanning rendered pages for common accessibility issues.
+- [WebAIM — WAVE](https://wave.webaim.org/) — Visual evaluation tool that highlights accessibility findings on a web page.
+- [NV Access — NVDA Screen Reader](https://www.nvaccess.org/) — Download NVDA and find learning resources for the Windows screen reader.
+- [Apple — VoiceOver User Guide](https://support.apple.com/guide/voiceover/welcome/mac) — Learn VoiceOver commands and navigation on macOS.
+- [Section 508 — ANDI](https://www.ssa.gov/accessibility/andi/help/install.html) — Install ANDI to inspect accessibility information on a web page.
+
+<PlaybookPhaseDetails phaseId="manual-testing" />

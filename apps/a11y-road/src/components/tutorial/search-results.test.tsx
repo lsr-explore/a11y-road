@@ -14,13 +14,13 @@ describe('SearchResultsList', () => {
   });
 
   it('normalises URLs by stripping .html suffix', () => {
-    const urlWithHtml = '/tutorial/development/meet-the-team.html';
-    const expected = '/tutorial/development/meet-the-team';
+    const urlWithHtml = '/playbook/development/meet-the-team.html';
+    const expected = '/playbook/development/meet-the-team';
     expect(urlWithHtml.replace(/\.html$/, '')).toBe(expected);
   });
 
   it('preserves URLs without .html suffix', () => {
-    const url = '/tutorial/getting-started';
+    const url = '/playbook/getting-started';
     expect(url.replace(/\.html$/, '')).toBe(url);
   });
 });

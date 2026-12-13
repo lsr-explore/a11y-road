@@ -33,6 +33,16 @@ export default function AccessibilityPage() {
       </p>
 
       <h2 className="pt-4 text-xl font-semibold text-gray-900 dark:text-gray-100">
+        Using A11y Road without JavaScript
+      </h2>
+      <p>
+        Use All pages to browse the Playbook. You can reveal answers, read challenge walkthroughs
+        and follow links to all 86 WCAG criteria. Search, filters, interactive activities and
+        switching clinic modes require JavaScript. With scripts off, the clinic shows a written
+        comparison of the two booking experiences.
+      </p>
+
+      <h2 className="pt-4 text-xl font-semibold text-gray-900 dark:text-gray-100">
         Intentional accessibility barriers in the demo
       </h2>
       <p>

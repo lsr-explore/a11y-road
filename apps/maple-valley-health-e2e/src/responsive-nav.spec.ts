@@ -216,7 +216,7 @@ test.describe(
         test.use({ viewport: size });
 
         test('header exposes search and the Demo link', async ({ page }) => {
-          await page.goto('/tutorial');
+          await page.goto('/playbook');
 
           await expect(page.getByRole('link', { name: 'A11y Road' }).first()).toBeVisible();
           await expect(page.locator('#tutorial-search-input')).toBeVisible();
@@ -250,7 +250,7 @@ test.describe(
         test.use({ viewport: size });
 
         test('header shows shared navigation and tutorial search', async ({ page }) => {
-          await page.goto('/tutorial');
+          await page.goto('/playbook');
           await page.getByRole('button', { name: 'Menu', exact: true }).click();
 
           const platformNav = page.getByRole('navigation', { name: 'A11y Road navigation' });
@@ -267,7 +267,7 @@ test.describe(
       test.use({ viewport: mobileSizes['mobile-portrait'] });
 
       test('search navigates to results', async ({ page }) => {
-        await page.goto('/tutorial');
+        await page.goto('/playbook');
 
         const searchInput = page.locator('#tutorial-search-input');
         await expect(searchInput).toBeVisible();
@@ -275,7 +275,7 @@ test.describe(
         await searchInput.fill('wcag');
         await searchInput.press('Enter');
 
-        await expect(page).toHaveURL(/\/tutorial\/search\?q=wcag/);
+        await expect(page).toHaveURL(/\/playbook\/search\?q=wcag/);
         await expect(page.getByText(/\d+ results? for wcag/i)).toBeVisible();
       });
     });

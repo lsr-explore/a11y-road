@@ -20,7 +20,7 @@ const heroImageProps = {
 
 const resources = [
   {
-    href: '/tutorial',
+    href: '/playbook',
     title: 'Accessibility Playbook',
     description: 'Use the Playbook to plan, build, and test for accessibility.',
   },
@@ -244,7 +244,7 @@ const HubPage = () => {
             <TopicPanels topics={foundation} />
             <p>
               <Link
-                href="/tutorial/what-is-accessibility"
+                href="/playbook/what-is-accessibility"
                 className="font-semibold text-teal-800 underline dark:text-teal-200"
               >
                 Learn more about accessibility foundations in the Playbook
@@ -276,7 +276,7 @@ const HubPage = () => {
             <TopicPanels topics={roles} />
             <p>
               <Link
-                href="/tutorial#roles"
+                href="/playbook#roles"
                 className="font-semibold text-teal-800 underline dark:text-teal-200"
               >
                 See how the roles work together in the Playbook

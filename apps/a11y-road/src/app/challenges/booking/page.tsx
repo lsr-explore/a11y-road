@@ -235,7 +235,7 @@ export default function BookingChallengePage() {
               <p>
                 For help setting up the tools, see{' '}
                 <Link
-                  href="/tutorial/dev-tools/browser-devtools"
+                  href="/playbook/dev-tools/browser-devtools"
                   {...newTabLinkProps}
                   className={challengeLink}
                 >

@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 98,
-      "playwright": 42,
-      "all": 140
+      "vitest": 99,
+      "playwright": 46,
+      "all": 145
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 25
     },
     "all": {
-      "vitest": 98,
-      "playwright": 67,
-      "all": 165
+      "vitest": 99,
+      "playwright": 71,
+      "all": 170
     }
   },
   "by_flow": {
@@ -82,30 +82,30 @@
       "severity": "P2",
       "title": "Booking challenge and palette",
       "counts": {
-        "a11y": 5,
+        "a11y": 6,
         "data": 2,
         "functionality": 1
       },
       "runners": {
         "vitest": 6,
-        "playwright": 2
+        "playwright": 3
       },
-      "total": 8,
+      "total": 9,
       "parametrized": 0
     },
     "learning.criteria": {
       "severity": "P2",
       "title": "WCAG Criteria Map",
       "counts": {
-        "a11y": 6,
+        "a11y": 7,
         "data": 1,
         "functionality": 2
       },
       "runners": {
         "vitest": 5,
-        "playwright": 4
+        "playwright": 5
       },
-      "total": 9,
+      "total": 10,
       "parametrized": 0
     },
     "learning.playbook": {
@@ -114,28 +114,28 @@
       "counts": {
         "a11y": 12,
         "data": 0,
-        "functionality": 21
+        "functionality": 22
       },
       "runners": {
         "vitest": 30,
-        "playwright": 3
+        "playwright": 4
       },
-      "total": 33,
+      "total": 34,
       "parametrized": 0
     },
     "platform.navigation": {
       "severity": "P2",
       "title": "Shared navigation, theme, and routing",
       "counts": {
-        "a11y": 19,
+        "a11y": 20,
         "data": 0,
-        "functionality": 6
+        "functionality": 7
       },
       "runners": {
-        "vitest": 10,
-        "playwright": 15
+        "vitest": 11,
+        "playwright": 16
       },
-      "total": 25,
+      "total": 27,
       "parametrized": 0
     }
   },
@@ -617,98 +617,105 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:103",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:102",
       "name": "shows the booking review mockup and reveals a description list linked to the Playbook",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:130",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:129",
       "name": "shows exactly three named provider cards in the team screen mockup",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:141",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:140",
       "name": "provides the chart trend and uses table headers to identify each exact value",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:161",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:160",
       "name": "serves the about and challenge pages with platform navigation",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:195",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:194",
       "name": "identifies the current About page and exposes the topic and issue links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:228",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:227",
       "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:262",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:261",
       "name": "prints one reference per content URL and omits the section on a page without links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:293",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:292",
       "name": "offers error recovery and keeps public catalog links discoverable",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:348",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:345",
       "name": "prompts for a search term and reports when the generated index is unavailable",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:357",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:354",
       "name": "renders indexed results, preserves link behavior, and announces an empty search",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:388",
-      "name": "shows phase acceptance criteria and references only for a known phase",
-      "runner": "vitest",
-      "flow": "learning.playbook",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:39",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:38",
       "name": "opens a booking challenge phase and announces its separate description",
       "runner": "vitest",
       "flow": "learning.booking-challenge",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:56",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:385",
+      "name": "shows phase acceptance criteria and references only for a known phase",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:400",
+      "name": "describes current analytics on the privacy page",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:55",
       "name": "offers contrast practice and deployed axe guidance in every challenge",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:85",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:84",
       "name": "collects phase references and lesson resources on a Foundation page with credits",
       "runner": "vitest",
       "flow": "learning.playbook",
@@ -772,14 +779,14 @@
     },
     {
       "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:45",
-      "name": "/tutorial has no axe violations",
+      "name": "/playbook has no axe violations",
       "runner": "playwright",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
       "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:56",
-      "name": "/tutorial/what-is-accessibility has no axe violations",
+      "name": "/playbook/what-is-accessibility has no axe violations",
       "runner": "playwright",
       "flow": "learning.playbook",
       "category": "a11y"
@@ -874,6 +881,34 @@
       "runner": "playwright",
       "flow": "clinic.examples",
       "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/no-javascript.spec.ts:38",
+      "name": "without scripts, the criteria directory leads to individual guidance",
+      "runner": "playwright",
+      "flow": "learning.criteria",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/no-javascript.spec.ts:5",
+      "name": "without scripts, mobile navigation reaches the sitemap, lessons and access statement",
+      "runner": "playwright",
+      "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/no-javascript.spec.ts:56",
+      "name": "without scripts, the clinic offers a comparison and the booking answer can be opened",
+      "runner": "playwright",
+      "flow": "learning.booking-challenge",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/maple-valley-health-e2e/src/no-javascript.spec.ts:75",
+      "name": "old tutorial links permanently redirect to the Playbook without scripts",
+      "runner": "playwright",
+      "flow": "learning.playbook",
+      "category": "functionality"
     },
     {
       "id": "apps/maple-valley-health-e2e/src/responsive-nav.spec.ts:115",

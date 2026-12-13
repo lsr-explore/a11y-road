@@ -39,7 +39,13 @@ export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap gap-2">
+      <noscript>
+        <p>
+          All sections are open. Read each prompt and expand the worked answer to compare your
+          approach. Interactive activities require JavaScript.
+        </p>
+      </noscript>
+      <div className="requires-js flex flex-wrap gap-2">
         <button
           type="button"
           className="rounded border border-gray-500 px-3 py-2 font-semibold"
@@ -71,9 +77,12 @@ export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
                     }`}
                   >
                     <Heading id={id} className="scroll-mt-24">
+                      <span className="script-free hidden px-4 py-3 text-xl font-semibold sm:px-5">
+                        {title}
+                      </span>
                       <button
                         type="button"
-                        className="flex w-full items-start justify-between gap-3 rounded-xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-teal-700 aria-expanded:rounded-b-none aria-expanded:bg-teal-50 sm:px-5 dark:focus-visible:outline-teal-300 dark:aria-expanded:bg-teal-950"
+                        className="requires-js flex w-full items-start justify-between gap-3 rounded-xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-teal-700 aria-expanded:rounded-b-none aria-expanded:bg-teal-50 sm:px-5 dark:focus-visible:outline-teal-300 dark:aria-expanded:bg-teal-950"
                         aria-expanded={open}
                         aria-describedby={`${id}-description`}
                         aria-controls={`${id}-panel`}
@@ -99,7 +108,7 @@ export const ChallengeAccordion = ({ groups }: { groups: PanelGroup[] }) => {
                     <div
                       id={`${id}-panel`}
                       hidden={!open}
-                      className="space-y-4 px-4 pb-4 pt-2 sm:px-5"
+                      className="challenge-panel space-y-4 px-4 pb-4 pt-2 sm:px-5"
                     >
                       {content}
                     </div>

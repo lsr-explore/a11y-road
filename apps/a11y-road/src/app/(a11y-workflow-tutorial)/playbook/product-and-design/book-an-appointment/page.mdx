@@ -1,0 +1,17 @@
+export const metadata = { title: "Book an appointment: Product & Design" };
+
+# Book an appointment: Product & Design
+
+This example applies [Product & Design](/playbook/product-and-design) to [Book an appointment on the Maple Valley Health demo site](/maple-valley-health/book). Ava uses the [sample research findings](/playbook/user-research/book-an-appointment) to annotate the first booking step.
+
+## Annotate the form and its error state
+
+- Keep the Provider, Appointment date, and Appointment time labels visible. Mark the date as required.
+- Tell the patient to choose 9:00 a.m. from the Appointment time list. Check the instruction’s text contrast in both themes.
+- When the patient activates Continue without a date, show “Choose an appointment date before continuing.” Place the message near the date and specify that it must be available to assistive technology.
+- Move focus to the date field after the failed submission. Keep its focus indicator visible and preserve the selected provider and time.
+- Show how the form reflows on a narrow viewport. Check that each field and its instructions can still be read at zoom.
+
+Annotate the default and missing-date states with a developer and tester. Walk through recovery together with a keyboard and screen reader in the working form, then update the annotations based on what you learn.
+
+[Follow the design into development](/playbook/development/book-an-appointment).

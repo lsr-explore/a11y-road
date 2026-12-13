@@ -10,26 +10,26 @@ export const TutorialSearch = () => {
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (query.trim()) {
-      router.push(`/tutorial/search?q=${encodeURIComponent(query.trim())}`);
+      router.push(`/playbook/search?q=${encodeURIComponent(query.trim())}`);
     }
   };
 
   return (
     <form
       role="search"
-      aria-label="Tutorial search"
+      aria-label="Playbook search"
       onSubmit={handleSubmit}
       className="flex-1 max-w-sm"
     >
       <div className="flex">
         <label htmlFor="tutorial-search-input" className="sr-only">
-          Search tutorial
+          Search Playbook
         </label>
         <input
           id="tutorial-search-input"
           type="search"
           name="q"
-          placeholder="Search tutorial..."
+          placeholder="Search Playbook..."
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           className="w-full px-3 py-1.5 text-sm border border-input rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500"

@@ -50,11 +50,18 @@ export const KnowledgeCheck = ({
         </div>
       </fieldset>
       <button
-        className="mt-3 min-h-10 rounded-md bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800"
+        className="requires-js mt-3 min-h-10 rounded-md bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800"
         type="submit"
       >
         Check answer
       </button>
+      <noscript>
+        <details className="mt-3">
+          <summary className="cursor-pointer font-semibold underline">Show the answer</summary>
+          <p className="mt-2">{choices[correctChoice]}</p>
+          <p className="mt-2">{explanation}</p>
+        </details>
+      </noscript>
       <div role="status">
         {result && (
           <p className="mt-3 flex items-start gap-2">

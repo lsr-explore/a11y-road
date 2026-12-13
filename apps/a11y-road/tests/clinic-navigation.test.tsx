@@ -6,13 +6,13 @@ import CheckInPage from '@/app/(maple-valley-health)/maple-valley-health/check-i
 import VisitTime from '@/app/(maple-valley-health)/maple-valley-health/book/variations/visit-time/page';
 import BookingDetails from '@/app/(maple-valley-health)/maple-valley-health/book/variations/details/page';
 import BookingNavigation from '@/app/(maple-valley-health)/maple-valley-health/book/variations/navigation/page';
-import TimeBasedMedia from '@/app/(a11y-workflow-tutorial)/tutorial/time-based-media/page';
+import TimeBasedMedia from '@/app/(a11y-workflow-tutorial)/playbook/time-based-media/page';
 import ClinicLayout from '@/app/(maple-valley-health)/layout';
 import TeamPage from '@/app/(maple-valley-health)/maple-valley-health/team/page';
 import Summary from '@/app/(maple-valley-health)/maple-valley-health/a11y-summary/page';
 import Results from '@/app/(maple-valley-health)/maple-valley-health/test-results/page';
 import PlaybookLayout from '@/app/(a11y-workflow-tutorial)/layout';
-import Playbook from '@/app/(a11y-workflow-tutorial)/tutorial/page';
+import Playbook from '@/app/(a11y-workflow-tutorial)/playbook/page';
 import { PlatformHeader } from '@/components/layout/platform-header';
 import { A11yExportBridge } from '@/components/providers/a11y-export-bridge';
 import { ElementRegistryProvider } from '@/components/providers/element-registry-provider';
@@ -187,23 +187,23 @@ it('filters and sorts the example summary with accessible sort state', () => {
 
 // @trace flow=learning.playbook category=a11y
 it('expands the active lesson group and keeps lesson navigation in the current tab', () => {
-  visit('/tutorial/testing/screen-reader-testing');
+  visit('/playbook/testing/screen-reader-testing');
   const { container } = render(
     <PlaybookLayout>
       <Playbook />
     </PlaybookLayout>,
   );
   expect(
-    container.querySelector('a[href="/tutorial/testing/screen-reader-testing"]'),
+    container.querySelector('a[href="/playbook/testing/screen-reader-testing"]'),
   ).toHaveAttribute('aria-current', 'page');
   fireEvent.click(screen.getByRole('button', { name: /Collapse Testing sub-pages/i }));
   expect(
-    container.querySelector('a[href="/tutorial/testing/screen-reader-testing"]'),
+    container.querySelector('a[href="/playbook/testing/screen-reader-testing"]'),
   ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /Expand Testing sub-pages/i }));
-  expect(container.querySelector('a[href="/tutorial/testing"]')).not.toHaveAttribute('target');
+  expect(container.querySelector('a[href="/playbook/testing"]')).not.toHaveAttribute('target');
   expect(
-    container.querySelector('a[href="/tutorial/testing/screen-reader-testing"]'),
+    container.querySelector('a[href="/playbook/testing/screen-reader-testing"]'),
   ).not.toHaveAttribute('target');
   const platformNav = screen.getByRole('navigation', { name: 'A11y Road navigation' });
   expect(
@@ -336,7 +336,7 @@ it('places each booking exercise in its task group', () => {
 
 // @trace flow=learning.playbook category=functionality
 it('links to both media examples under Implementation', () => {
-  visit('/tutorial/time-based-media');
+  visit('/playbook/time-based-media');
   render(
     <PlaybookLayout>
       <TimeBasedMedia />
