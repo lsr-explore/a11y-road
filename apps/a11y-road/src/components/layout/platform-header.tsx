@@ -3,16 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useId, useRef, useState } from 'react';
+import { challengeLinks } from '@/data/challenges';
 import { isCriteriaMapHref, isPlaybookHref, newTabLinkProps } from './learning-resource-links';
 import { aboutLinks } from './about-links';
 import { NavigationDropdown } from './navigation-dropdown';
 import { BrandHomeLink } from './brand-logo';
 import { ThemeToggle } from './theme-toggle';
-
-const challengeLinks = [
-  { href: '/challenges', label: 'Challenges overview' },
-  { href: '/challenges/booking', label: 'Booking challenge' },
-];
 
 const links = [
   { href: '/tutorial', label: 'Accessibility Playbook' },

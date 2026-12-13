@@ -1,6 +1,7 @@
 import { bookingViews, checkInViews } from './variation-navigation';
 import { aboutLinks } from '@/components/layout/about-links';
 import criteriaMaps from './criterion-maps.json';
+import { challengeLinks } from './challenges';
 import { tutorialPages } from './tutorial-navigation';
 
 interface SitemapLink {
@@ -53,10 +54,7 @@ export const sitemapSections: SitemapSection[] = [
   },
   {
     title: 'Challenges',
-    links: [
-      { href: '/challenges', label: 'Challenges overview' },
-      { href: '/challenges/booking', label: 'Booking challenge' },
-    ],
+    links: challengeLinks,
   },
   {
     title: 'WCAG 2.2 Criteria Map',

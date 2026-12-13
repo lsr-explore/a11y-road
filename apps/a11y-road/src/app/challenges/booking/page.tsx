@@ -314,12 +314,6 @@ export default function BookingChallengePage() {
           activity: (
             <ul className={challengeList}>
               <li>
-                <Link className={challengeLink} href="/tutorial" {...newTabLinkProps}>
-                  Learn more in the Accessibility Playbook
-                </Link>
-                . Follow accessibility decisions from requirements through testing.
-              </li>
-              <li>
                 <Link className={challengeLink} href="/criteria-map" {...newTabLinkProps}>
                   Explore the WCAG success criteria
                 </Link>

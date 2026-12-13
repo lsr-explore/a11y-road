@@ -9,6 +9,10 @@ import { AppFooter, DemoFooter } from '@/components/layout/app-footer';
 import ChallengeList from '@/app/challenges/page';
 import ChallengeLayout from '@/app/challenges/layout';
 import BookingChallenge from '@/app/challenges/booking/page';
+import ListChallenge from '@/app/challenges/list/page';
+import ChartChallenge from '@/app/challenges/chart/page';
+import ResourcesPage from '@/app/(a11y-workflow-tutorial)/tutorial/resources/page';
+import { playbookPhases } from '@/data/accessibility-playbook';
 import CriteriaLayout from '@/app/criteria-map/layout';
 import ErrorPage from '@/app/error';
 import Loading from '@/app/loading';
@@ -47,6 +51,61 @@ it('opens a booking challenge phase and announces its separate description', () 
   expect(panel).toBeVisible();
 });
 
+// @trace flow=learning.playbook category=functionality
+it('collects phase references and lesson resources on a Foundation page with credits', () => {
+  const { container } = render(<ResourcesPage />);
+  const content = within(container);
+  const resources = new Map(
+    content.getAllByRole('link').map((link) => [link.getAttribute('href'), link]),
+  );
+  expect(resources.size).toBe(content.getAllByRole('link').length);
+  for (const { references } of playbookPhases) {
+    for (const { href } of references) {
+      expect(resources.get(href)).toBeVisible();
+    }
+  }
+  const credit = content.getByRole('link', { name: 'Inclusive Design Principles' }).closest('li');
+  expect(credit).toHaveTextContent('Henny Swan');
+  expect(credit).toHaveTextContent('Design principles for accommodating');
+});
+
+// @trace flow=learning.playbook category=a11y
+it('places the Playbook link and native lists inside the worked answer', () => {
+  render(<ListChallenge />);
+  fireEvent.click(screen.getByRole('button', { name: 'Implementation', exact: true }));
+  const reveal = screen.getByText('Reveal the semantic lists', { selector: 'summary' });
+  const details = reveal.closest('details');
+  expect(details).not.toHaveAttribute('open');
+  const link = within(details!).getByText('Implementation in the Accessibility Playbook');
+  expect(link).toHaveAttribute('href', '/tutorial/development');
+  details!.open = true;
+  const [checklist, steps] = within(details!).getAllByRole('list');
+  expect(checklist.tagName).toBe('UL');
+  expect(steps.tagName).toBe('OL');
+  expect(
+    within(steps)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['Check in at reception.', 'Confirm your details.', 'Take a seat.']);
+});
+
+// @trace flow=learning.playbook category=a11y
+it('provides the chart trend and uses table headers to identify each exact value', () => {
+  render(<ChartChallenge />);
+  fireEvent.click(screen.getByRole('button', { name: 'Implementation', exact: true }));
+  const reveal = screen.getByText('Reveal the chart and data table', { selector: 'summary' });
+  reveal.closest('details')!.open = true;
+  expect(screen.getByText(/fell each month/)).toBeVisible();
+  const table = within(screen.getByRole('table', { name: 'Monthly wait time data' }));
+  expect(table.getByRole('columnheader', { name: 'Average wait (minutes)' })).toHaveAttribute(
+    'scope',
+    'col',
+  );
+  const may = within(table.getByRole('row', { name: 'May 18' }));
+  expect(may.getByRole('rowheader', { name: 'May' })).toHaveAttribute('scope', 'row');
+  expect(may.getByRole('cell', { name: '18' })).toBeVisible();
+});
+
 // @trace flow=platform.navigation category=functionality
 it('serves the about and challenge pages with platform navigation', () => {
   const view = render(<About />);
@@ -59,6 +118,14 @@ it('serves the about and challenge pages with platform navigation', () => {
   expect(screen.getByRole('link', { name: 'Book an appointment' })).toHaveAttribute(
     'href',
     '/challenges/booking',
+  );
+  expect(screen.getByRole('link', { name: 'Prepare for a clinic visit' })).toHaveAttribute(
+    'href',
+    '/challenges/list',
+  );
+  expect(screen.getByRole('link', { name: 'Compare clinic wait times' })).toHaveAttribute(
+    'href',
+    '/challenges/chart',
   );
   view.rerender(
     <CriteriaLayout>

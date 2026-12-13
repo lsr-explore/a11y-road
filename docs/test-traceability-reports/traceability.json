@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 90,
+      "vitest": 93,
       "playwright": 42,
-      "all": 132
+      "all": 135
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 25
     },
     "all": {
-      "vitest": 90,
+      "vitest": 93,
       "playwright": 67,
-      "all": 157
+      "all": 160
     }
   },
   "by_flow": {
@@ -112,15 +112,15 @@
       "severity": "P2",
       "title": "Accessibility Playbook and search",
       "counts": {
-        "a11y": 7,
+        "a11y": 9,
         "data": 0,
-        "functionality": 20
+        "functionality": 21
       },
       "runners": {
-        "vitest": 24,
+        "vitest": 27,
         "playwright": 3
       },
-      "total": 27,
+      "total": 30,
       "parametrized": 0
     },
     "platform.navigation": {
@@ -610,66 +610,87 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:106",
-      "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
-      "runner": "vitest",
-      "flow": "platform.navigation",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:140",
-      "name": "prints one reference per content URL and omits the section on a page without links",
-      "runner": "vitest",
-      "flow": "platform.navigation",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:171",
-      "name": "offers error recovery and keeps public catalog links discoverable",
-      "runner": "vitest",
-      "flow": "platform.navigation",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:226",
-      "name": "prompts for a search term and reports when the generated index is unavailable",
-      "runner": "vitest",
-      "flow": "learning.playbook",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:235",
-      "name": "renders indexed results, preserves link behavior, and announces an empty search",
-      "runner": "vitest",
-      "flow": "learning.playbook",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:266",
-      "name": "shows phase acceptance criteria and references only for a known phase",
-      "runner": "vitest",
-      "flow": "learning.playbook",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:34",
-      "name": "opens a booking challenge phase and announces its separate description",
-      "runner": "vitest",
-      "flow": "learning.booking-challenge",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:51",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:110",
       "name": "serves the about and challenge pages with platform navigation",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:73",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:140",
       "name": "identifies the current About page and exposes the topic and issue links",
       "runner": "vitest",
       "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:173",
+      "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:207",
+      "name": "prints one reference per content URL and omits the section on a page without links",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:238",
+      "name": "offers error recovery and keeps public catalog links discoverable",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:293",
+      "name": "prompts for a search term and reports when the generated index is unavailable",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:302",
+      "name": "renders indexed results, preserves link behavior, and announces an empty search",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:333",
+      "name": "shows phase acceptance criteria and references only for a known phase",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:38",
+      "name": "opens a booking challenge phase and announces its separate description",
+      "runner": "vitest",
+      "flow": "learning.booking-challenge",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:55",
+      "name": "collects phase references and lesson resources on a Foundation page with credits",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:73",
+      "name": "places the Playbook link and native lists inside the worked answer",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:93",
+      "name": "provides the chart trend and uses table headers to identify each exact value",
+      "runner": "vitest",
+      "flow": "learning.playbook",
       "category": "a11y"
     },
     {
