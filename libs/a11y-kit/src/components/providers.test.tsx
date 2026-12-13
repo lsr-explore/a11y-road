@@ -1,5 +1,5 @@
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import {
   A11yDemo,
   A11yModeProvider,
@@ -10,7 +10,10 @@ import {
   useSidePanel,
 } from '../index';
 
-afterEach(() => sessionStorage.clear());
+afterEach(() => {
+  vi.restoreAllMocks();
+  sessionStorage.clear();
+});
 
 const ModeToggle = () => {
   const { toggle } = useA11yMode();
@@ -109,4 +112,29 @@ it('tracks duplicate instance IDs and can remove individual elements or an entir
 // @trace flow=clinic.examples category=functionality
 it('requires an element registry provider', () => {
   expect(() => renderHook(useElementRegistry)).toThrow('ElementRegistryProvider');
+});
+
+// @trace flow=clinic.examples category=functionality
+it('keeps the mode switch usable when the browser denies session storage', () => {
+  vi.spyOn(window, 'sessionStorage', 'get').mockImplementation(() => {
+    throw new DOMException('Storage blocked', 'SecurityError');
+  });
+  const { result } = renderHook(useA11yMode, { wrapper: A11yModeProvider });
+  expect(result.current.isAccessible).toBe(false);
+  act(() => result.current.toggle());
+  expect(result.current.isAccessible).toBe(true);
+  act(() => result.current.toggle());
+  expect(result.current.isAccessible).toBe(false);
+});
+
+// @trace flow=clinic.examples category=functionality
+it('restores the saved mode and allows changes when writes fail', () => {
+  sessionStorage.setItem('a11y-kit-mode', 'true');
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('Storage full', 'QuotaExceededError');
+  });
+  const { result } = renderHook(useA11yMode, { wrapper: A11yModeProvider });
+  expect(result.current.isAccessible).toBe(true);
+  act(() => result.current.toggle());
+  expect(result.current.isAccessible).toBe(false);
 });

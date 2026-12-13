@@ -8,7 +8,7 @@ export const metadata = { title: "WCAG by Example" };
 
 *Jordan had just added alt text to every image on the dashboard. "Done. All images have alt attributes. We pass 1.1.1."*
 
-*Priya pulled up a screen reader and tabbed to the first image. It announced: "Image. DSC_4027.jpg." She moved to the next. "Image. photo." And the next. "Image. banner-final-v2."*
+*Priya pulled up a screen reader and used image navigation to find the first image. It announced: "Image. DSC_4027.jpg." She moved to the next. "Image. photo." And the next. "Image. banner-final-v2."*
 
 *"Technically those aren't empty," Jordan said slowly.*
 
@@ -32,16 +32,12 @@ For every WCAG 2.2 success criterion, this table shows who benefits, how to chec
 
 Conformance levels are marked: **A** (minimum), **AA** (standard target), **AAA** (aspirational). Criteria new in WCAG 2.2 are marked with ✱.
 
-### Beyond the standard
+### What to check beyond an automated scan
 
-WCAG defines the *minimum* bar for accessibility, not the finish line. Many criteria can be met technically while still leaving users with a poor experience. A few examples:
-
-- **Alt text** (1.1.1) — an image with `alt="IMG_3841.jpg"` passes automated checks but tells a screen reader user nothing. Meaningful alt text describes the *purpose* of the image, not just its presence.
-- **Keyboard access** (2.1.1) — every interactive element might be reachable via Tab, but if a user needs forty keystrokes to reach the main content, the experience is frustrating. Efficient keyboard flows matter as much as basic reachability.
-- **Captions** (1.2.2) — auto-generated captions technically exist, but garbled output is worse than no captions for someone relying on them. Accurate, well-timed captions are the real goal.
-- **Error messages** (3.3.1) — "Invalid input" next to a form field satisfies the criterion, but "Please enter a date in MM/DD/YYYY format" actually helps someone fix the problem.
-
-As you work through the table below, keep this in mind: each criterion is a starting point. The examples in the table aim to show what *good* looks like, not just what passes.
+- **Text alternatives (1.1.1)**. An automated test may find an image’s alt attribute and miss that it only contains a filename. Read the alternative in context. Does it convey the information or function the image provides?
+- **Keyboard access (2.1.1)**. Try completing the task with the keyboard. If you have to tab through the same long menu on every page, also check for a way to bypass repeated content (2.4.1).
+- **Captions (1.2.2)**. Watch the recording with the sound off. Check the accuracy and timing of dialogue, speaker identification and meaningful sounds.
+- **[Error identification (3.3.1)](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html)**. Submit the booking form without a date. “Invalid input” leaves you guessing. “Choose an appointment date before continuing” identifies the field and explains what is missing. Check that the user can find the message and correct the error. Moving focus to the field is one way to help.
 
 ---
 
@@ -295,7 +291,7 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>1.4.3 Contrast (Minimum) (AA)</td>
-      <td>Text has a contrast ratio of at least 4.5:1 against its background (3:1 for large text).</td>
+      <td>Provide at least 4.5:1 contrast for text and images of text, or 3:1 for large text, subject to the criterion’s exceptions. <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">Read 1.4.3</a>.</td>
       <td>Low vision, Color vision</td>
       <td>Body text is dark gray (#333) on white, meeting the 4.5:1 ratio. Light gray placeholder text (#999) on white fails.</td>
       <td>axe, DevTools (contrast checker), axe DevTools</td>
@@ -303,7 +299,7 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>1.4.4 Resize Text (AA)</td>
-      <td>Text can be resized up to 200% without loss of content or functionality. Use relative units (rem, em) rather than px for text.</td>
+      <td>Allow text to resize to 200% without assistive technology while preserving content and functionality, with exceptions for captions and images of text. <a href="https://www.w3.org/TR/WCAG22/#resize-text">Read 1.4.4</a>.</td>
       <td>Low vision</td>
       <td>Zooming the browser to 200% does not cause text to overlap, get clipped, or disappear behind other elements.</td>
       <td>DevTools (zoom), Inspection</td>
@@ -359,7 +355,7 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>1.4.11 Non-text Contrast (AA)</td>
-      <td>UI components (buttons, inputs, icons) and meaningful graphics have a contrast ratio of at least 3:1 against adjacent colors.</td>
+      <td>Provide at least 3:1 contrast against adjacent colors for visual information needed to identify controls, their states, and meaningful graphics, subject to exceptions. <a href="https://www.w3.org/TR/WCAG22/#non-text-contrast">Read 1.4.11</a>.</td>
       <td>Low vision, Color vision</td>
       <td>A form input border has at least 3:1 contrast against the background so users can see where to type.</td>
       <td>axe DevTools, DevTools (contrast picker), Inspection</td>
@@ -641,7 +637,7 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>2.4.11 Focus Not Obscured (Minimum) (AA) ✱</td>
-      <td>When an element receives keyboard focus, it is not entirely hidden by other content (sticky headers, modals, banners).</td>
+      <td>Keep a focused component from being completely hidden by author-created content when it receives keyboard focus. <a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum">Read 2.4.11</a>.</td>
       <td>Keyboard, Low vision</td>
       <td>A sticky header does not completely cover the focused element when tabbing through page content.</td>
       <td>Inspection (tab through page with sticky elements), DevTools</td>
@@ -649,19 +645,19 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>2.4.12 Focus Not Obscured (Enhanced) (AAA) ✱</td>
-      <td>When an element receives keyboard focus, no part of it is hidden by other content (stricter than 2.4.11).</td>
+      <td>Keep every part of a focused component visible when it receives keyboard focus. <a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-enhanced">Read 2.4.12</a>.</td>
       <td>Keyboard, Low vision</td>
       <td>Focused elements are always fully visible — sticky banners scroll out of the way or account for focus position.</td>
       <td>Inspection (tab through page), DevTools</td>
       <td>E2E test: Tab to elements and verify the entire focused element bounding box is visible in the viewport</td>
     </tr>
     <tr>
-      <td>2.4.13 Focus Appearance (AA) ✱</td>
-      <td>The focus indicator has sufficient size (at least 2px outline or equivalent area) and contrast (3:1 against unfocused state and adjacent colors).</td>
+      <td>2.4.13 Focus Appearance (AAA) ✱</td>
+      <td>Compare the same pixels before and after focus. The area that changes by at least 3:1 must be at least as large as a 2 CSS pixel thick perimeter of the unfocused component or subcomponent. See the <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html">exceptions for browser focus styles</a>.</td>
       <td>Keyboard, Low vision</td>
       <td>A button's focus ring is a 2px solid outline with 3:1 contrast against both the button and the page background.</td>
       <td>DevTools (inspect focus styles), Inspection</td>
-      <td>Unit test: verify focus styles use at least 2px outline width; E2E test: Tab to elements and screenshot-compare focus appearance</td>
+      <td>Capture both states at the same scale. Measure the area that meets the contrast change and compare it with the required area.</td>
     </tr>
   </tbody>
 </table>
@@ -714,11 +710,11 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>2.5.5 Target Size (Enhanced) (AAA)</td>
-      <td>Touch/click targets are at least 44x44 CSS pixels.</td>
+      <td>Make pointer targets at least 44 by 44 CSS pixels unless an exception applies. <a href="https://www.w3.org/TR/WCAG22/#target-size-enhanced">Read 2.5.5</a>.</td>
       <td>Motor, Low vision</td>
       <td>All buttons and links in a mobile interface are at least 44x44 pixels.</td>
       <td>DevTools (inspect element size), Inspection</td>
-      <td>E2E test: query interactive elements and assert minimum dimensions of 44x44px</td>
+      <td>Flag pointer targets smaller than 44 by 44 CSS pixels for review. Check applicable exceptions before reporting a failure.</td>
     </tr>
     <tr>
       <td>2.5.6 Concurrent Input Mechanisms (AAA)</td>
@@ -738,11 +734,11 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>2.5.8 Target Size (Minimum) (AA) ✱</td>
-      <td>Touch/click targets are at least 24x24 CSS pixels, with exceptions for inline links, user-agent-controlled elements, and essential presentations.</td>
+      <td>Make pointer targets at least 24 by 24 CSS pixels or meet a spacing, equivalent control, inline, user-agent, or essential exception. <a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">Read 2.5.8</a>.</td>
       <td>Motor, Low vision</td>
       <td>Icon buttons in a toolbar are at least 24x24 pixels. A small "x" close button is at least 24x24 pixels including padding.</td>
       <td>DevTools (inspect element size), axe DevTools</td>
-      <td>E2E test: query interactive elements and assert minimum dimensions of 24x24px</td>
+      <td>Flag pointer targets smaller than 24 by 24 CSS pixels for review. Check applicable exceptions before reporting a failure.</td>
     </tr>
   </tbody>
 </table>
@@ -955,7 +951,7 @@ Each group has a **quick check** — a single question to keep in mind while rev
     </tr>
     <tr>
       <td>3.3.8 Accessible Authentication (Minimum) (AA) ✱</td>
-      <td>No cognitive function test (memorizing a password, solving a puzzle) is required for authentication, unless an alternative method is available, a mechanism helps the user complete it, or it is object/content recognition.</td>
+      <td>Avoid requiring a cognitive function test during authentication unless an alternative method, an assistance mechanism, object recognition, or identification of personal content is available. <a href="https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum">Read 3.3.8</a>.</td>
       <td>Cognitive</td>
       <td>Login supports password managers (no paste-blocking), and CAPTCHAs have an audio or alternative method.</td>
       <td>Inspection</td>
@@ -1023,16 +1019,16 @@ Each group has a **quick check** — a single question to keep in mind while rev
 
 ## Summary
 
-WCAG 2.2 contains **87 success criteria** across four principles:
+WCAG 2.2 contains **86 active success criteria** across four principles:
 
 - **Perceivable** — 29 criteria covering text alternatives, captions, contrast, and adaptability
-- **Operable** — 32 criteria covering keyboard access, timing, seizure safety, navigation, and input
+- **Operable** — 34 criteria covering keyboard access, timing, seizure safety, navigation, and input
 - **Understandable** — 21 criteria covering readability, predictability, and input assistance
-- **Robust** — 3 criteria (after 4.1.1 was deprecated) covering compatibility with assistive technologies
+- **Robust** — 2 criteria covering compatibility with assistive technologies
 
-Of these, **9 criteria are new in WCAG 2.2** (marked with ✱), and **1 criterion (4.1.1 Parsing) was deprecated**.
+The ✱ marks the nine criteria added in WCAG 2.2. The table retains 4.1.1 Parsing for historical context. WCAG 2.2 removed it from the requirements.
 
-For most projects, **A and AA conformance** (50 active criteria) is the standard target. AAA criteria are aspirational goals that improve the experience for many users but may not be achievable for all content types.
+A11y Road targets Level AA. That includes 31 Level A and 24 Level AA criteria. The remaining 31 criteria are Level AAA.
 
 ---
 

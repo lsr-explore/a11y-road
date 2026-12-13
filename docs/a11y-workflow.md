@@ -1,250 +1,45 @@
-# Accessibility Issue Workflow
+# Add an accessibility example to Maple Valley Health
 
-This document describes how accessibility issues are defined, applied to elements, and surfaced in the side panel and summary page.
+Start with a task and a barrier someone can observe. Keep the task possible in Accessible mode. Give learners a way to leave Broken mode and explain the difference in text. Use static illustrations for flash hazards and keep keyboard exits available.
 
-See the [demo data map](development/data-map.md) for how the toggle, registry, panel, and
-summary use the same example data.
+## Connect the example to the registry
 
-## Data Model
+1. Find the route in [page metadata](../apps/a11y-road/src/data/page-metadata.ts). Add an entry for a new clinic page. Use its ID as the instance’s `pageId`.
+2. Look for a reusable definition in the [issue registry](../apps/a11y-road/src/data/issues-registry.ts). If needed, add one with a unique ID, title, explanation, affected users, testing methods, tags and related criteria. Check each criterion’s ID, title and level against the [WCAG index](../apps/a11y-road/src/data/wcag-criteria.json). Explain where a technique helps and what the criterion actually requires.
+3. Register an instance with a unique ID, the definition’s ID as `issueId`, the page ID and a label. Describe how to reproduce the barrier in `description` and how to verify the fix in `solutionDescription`. See the [types](../libs/a11y-kit/src/types.ts) and [data map](development/data-map.md).
+4. For a link from the Criteria Map, check the [authored mappings](../apps/a11y-road/src/data/criterion-maps.json). Verify that the destination opens the right page and example.
 
-The system separates **what** an accessibility issue is from **where** it appears.
+## Implement both states
 
-### Issue Definition (`A11yIssueDefinition`)
-
-Defined in `src/data/issues-registry.ts` within the `issueDefinitions` array. An accessibility SME or content editor creates these. Each definition is a reusable template that can apply to many elements across the site.
-
-Fields:
-
-| Field | Description |
-|-------|-------------|
-| `id` | Unique slug (e.g. `"missing-alt-text"`) |
-| `title` | Human-readable name |
-| `description` | General explanation of the issue and why it matters |
-| `wcagCriteria` | Array of `{ id, title, level }` — the WCAG success criteria violated |
-| `impactedUsers` | Who is affected (e.g. `["Screen reader users"]`) |
-| `tags` | Categorization (e.g. `["images"]`, `["forms", "labels"]`) |
-| `testingMethods` | Array of testing methods: `"screen-reader"`, `"keyboard"`, `"zoom"`, `"color-contrast"`, `"automated"`, `"semi-automated"` |
-
-### Issue Instance (`A11yIssueInstance`)
-
-Defined in `src/data/issues-registry.ts` within the `issueInstances` array. A developer creates these when applying a definition to a specific element.
-
-Fields:
-
-| Field | Description |
-|-------|-------------|
-| `id` | Unique slug for this instance (e.g. `"landing-hero-img-alt"`) |
-| `issueId` | References an `A11yIssueDefinition.id` (e.g. `"missing-alt-text"`) |
-| `pageId` | Route segment matching `page-metadata.ts` (e.g. `"landing"`, `"contact"`) |
-| `label` | Human-readable name matching the `data-a11y-name` attribute and `A11yDemo` label prop |
-| `description` | Instance-specific context explaining how this issue manifests here |
-| `solutionDescription` | (optional) Describes what the fixed version does |
-
-### Resolved Instance (`ResolvedInstance`)
-
-A joined pair of `{ instance, definition }`, created at runtime by the registry helpers. This is what the side panel and summary page consume.
-
-## Type Definitions
-
-Core types (`A11yIssueDefinition`, `A11yIssueInstance`, `ResolvedInstance`) live in `libs/a11y-kit/src/types.ts` and are exported from `@a11y-road/a11y-kit`.
-
-The registry data and helper functions live in `src/data/issues-registry.ts`.
-
-## Steps to Add an Accessibility Issue
-
-### Step 1: Create or verify the issue definition exists
-
-Check `issueDefinitions` in `src/data/issues-registry.ts` for an existing definition that matches your issue. If one exists, skip to Step 2. Definitions are reusable — `"missing-alt-text"` can apply to any image on any page.
-
-If no matching definition exists, add one (via admin UI or directly in code):
-
-```ts
-{
-  id: 'missing-alt-text',
-  title: 'Missing alt text',
-  description: 'Images that convey meaning must have descriptive alternative text...',
-  wcagCriteria: [
-    { id: '1.1.1', title: 'Non-text Content', level: 'A' },
-  ],
-  impactedUsers: ['Screen reader users', 'Users with images disabled'],
-  tags: ['images'],
-  testingMethods: ['automated', 'screen-reader'],
-},
-```
-
-### Step 2: Create an instance
-
-Add an entry to `issueInstances` in `src/data/issues-registry.ts` (or via the editor UI):
-
-```ts
-{
-  id: 'landing-hero-img-alt',
-  issueId: 'missing-alt-text',        // links to the definition
-  pageId: 'landing',                   // matches page-metadata.ts
-  label: 'Hero image',                // matches data-a11y-name on the element
-  description: 'The hero image has no alt attribute...',
-  solutionDescription: 'Add descriptive alt text to the hero image.',
-},
-```
-
-The `label` must match the `data-a11y-name` attribute on the element and the `label` prop on `A11yDemo`.
-
-### Step 3: Annotate the element in code
-
-Use the `A11yDemo` component (`src/components/a11y-demo.tsx`). It has two modes. Add `data-a11y-name` to the meaningful child element inside the wrapper, matching the `label` prop. Also add `data-a11y-name` to non-issue elements on the page so the attribute's presence doesn't reveal which elements have known issues.
-
-#### Toggle mode — when the broken and fixed versions are different markup
-
-Use `broken` and `fixed` props. `A11yDemo` reads the accessibility toggle and renders the appropriate version.
+Use the instance ID and the same label in the registry, wrapper and named target. This illustrative example assumes a registered instance named `practice-name-label`.
 
 ```tsx
-import { A11yDemo } from '../a11y-demo';
+'use client';
 
-<A11yDemo
-  instanceId="landing-hero-img-alt"
-  label="Hero image"
-  broken={<img src="photo.jpg" />}
-  fixed={<img src="photo.jpg" alt="A doctor consulting with a patient" />}
-/>
+import { A11yDemo, useA11yMode } from '@a11y-road/a11y-kit';
+
+export function PracticeName() {
+  const { isAccessible } = useA11yMode();
+  return (
+    <A11yDemo instanceId="practice-name-label" label="Practice name">
+      <div data-a11y-name="Practice name">
+        {isAccessible ? (
+          <label htmlFor="practice-name">Name for practice</label>
+        ) : (
+          <span>Name for practice</span>
+        )}
+        <input id="practice-name" name="practice-name" />
+      </div>
+    </A11yDemo>
+  );
+}
 ```
 
-#### Children mode — when the parent manages the toggle or you just need to mark an element
+For entirely different markup, pass the `broken` and `fixed` props to [A11yDemo](../libs/a11y-kit/src/components/a11y-demo.tsx) in place of children.
 
-Wrap the element with `A11yDemo` using children. The parent component calls `useA11yMode()` to decide what to render.
+## Verify the learner’s path
 
-```tsx
-import { A11yDemo } from '../a11y-demo';
-import { useA11yMode } from '../providers/a11y-mode-provider';
-
-const { isAccessible } = useA11yMode();
-
-<A11yDemo instanceId="contact-form-labels" label="Name field group">
-  {isAccessible ? (
-    <label htmlFor="name">Full Name</label>
-  ) : null}
-  <input name="name" placeholder="Full Name" />
-</A11yDemo>
-```
-
-Children mode is useful when:
-
-- Multiple issues are interleaved in the same markup (e.g. a form with label, focus, and error issues)
-- The issue affects an attribute on an element you can't wrap with toggle mode (e.g. `lang` on `<html>`)
-- You need to nest `A11yDemo` wrappers for multiple issues on the same element group
-
-That's it. No other files need updating. The side panel and summary page pick up the new instance automatically.
-
-## How the Examples Panel Works
-
-The panel resolves the current route through `getPageByRoute()` and loads
-the page's examples through `registry.getResolvedByPage()`. Issue cards use
-the shared mode to explain the broken behavior or the accessible version.
-
-Highlight controls mark matching `data-a11y-name` elements with example
-numbers. When scrolling to an example, the card looks for a matching label
-first, then falls back to the wrapper ref that `A11yDemo` registered by
-instance ID.
-
-## How the Summary Page Works
-
-The summary at `/maple-valley-health/a11y-summary` reads the registry on the server:
-
-- `registry.getDefinitions()` — all issue definitions
-- `registry.getAllResolved()` — all resolved instances
-- `registry.getInstanceCountByDefinition()` — a `Map<definitionId, count>`
-
-It renders two sections:
-
-### Issue Types
-
-A card grid showing each definition with an instance count badge (e.g. "1 instance", "3 instances"). This gives a high-level view of how many times each type of issue appears across the site.
-
-### All Instances
-
-A client component (`SummaryTable`) with:
-
-- Filter dropdowns: by Page, by WCAG Criterion
-- Sortable columns: Page, Issue Type, Level, Testing Method
-- Columns: Page, Issue Type (definition title), Instance (instance description), WCAG Criteria, Level, Impacted Users, Testing Method
-
-## Registry Helpers
-
-| Function | Returns | Description |
-|----------|---------|-------------|
-| `getResolvedByPage(pageId)` | `ResolvedInstance[]` | All instances on a given page, joined with definitions |
-| `getAllResolved()` | `ResolvedInstance[]` | All instances across all pages |
-| `getDefinitions()` | `A11yIssueDefinition[]` | All issue definitions |
-| `getInstanceCountByDefinition()` | `Map<string, number>` | Count of instances per definition id |
-
-## Page Metadata
-
-Pages are registered in `src/data/page-metadata.ts`. When adding a new page to the site, add an entry here so the side panel and summary table can map `pageId` values to display names and routes.
-
-```ts
-{ id: 'landing', name: 'Landing Page', route: '/maple-valley-health' },
-{ id: 'team', name: 'Team Page', route: '/maple-valley-health/team' },
-{ id: 'contact', name: 'Contact Page', route: '/maple-valley-health/contact' },
-```
-
-## Environment Variables
-
-The demo tools (toggle banner, side panel, summary nav link) can be hidden via an environment variable. This is useful for deploying the site without the learning/demo UI.
-
-| Variable | Default | Effect |
-| -------- | ------- | ------ |
-| `NEXT_PUBLIC_SHOW_A11Y_TOOLS` | `true` (shown) | Set to `"false"` to hide the demo banner, toggle switch, side panel, side panel toggle button, and the A11y Summary nav link |
-
-When set to `"false"`:
-
-- The demo banner and toggle switch are not rendered
-- The side panel and its toggle tab are not rendered
-- The "A11y Summary" link is removed from the nav
-- The `/a11y-summary` route still works if accessed directly — it just isn't linked
-
-See `.env.example` in the app directory for reference. To set locally, create a `.env.local` file:
-
-```sh
-NEXT_PUBLIC_SHOW_A11Y_TOOLS=false
-```
-
-## Library: `@a11y-road/a11y-kit`
-
-The reusable parts of the a11y system live in `libs/a11y-kit/`. Any Next.js or React app can use this library to implement the same pattern.
-
-### What the library provides
-
-| Export | Description |
-| ------ | ----------- |
-| `A11yIssueDefinition` | Type for issue templates (created by SME) |
-| `A11yIssueInstance` | Type for instances (created by developer) |
-| `ResolvedInstance` | Type for joined instance + definition pair |
-| `TestingMethod` | Type for testing method values |
-| `testingMethodLabels` | Labels and descriptions for each testing method |
-| `A11yRegistry` | Class that takes definitions and instances, provides query helpers |
-| `A11yDemo` | React component for annotating elements (toggle mode or children mode) |
-| `A11yModeProvider` / `useA11yMode` | Context for the accessible/broken toggle |
-| `SidePanelProvider` / `useSidePanel` | Context for side panel open/close state |
-| `highlightElement` | Function to scroll to and pulse-highlight a DOM element by selector |
-| `highlightCss` | CSS string for the pulse animation (include in your global styles) |
-
-### Using the library in a new app
-
-```ts
-import {
-  A11yRegistry,
-  A11yModeProvider,
-  A11yDemo,
-} from '@a11y-road/a11y-kit';
-
-// Create a registry with your own data
-const registry = new A11yRegistry(myDefinitions, myInstances);
-
-// Query it
-const pageIssues = registry.getResolvedByPage('landing');
-const allIssues = registry.getAllResolved();
-const counts = registry.getInstanceCountByDefinition();
-```
-
-### App-specific data
-
-The actual issue definitions and instances live in the app at `src/data/issues-registry.ts`. The app creates an `A11yRegistry` singleton from its data and exports it for use by the teaching components and summary page.
+- Open the Examples panel and select the card. Check its number, scroll target and explanation in both modes. Verify the instance in the [clinic summary](https://a11y-road.vercel.app/maple-valley-health/a11y-summary) or its local equivalent.
+- For the example above, compare the field’s accessible name and click the visible text in each mode. Only the associated label should focus the input.
+- Keep `NEXT_PUBLIC_SHOW_A11Y_TOOLS` enabled. Setting it to `false` hides the mode switch while a new clinic session still starts in Broken mode.
+- Add a test for both states. Follow the [manual checks](../ACCESSIBILITY.md) and [quality checks](development/quality-checks.md).

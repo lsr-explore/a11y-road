@@ -1,8 +1,8 @@
 # A11y Road: WCAG 2.2 Visual Map Site Specification
 
-**Status:** Active specification, updated November 30, 2026
+**Status** — Archived November 2026 specification
 
-**Previous version:** [Archived implementation brief](../archive/A11y-Road-WCAG-Visual-Map-Site-Spec.md)
+**Previous version:** [Archived implementation brief](../../A11y-Road-WCAG-Visual-Map-Site-Spec.md)
 
 **Companion:** [Implementation tasks](tasks.md)
 

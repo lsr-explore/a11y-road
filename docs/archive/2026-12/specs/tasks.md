@@ -237,7 +237,7 @@ side-panel, and criterion-link requirements when it is implemented.
   URL and verify it works for visitors.
 - [ ] Review site-level accessibility, contact, and privacy information
   separately from the fictional clinic’s accessibility page. When setting up
-  [Vercel Web Analytics](../decision-records/0005-vercel-web-analytics.md),
+  [Vercel Web Analytics](../../../decision-records/0005-vercel-web-analytics.md),
   verify that the site’s privacy information reflects the page-view setup.
 - [ ] Run a manual accessibility review of the public tutorial shell and
   search results with keyboard navigation, zoom, and a screen reader.

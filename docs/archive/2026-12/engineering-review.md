@@ -187,7 +187,7 @@ Items marked **Decision needed** are tradeoffs for the owner to decide. The revi
 
 **P1: How the libraries are packaged is undecided.**
 
-- **Completed** — Keep both libraries private and source-only. [ADR-002](decision-records/0002-private-source-workspace-packages.md)
+- **Completed** — Keep both libraries private and source-only. [ADR-002](../../decision-records/0002-private-source-workspace-packages.md)
 
 - `libs/a11y-ui/package.json` exports only `"."`. The app makes five deep imports of `@a11y-road/a11y-ui/lib/utils`, which resolve only through tsconfig `paths`.
 - Neither library is a `workspace:*` dependency of the app, so `transpilePackages` (`next.config.js:66`) does nothing, and knip has to ignore both libraries.
@@ -300,7 +300,7 @@ Other CI notes:
 
 **P1: No production observability.**
 
-- **Open** — Vercel Web Analytics on Hobby is accepted for page views. Setup remains pending. Use existing runtime logs for server-side troubleshooting and defer paid monitoring. [ADR-005](decision-records/0005-vercel-web-analytics.md)
+- **Open** — Vercel Web Analytics on Hobby is accepted for page views. Setup remains pending. Use existing runtime logs for server-side troubleshooting and defer paid monitoring. [ADR-005](../../decision-records/0005-vercel-web-analytics.md)
 
 - There is no error reporting (Sentry or similar), no Web Vitals reporting, no `instrumentation.ts` and no uptime check.
 - `error.tsx` displays errors but doesn't log the `error` object, and there's no `global-error.tsx`. That means production failures can't be seen at all.
@@ -326,9 +326,9 @@ Other CI notes:
 
 | Doc | Problem |
 |---|---|
-| [Quality checks](development/quality-checks.md) | Describes Biome, ESLint, `eslint.config.mjs` and an e2e CI job. None of these exist; the repo uses oxfmt and oxlint, and e2e is disabled. |
-| [Archived infrastructure notes](archive/infra_ToDo.md) | All 15 items appear to be done, but none are ticked. Still lists Biome and ESLint as "in place". |
-| [Archived bug reports](archive/bugs.md) | **Completed** — Archived the old static-generation and coverage reports |
+| [Quality checks](../../development/quality-checks.md) | Describes Biome, ESLint, `eslint.config.mjs` and an e2e CI job. None of these exist; the repo uses oxfmt and oxlint, and e2e is disabled. |
+| [Archived infrastructure notes](../infra_ToDo.md) | All 15 items appear to be done, but none are ticked. Still lists Biome and ESLint as "in place". |
+| [Archived bug reports](../bugs.md) | **Completed** — Archived the old static-generation and coverage reports |
 | `README.md` | Says `COOKIE_SECRET` is **required**, but nothing reads it |
 | [Visual map specification](specs/A11y-Road-WCAG-Visual-Map-Site-Spec.md) | **Completed** — The active spec links to the archived implementation brief |
 | `docs/decision-records/` | **Completed** — Standardized the location and numbering and moved the existing records and template. |
@@ -390,7 +390,7 @@ The overall posture is good. Total client JS is **292 kB gzipped across 22 chunk
 
 **P1: Indexing of the demo site.**
 
-- **Completed** — Keep the entire fictional clinic out of search results. [ADR-003](decision-records/0003-demo-site-indexing.md)
+- **Completed** — Keep the entire fictional clinic out of search results. [ADR-003](../../decision-records/0003-demo-site-indexing.md)
 
 - Maple Valley Health is a **fictional medical practice with deliberately inaccessible markup**, and it's fully indexable.
 - It also appears in the sitemap at priority 0.6, including `/book`.
@@ -431,7 +431,7 @@ Answer engines (Google AI Overviews, ChatGPT search, Perplexity, Claude) extract
 
 **P2: No AI crawler policy or `llms.txt`.**
 
-- **Completed** — Keep the current crawler rules and skip `llms.txt`. Revisit if measured crawler traffic warrants limits. [ADR-004](decision-records/0004-ai-crawler-policy.md)
+- **Completed** — Keep the current crawler rules and skip `llms.txt`. Revisit if measured crawler traffic warrants limits. [ADR-004](../../decision-records/0004-ai-crawler-policy.md)
 
 - `robots.ts` allows `*` and treats AI crawlers the same as any other bot (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
 - Decide whether to allow AI training crawlers and AI answer crawlers, and whether to treat them differently.
@@ -503,10 +503,10 @@ The findings above retain the original review observations.
 | # | Decision | Options | Where |
 |---|---|---|---|
 | D1 | CSP inline-script posture | **Deferred** — Keep the current policy. Evaluate a stricter policy in report-only mode on a preview. | 3.4 |
-| D2 | Library packaging | **Accepted** — Keep private, source-only workspace packages. | [ADR-002](decision-records/0002-private-source-workspace-packages.md) |
-| D3 | Demo site indexing | **Accepted** — Apply `noindex` to the entire fictional clinic group and exclude it from the sitemap. | [ADR-003](decision-records/0003-demo-site-indexing.md) |
-| D4 | AI crawler policy and `llms.txt` | **Accepted** — Keep the current crawler rules, allow training and search crawlers on public content, and skip `llms.txt`. | [ADR-004](decision-records/0004-ai-crawler-policy.md) |
-| D5 | Observability vendor | **Accepted** — Use Vercel Web Analytics on Hobby for page views and defer paid monitoring. Setup is pending. | [ADR-005](decision-records/0005-vercel-web-analytics.md) |
+| D2 | Library packaging | **Accepted** — Keep private, source-only workspace packages. | [ADR-002](../../decision-records/0002-private-source-workspace-packages.md) |
+| D3 | Demo site indexing | **Accepted** — Apply `noindex` to the entire fictional clinic group and exclude it from the sitemap. | [ADR-003](../../decision-records/0003-demo-site-indexing.md) |
+| D4 | AI crawler policy and `llms.txt` | **Accepted** — Keep the current crawler rules, allow training and search crawlers on public content, and skip `llms.txt`. | [ADR-004](../../decision-records/0004-ai-crawler-policy.md) |
+| D5 | Observability vendor | **Accepted** — Use Vercel Web Analytics on Hobby for page views and defer paid monitoring. Setup is pending. | [ADR-005](../../decision-records/0005-vercel-web-analytics.md) |
 | D6 | Pre-commit cost | **Accepted** — Keep formatting, lint, and full workspace typechecking in the pre-commit hook. Run `pnpm check:all` before opening a PR. | 3.3 |
 | D7 | Is the issues API meant to be public? | **Accepted and completed** — Remove the unused public endpoint. | 3.4 |
-| D8 | ADR location and naming | **Accepted and completed** — Use `docs/decision-records/NNNN-name.md` with sequential four-digit numbers. | [Decision record template](decision-records/template.md) |
+| D8 | ADR location and naming | **Accepted and completed** — Use `docs/decision-records/NNNN-name.md` with sequential four-digit numbers. | [Decision record template](../../decision-records/template.md) |

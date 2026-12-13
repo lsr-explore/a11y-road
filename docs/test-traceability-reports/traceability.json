@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 95,
+      "vitest": 97,
       "playwright": 42,
-      "all": 137
+      "all": 139
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 25
     },
     "all": {
-      "vitest": 95,
+      "vitest": 97,
       "playwright": 67,
-      "all": 162
+      "all": 164
     }
   },
   "by_flow": {
@@ -54,13 +54,13 @@
       "counts": {
         "a11y": 27,
         "data": 2,
-        "functionality": 17
+        "functionality": 19
       },
       "runners": {
-        "vitest": 35,
+        "vitest": 37,
         "playwright": 11
       },
-      "total": 46,
+      "total": 48,
       "parametrized": 1
     },
     "clinic.results": {
@@ -1030,49 +1030,63 @@
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:110",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:113",
       "name": "requires an element registry provider",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:21",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:118",
+      "name": "keeps the mode switch usable when the browser denies session storage",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:131",
+      "name": "restores the saved mode and allows changes when writes fail",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:24",
       "name": "restores accessible mode, then persists switching back to broken mode",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:44",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:47",
       "name": "keeps forced broken mode without overwriting the stored preference",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:60",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:63",
       "name": "defaults to broken mode outside a provider",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:67",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:70",
       "name": "opens, closes, and toggles the side panel",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:79",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:82",
       "name": "defaults to a closed side panel outside a provider",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:90",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:93",
       "name": "tracks duplicate instance IDs and can remove individual elements or an entire ID",
       "runner": "vitest",
       "flow": "clinic.examples",

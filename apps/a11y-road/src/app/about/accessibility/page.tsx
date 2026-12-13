@@ -63,9 +63,10 @@ export default function AccessibilityPage() {
           </ul>
         </li>
         <li>
-          Deque’s axe-core runs in component tests through <code>vitest-axe</code> and in browser
-          tests through <code>@axe-core/playwright</code>. The Playwright job is currently paused in
-          CI.
+          We use <code>vitest-axe</code> for selected components. CI also runs Playwright in
+          Chromium against a production build and scans selected pages with{' '}
+          <code>@axe-core/playwright</code>. These checks cannot tell us what a screen reader
+          announces or how easily someone can recover from an error.
           <ul className="mt-1 list-[circle] space-y-1 pl-6">
             <li>
               <a href="https://playwright.dev/docs/accessibility-testing" className={linkClassName}>

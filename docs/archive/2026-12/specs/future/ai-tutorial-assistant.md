@@ -1,6 +1,6 @@
 # AI Tutorial Assistant
 
-Status: **Planning** — saved for future implementation.
+Archived proposal. No implementation is scheduled.
 
 ## What it does
 

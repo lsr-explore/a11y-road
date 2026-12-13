@@ -32,16 +32,21 @@ export const A11yModeProvider = ({
       setMounted(true);
       return;
     }
-    const stored = sessionStorage.getItem(storageKey);
-    if (stored === 'true') {
-      setIsAccessible(true);
+    try {
+      setIsAccessible(sessionStorage.getItem(storageKey) === 'true');
+    } catch {
+      // Storage can be blocked. Keep the current mode in React state.
     }
     setMounted(true);
   }, [storageKey, forceBroken]);
 
   useEffect(() => {
     if (mounted && !forceBroken) {
-      sessionStorage.setItem(storageKey, String(isAccessible));
+      try {
+        sessionStorage.setItem(storageKey, String(isAccessible));
+      } catch {
+        // A failed write must not prevent switching modes.
+      }
     }
   }, [isAccessible, mounted, storageKey, forceBroken]);
 
