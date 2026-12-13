@@ -64,7 +64,7 @@ Browser extensions provide quick, visual accessibility audits without leaving th
 - **axe DevTools** (Deque) — runs axe-core against the current page, highlights issues with clear explanations and fix suggestions
 - **WAVE** (WebAIM) — overlays icons on the page showing errors, alerts, and structural elements. Good for visual learners.
 - **ANDI** (Section 508) — focuses on what the accessibility tree sees. Shows the accessible name and role of each element.
-- **Lighthouse** (built into Chrome) — includes an accessibility audit as part of its broader site analysis
+- **Lighthouse** (built into Chrome) runs a set of automated accessibility checks. A high score can still leave WCAG 2.2 gaps, including barriers that require keyboard or screen reader testing. [How Lighthouse calculates its accessibility score](https://developer.chrome.com/docs/lighthouse/accessibility/scoring).
 
 These tools are excellent for spot-checking during development and code review. They complement but don't replace keyboard and screen reader testing.
 

@@ -52,7 +52,7 @@ After a package upgrade, run [Playwright tests with axe](https://playwright.dev/
 **Approaches:**
 
 - **Scheduled axe scans** — run axe-core against production pages on a schedule (nightly or weekly). Compare results over time to catch regressions.
-- **Lighthouse CI** — track accessibility scores across deploys. Set thresholds that trigger alerts when scores drop.
+- **Lighthouse CI** can track changes in the automated audits it runs across deploys. A high score can still leave substantial WCAG 2.2 gaps, including criteria that need manual testing. Review individual findings and test key tasks with a keyboard and screen reader.
 - **Error tracking** — if your error tracking system captures JavaScript errors, watch for patterns that suggest broken interactions (failed focus management, missing event handlers on custom widgets).
 
 ## Accessibility Statements
@@ -117,7 +117,7 @@ Check the draft against the report and reproduce the issue before assigning seve
 
 - Accessibility isn't a project you finish — it's a practice you maintain. Without monitoring, regressions are inevitable.
 - Include accessibility checks in CI — treat violations as build failures, not warnings.
-- Monitor production with scheduled scans and score tracking to catch regressions from content changes, dependency updates, and real-world conditions.
+- Monitor production with scheduled scans and review of individual findings to catch regressions from content changes, dependency updates, and real-world conditions.
 - Publish an accessibility statement with your standards, known limitations, and contact information.
 - Make feedback channels accessible and treat accessibility reports with the same priority as functional bugs.
 - Advocate for continued investment with metrics, user feedback, and connection to business goals.
@@ -126,7 +126,7 @@ Check the draft against the report and reproduce the issue before assigning seve
 
 - [W3C — Developing an Accessibility Statement](https://www.w3.org/WAI/planning/statements/) — Guidance for writing an accessibility statement that explains the site’s status and how to report barriers.
 - [W3C — Planning and Managing Web Accessibility](https://www.w3.org/WAI/planning-and-managing/) — Activities for planning, implementing, and sustaining accessibility work across an organization.
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) — Run and track Lighthouse checks in continuous integration.
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) — Run Lighthouse audits in CI and track their results. A high Lighthouse accessibility score can still leave WCAG 2.2 gaps because the score reflects a limited set of automated checks.
 - [axe-core](https://github.com/dequelabs/axe-core) — Automated accessibility rules you can run against rendered web content.
 
 <PlaybookPhaseDetails phaseId="feedback" />

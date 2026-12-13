@@ -41,7 +41,7 @@ A certification should require demonstrating competence across multiple assistiv
 - Keyboard-only testing
 - Zoom/magnification testing
 - Color contrast verification
-- Automated tool usage (axe, Lighthouse)
+- Automated tool usage (axe, Lighthouse). A high Lighthouse accessibility score can still leave WCAG 2.2 gaps because the score reflects a limited set of automated checks.
 
 Capturing the tools used per evaluation (planned) would let the certification program verify that a tester has demonstrated competence across methods, not just their strongest one.
 

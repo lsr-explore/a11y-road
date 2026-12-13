@@ -359,13 +359,13 @@ export const playbookPhases: PlaybookPhase[] = [
     goal: 'Shipping an accessible feature is an achievement; keeping it accessible is a practice. Catch regressions and make barriers easy to report.',
     criteria: [
       'CI treats accessibility violations as blocking build failures — not warnings.',
-      'Scheduled production scans (axe) plus Lighthouse score thresholds alert on regressions.',
+      'Scheduled production scans with axe flag detectable regressions. If the team tracks Lighthouse scores, a high score can still leave WCAG 2.2 gaps.',
       'An accessible feedback channel exists (footer link, form, or email); reports are triaged at functional-bug priority and acknowledged.',
       'A published accessibility statement lists standards (WCAG 2.2 AA), known limitations, contact, and last-reviewed date.',
     ],
     workflow: [
       'Wire the accessibility test layers into CI as quality gates; handle false positives by suppressing the specific rule with a comment.',
-      'After package upgrades, run Playwright tests with axe against staging or production to catch regressions CI may have missed. Schedule production scans and track scores over time.',
+      'After package upgrades, run Playwright tests with axe against staging or production to catch regressions CI may have missed. Schedule production scans and track individual findings over time.',
       'Close the loop on user reports; advocate with metrics to keep investment normal.',
     ],
     references: [
@@ -378,7 +378,8 @@ export const playbookPhases: PlaybookPhase[] = [
       {
         label: 'Lighthouse CI',
         href: 'https://github.com/GoogleChrome/lighthouse-ci',
-        description: 'Run and track Lighthouse checks in continuous integration.',
+        description:
+          'Run Lighthouse audits in CI and track their results. A high Lighthouse accessibility score can still leave WCAG 2.2 gaps because the score reflects a limited set of automated checks.',
       },
     ],
     exploreHref: playbookPhaseHrefs.feedback,

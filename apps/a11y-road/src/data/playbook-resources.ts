@@ -554,7 +554,8 @@ export const playbookResourceGroups: ResourceGroup[] = [
       {
         label: 'Lighthouse CI',
         href: 'https://github.com/GoogleChrome/lighthouse-ci',
-        description: 'Run and track Lighthouse checks in continuous integration.',
+        description:
+          'Run Lighthouse audits in CI and track their results. A high Lighthouse accessibility score can still leave WCAG 2.2 gaps because the score reflects a limited set of automated checks.',
         creator: 'Google Chrome and Lighthouse CI contributors',
       },
       {

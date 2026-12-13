@@ -538,7 +538,7 @@
           <span class="lbl">Acceptance criteria</span>
           <ul class="list check">
             <li>CI treats accessibility violations as blocking build failures &mdash; not warnings.</li>
-            <li>Scheduled production scans (axe) + Lighthouse thresholds alert on regressions.</li>
+            <li>Scheduled production scans with axe flag detectable regressions. A high Lighthouse accessibility score can still leave WCAG 2.2 gaps.</li>
             <li>An accessible feedback channel exists; reports triaged at functional-bug priority and acknowledged.</li>
             <li>Published accessibility statement: standards, known limitations, contact, last-reviewed date.</li>
           </ul>
@@ -547,7 +547,7 @@
           <span class="lbl">Workflow</span>
           <ul class="list steps">
             <li>Wire the a11y test layers into CI as quality gates; suppress false positives by specific rule.</li>
-            <li>Monitor production on a schedule and track scores over time.</li>
+            <li>Monitor production on a schedule and track individual findings over time.</li>
             <li>Close the loop on user reports; advocate with metrics to keep investment normal.</li>
           </ul>
         </div>
@@ -555,7 +555,7 @@
       <div class="refs">
         <span class="lbl">References</span>
         <a href="https://www.w3.org/WAI/planning/statements/">W3C: Accessibility Statement</a>
-        <a href="https://github.com/GoogleChrome/lighthouse-ci">Lighthouse CI</a>
+        <a href="https://github.com/GoogleChrome/lighthouse-ci">Lighthouse CI</a> <span>A high Lighthouse accessibility score can still leave WCAG 2.2 gaps because the score reflects a limited set of automated checks.</span>
       </div>
     </section>
 
