@@ -13,11 +13,11 @@ Accessibility Playbook and search
 | **Severity** | P2 |
 | **Why** | Learners need to locate and navigate accessibility guidance. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 32 |
-| **Covered** | a11y 11 · functionality 21 |
+| **Tests** | 33 |
+| **Covered** | a11y 12 · functionality 21 |
 | **Not covered** | data |
 
-## Vitest — 29
+## Vitest — 30
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ Accessibility Playbook and search
 | functionality | mock data has expected shape | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:6` |
 | functionality | normalises URLs by stripping .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:16` |
 | functionality | preserves URLs without .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:22` |
+| a11y | labels the opening scene and separates it from the lesson that follows | `apps/a11y-road/src/components/tutorial/team-scenario.test.tsx:6` |
 | functionality | links to headings in order and preserves existing anchors | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:22` |
 | functionality | refreshes the contents when a new lesson replaces the article | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:46` |
 | functionality | scrolls to a heading when opened using its fragment URL | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:72` |
