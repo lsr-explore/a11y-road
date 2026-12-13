@@ -573,4 +573,51 @@ export const playbookResourceGroups: ResourceGroup[] = [
       },
     ],
   },
+  {
+    id: 'professional-development',
+    title: 'Professional development and certifications',
+    resources: [
+      {
+        label: 'International Association of Accessibility Professionals (IAAP)',
+        href: 'https://www.accessibilityassociation.org/',
+        description:
+          'Explore professional development, networking, and certification for accessibility practitioners.',
+        creator: 'IAAP (a division of G3ict)',
+      },
+      {
+        label: 'IAAP Certification Overview',
+        href: 'https://www.accessibilityassociation.org/certification-overview',
+        description: 'Compare credentials by focus, experience, and eligibility.',
+        creator: 'IAAP',
+      },
+      {
+        label: 'Certified Professional in Accessibility Core Competencies (CPACC)',
+        href: 'https://www.accessibilityassociation.org/cpacc',
+        description:
+          'A foundational credential covering disability, universal design, accessibility standards, and organizational practices.',
+        creator: 'IAAP',
+      },
+      {
+        label: 'Web Accessibility Specialist (WAS)',
+        href: 'https://www.accessibilityassociation.org/was-exam',
+        description:
+          'A technical certification for professionals who evaluate, develop, or remediate web accessibility.',
+        creator: 'IAAP',
+      },
+      {
+        label: 'Certified Professional in Web Accessibility (CPWA)',
+        href: 'https://www.accessibilityassociation.org/cpwa',
+        description:
+          'A combined credential for professionals who earn both CPACC and WAS while the first credential is still valid.',
+        creator: 'IAAP',
+      },
+      {
+        label: 'Accessible Document Specialist (ADS)',
+        href: 'https://www.accessibilityassociation.org/ads-exam',
+        description:
+          'A technical certification for professionals who create and remediate accessible electronic documents.',
+        creator: 'IAAP',
+      },
+    ],
+  },
 ];
