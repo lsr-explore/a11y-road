@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { newTabLinkProps } from '@/components/layout/learning-resource-links';
-import { playbookPhases } from '@/data/accessibility-playbook';
+import { playbookPhaseHrefs } from '@/data/accessibility-playbook';
 import { learningIconClass, phaseIcons } from '@/data/learning-icons';
 import { type TutorialPhaseId, tutorialPhases } from '@/data/tutorial-navigation';
 import { ChallengeAccordion } from './challenge-accordion';
@@ -45,7 +45,7 @@ const phases = [
     id,
     title,
     anchor: phaseAnchors[id] ?? id,
-    playbookHref: playbookPhases.find((phase) => phase.id === id)?.exploreHref ?? '/tutorial',
+    playbookHref: playbookPhaseHrefs[id],
     playbookLabel: `${title} in the Accessibility Playbook`,
   })),
   {

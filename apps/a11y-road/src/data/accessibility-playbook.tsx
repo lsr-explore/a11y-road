@@ -18,6 +18,16 @@ export interface PlaybookPhase {
   exploreHref: string;
 }
 
+export const playbookPhaseHrefs: Record<TutorialPhaseId, string> = {
+  foundation: '/tutorial/what-is-accessibility',
+  ideation: '/tutorial/user-research',
+  design: '/tutorial/product-and-design',
+  implementation: '/tutorial/development',
+  'automated-testing': '/tutorial/dev-tools',
+  'manual-testing': '/tutorial/testing',
+  feedback: '/tutorial/monitoring-and-feedback',
+};
+
 export const playbookPhases: PlaybookPhase[] = [
   {
     id: 'foundation',
@@ -66,7 +76,7 @@ export const playbookPhases: PlaybookPhase[] = [
           'Find the Revised Section 508 Standards and related federal accessibility guidance.',
       },
     ],
-    exploreHref: '/tutorial/what-is-accessibility',
+    exploreHref: playbookPhaseHrefs.foundation,
   },
   {
     id: 'ideation',
@@ -100,7 +110,7 @@ export const playbookPhases: PlaybookPhase[] = [
           'Methods and practical activities for recognizing exclusion and designing with people who experience it.',
       },
     ],
-    exploreHref: '/tutorial/user-research',
+    exploreHref: playbookPhaseHrefs.ideation,
   },
   {
     id: 'design',
@@ -159,7 +169,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Review common accessibility checks for content, design, and interactions.',
       },
     ],
-    exploreHref: '/tutorial/product-and-design',
+    exploreHref: playbookPhaseHrefs.design,
   },
   {
     id: 'implementation',
@@ -201,7 +211,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Look up ARIA roles, states, and properties with practical examples.',
       },
     ],
-    exploreHref: '/tutorial/development',
+    exploreHref: playbookPhaseHrefs.implementation,
   },
   {
     id: 'automated-testing',
@@ -252,7 +262,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Run accessibility checks against individual component stories.',
       },
     ],
-    exploreHref: '/tutorial/dev-tools',
+    exploreHref: playbookPhaseHrefs['automated-testing'],
   },
   {
     id: 'manual-testing',
@@ -341,7 +351,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Learn when information conveyed by color needs another visible cue.',
       },
     ],
-    exploreHref: '/tutorial/testing',
+    exploreHref: playbookPhaseHrefs['manual-testing'],
   },
   {
     id: 'feedback',
@@ -371,6 +381,6 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Run and track Lighthouse checks in continuous integration.',
       },
     ],
-    exploreHref: '/tutorial/monitoring-and-feedback',
+    exploreHref: playbookPhaseHrefs.feedback,
   },
 ];
