@@ -33,19 +33,40 @@ const palette: Palette = {
   },
 };
 
+const WaitTimeBars = () => (
+  <div aria-hidden="true" className="space-y-3">
+    {waitTimes.map(({ month, minutes }) => (
+      <div key={month}>
+        <p>
+          {month} · {minutes} minutes
+        </p>
+        <div
+          className="h-3 bg-teal-700 dark:bg-teal-300"
+          style={{ width: `${(minutes / 30) * 100}%` }}
+        />
+      </div>
+    ))}
+  </div>
+);
+
 export default function ChartChallengePage() {
   return (
     <ChallengeTemplate
       title={metadata.title}
       scenario="I manage a fictional clinic. I want to see whether average wait times are improving and look up the exact number for any month."
       mockup={
-        <figure className="max-w-prose space-y-2 rounded-lg border border-gray-400 p-4">
-          <figcaption className="font-semibold">Draft report · Average wait time</figcaption>
-          <p>Sample data in minutes by month: April 24, May 18, June 12.</p>
-          <p>
-            The draft calls for one bar per month. Decide what else readers need to interpret the
-            report.
-          </p>
+        <figure aria-labelledby="chart-mockup-caption" className="max-w-2xl space-y-2">
+          <figcaption id="chart-mockup-caption">
+            Screen mockup of the clinic wait-time report
+          </figcaption>
+          <div className="space-y-4 rounded-lg border border-gray-400 bg-gray-50 p-4 sm:p-6 dark:bg-gray-900">
+            <p className="text-xl font-bold">Clinic wait-time report</p>
+            <p className="font-semibold">Average wait by month</p>
+            <WaitTimeBars />
+            <p className="sr-only">
+              {waitTimes.map(({ month, minutes }) => `${month}: ${minutes} minutes.`).join(' ')}
+            </p>
+          </div>
         </figure>
       }
       phases={{
@@ -110,19 +131,7 @@ export default function ChartChallengePage() {
                   Average clinic wait time, April through June
                 </figcaption>
                 <p>{takeaway}</p>
-                <div aria-hidden="true" className="space-y-3">
-                  {waitTimes.map(({ month, minutes }) => (
-                    <div key={month}>
-                      <p>
-                        {month} · {minutes} minutes
-                      </p>
-                      <div
-                        className="h-3 bg-teal-700 dark:bg-teal-300"
-                        style={{ width: `${(minutes / 30) * 100}%` }}
-                      />
-                    </div>
-                  ))}
-                </div>
+                <WaitTimeBars />
                 <table className="w-full border-collapse text-left">
                   <caption className="py-2 text-left font-semibold">Monthly wait time data</caption>
                   <thead>

@@ -8,10 +8,10 @@ export const challenges = [
   },
   {
     href: '/challenges/list',
-    title: 'Prepare for a clinic visit',
+    title: 'Review an appointment',
     label: 'List challenge',
     description:
-      'Organize what to bring and what to do into semantic lists that are easy to navigate.',
+      'Organize the final booking step as a description list and make each edit action easy to identify.',
   },
   {
     href: '/challenges/chart',
@@ -19,6 +19,13 @@ export const challenges = [
     label: 'Chart challenge',
     description:
       'Present a trend in a bar chart, summarize it in text, and provide exact values in a data table.',
+  },
+  {
+    href: '/challenges/team',
+    title: 'Find a care team member',
+    label: 'Our Team challenge',
+    description:
+      'Build a provider directory with descriptive headings, readable cards, and a consistent reading order.',
   },
 ];
 

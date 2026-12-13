@@ -11,6 +11,7 @@ import ChallengeLayout from '@/app/challenges/layout';
 import BookingChallenge from '@/app/challenges/booking/page';
 import ListChallenge from '@/app/challenges/list/page';
 import ChartChallenge from '@/app/challenges/chart/page';
+import TeamChallenge from '@/app/challenges/team/page';
 import ResourcesPage from '@/app/(a11y-workflow-tutorial)/tutorial/resources/page';
 import { playbookPhases } from '@/data/accessibility-playbook';
 import CriteriaLayout from '@/app/criteria-map/layout';
@@ -55,7 +56,7 @@ it('opens a booking challenge phase and announces its separate description', () 
 it('offers contrast practice and deployed axe guidance in every challenge', () => {
   const lightBackgrounds = new Set();
   const darkBackgrounds = new Set();
-  for (const Challenge of [BookingChallenge, ListChallenge, ChartChallenge]) {
+  for (const Challenge of [BookingChallenge, ListChallenge, ChartChallenge, TeamChallenge]) {
     const view = render(<Challenge />);
     fireEvent.click(screen.getByRole('button', { name: 'Design', exact: true }));
     const preview = screen.getByLabelText('Preview mode');
@@ -76,8 +77,8 @@ it('offers contrast practice and deployed axe guidance in every challenge', () =
     expect(guidance).toHaveTextContent('staging or production');
     view.unmount();
   }
-  expect(lightBackgrounds.size).toBe(3);
-  expect(darkBackgrounds.size).toBe(3);
+  expect(lightBackgrounds.size).toBe(4);
+  expect(darkBackgrounds.size).toBe(4);
 });
 
 // @trace flow=learning.playbook category=functionality
@@ -99,28 +100,49 @@ it('collects phase references and lesson resources on a Foundation page with cre
 });
 
 // @trace flow=learning.playbook category=a11y
-it('places the Playbook link and native lists inside the worked answer', () => {
+it('shows the booking review mockup and reveals a description list linked to the Playbook', () => {
   render(<ListChallenge />);
+  const mockup = within(
+    screen.getByRole('figure', { name: 'Screen mockup of the final booking step' }),
+  );
+  expect(mockup.getByText('Review appointment')).toBeVisible();
+  expect(mockup.getByText('Confirm sample appointment')).toBeVisible();
+  expect(mockup.queryByText(/variations|Try a fictional booking/)).not.toBeInTheDocument();
+
   fireEvent.click(screen.getByRole('button', { name: 'Implementation', exact: true }));
-  const reveal = screen.getByText('Reveal the semantic lists', { selector: 'summary' });
-  const details = reveal.closest('details');
+  const reveal = screen.getByText('Reveal the description list', { selector: 'summary' });
+  const details = reveal.closest('details')!;
   expect(details).not.toHaveAttribute('open');
-  const link = within(details!).getByText('Implementation in the Accessibility Playbook');
-  expect(link).toHaveAttribute('href', '/tutorial/development');
-  details!.open = true;
-  const [checklist, steps] = within(details!).getAllByRole('list');
-  expect(checklist.tagName).toBe('UL');
-  expect(steps.tagName).toBe('OL');
-  expect(
-    within(steps)
-      .getAllByRole('listitem')
-      .map((item) => item.textContent),
-  ).toEqual(['Check in at reception.', 'Confirm your details.', 'Take a seat.']);
+  expect(within(details).getByText('Implementation in the Accessibility Playbook')).toHaveAttribute(
+    'href',
+    '/tutorial/development',
+  );
+  details.open = true;
+  expect(Array.from(details.querySelectorAll('dt'), (term) => term.textContent)).toEqual([
+    'Provider',
+    'Date and time',
+    'Contact details',
+  ]);
+  expect(details.querySelector('dd')).toHaveTextContent('Dr. Morgan');
+});
+
+// @trace flow=learning.playbook category=a11y
+it('shows exactly three named provider cards in the team screen mockup', () => {
+  render(<TeamChallenge />);
+  const mockup = within(
+    screen.getByRole('figure', { name: 'Screen mockup of the Maple Valley Health team directory' }),
+  );
+  expect(mockup.getAllByRole('listitem')).toHaveLength(3);
+  expect(mockup.getByRole('heading', { name: 'Sarah Larson, NP' })).toBeVisible();
+  expect(mockup.getByText('Maple Valley Pediatric Center')).toBeVisible();
 });
 
 // @trace flow=learning.playbook category=a11y
 it('provides the chart trend and uses table headers to identify each exact value', () => {
   render(<ChartChallenge />);
+  expect(
+    screen.getByRole('figure', { name: 'Screen mockup of the clinic wait-time report' }),
+  ).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: 'Implementation', exact: true }));
   const reveal = screen.getByText('Reveal the chart and data table', { selector: 'summary' });
   reveal.closest('details')!.open = true;
@@ -148,13 +170,17 @@ it('serves the about and challenge pages with platform navigation', () => {
     'href',
     '/challenges/booking',
   );
-  expect(screen.getByRole('link', { name: 'Prepare for a clinic visit' })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: 'Review an appointment' })).toHaveAttribute(
     'href',
     '/challenges/list',
   );
   expect(screen.getByRole('link', { name: 'Compare clinic wait times' })).toHaveAttribute(
     'href',
     '/challenges/chart',
+  );
+  expect(screen.getByRole('link', { name: 'Find a care team member' })).toHaveAttribute(
+    'href',
+    '/challenges/team',
   );
   view.rerender(
     <CriteriaLayout>
