@@ -15,7 +15,7 @@ export const TeamCard = ({
 
   return (
     <div className="bg-gray-50 dark:bg-background rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col">
-      <div className="relative h-48 w-full bg-gray-200 dark:bg-gray-700">
+      <div className="relative h-56 w-full bg-gray-200 lg:h-60 dark:bg-gray-700">
         <Image
           src={photoUrl}
           alt={`Photo of ${name}`}
