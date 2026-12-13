@@ -365,7 +365,7 @@ export const playbookPhases: PlaybookPhase[] = [
     ],
     workflow: [
       'Wire the accessibility test layers into CI as quality gates; handle false positives by suppressing the specific rule with a comment.',
-      'Monitor production on a schedule and track scores over time.',
+      'After package upgrades, run Playwright tests with axe against staging or production to catch regressions CI may have missed. Schedule production scans and track scores over time.',
       'Close the loop on user reports; advocate with metrics to keep investment normal.',
     ],
     references: [

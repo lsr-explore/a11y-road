@@ -8,26 +8,12 @@ import {
   challengeList,
 } from '@/components/challenges/challenge-template';
 import { CriterionInfo } from '@/components/challenges/criterion-info';
-import { PaletteWorkbench, type Palette } from '@/components/challenges/palette-workbench';
+import { clinicPalette } from '@/components/challenges/contrast-practice';
+import { PaletteWorkbench } from '@/components/challenges/palette-workbench';
 import { A11yModeProvider } from '@/components/providers/a11y-mode-provider';
 import { BookingChallenge } from './booking-challenge';
 
 export const metadata = { title: 'Book an appointment' };
-
-const palette: Palette = {
-  light: {
-    text: '#111827',
-    background: '#ffffff',
-    actionText: '#ffffff',
-    actionBackground: '#0d9488',
-  },
-  dark: {
-    text: '#f3f4f6',
-    background: '#111827',
-    actionText: '#ccfbf1',
-    actionBackground: '#134e4a',
-  },
-};
 
 const findings = [
   {
@@ -117,7 +103,7 @@ export default function BookingChallengePage() {
             'Review the mockup’s color palette. Check whether patients can read instructions and button text in light and dark themes.',
           prompt:
             'Compare the button text and large heading in the Light palette below. Try a darker action background and see whether both sizes pass. Repeat in Dark.',
-          activity: <PaletteWorkbench defaults={palette} />,
+          activity: <PaletteWorkbench defaults={clinicPalette} />,
           answerLabel: 'Reveal the palette explanation',
           answer: (
             <>

@@ -142,6 +142,13 @@ export const ChallengeTemplate = ({
                       </summary>
                       <div className="mt-3 space-y-3">
                         {phase.answer}
+                        {id === 'feedback' && (
+                          <p>
+                            After a package upgrade, run Playwright tests with axe against the
+                            deployed staging or production site. Scanning the pages and states
+                            people use can catch accessibility regressions that CI missed.
+                          </p>
+                        )}
                         <p>
                           <Link href={playbookHref} {...newTabLinkProps} className={challengeLink}>
                             {playbookLabel}

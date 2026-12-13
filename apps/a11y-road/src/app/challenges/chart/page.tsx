@@ -1,3 +1,4 @@
+import { ContrastPractice } from '@/components/challenges/contrast-practice';
 import { ChallengeTemplate } from '@/components/challenges/challenge-template';
 import { CriterionInfo } from '@/components/challenges/criterion-info';
 
@@ -64,12 +65,20 @@ export default function ChartChallengePage() {
           description: 'Design the bars, takeaway, and table as a single report.',
           prompt:
             'What labels would you put on the chart, and what sentence would you place beside it? Try reading your report in grayscale.',
+          activity: (
+            <ContrastPractice>
+              Use the editable sample to try a color pair for the chart labels. Compare the two text
+              sizes and adjust the pair until regular labels pass in both Light and Dark.
+            </ContrastPractice>
+          ),
           answerLabel: 'Reveal the chart design',
           answer: (
             <p>
               Use a common zero baseline and put the month and exact value beside each bar. Keep the
               bars and labels readable in both themes. Place the takeaway before the chart and the
-              data table immediately after it.
+              data table immediately after it. Aim for at least 4.5:1 for regular-size labels
+              against their background. When readers need the bars to interpret the chart, also
+              check the bars against adjacent colors.
             </p>
           ),
         },

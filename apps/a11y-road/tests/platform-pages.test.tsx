@@ -51,6 +51,26 @@ it('opens a booking challenge phase and announces its separate description', () 
   expect(panel).toBeVisible();
 });
 
+// @trace flow=learning.playbook category=a11y
+it('offers contrast practice and deployed axe guidance in every challenge', () => {
+  for (const Challenge of [BookingChallenge, ListChallenge, ChartChallenge]) {
+    const view = render(<Challenge />);
+    fireEvent.click(screen.getByRole('button', { name: 'Design', exact: true }));
+    expect(screen.getByLabelText('Preview mode')).toBeVisible();
+    expect(screen.getByLabelText('Edit background color')).toBeVisible();
+
+    const feedback = screen.getByRole('button', { name: 'Feedback & Monitoring' });
+    fireEvent.click(feedback);
+    const panel = document.getElementById('feedback-panel');
+    const guidance = within(panel!).getByText(
+      /After a package upgrade, run Playwright tests with axe/,
+    );
+    expect(guidance.closest('details')).not.toHaveAttribute('open');
+    expect(guidance).toHaveTextContent('staging or production');
+    view.unmount();
+  }
+});
+
 // @trace flow=learning.playbook category=functionality
 it('collects phase references and lesson resources on a Foundation page with credits', () => {
   const { container } = render(<ResourcesPage />);

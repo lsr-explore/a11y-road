@@ -23,11 +23,11 @@ Each flow links to the covering tests by name, file, and line.
 | **clinic** | | 39 | 2 | 22 | **63** |
 | [`learning.booking-challenge`](flows/learning.booking-challenge.md) | P2 | 5 | 2 | 1 | 8 |
 | [`learning.criteria`](flows/learning.criteria.md) | P2 | 6 | 1 | 2 | 9 |
-| [`learning.playbook`](flows/learning.playbook.md) | P2 | 9 | – | 21 | 30 |
-| **learning** | | 20 | 3 | 24 | **47** |
+| [`learning.playbook`](flows/learning.playbook.md) | P2 | 10 | – | 21 | 31 |
+| **learning** | | 21 | 3 | 24 | **48** |
 | [`platform.navigation`](flows/platform.navigation.md) | P2 | 19 | – | 6 | 25 |
 | **platform** | | 19 | – | 6 | **25** |
-| **all flows** | | **78** | **5** | **52** | **135** |
+| **all flows** | | **79** | **5** | **52** | **136** |
 
 ## Gaps
 
@@ -51,6 +51,6 @@ detail pages to inspect specific assertions and the runner reports for execution
 
 | Runner | Tagged | Untagged | Total |
 | --- | --- | --- | --- |
-| Vitest | 93 | 0 | 93 |
+| Vitest | 94 | 0 | 94 |
 | Playwright | 42 | 25 | 67 |
-| **All** | **135** | **25** | **160** |
+| **All** | **136** | **25** | **161** |

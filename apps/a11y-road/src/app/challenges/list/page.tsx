@@ -1,3 +1,4 @@
+import { ContrastPractice } from '@/components/challenges/contrast-practice';
 import { ChallengeTemplate, challengeList } from '@/components/challenges/challenge-template';
 import { CriterionInfo } from '@/components/challenges/criterion-info';
 
@@ -50,12 +51,19 @@ export default function ListChallengePage() {
         design: {
           description: 'Choose markers and headings that communicate what each group is for.',
           prompt: 'Which group needs numbers? Where would you put the condition about insurance?',
+          activity: (
+            <ContrastPractice>
+              Use the editable sample to try a color pair for checklist text on a tinted background.
+              Adjust the pair until regular text passes in both Light and Dark.
+            </ContrastPractice>
+          ),
           answerLabel: 'Reveal the list design',
           answer: (
             <p>
               Use bullets under “What to bring” and numbers under “When you arrive.” Keep “if you
               have one” with “Insurance card.” Allow long items to wrap with their text aligned
-              under the first line.
+              under the first line. Check that checklist text reaches 4.5:1 against its background
+              in both themes.
             </p>
           ),
         },

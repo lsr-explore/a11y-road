@@ -58,7 +58,7 @@ const ContrastSample = ({
 
   return (
     <div className="min-w-0 space-y-2">
-      <h3 className="font-semibold">{label}</h3>
+      <p className="font-semibold">{label}</p>
       <div
         className="space-y-2 rounded border border-gray-400 p-3"
         style={{ color: text, backgroundColor: background }}

@@ -45,17 +45,15 @@ These tools (covered in [Developer Tooling](/tutorial/dev-tools)) can fail a bui
 - **False positives** — automated tools occasionally flag issues that aren't actually problems. When this happens, suppress the specific rule for that specific instance with a clear comment explaining why, rather than disabling the rule globally.
 - **New rules** — when you update your tooling, new rules may flag existing issues. Address these in a dedicated cleanup PR rather than disabling them.
 
-## Production Monitoring
+## Staging and Production Monitoring
 
-CI catches issues before deployment. Production monitoring catches issues that only appear with real data, real content, and real user behavior.
+After a package upgrade, run [Playwright tests with axe](https://playwright.dev/docs/accessibility-testing) against the deployed staging build or production site. Test representative pages and states, such as an open dialog or a validation error. The deployed build, configuration, and content can surface accessibility regressions that CI missed. Keep production scans read-only.
 
 **Approaches:**
 
 - **Scheduled axe scans** — run axe-core against production pages on a schedule (nightly or weekly). Compare results over time to catch regressions.
 - **Lighthouse CI** — track accessibility scores across deploys. Set thresholds that trigger alerts when scores drop.
 - **Error tracking** — if your error tracking system captures JavaScript errors, watch for patterns that suggest broken interactions (failed focus management, missing event handlers on custom widgets).
-
-Production monitoring complements CI — it catches issues that automated tests didn't cover and regressions introduced by content changes or third-party updates.
 
 ## Accessibility Statements
 
