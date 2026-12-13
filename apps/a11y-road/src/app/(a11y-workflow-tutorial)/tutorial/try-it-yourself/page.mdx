@@ -1,22 +1,23 @@
+import { TeamScenario } from '@/components/tutorial/team-scenario';
 import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
 
 export const metadata = { title: "Try It Yourself" };
 
 # Try It Yourself
 
----
+<TeamScenario>
 
-*"Okay," Priya said, closing her notebook. "We've talked about who uses assistive technology and why. But I don't think any of us — except Marcus — have actually tried navigating our site without a mouse."*
+"Okay," Priya said, closing her notebook. "We've talked about who uses assistive technology and why. But I don't think any of us — except Marcus — have actually tried navigating our site without a mouse."
 
-*Marcus smiled. "It's an experience."*
+Marcus smiled. "It's an experience."
 
-*"So let's do it," Priya said. "Right now. Everyone close your trackpad, put your mouse in a drawer, and try to get through the homepage using only your keyboard. Then zoom to 200% and do it again. Five minutes. Let's see what happens."*
+"So let's do it," Priya said. "Right now. Everyone close your trackpad, put your mouse in a drawer, and try to get through the homepage using only your keyboard. Then zoom to 200% and do it again. Five minutes. Let's see what happens."
 
-*Jordan laughed nervously. "I don't even know how to Tab."*
+Jordan laughed nervously. "I don't even know how to Tab."
 
-*"That," Priya said, "is exactly the point."*
+"That," Priya said, "is exactly the point."
 
----
+</TeamScenario>
 
 ## Why Try It?
 
@@ -65,7 +66,7 @@ Now bring your mouse back — but zoom your browser to 200%.
 
 1. Zoom to **200%** and browse this page. Does the layout adapt? Can you still read everything without scrolling horizontally?
 2. Try the sidebar navigation at 200%. Is it still usable?
-3. Zoom to **300%** or **400%**. At what point does the layout start to struggle?
+3. Zoom to **400%** from a 1280 CSS pixel viewport, or set the viewport to **320 CSS pixels** wide. Can you read the instructions and use the controls without scrolling the page sideways?
 4. Visit the [Maple Valley Health demo](/maple-valley-health) at 200%. Try reading the service descriptions and using the contact form.
 
 **What to notice:**
@@ -152,6 +153,7 @@ Every friction point you noticed is something a designer could consider in a moc
     "A browser preference, because zoom changes the viewport.",
   ]}
   correctChoice={0}
+  hint="Consider whether you can finish the task once you have read the instructions."
   explanation="Zoom testing checks whether both content and controls stay usable."
 />
 
@@ -163,6 +165,7 @@ Every friction point you noticed is something a designer could consider in a moc
     "Whether the page has a descriptive title.",
   ]}
   correctChoice={1}
+  hint="Think about the cue that tells you where the next keystroke will act."
   explanation="A visible focus indicator tells keyboard users where their next action will take effect."
 />
 
@@ -174,5 +177,6 @@ Every friction point you noticed is something a designer could consider in a moc
     "Move the icons to opposite sides of the page.",
   ]}
   correctChoice={1}
+  hint="Look for a way to learn what each control does before activating it."
   explanation="Clear labels explain what each control does and give people a way to distinguish their choices."
 />

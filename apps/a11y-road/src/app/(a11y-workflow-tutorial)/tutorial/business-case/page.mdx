@@ -1,24 +1,25 @@
+import { TeamScenario } from '@/components/tutorial/team-scenario';
 import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
 
 export const metadata = { title: "The Business Case for Accessibility" };
 
 # The Business Case for Accessibility
 
----
+<TeamScenario>
 
-*Sana had been preparing for a meeting with the clinic's executive team. She needed to make the case for investing in accessibility — not just as the right thing to do, but as a business decision.*
+Sana had been preparing for a meeting with the clinic's executive team. She needed to make the case for investing in accessibility — not just as the right thing to do, but as a business decision.
 
-*"I can talk about the complaint," she said to the team. "But one complaint isn't a business case. I need to show them why this matters beyond one email."*
+"I can talk about the complaint," she said to the team. "But one complaint isn't a business case. I need to show them why this matters beyond one email."
 
-*Priya pulled up some numbers. "The World Health Organization estimates over a billion people worldwide have a disability. That's not a niche market."*
+Priya pulled up some numbers. "The World Health Organization estimates over a billion people worldwide have a disability. That's not a niche market."
 
-*"And it's not just about disability," Marcus added. "Every time we make something keyboard-accessible, we also make it better for power users. Every time we improve contrast, we help everyone reading on a phone in sunlight."*
+"And it's not just about disability," Marcus added. "Every time we make something keyboard-accessible, we also make it better for power users. Every time we improve contrast, we help everyone reading on a phone in sunlight."
 
-*Ava nodded. "When I worked at the agency, the client that invested in accessibility saw their mobile conversion rates go up. They weren't even targeting that — it just happened because the site worked better for everyone."*
+Ava nodded. "When I worked at the agency, the client that invested in accessibility saw their mobile conversion rates go up. They weren't even targeting that — it just happened because the site worked better for everyone."
 
-*"That's the story," Sana said. "Accessibility isn't a cost center. It's a quality multiplier."*
+"That's the story," Sana said. "Accessibility isn't a cost center. It's a quality multiplier."
 
----
+</TeamScenario>
 
 ## Why Accessibility Is Good for Business
 
@@ -123,6 +124,7 @@ If you need to advocate for accessibility investment, here are practical approac
     "A count of accessibility tools installed by the team.",
   ]}
   correctChoice={1}
+  hint="Look for evidence that names a task the team can reproduce."
   explanation="A blocked task connects the work to a user outcome your team can verify."
 />
 
@@ -134,6 +136,7 @@ If you need to advocate for accessibility investment, here are practical approac
     "Budget for one automated scan once the old form is retired.",
   ]}
   correctChoice={1}
+  hint="Think about when the team is deciding scope and allocating time."
   explanation="Planning the requirements and checks up front lets the team address them alongside the redesign."
 />
 
@@ -145,5 +148,6 @@ If you need to advocate for accessibility investment, here are practical approac
     "The video is easier to find solely because it has a new thumbnail.",
   ]}
   correctChoice={0}
+  hint="Consider who can use the video in situations where audio is unavailable."
   explanation="Captions make the instructions available in more situations, increasing the number of people who can use them."
 />

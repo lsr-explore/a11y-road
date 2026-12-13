@@ -1,24 +1,25 @@
+import { TeamScenario } from '@/components/tutorial/team-scenario';
 import { KnowledgeCheck } from '@/components/tutorial/knowledge-check';
 
 export const metadata = { title: "People & Assistive Devices" };
 
 # People & Assistive Devices
 
----
+<TeamScenario>
 
-*Sana had called a team meeting. "Before we start fixing the booking form, I want us to understand who we're fixing it for. Not in the abstract — specifically."*
+Sana had called a team meeting. "Before we start fixing the booking form, I want us to understand who we're fixing it for. Not in the abstract — specifically."
 
-*She pulled up the complaint email again. "This person's father needs to find a cardiologist. He uses a screen reader. That's one user, one task, one device. But it's not the only combination we need to think about."*
+She pulled up the complaint email again. "This person's father needs to find a cardiologist. He uses a screen reader. That's one user, one task, one device. But it's not the only combination we need to think about."
 
-*Marcus leaned back. "I've been keyboard-only for two years. I can get through most of the site, but there are dead ends everywhere — buttons I can't reach, modals I can't escape. I just learned the workarounds."*
+Marcus leaned back. "I've been keyboard-only for two years. I can get through most of the site, but there are dead ends everywhere — buttons I can't reach, modals I can't escape. I just learned the workarounds."
 
-*"That's exactly the problem," Sana said. "We don't know what we don't know. Let's start by understanding how people actually use the web when they can't use it the way we do."*
+"That's exactly the problem," Sana said. "We don't know what we don't know. Let's start by understanding how people actually use the web when they can't use it the way we do."
 
-*Dr. Reyes, who had joined the call to give context on the complaint, spoke up. "I can add something here. My vision has been declining over the past year. I've started using the zoom on my browser — 200%, sometimes more. Half the time, the layout breaks. Text overlaps. Buttons disappear off-screen. I've started asking my assistant to look things up for me on our own website."*
+Dr. Reyes, who had joined the call to give context on the complaint, spoke up. "I can add something here. My vision has been declining over the past year. I've started using the zoom on my browser — 200%, sometimes more. Half the time, the layout breaks. Text overlaps. Buttons disappear off-screen. I've started asking my assistant to look things up for me on our own website."
 
-*The room went quiet.*
+The room went quiet.
 
----
+</TeamScenario>
 
 ## Start with People, Not Standards
 
@@ -120,6 +121,7 @@ If you can answer "yes" to all six, you're covering a large portion of WCAG with
     "Include people who use different access methods and observe how they complete the same task.",
   ]}
   correctChoice={2}
+  hint="Consider how different ways of using the same form expose different problems."
   explanation="Different access methods can reveal different barriers in the same task."
 />
 
@@ -131,6 +133,7 @@ If you can answer "yes" to all six, you're covering a large portion of WCAG with
     "After the booking flow is released.",
   ]}
   correctChoice={0}
+  hint="Think about when it is easiest to change the choice of control."
   explanation="Trying the control early gives the team time to choose one that works with the input methods patients rely on."
 />
 
@@ -142,5 +145,6 @@ If you can answer "yes" to all six, you're covering a large portion of WCAG with
     "People may use multiple access methods depending on the task and device.",
   ]}
   correctChoice={2}
+  hint="Consider how the person’s needs change with the device and task."
   explanation="Test combinations of access methods where they matter to the task, since real users often use more than one."
 />

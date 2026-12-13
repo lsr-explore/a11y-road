@@ -26,7 +26,7 @@ Booking challenge and palette
 | data | wraps hue and converts saturated colors to the expected channels | `apps/a11y-road/src/lib/contrast.test.ts:12` |
 | a11y | compares broken and accessible validation in the challenge without navigating | `apps/a11y-road/tests/booking-flow.test.tsx:161` |
 | a11y | opens the linked testing section and lets learners independently toggle it | `apps/a11y-road/tests/booking-flow.test.tsx:190` |
-| functionality | opens a booking challenge phase and announces its separate description | `apps/a11y-road/tests/platform-pages.test.tsx:34` |
+| functionality | opens a booking challenge phase and announces its separate description | `apps/a11y-road/tests/platform-pages.test.tsx:39` |
 
 ## Playwright — 2
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { challenges } from '@/data/challenges';
 
 export const metadata = { title: 'Challenges' };
 
@@ -15,18 +16,20 @@ export default function ChallengesPage() {
         work, from writing requirements and making design decisions to building and testing the
         experience. Try each step yourself, then compare your approach with the worked example.
       </p>
-      <ul>
-        <li className="space-y-2 rounded-xl border border-gray-300 p-5 dark:border-gray-600">
-          <h2 className="text-xl font-semibold">
-            <Link href="/challenges/booking" className="text-teal-800 underline dark:text-teal-200">
-              Book an appointment
-            </Link>
-          </h2>
-          <p>
-            Plan accessibility requirements, test color contrast, and compare two versions of a
-            fictional clinic’s booking form.
-          </p>
-        </li>
+      <ul className="space-y-4">
+        {challenges.map(({ href, title, description }) => (
+          <li
+            key={href}
+            className="space-y-2 rounded-xl border border-gray-300 p-5 dark:border-gray-600"
+          >
+            <h2 className="text-xl font-semibold">
+              <Link href={href} className="text-teal-800 underline dark:text-teal-200">
+                {title}
+              </Link>
+            </h2>
+            <p>{description}</p>
+          </li>
+        ))}
       </ul>
     </main>
   );

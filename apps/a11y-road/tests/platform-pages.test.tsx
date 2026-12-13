@@ -9,6 +9,11 @@ import { AppFooter, DemoFooter } from '@/components/layout/app-footer';
 import ChallengeList from '@/app/challenges/page';
 import ChallengeLayout from '@/app/challenges/layout';
 import BookingChallenge from '@/app/challenges/booking/page';
+import ListChallenge from '@/app/challenges/list/page';
+import ChartChallenge from '@/app/challenges/chart/page';
+import TeamChallenge from '@/app/challenges/team/page';
+import ResourcesPage from '@/app/(a11y-workflow-tutorial)/tutorial/resources/page';
+import { playbookPhases } from '@/data/accessibility-playbook';
 import CriteriaLayout from '@/app/criteria-map/layout';
 import ErrorPage from '@/app/error';
 import Loading from '@/app/loading';
@@ -47,6 +52,111 @@ it('opens a booking challenge phase and announces its separate description', () 
   expect(panel).toBeVisible();
 });
 
+// @trace flow=learning.playbook category=a11y
+it('offers contrast practice and deployed axe guidance in every challenge', () => {
+  const lightBackgrounds = new Set();
+  const darkBackgrounds = new Set();
+  for (const Challenge of [BookingChallenge, ListChallenge, ChartChallenge, TeamChallenge]) {
+    const view = render(<Challenge />);
+    fireEvent.click(screen.getByRole('button', { name: 'Design', exact: true }));
+    const preview = screen.getByLabelText('Preview mode');
+    const background = screen.getByLabelText<HTMLInputElement>('Edit background color');
+    expect(preview).toBeVisible();
+    expect(background).toBeVisible();
+    lightBackgrounds.add(background.value);
+    fireEvent.change(preview, { target: { value: 'dark' } });
+    darkBackgrounds.add(background.value);
+
+    const feedback = screen.getByRole('button', { name: 'Feedback & Monitoring' });
+    fireEvent.click(feedback);
+    const panel = document.getElementById('feedback-panel');
+    const guidance = within(panel!).getByText(
+      /After a package upgrade, run Playwright tests with axe/,
+    );
+    expect(guidance.closest('details')).not.toHaveAttribute('open');
+    expect(guidance).toHaveTextContent('staging or production');
+    view.unmount();
+  }
+  expect(lightBackgrounds.size).toBe(4);
+  expect(darkBackgrounds.size).toBe(4);
+});
+
+// @trace flow=learning.playbook category=functionality
+it('collects phase references and lesson resources on a Foundation page with credits', () => {
+  const { container } = render(<ResourcesPage />);
+  const content = within(container);
+  const resources = new Map(
+    content.getAllByRole('link').map((link) => [link.getAttribute('href'), link]),
+  );
+  expect(resources.size).toBe(content.getAllByRole('link').length);
+  for (const { references } of playbookPhases) {
+    for (const { href } of references) {
+      expect(resources.get(href)).toBeVisible();
+    }
+  }
+  const credit = content.getByRole('link', { name: 'Inclusive Design Principles' }).closest('li');
+  expect(credit).toHaveTextContent('Henny Swan');
+  expect(credit).toHaveTextContent('Design principles for accommodating');
+});
+
+// @trace flow=learning.playbook category=a11y
+it('shows the booking review mockup and reveals a description list linked to the Playbook', () => {
+  render(<ListChallenge />);
+  const mockup = within(
+    screen.getByRole('figure', { name: 'Screen mockup of the final booking step' }),
+  );
+  expect(mockup.getByText('Review appointment')).toBeVisible();
+  expect(mockup.getByText('Confirm sample appointment')).toBeVisible();
+  expect(mockup.queryByText(/variations|Try a fictional booking/)).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Implementation', exact: true }));
+  const reveal = screen.getByText('Reveal the description list', { selector: 'summary' });
+  const details = reveal.closest('details')!;
+  expect(details).not.toHaveAttribute('open');
+  expect(within(details).getByText('Implementation in the Accessibility Playbook')).toHaveAttribute(
+    'href',
+    '/tutorial/development',
+  );
+  details.open = true;
+  expect(Array.from(details.querySelectorAll('dt'), (term) => term.textContent)).toEqual([
+    'Provider',
+    'Date and time',
+    'Contact details',
+  ]);
+  expect(details.querySelector('dd')).toHaveTextContent('Dr. Morgan');
+});
+
+// @trace flow=learning.playbook category=a11y
+it('shows exactly three named provider cards in the team screen mockup', () => {
+  render(<TeamChallenge />);
+  const mockup = within(
+    screen.getByRole('figure', { name: 'Screen mockup of the Maple Valley Health team directory' }),
+  );
+  expect(mockup.getAllByRole('listitem')).toHaveLength(3);
+  expect(mockup.getByRole('heading', { name: 'Sarah Larson, NP' })).toBeVisible();
+  expect(mockup.getByText('Maple Valley Pediatric Center')).toBeVisible();
+});
+
+// @trace flow=learning.playbook category=a11y
+it('provides the chart trend and uses table headers to identify each exact value', () => {
+  render(<ChartChallenge />);
+  expect(
+    screen.getByRole('figure', { name: 'Screen mockup of the clinic wait-time report' }),
+  ).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Implementation', exact: true }));
+  const reveal = screen.getByText('Reveal the chart and data table', { selector: 'summary' });
+  reveal.closest('details')!.open = true;
+  expect(screen.getByText(/fell each month/)).toBeVisible();
+  const table = within(screen.getByRole('table', { name: 'Monthly wait time data' }));
+  expect(table.getByRole('columnheader', { name: 'Average wait (minutes)' })).toHaveAttribute(
+    'scope',
+    'col',
+  );
+  const may = within(table.getByRole('row', { name: 'May 18' }));
+  expect(may.getByRole('rowheader', { name: 'May' })).toHaveAttribute('scope', 'row');
+  expect(may.getByRole('cell', { name: '18' })).toBeVisible();
+});
+
 // @trace flow=platform.navigation category=functionality
 it('serves the about and challenge pages with platform navigation', () => {
   const view = render(<About />);
@@ -59,6 +169,18 @@ it('serves the about and challenge pages with platform navigation', () => {
   expect(screen.getByRole('link', { name: 'Book an appointment' })).toHaveAttribute(
     'href',
     '/challenges/booking',
+  );
+  expect(screen.getByRole('link', { name: 'Review an appointment' })).toHaveAttribute(
+    'href',
+    '/challenges/list',
+  );
+  expect(screen.getByRole('link', { name: 'Compare clinic wait times' })).toHaveAttribute(
+    'href',
+    '/challenges/chart',
+  );
+  expect(screen.getByRole('link', { name: 'Find a care team member' })).toHaveAttribute(
+    'href',
+    '/challenges/team',
   );
   view.rerender(
     <CriteriaLayout>

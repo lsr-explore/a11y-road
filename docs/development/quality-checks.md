@@ -12,6 +12,8 @@ summarizes any failures and exits with status 1 if a check failed.
 | `pnpm typecheck` | TypeScript checks across Nx projects |
 | `pnpm circular` | Import resolution and workspace package boundaries |
 | `pnpm knip` | Unused code and dependencies within the configured scope |
+| `pnpm traceability:check` | Test annotations, flow references and the untagged test baseline |
+| `pnpm contrast:check` | Configured color pairs and freshness of the generated reports |
 | `pnpm test:all:coverage` | Vitest suites for the app and both libraries, with coverage |
 
 `pnpm test` runs the app suite. `pnpm test:all` runs all three suites without
@@ -49,3 +51,13 @@ pnpm exec playwright test --config apps/maple-valley-health-e2e/playwright.confi
 Playwright starts the production server on port 3100. Set `BASE_URL` to
 target an existing deployment or local server. Use `pnpm size` to check the
 production bundle budget locally.
+
+## Check a release
+
+The build, bundle budget, dependency audit and browser suite run separately from `pnpm check:all`. Check the [CI jobs](../../.github/workflows/ci.yml) for the commit you plan to publish. Rebuild after changing lessons so Pagefind indexes the new content.
+
+1. Open the deployment in a fresh browser session. Search the Playbook for “contrast” and follow a result. Check that the expected lesson opens and Back returns to usable results.
+2. Try the [booking walkthrough](../booking-walkthrough.md). In the clinic, check that the mode switch is visible and works. Follow a Criteria Map link to a demo example and check the panel target.
+3. Record the deployment URL, commit, browser, assistive technology, results and any gaps. For a regression that blocks learning, restore the last working deployment and repeat the failed task before sharing the link.
+
+CI checks changes on pull requests and pushes to main. It cannot detect a later outage on an unchanged deployment. Recheck the public links before a presentation.

@@ -1,5 +1,6 @@
 'use client';
 
+import { Check, X } from 'lucide-react';
 import { useId, useState } from 'react';
 
 interface KnowledgeCheckProps {
@@ -7,6 +8,7 @@ interface KnowledgeCheckProps {
   choices: string[];
   correctChoice: number;
   explanation: string;
+  hint: string;
 }
 
 export const KnowledgeCheck = ({
@@ -14,9 +16,12 @@ export const KnowledgeCheck = ({
   choices,
   correctChoice,
   explanation,
+  hint,
 }: KnowledgeCheckProps) => {
   const name = useId();
   const [result, setResult] = useState<'correct' | 'incorrect' | null>(null);
+
+  const ResultIcon = result === 'correct' ? Check : X;
 
   return (
     <form
@@ -52,8 +57,19 @@ export const KnowledgeCheck = ({
       </button>
       <div role="status">
         {result && (
-          <p className="mt-3">
-            {result === 'correct' ? `Correct. ${explanation}` : 'Try again. Choose another answer.'}
+          <p className="mt-3 flex items-start gap-2">
+            <ResultIcon
+              aria-hidden="true"
+              strokeWidth={3}
+              className={
+                result === 'correct'
+                  ? 'size-6 shrink-0 text-green-700 dark:text-green-300'
+                  : 'size-6 shrink-0 text-red-700 dark:text-red-300'
+              }
+            />
+            <span>
+              {result === 'correct' ? `Correct. ${explanation}` : `Try again. Hint: ${hint}`}
+            </span>
           </p>
         )}
       </div>

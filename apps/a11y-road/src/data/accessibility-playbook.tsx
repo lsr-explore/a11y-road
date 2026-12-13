@@ -18,6 +18,16 @@ export interface PlaybookPhase {
   exploreHref: string;
 }
 
+export const playbookPhaseHrefs: Record<TutorialPhaseId, string> = {
+  foundation: '/tutorial/what-is-accessibility',
+  ideation: '/tutorial/user-research',
+  design: '/tutorial/product-and-design',
+  implementation: '/tutorial/development',
+  'automated-testing': '/tutorial/dev-tools',
+  'manual-testing': '/tutorial/testing',
+  feedback: '/tutorial/monitoring-and-feedback',
+};
+
 export const playbookPhases: PlaybookPhase[] = [
   {
     id: 'foundation',
@@ -66,7 +76,7 @@ export const playbookPhases: PlaybookPhase[] = [
           'Find the Revised Section 508 Standards and related federal accessibility guidance.',
       },
     ],
-    exploreHref: '/tutorial/what-is-accessibility',
+    exploreHref: playbookPhaseHrefs.foundation,
   },
   {
     id: 'ideation',
@@ -100,7 +110,7 @@ export const playbookPhases: PlaybookPhase[] = [
           'Methods and practical activities for recognizing exclusion and designing with people who experience it.',
       },
     ],
-    exploreHref: '/tutorial/user-research',
+    exploreHref: playbookPhaseHrefs.ideation,
   },
   {
     id: 'design',
@@ -159,7 +169,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Review common accessibility checks for content, design, and interactions.',
       },
     ],
-    exploreHref: '/tutorial/product-and-design',
+    exploreHref: playbookPhaseHrefs.design,
   },
   {
     id: 'implementation',
@@ -201,7 +211,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Look up ARIA roles, states, and properties with practical examples.',
       },
     ],
-    exploreHref: '/tutorial/development',
+    exploreHref: playbookPhaseHrefs.implementation,
   },
   {
     id: 'automated-testing',
@@ -252,7 +262,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Run accessibility checks against individual component stories.',
       },
     ],
-    exploreHref: '/tutorial/dev-tools',
+    exploreHref: playbookPhaseHrefs['automated-testing'],
   },
   {
     id: 'manual-testing',
@@ -266,7 +276,7 @@ export const playbookPhases: PlaybookPhase[] = [
     criteria: [
       'Keyboard: every control reachable and operable, visible focus, logical order, focus returns after a modal or delete.',
       'Screen reader: the primary flow makes sense unseen.',
-      'Zoom: text resizes to 200% without loss of content; layout reflows to a single column at 400% with no horizontal scrolling.',
+      'Text resizes to 200% without loss of content or functionality. At 320 CSS pixels wide (400% zoom from a 1280 CSS pixel viewport), the layout reflows without page-level horizontal scrolling.',
       'Information is not conveyed by color alone — the page still works in grayscale.',
     ],
     workflow: [
@@ -341,7 +351,7 @@ export const playbookPhases: PlaybookPhase[] = [
         description: 'Learn when information conveyed by color needs another visible cue.',
       },
     ],
-    exploreHref: '/tutorial/testing',
+    exploreHref: playbookPhaseHrefs['manual-testing'],
   },
   {
     id: 'feedback',
@@ -349,13 +359,13 @@ export const playbookPhases: PlaybookPhase[] = [
     goal: 'Shipping an accessible feature is an achievement; keeping it accessible is a practice. Catch regressions and make barriers easy to report.',
     criteria: [
       'CI treats accessibility violations as blocking build failures — not warnings.',
-      'Scheduled production scans (axe) plus Lighthouse score thresholds alert on regressions.',
+      'Scheduled production scans with axe flag detectable regressions. If the team tracks Lighthouse scores, a high score can still leave WCAG 2.2 gaps.',
       'An accessible feedback channel exists (footer link, form, or email); reports are triaged at functional-bug priority and acknowledged.',
       'A published accessibility statement lists standards (WCAG 2.2 AA), known limitations, contact, and last-reviewed date.',
     ],
     workflow: [
       'Wire the accessibility test layers into CI as quality gates; handle false positives by suppressing the specific rule with a comment.',
-      'Monitor production on a schedule and track scores over time.',
+      'After package upgrades, run Playwright tests with axe against staging or production to catch regressions CI may have missed. Schedule production scans and track individual findings over time.',
       'Close the loop on user reports; advocate with metrics to keep investment normal.',
     ],
     references: [
@@ -368,9 +378,10 @@ export const playbookPhases: PlaybookPhase[] = [
       {
         label: 'Lighthouse CI',
         href: 'https://github.com/GoogleChrome/lighthouse-ci',
-        description: 'Run and track Lighthouse checks in continuous integration.',
+        description:
+          'Run Lighthouse audits in CI and track their results. A high Lighthouse accessibility score can still leave WCAG 2.2 gaps because the score reflects a limited set of automated checks.',
       },
     ],
-    exploreHref: '/tutorial/monitoring-and-feedback',
+    exploreHref: playbookPhaseHrefs.feedback,
   },
 ];

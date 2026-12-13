@@ -25,7 +25,8 @@ export const testingMethodLabels: Record<TestingMethod, { label: string; descrip
   },
   automated: {
     label: 'Automated',
-    description: 'Detectable by automated tools (e.g. axe-core, Lighthouse)',
+    description:
+      'Detectable by automated tools such as axe-core or Lighthouse. A high Lighthouse accessibility score can still leave WCAG 2.2 gaps.',
   },
   'semi-automated': {
     label: 'Semi-automated',

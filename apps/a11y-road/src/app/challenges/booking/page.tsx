@@ -14,7 +14,7 @@ import { BookingChallenge } from './booking-challenge';
 
 export const metadata = { title: 'Book an appointment' };
 
-const palette: Palette = {
+const clinicPalette: Palette = {
   light: {
     text: '#111827',
     background: '#ffffff',
@@ -105,8 +105,9 @@ export default function BookingChallengePage() {
               </li>
               <li>
                 <strong>Readable layout.</strong> Keep text legible and the form usable at 200% zoom
-                and at 320 CSS pixels wide (<CriterionInfo id="1.4.3" />,{' '}
-                <CriterionInfo id="1.4.4" />, <CriterionInfo id="1.4.10" />
+                and check reflow at 400% zoom from a 1280 CSS pixel viewport (or at 320 CSS pixels
+                wide) (<CriterionInfo id="1.4.3" />, <CriterionInfo id="1.4.4" />,{' '}
+                <CriterionInfo id="1.4.10" />
                 ). Check both themes and operate the form at each size.
               </li>
             </ul>
@@ -117,7 +118,7 @@ export default function BookingChallengePage() {
             'Review the mockup’s color palette. Check whether patients can read instructions and button text in light and dark themes.',
           prompt:
             'Compare the button text and large heading in the Light palette below. Try a darker action background and see whether both sizes pass. Repeat in Dark.',
-          activity: <PaletteWorkbench defaults={palette} />,
+          activity: <PaletteWorkbench defaults={clinicPalette} />,
           answerLabel: 'Reveal the palette explanation',
           answer: (
             <>
@@ -244,9 +245,9 @@ export default function BookingChallengePage() {
               </p>
               <ol className="ml-5 list-decimal space-y-2">
                 <li>
-                  <strong>Zoom.</strong> At 200%, try reading and operating the form. At 320 CSS
-                  pixels wide, check whether you need to scroll sideways to reach anything. Restore
-                  the default zoom for the remaining checks.
+                  <strong>Zoom.</strong> At 200%, try reading and operating the form. At 400% from a
+                  1280 CSS pixel viewport, or at a 320 CSS pixel viewport, repeat the task and check
+                  for sideways scrolling. Restore the default zoom for the remaining checks.
                 </li>
                 <li>
                   <strong>Vision emulation.</strong> Open Chrome DevTools and choose{' '}
@@ -313,12 +314,6 @@ export default function BookingChallengePage() {
           prompt: 'Pick one thing you’ll do on the next form you build or test.',
           activity: (
             <ul className={challengeList}>
-              <li>
-                <Link className={challengeLink} href="/tutorial" {...newTabLinkProps}>
-                  Learn more in the Accessibility Playbook
-                </Link>
-                . Follow accessibility decisions from requirements through testing.
-              </li>
               <li>
                 <Link className={challengeLink} href="/criteria-map" {...newTabLinkProps}>
                   Explore the WCAG success criteria

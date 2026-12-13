@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 90,
+      "vitest": 98,
       "playwright": 42,
-      "all": 132
+      "all": 140
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 25
     },
     "all": {
-      "vitest": 90,
+      "vitest": 98,
       "playwright": 67,
-      "all": 157
+      "all": 165
     }
   },
   "by_flow": {
@@ -54,13 +54,13 @@
       "counts": {
         "a11y": 27,
         "data": 2,
-        "functionality": 17
+        "functionality": 19
       },
       "runners": {
-        "vitest": 35,
+        "vitest": 37,
         "playwright": 11
       },
-      "total": 46,
+      "total": 48,
       "parametrized": 1
     },
     "clinic.results": {
@@ -112,15 +112,15 @@
       "severity": "P2",
       "title": "Accessibility Playbook and search",
       "counts": {
-        "a11y": 7,
+        "a11y": 12,
         "data": 0,
-        "functionality": 20
+        "functionality": 21
       },
       "runners": {
-        "vitest": 24,
+        "vitest": 30,
         "playwright": 3
       },
-      "total": 27,
+      "total": 33,
       "parametrized": 0
     },
     "platform.navigation": {
@@ -260,21 +260,21 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:15",
+      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:16",
       "name": "requires an answer and updates feedback when the learner retries",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:33",
+      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:40",
       "name": "keeps questions independent",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:49",
+      "id": "apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:56",
       "name": "has no axe violations",
       "runner": "vitest",
       "flow": "learning.playbook",
@@ -328,6 +328,13 @@
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/src/components/tutorial/team-scenario.test.tsx:6",
+      "name": "labels the opening scene and separates it from the lesson that follows",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "a11y"
     },
     {
       "id": "apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:22",
@@ -610,67 +617,102 @@
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:106",
-      "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
-      "runner": "vitest",
-      "flow": "platform.navigation",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:140",
-      "name": "prints one reference per content URL and omits the section on a page without links",
-      "runner": "vitest",
-      "flow": "platform.navigation",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:171",
-      "name": "offers error recovery and keeps public catalog links discoverable",
-      "runner": "vitest",
-      "flow": "platform.navigation",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:226",
-      "name": "prompts for a search term and reports when the generated index is unavailable",
-      "runner": "vitest",
-      "flow": "learning.playbook",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:235",
-      "name": "renders indexed results, preserves link behavior, and announces an empty search",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:103",
+      "name": "shows the booking review mockup and reveals a description list linked to the Playbook",
       "runner": "vitest",
       "flow": "learning.playbook",
       "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:266",
-      "name": "shows phase acceptance criteria and references only for a known phase",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:130",
+      "name": "shows exactly three named provider cards in the team screen mockup",
       "runner": "vitest",
       "flow": "learning.playbook",
-      "category": "functionality"
+      "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:34",
-      "name": "opens a booking challenge phase and announces its separate description",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:141",
+      "name": "provides the chart trend and uses table headers to identify each exact value",
       "runner": "vitest",
-      "flow": "learning.booking-challenge",
-      "category": "functionality"
+      "flow": "learning.playbook",
+      "category": "a11y"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:51",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:161",
       "name": "serves the about and challenge pages with platform navigation",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "functionality"
     },
     {
-      "id": "apps/a11y-road/tests/platform-pages.test.tsx:73",
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:195",
       "name": "identifies the current About page and exposes the topic and issue links",
       "runner": "vitest",
       "flow": "platform.navigation",
       "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:228",
+      "name": "keeps focus within a dropdown until Escape or desktop blur dismisses it",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:262",
+      "name": "prints one reference per content URL and omits the section on a page without links",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:293",
+      "name": "offers error recovery and keeps public catalog links discoverable",
+      "runner": "vitest",
+      "flow": "platform.navigation",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:348",
+      "name": "prompts for a search term and reports when the generated index is unavailable",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:357",
+      "name": "renders indexed results, preserves link behavior, and announces an empty search",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:388",
+      "name": "shows phase acceptance criteria and references only for a known phase",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:39",
+      "name": "opens a booking challenge phase and announces its separate description",
+      "runner": "vitest",
+      "flow": "learning.booking-challenge",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:56",
+      "name": "offers contrast practice and deployed axe guidance in every challenge",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:85",
+      "name": "collects phase references and lesson resources on a Foundation page with credits",
+      "runner": "vitest",
+      "flow": "learning.playbook",
+      "category": "functionality"
     },
     {
       "id": "apps/maple-valley-health-e2e/src/a11y.spec.ts:100",
@@ -995,49 +1037,63 @@
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:110",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:113",
       "name": "requires an element registry provider",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:21",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:118",
+      "name": "keeps the mode switch usable when the browser denies session storage",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:131",
+      "name": "restores the saved mode and allows changes when writes fail",
+      "runner": "vitest",
+      "flow": "clinic.examples",
+      "category": "functionality"
+    },
+    {
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:24",
       "name": "restores accessible mode, then persists switching back to broken mode",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:44",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:47",
       "name": "keeps forced broken mode without overwriting the stored preference",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:60",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:63",
       "name": "defaults to broken mode outside a provider",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:67",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:70",
       "name": "opens, closes, and toggles the side panel",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:79",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:82",
       "name": "defaults to a closed side panel outside a provider",
       "runner": "vitest",
       "flow": "clinic.examples",
       "category": "functionality"
     },
     {
-      "id": "libs/a11y-kit/src/components/providers.test.tsx:90",
+      "id": "libs/a11y-kit/src/components/providers.test.tsx:93",
       "name": "tracks duplicate instance IDs and can remove individual elements or an entire ID",
       "runner": "vitest",
       "flow": "clinic.examples",

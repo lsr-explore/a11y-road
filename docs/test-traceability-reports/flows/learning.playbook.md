@@ -13,17 +13,17 @@ Accessibility Playbook and search
 | **Severity** | P2 |
 | **Why** | Learners need to locate and navigate accessibility guidance. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 27 |
-| **Covered** | a11y 7 · functionality 20 |
+| **Tests** | 33 |
+| **Covered** | a11y 12 · functionality 21 |
 | **Not covered** | data |
 
-## Vitest — 24
+## Vitest — 30
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | requires an answer and updates feedback when the learner retries | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:15` |
-| functionality | keeps questions independent | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:33` |
-| a11y | has no axe violations | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:49` |
+| functionality | requires an answer and updates feedback when the learner retries | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:16` |
+| functionality | keeps questions independent | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:40` |
+| a11y | has no axe violations | `apps/a11y-road/src/components/tutorial/knowledge-check.test.tsx:56` |
 | functionality | labels the card with its numbered phase heading | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:12` |
 | functionality | shows the goal and first action, with the full checklist on the phase page | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:20` |
 | functionality | names the phase in the explore link | `apps/a11y-road/src/components/tutorial/playbook-card.test.tsx:28` |
@@ -31,6 +31,7 @@ Accessibility Playbook and search
 | functionality | mock data has expected shape | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:6` |
 | functionality | normalises URLs by stripping .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:16` |
 | functionality | preserves URLs without .html suffix | `apps/a11y-road/src/components/tutorial/search-results.test.tsx:22` |
+| a11y | labels the opening scene and separates it from the lesson that follows | `apps/a11y-road/src/components/tutorial/team-scenario.test.tsx:6` |
 | functionality | links to headings in order and preserves existing anchors | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:22` |
 | functionality | refreshes the contents when a new lesson replaces the article | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:46` |
 | functionality | scrolls to a heading when opened using its fragment URL | `apps/a11y-road/src/components/tutorial/tutorial-page-contents.test.tsx:72` |
@@ -42,9 +43,14 @@ Accessibility Playbook and search
 | a11y | has no accessibility violations | `apps/a11y-road/src/components/tutorial/tutorial-search.test.tsx:60` |
 | a11y | expands the active lesson group and keeps lesson navigation in the current tab | `apps/a11y-road/tests/clinic-navigation.test.tsx:189` |
 | functionality | links to both media examples under Implementation | `apps/a11y-road/tests/clinic-navigation.test.tsx:338` |
-| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:226` |
-| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:235` |
-| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:266` |
+| a11y | offers contrast practice and deployed axe guidance in every challenge | `apps/a11y-road/tests/platform-pages.test.tsx:56` |
+| functionality | collects phase references and lesson resources on a Foundation page with credits | `apps/a11y-road/tests/platform-pages.test.tsx:85` |
+| a11y | shows the booking review mockup and reveals a description list linked to the Playbook | `apps/a11y-road/tests/platform-pages.test.tsx:103` |
+| a11y | shows exactly three named provider cards in the team screen mockup | `apps/a11y-road/tests/platform-pages.test.tsx:130` |
+| a11y | provides the chart trend and uses table headers to identify each exact value | `apps/a11y-road/tests/platform-pages.test.tsx:141` |
+| functionality | prompts for a search term and reports when the generated index is unavailable | `apps/a11y-road/tests/platform-pages.test.tsx:348` |
+| a11y | renders indexed results, preserves link behavior, and announces an empty search | `apps/a11y-road/tests/platform-pages.test.tsx:357` |
+| functionality | shows phase acceptance criteria and references only for a known phase | `apps/a11y-road/tests/platform-pages.test.tsx:388` |
 
 ## Playwright — 3
 

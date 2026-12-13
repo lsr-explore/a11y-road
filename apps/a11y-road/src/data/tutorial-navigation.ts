@@ -7,7 +7,7 @@ export type TutorialPhaseId =
   | 'manual-testing'
   | 'feedback';
 
-export type FoundationGroup = 'Basics' | 'Standards' | 'Business & Law';
+export type FoundationGroup = 'Basics' | 'Standards' | 'Business & Law' | 'Resources';
 
 export interface TutorialSubPage {
   slug: string;
@@ -43,7 +43,12 @@ export const tutorialPhases: TutorialPhase[] = [
   { id: 'feedback', number: 7, title: 'Feedback & Monitoring' },
 ];
 
-export const foundationGroups: FoundationGroup[] = ['Basics', 'Standards', 'Business & Law'];
+export const foundationGroups: FoundationGroup[] = [
+  'Basics',
+  'Standards',
+  'Business & Law',
+  'Resources',
+];
 
 export const tutorialPages: TutorialPage[] = [
   // 1. Foundation
@@ -82,6 +87,13 @@ export const tutorialPages: TutorialPage[] = [
     title: 'The Legal Landscape',
     phase: 'foundation',
     group: 'Business & Law',
+  },
+
+  {
+    slug: 'resources',
+    title: 'Accessibility Resources',
+    phase: 'foundation',
+    group: 'Resources',
   },
 
   // 2. Ideation & Requirements

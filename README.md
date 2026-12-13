@@ -3,7 +3,7 @@
 A11y Road teaches accessibility across a product team’s workflow, from user research through monitoring. The Maple Valley Health demo lets learners compare accessible and intentionally broken implementations, then explore the related Web Content Accessibility Guidelines (WCAG) 2.2 criteria.
 
 - [Accessibility workflow tutorial](https://a11y-road.vercel.app/tutorial)
-- [Maple Valley Health demo guide](https://a11y-road.vercel.app/maple-valley-health/getting-started)
+- [Maple Valley Health demo](https://a11y-road.vercel.app/maple-valley-health) (starts in Broken mode in a fresh session)
 - [WCAG 2.2 criteria map](https://a11y-road.vercel.app/criteria-map)
 
 ## Try the booking challenge
@@ -14,9 +14,11 @@ Open the [live booking challenge](https://a11y-road.vercel.app/challenges/bookin
 
 I chose to carry one booking task through the Playbook, the clinic demo, and the challenge. Keeping the task the same makes it easier to see how a requirement changes design, implementation, and testing. The [Playwright comparison](apps/maple-valley-health-e2e/src/example.spec.ts) checks where focus lands and whether the field exposes the error in each mode. I directed the project and reviewed AI-assisted work. The [About page](https://a11y-road.vercel.app/about) describes where I used AI.
 
+[Follow the booking example from requirement to test](docs/booking-walkthrough.md). The walkthrough includes a keyboard exercise, a screen reader check and a second task to try independently.
+
 ## Contributing
 
-See the [contributing guide](CONTRIBUTING.md) to report a barrier,
+Feature development is paused. Barrier reports and corrections are welcome. See the [contributing guide](CONTRIBUTING.md) to report a barrier,
 suggest a correction, or submit a pull request.
 
 ## Run locally
@@ -30,7 +32,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the local site](http://localhost:3000) or use the URL printed by the development server. The default configuration shows the demo tools. To customize the app, use [the environment example](apps/a11y-road/.env.example) as a reference for `apps/a11y-road/.env.local`.
+Open [the local site](http://localhost:3000) or use the URL printed by the development server. Keep the demo tools visible so learners can switch out of Broken mode. To customize the app, use [the environment example](apps/a11y-road/.env.example) as a reference for `apps/a11y-road/.env.local`.
 
 To run the development server in Docker with hot reload, use the repository’s Compose configuration.
 
@@ -42,7 +44,7 @@ docker compose -f docker-compose.dev.yml up --build
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm check:all` | Run all local quality checks and report failures at the end |
+| `pnpm check:all` | Run static checks, report checks and unit tests with coverage |
 | `pnpm test:all` | Run the app and both libraries’ unit tests |
 | `pnpm build` | Build the site and generate the Pagefind search index |
 | `pnpm size` | Build the site and check the bundle budget |
@@ -64,11 +66,11 @@ Run `pnpm check:all` before opening a pull request. CI also builds the productio
 
 ## Project documentation
 
-- Requirements and acceptance criteria live in the [visual map spec](docs/specs/A11y-Road-WCAG-Visual-Map-Site-Spec.md), with related work in [implementation tasks](docs/specs/tasks.md).
-- See the [tutorial outline](docs/a11y-workflow-tutorial.md) for the teaching structure and the [accessibility issue workflow](docs/a11y-workflow.md) to add demo examples.
-- Follow the [demo data map](docs/development/data-map.md) to trace example data or refresh the WCAG snapshot.
-- See [PDF export](docs/development/generate-pdf.md) for setup and output details.
-- Find accepted [architecture decisions](docs/decision-records/) and the [historical November 2026 engineering review](docs/engineering-review.md) in the repository docs. The review preserves the original findings and records later fixes in its roadmap.
+- [Accessibility goals and manual checks](ACCESSIBILITY.md)
+- [Architecture decisions](docs/decision-records/) and [demo data map](docs/development/data-map.md)
+- [Add an accessibility example](docs/a11y-workflow.md) or [create a challenge](docs/development/create-a-challenge.md)
+- [Quality checks and release verification](docs/development/quality-checks.md)
+- [Export the Playbook to PDF](docs/development/generate-pdf.md)
 
 ## Generated reports
 

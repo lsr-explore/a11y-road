@@ -59,7 +59,8 @@ const TutorialIndexPage = () => {
       <p>
         Start with Foundation. It covers disability and assistive technology, how to read WCAG, and
         the business and legal context. Use the hands-on exercises and knowledge checks to practice
-        what you learn.
+        what you learn. Browse the <Link href="/tutorial/resources">Accessibility Resources</Link>{' '}
+        for references and further reading.
       </p>
       <p>
         The next six phases follow the work from user research and design through implementation,
@@ -124,6 +125,12 @@ const TutorialIndexPage = () => {
           <Link href="/maple-valley-health/book">Try Book an appointment on the demo site</Link>
           {' or '}
           <Link href="/challenges/booking">work through the booking challenge</Link>.
+        </p>
+        <p>
+          For more practice, try the{' '}
+          <Link href="/challenges/list">booking review list challenge</Link>, the{' '}
+          <Link href="/challenges/chart">chart challenge</Link>, or the{' '}
+          <Link href="/challenges/team">Our Team challenge</Link>.
         </p>
       </section>
       <h2>Delivery phases</h2>

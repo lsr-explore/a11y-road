@@ -111,6 +111,9 @@ test(
     ).toHaveAttribute('href', '/maple-valley-health/book');
     await page.getByRole('link', { name: /Explore Manual Testing/ }).click();
     await expect(page).toHaveURL(/\/tutorial\/testing$/);
+    const scene = page.getByRole('region', { name: 'Team scenario' });
+    await expect(scene.getByRole('heading', { level: 2, name: 'Team scenario' })).toBeVisible();
+    await expect(scene).toContainText('Jordan');
     await page.getByRole('link', { name: /Learn more about screen reader testing/ }).click();
     await expect(page).toHaveURL(/\/tutorial\/testing\/screen-reader-testing$/);
   },

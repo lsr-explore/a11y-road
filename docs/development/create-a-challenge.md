@@ -30,9 +30,8 @@ appointment date.
 
 ## Make it discoverable
 
-Add the route to the [Challenges overview](../../apps/a11y-road/src/app/challenges/page.tsx),
-the Challenges menu in the [platform header](../../apps/a11y-road/src/components/layout/platform-header.tsx),
-and the Challenges section of the [site map](../../apps/a11y-road/src/data/site-map.ts).
+Add the route, title, menu label and description to the [shared challenge list](../../apps/a11y-road/src/data/challenges.ts).
+Check the resulting overview card, header menu item and site map link.
 Link to the challenge from related learning material where it gives readers a
 clear next step.
 

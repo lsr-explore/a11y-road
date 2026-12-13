@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { newTabLinkProps } from '@/components/layout/learning-resource-links';
+import { playbookPhaseHrefs } from '@/data/accessibility-playbook';
 import { learningIconClass, phaseIcons } from '@/data/learning-icons';
 import { type TutorialPhaseId, tutorialPhases } from '@/data/tutorial-navigation';
 import { ChallengeAccordion } from './challenge-accordion';
@@ -24,9 +26,11 @@ export type ChallengePhase = {
 type ChallengeTemplateProps = {
   title: string;
   scenario: string;
-  screenshots: readonly [Screenshot, ...Screenshot[]];
   phases: Record<TutorialPhaseId | 'summary', ChallengePhase>;
-};
+} & (
+  | { screenshots: readonly [Screenshot, ...Screenshot[]]; mockup?: never }
+  | { mockup: ReactNode; screenshots?: never }
+);
 
 const phaseAnchors: Partial<Record<TutorialPhaseId, string>> = {
   ideation: 'requirements',
@@ -37,8 +41,20 @@ const phaseAnchors: Partial<Record<TutorialPhaseId, string>> = {
 type ChallengePhaseId = TutorialPhaseId | 'summary';
 
 const phases = [
-  ...tutorialPhases.map(({ id, title }) => ({ id, title, anchor: phaseAnchors[id] ?? id })),
-  { id: 'summary', title: 'Summary', anchor: 'summary' } as const,
+  ...tutorialPhases.map(({ id, title }) => ({
+    id,
+    title,
+    anchor: phaseAnchors[id] ?? id,
+    playbookHref: playbookPhaseHrefs[id],
+    playbookLabel: `${title} in the Accessibility Playbook`,
+  })),
+  {
+    id: 'summary',
+    title: 'Summary',
+    anchor: 'summary',
+    playbookHref: '/tutorial',
+    playbookLabel: 'Accessibility Playbook overview',
+  } as const,
 ];
 
 const phaseGroups: { id: string; title?: string; phases: ChallengePhaseId[] }[] = [
@@ -58,6 +74,7 @@ export const ChallengeTemplate = ({
   title,
   scenario,
   screenshots,
+  mockup,
   phases: content,
 }: ChallengeTemplateProps) => {
   return (
@@ -86,8 +103,9 @@ export const ChallengeTemplate = ({
           Product Brief
         </h2>
         <p>{scenario}</p>
-        <p>Treat the images in this brief as design mockups for the exercise.</p>
-        {screenshots.map(({ caption, ...image }) => (
+        {mockup}
+        {screenshots && <p>Treat the images in this brief as design mockups for the exercise.</p>}
+        {screenshots?.map(({ caption, ...image }) => (
           <figure key={image.src} className="max-w-screen-sm space-y-2">
             <Image
               {...image}
@@ -104,7 +122,7 @@ export const ChallengeTemplate = ({
           title: groupTitle,
           panels: phases
             .filter(({ id }) => phaseIds.includes(id))
-            .map(({ id, title, anchor }) => {
+            .map(({ id, title, anchor, playbookHref, playbookLabel }) => {
               const phase = content[id];
               const Icon = phaseIcons[id];
               return {
@@ -122,7 +140,21 @@ export const ChallengeTemplate = ({
                       >
                         {phase.answerLabel}
                       </summary>
-                      <div className="mt-3 space-y-3">{phase.answer}</div>
+                      <div className="mt-3 space-y-3">
+                        {phase.answer}
+                        {id === 'feedback' && (
+                          <p>
+                            After a package upgrade, run Playwright tests with axe against the
+                            deployed staging or production site. Scanning the pages and states
+                            people use can catch accessibility regressions that CI missed.
+                          </p>
+                        )}
+                        <p>
+                          <Link href={playbookHref} {...newTabLinkProps} className={challengeLink}>
+                            {playbookLabel}
+                          </Link>
+                        </p>
+                      </div>
                     </details>
                   </>
                 ),

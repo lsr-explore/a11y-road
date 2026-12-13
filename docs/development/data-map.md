@@ -8,7 +8,7 @@ implementation the page renders and which explanation the panel shows.
 
 | Data | Source | Used by |
 | ---- | ------ | ------- |
-| Accessibility mode | `A11yModeProvider` in `libs/a11y-kit`. It defaults to Broken and remembers the selection in browser session storage under `a11y-kit-mode`. | Demo banner, annotated components, and issue cards |
+| Accessibility mode | `A11yModeProvider` in `libs/a11y-kit`. The clinic defaults to Broken and uses `a11y-kit-mode` in session storage. The booking challenge uses `a11y-road-booking-challenge-mode`. If storage fails, mode changes still work in memory. | Demo banner, annotated components, and issue cards |
 | Page IDs, names, routes, and aliases | `apps/a11y-road/src/data/page-metadata.ts` | Examples toggle, Examples panel, and summary filters |
 | Issue definitions | `issueDefinitions` in `apps/a11y-road/src/data/issues-registry.ts` | Reusable WCAG criteria, descriptions, affected users, and testing methods |
 | Issue instances | `issueInstances` in the same file | Page-specific examples linked to a definition by `issueId`. Each instance has a page ID, an element label, a description of the issue, and an optional explanation of the fix. |
