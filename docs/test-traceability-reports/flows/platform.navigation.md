@@ -13,11 +13,11 @@ Shared navigation, theme, and routing
 | **Severity** | P2 |
 | **Why** | Learning resources and demo controls must remain discoverable. |
 | **Surfaces** | `apps/a11y-road` · `apps/maple-valley-health-e2e` |
-| **Tests** | 26 |
-| **Covered** | a11y 20 · functionality 6 |
+| **Tests** | 27 |
+| **Covered** | a11y 20 · functionality 7 |
 | **Not covered** | data |
 
-## Vitest — 10
+## Vitest — 11
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ Shared navigation, theme, and routing
 | a11y | keeps focus within a dropdown until Escape or desktop blur dismisses it | `apps/a11y-road/tests/platform-pages.test.tsx:227` |
 | functionality | prints one reference per content URL and omits the section on a page without links | `apps/a11y-road/tests/platform-pages.test.tsx:261` |
 | functionality | offers error recovery and keeps public catalog links discoverable | `apps/a11y-road/tests/platform-pages.test.tsx:292` |
+| functionality | describes current analytics on the privacy page | `apps/a11y-road/tests/platform-pages.test.tsx:400` |
 
 ## Playwright — 16
 

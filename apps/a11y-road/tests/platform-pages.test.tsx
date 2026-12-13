@@ -395,3 +395,17 @@ it('shows phase acceptance criteria and references only for a known phase', () =
   );
   expect(screen.getByText(/Learn how to interpret WAVE findings/)).toBeVisible();
 });
+
+// @trace flow=platform.navigation category=functionality
+it('describes current analytics on the privacy page', () => {
+  window.history.replaceState(null, '', '/about/privacy');
+  render(
+    <AboutLayout>
+      <Privacy />
+    </AboutLayout>,
+  );
+  expect(screen.getByRole('heading', { name: 'Web analytics' })).toBeVisible();
+  expect(screen.getByText(/We use Vercel Web Analytics/)).toBeVisible();
+  expect(screen.getByText(/practice form entries or knowledge check answers/)).toBeVisible();
+  expect(screen.getByText('December 13, 2026')).toHaveAttribute('datetime', '2026-12-13');
+});

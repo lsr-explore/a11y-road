@@ -4,6 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { aboutLinks } from '@/components/layout/about-links';
 
+export const AboutLastUpdated = () =>
+  usePathname() === '/about/privacy' ? (
+    <time dateTime="2026-12-13">December 13, 2026</time>
+  ) : (
+    <time dateTime="2026-12-07">December 7, 2026</time>
+  );
+
 export const AboutNavigation = () => {
   const pathname = usePathname();
 

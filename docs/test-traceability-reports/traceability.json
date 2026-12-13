@@ -2,9 +2,9 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "vitest": 98,
+      "vitest": 99,
       "playwright": 46,
-      "all": 144
+      "all": 145
     },
     "untagged": {
       "vitest": 0,
@@ -12,9 +12,9 @@
       "all": 25
     },
     "all": {
-      "vitest": 98,
+      "vitest": 99,
       "playwright": 71,
-      "all": 169
+      "all": 170
     }
   },
   "by_flow": {
@@ -129,13 +129,13 @@
       "counts": {
         "a11y": 20,
         "data": 0,
-        "functionality": 6
+        "functionality": 7
       },
       "runners": {
-        "vitest": 10,
+        "vitest": 11,
         "playwright": 16
       },
-      "total": 26,
+      "total": 27,
       "parametrized": 0
     }
   },
@@ -698,6 +698,13 @@
       "name": "shows phase acceptance criteria and references only for a known phase",
       "runner": "vitest",
       "flow": "learning.playbook",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/a11y-road/tests/platform-pages.test.tsx:400",
+      "name": "describes current analytics on the privacy page",
+      "runner": "vitest",
+      "flow": "platform.navigation",
       "category": "functionality"
     },
     {
